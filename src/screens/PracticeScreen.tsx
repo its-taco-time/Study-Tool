@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link } from 'react-router'
+import { Link, useLocation } from 'react-router'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
@@ -8,7 +8,7 @@ import type { Question } from '@/content/questions'
 import { useRouteContent } from '@/content/useLibrary'
 import { interactionTypeFor, practisableQuestions } from '@/interactions'
 import type { InteractionType } from '@/interactions/interactionType'
-import { newId } from '@/storage/learnerStore'
+import { newId, type UnfinishedPractice } from '@/storage/learnerStore'
 import { useLearnerStore } from '@/storage/useLearnerStore'
 import { NotFoundScreen } from './NotFoundScreen'
 import { PageHeader } from './PageHeader'
@@ -22,22 +22,52 @@ interface SubmittedAnswer {
   value: unknown
 }
 
-/** Practice on one Objective: its Questions in turn, with feedback after each. */
+/** What a link passes to PracticeScreen to continue an unfinished session instead of starting one. */
+export interface PracticeLocationState {
+  resume?: UnfinishedPractice
+}
+
+/**
+ * Practice on one Objective: its Questions in turn, with feedback after each.
+ * Where the learner is gets saved after every answer, so the session can be resumed
+ * if the app is closed.
+ */
 export function PracticeScreen() {
   const { certification, exam, domain, objective } = useRouteContent()
-  const [position, setPosition] = useState(0)
+  const resume = (useLocation().state as PracticeLocationState | null)?.resume
+  const [position, setPosition] = useState(resume?.position ?? 0)
   /** The learner's answer to the current Question, once submitted. */
-  const [answer, setAnswer] = useState<SubmittedAnswer>()
+  const [answer, setAnswer] = useState<SubmittedAnswer | undefined>(resume?.answer)
   const store = useLearnerStore()
   /** Every Attempt in this Practice session shares the session's ID. */
-  const [sessionId] = useState(newId)
+  const [sessionId] = useState(() => resume?.sessionId ?? newId())
+  /** Fixed when the session starts, so a resumed session serves the same Questions in the same order. */
+  const [questionIds] = useState(() => resume?.questionIds ?? (objective ? practisableQuestions(objective).map((q) => q.id) : []))
   const [saveFailed, setSaveFailed] = useState(false)
 
   if (!certification || !exam || !domain || !objective) return <NotFoundScreen />
 
-  const questions = practisableQuestions(objective)
+  const practisable = practisableQuestions(objective)
+  const questions = questionIds.flatMap((id) => practisable.filter((q) => q.id === id))
   const question = questions[position]
   const domainPath = paths.domain(certification, exam, domain)
+
+  /** Saves where the learner is, so the session can be resumed if the app is closed. */
+  function savePlace(place: Pick<UnfinishedPractice, 'position' | 'answer'>) {
+    store
+      .savePractice({
+        sessionId,
+        scope: {
+          certificationId: certification!.id,
+          examCode: exam!.code,
+          domainNumber: domain!.number,
+          objectiveNumber: objective!.number,
+        },
+        questionIds: questions.map((q) => q.id),
+        ...place,
+      })
+      .catch((error: unknown) => console.error('Could not save the Practice session', error))
+  }
 
   return (
     <>
@@ -65,6 +95,7 @@ export function PracticeScreen() {
           answer={answer}
           onSubmit={(value) => {
             setAnswer({ value })
+            savePlace({ position, answer: { value } })
             const interaction = interactionTypeFor(question)!
             store
               .recordAttempt({
@@ -89,13 +120,21 @@ export function PracticeScreen() {
                 onClick={() => {
                   setPosition(position + 1)
                   setAnswer(undefined)
+                  savePlace({ position: position + 1 })
                 }}
               >
                 Next Question
               </Button>
             ) : (
               <Button asChild size="lg">
-                <Link to={domainPath}>Finish Practice</Link>
+                <Link
+                  to={domainPath}
+                  onClick={() =>
+                    store.endPractice(sessionId).catch((error: unknown) => console.error('Could not end the Practice session', error))
+                  }
+                >
+                  Finish Practice
+                </Link>
               </Button>
             )
           }

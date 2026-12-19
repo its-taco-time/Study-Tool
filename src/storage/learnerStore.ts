@@ -25,14 +25,48 @@ export interface Attempt {
 /** What the app supplies to record an Attempt; the store adds the ID, time and device. */
 export type NewAttempt = Pick<Attempt, 'questionId' | 'answer' | 'pointsEarned' | 'pointsAvailable' | 'sessionId'>
 
+/** What a Practice session covers, by the IDs the Library uses. */
+export interface PracticeScope {
+  certificationId: string
+  examCode: string
+  domainNumber: string
+  objectiveNumber: string
+}
+
+/**
+ * Where the learner is in a Practice session that has not finished, saved after
+ * every answer so that it survives the app being closed. Unlike Attempts, it is
+ * replaced as the session goes on and removed when the session ends.
+ */
+export interface UnfinishedPractice {
+  /** The session's ID, shared by its Attempts. */
+  sessionId: string
+  scope: PracticeScope
+  /** The session's Questions, in the order they are served. */
+  questionIds: string[]
+  /** The index in `questionIds` of the Question the learner is on. */
+  position: number
+  /** The learner's answer to that Question, once submitted. */
+  answer?: { value: unknown }
+}
+
 export interface LearnerStore {
   recordAttempt(attempt: NewAttempt): Promise<Attempt>
   /** Every Attempt recorded, oldest first. */
   attempts(): Promise<Attempt[]>
+  /** Saves where the learner is in a Practice session, replacing any unfinished session. */
+  savePractice(practice: UnfinishedPractice): Promise<void>
+  /** The Practice session the learner has not finished or discarded, if any. */
+  unfinishedPractice(): Promise<UnfinishedPractice | undefined>
+  /** Ends a Practice session, so it is no longer offered for resume. Its Attempts are kept. */
+  endPractice(sessionId: string): Promise<void>
 }
 
-const DATABASE_VERSION = 1
+const DATABASE_VERSION = 2
 const ATTEMPTS = 'attempts'
+/** At most one record: the unfinished Practice session. */
+const PRACTICE = 'practice'
+const UNFINISHED = 'unfinished'
 /** Facts about this device, keyed by name. */
 const DEVICE = 'device'
 const DEVICE_ID = 'deviceId'
@@ -82,6 +116,28 @@ export function openLearnerStore(name = 'study-tool'): LearnerStore {
       const all = await request<Attempt[]>(db.transaction(ATTEMPTS).objectStore(ATTEMPTS).getAll())
       return all.sort((a, b) => a.answeredAt.localeCompare(b.answeredAt))
     },
+
+    async savePractice(practice) {
+      const { db } = await ready
+      const transaction = db.transaction(PRACTICE, 'readwrite')
+      transaction.objectStore(PRACTICE).put(practice, UNFINISHED)
+      await completion(transaction)
+    },
+
+    async unfinishedPractice() {
+      const { db } = await ready
+      return request<UnfinishedPractice | undefined>(db.transaction(PRACTICE).objectStore(PRACTICE).get(UNFINISHED))
+    },
+
+    async endPractice(sessionId) {
+      const { db } = await ready
+      const transaction = db.transaction(PRACTICE, 'readwrite')
+      const practice = transaction.objectStore(PRACTICE)
+      // A later session may already have replaced this one; that one stays.
+      const unfinished = await request<UnfinishedPractice | undefined>(practice.get(UNFINISHED))
+      if (unfinished?.sessionId === sessionId) practice.delete(UNFINISHED)
+      await completion(transaction)
+    },
   }
 }
 
@@ -96,10 +152,13 @@ async function askForPersistentStorage(): Promise<void> {
 
 function openDatabase(name: string): Promise<IDBDatabase> {
   const opening = indexedDB.open(name, DATABASE_VERSION)
-  opening.onupgradeneeded = () => {
+  opening.onupgradeneeded = (event) => {
     const db = opening.result
-    db.createObjectStore(ATTEMPTS, { keyPath: 'id' })
-    db.createObjectStore(DEVICE)
+    if (event.oldVersion < 1) {
+      db.createObjectStore(ATTEMPTS, { keyPath: 'id' })
+      db.createObjectStore(DEVICE)
+    }
+    if (event.oldVersion < 2) db.createObjectStore(PRACTICE)
   }
   return request(opening)
 }
