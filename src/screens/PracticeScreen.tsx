@@ -8,7 +8,7 @@ import type { Question } from '@/content/questions'
 import { useRouteContent } from '@/content/useLibrary'
 import { interactionTypeFor } from '@/interactions'
 import type { InteractionType } from '@/interactions/interactionType'
-import { newId } from '@/storage/learnerStore'
+import { type Attempt, newId, type UnfinishedPractice } from '@/storage/learnerStore'
 import { useAttempts, useLearnerStore } from '@/storage/useLearnerStore'
 import {
   isWholeExam,
@@ -31,9 +31,12 @@ interface SubmittedAnswer {
   value: unknown
 }
 
-/** Where Practice links send the learner back to when the session is over. */
+/** What a link to Practice can pass with it. */
 export interface PracticeLinkState {
-  returnTo: string
+  /** Where to send the learner back to when the session is over. */
+  returnTo?: string
+  /** An unfinished session to continue, instead of starting a new one. */
+  resume?: UnfinishedPractice
 }
 
 /** Practice on the chosen scope: its Questions in turn, with feedback after each, then a summary. */
@@ -49,7 +52,12 @@ export function PracticeScreen() {
   if (objectives.length === 0) return <NotFoundScreen />
 
   const examPath = paths.exam(certification, exam)
-  const returnTo = (location.state as PracticeLinkState | null)?.returnTo ?? examPath
+  const linkState = location.state as PracticeLinkState | null
+  const returnTo = linkState?.returnTo ?? examPath
+  const resume =
+    linkState?.resume?.certificationId === certification.id && linkState.resume.examCode === exam.code
+      ? linkState.resume
+      : undefined
 
   return (
     <>
@@ -65,8 +73,15 @@ export function PracticeScreen() {
       </PageHeader>
 
       {attempts ? (
-        // A new scope starts a new session.
-        <PracticeSession key={location.search} items={practiceItems(exam, scope, attempts)} returnTo={returnTo} />
+        <PracticeSession
+          // A new scope, or a resumed session, starts a new session component.
+          key={`${location.search}|${resume?.sessionId ?? ''}`}
+          {...(resume
+            ? resumedSession(exam, scope, attempts, resume)
+            : { items: practiceItems(exam, scope, attempts), results: [], position: 0, sessionId: newId() })}
+          returnTo={returnTo}
+          savedScope={{ certificationId: certification.id, examCode: exam.code, scope }}
+        />
       ) : (
         <p className="text-muted-foreground">Loading…</p>
       )}
@@ -75,7 +90,7 @@ export function PracticeScreen() {
 }
 
 /** The scope as the learner reads it, such as "1.0 Widgets, 2.1". */
-function scopeLabel(exam: Exam, scope: PracticeScope): string {
+export function scopeLabel(exam: Exam, scope: PracticeScope): string {
   if (isWholeExam(scope)) return exam.name
   return [
     ...exam.domains.filter((domain) => scope.domains.includes(domain.number)).map((domain) => `${domain.number} ${domain.name}`),
@@ -94,18 +109,65 @@ interface Result {
   pointsAvailable: number
 }
 
-function PracticeSession({ items: itemsAtStart, returnTo }: { items: PracticeItem[]; returnTo: string }) {
+/** Where a session starts: its Questions in order, and how far the learner already got. */
+interface SessionStart {
+  items: PracticeItem[]
+  results: Result[]
+  position: number
+  answer?: SubmittedAnswer
+  sessionId: string
+}
+
+/**
+ * An unfinished session as it was saved: the same Questions in the same order, at the
+ * same place. Its earlier answers come from the Attempts it recorded, for the summary.
+ */
+function resumedSession(exam: Exam, scope: PracticeScope, attempts: Attempt[], resume: UnfinishedPractice): SessionStart {
+  const inScope = new Map(practiceItems(exam, scope, []).map((item) => [item.question.id, item]))
+  const items = resume.questionIds.flatMap((id) => inScope.get(id) ?? [])
+  const results = attempts
+    .filter((attempt) => attempt.sessionId === resume.sessionId)
+    .flatMap((attempt) => {
+      const item = inScope.get(attempt.questionId)
+      return item ? [{ item, pointsEarned: attempt.pointsEarned, pointsAvailable: attempt.pointsAvailable }] : []
+    })
+  return { items, results, position: resume.position, answer: resume.answer, sessionId: resume.sessionId }
+}
+
+function PracticeSession({
+  items: itemsAtStart,
+  results: resultsAtStart,
+  position: positionAtStart,
+  answer: answerAtStart,
+  sessionId,
+  returnTo,
+  savedScope,
+}: SessionStart & {
+  returnTo: string
+  /** What the saved session records about its scope, so it can be resumed. */
+  savedScope: Pick<UnfinishedPractice, 'certificationId' | 'examCode' | 'scope'>
+}) {
   /** The order is fixed when the session starts, so answering a Question does not move it. */
   const [items] = useState(itemsAtStart)
-  const [position, setPosition] = useState(0)
+  const [position, setPosition] = useState(positionAtStart)
   /** The learner's answer to the current Question, once submitted. */
-  const [answer, setAnswer] = useState<SubmittedAnswer>()
-  const [results, setResults] = useState<Result[]>([])
+  const [answer, setAnswer] = useState<SubmittedAnswer | undefined>(answerAtStart)
+  const [results, setResults] = useState<Result[]>(resultsAtStart)
   const [ended, setEnded] = useState(false)
   const store = useLearnerStore()
-  /** Every Attempt in this Practice session shares the session's ID. */
-  const [sessionId] = useState(newId)
   const [saveFailed, setSaveFailed] = useState(false)
+
+  /** Saves where the learner is, so the session can be resumed if the app is closed. */
+  function savePlace(place: Pick<UnfinishedPractice, 'position' | 'answer'>) {
+    store
+      .savePractice({ sessionId, ...savedScope, questionIds: items.map((item) => item.question.id), ...place })
+      .catch((error: unknown) => console.error('Could not save the Practice session', error))
+  }
+
+  function end() {
+    setEnded(true)
+    store.endPractice(sessionId).catch((error: unknown) => console.error('Could not end the Practice session', error))
+  }
 
   if (ended) return <PracticeSummary results={results} returnTo={returnTo} />
 
@@ -126,6 +188,7 @@ function PracticeSession({ items: itemsAtStart, returnTo }: { items: PracticeIte
         answer={answer}
         onSubmit={(value) => {
           setAnswer({ value })
+          savePlace({ position, answer: { value } })
           const interaction = interactionTypeFor(question)!
           const pointsEarned = interaction.score(question, value)
           const pointsAvailable = interaction.parts(question)
@@ -147,12 +210,13 @@ function PracticeSession({ items: itemsAtStart, returnTo }: { items: PracticeIte
               onClick={() => {
                 setPosition(position + 1)
                 setAnswer(undefined)
+                savePlace({ position: position + 1 })
               }}
             >
               Next Question
             </Button>
           ) : (
-            <Button size="lg" onClick={() => setEnded(true)}>
+            <Button size="lg" onClick={end}>
               Finish Practice
             </Button>
           )
@@ -166,7 +230,7 @@ function PracticeSession({ items: itemsAtStart, returnTo }: { items: PracticeIte
       )}
 
       {/* The learner can stop at any time. An unanswered Question on screen does not count. */}
-      <Button variant="outline" className="self-start" onClick={() => setEnded(true)}>
+      <Button variant="outline" className="self-start" onClick={end}>
         End Practice
       </Button>
     </>

@@ -151,7 +151,8 @@ test('a matching Attempt counts towards Mastery by its Points', async () => {
   await place(user, 'Flange', 'Seals the widget')
   await user.click(screen.getByRole('button', { name: 'Submit answer' }))
   expect(within(screen.getByRole('region', { name: 'Feedback' })).getByText('1 of 3 Points')).toBeInTheDocument()
-  await user.click(screen.getByRole('link', { name: 'Finish Practice' }))
+  await user.click(screen.getByRole('button', { name: 'Finish Practice' }))
+  await user.click(await screen.findByRole('link', { name: 'Done' }))
 
   const objectives = await screen.findByRole('list', { name: 'Objectives' })
   expect(await within(objectives).findByText('Mastery 33%')).toBeInTheDocument()
