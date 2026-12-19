@@ -1,0 +1,88 @@
+{
+  "questions": [
+    {
+      "id": "220-1201-2.5-001",
+      "objective": "2.5",
+      "type": "single-answer-choice",
+      "prompt": "Which device forwards traffic between different networks, such as an office network and the internet?",
+      "options": [
+        {"id": "a", "text": "Unmanaged switch", "explanation": "A switch forwards frames between devices on the same network, using MAC addresses."},
+        {"id": "b", "text": "Hub", "explanation": "A hub repeats every signal to every port on the same network."},
+        {"id": "c", "text": "Router"},
+        {"id": "d", "text": "Patch panel", "explanation": "A patch panel is a passive panel where cables end. It does not forward traffic."}
+      ],
+      "answer": "c",
+      "explanation": "A router forwards packets between networks using IP addresses. It is the default gateway that connects a local network to other networks."
+    },
+    {
+      "id": "220-1201-2.5-002",
+      "objective": "2.5",
+      "type": "single-answer-choice",
+      "prompt": "What is the main difference between a managed switch and an unmanaged switch?",
+      "options": [
+        {"id": "a", "text": "An unmanaged switch sends every frame out of every port.", "explanation": "That describes a hub. An unmanaged switch still learns MAC addresses and forwards frames only to the right port."},
+        {"id": "b", "text": "A managed switch can be configured, for example with VLANs and port settings. An unmanaged switch cannot."},
+        {"id": "c", "text": "A managed switch has a built-in wireless access point.", "explanation": "Wireless access is not what makes a switch managed."},
+        {"id": "d", "text": "An unmanaged switch only works with fibre-optic cable.", "explanation": "Unmanaged switches commonly use copper Ethernet cable."}
+      ],
+      "answer": "b",
+      "explanation": "A managed switch has settings an administrator can change, such as VLANs, port speeds and monitoring. An unmanaged switch works straight out of the box with no settings."
+    },
+    {
+      "id": "220-1201-2.5-003",
+      "objective": "2.5",
+      "type": "single-answer-choice",
+      "prompt": "In a wiring closet, every cable run from the office's wall jacks ends in a row of ports, and short cables connect those ports to the switch. What is the row of ports called?",
+      "options": [
+        {"id": "a", "text": "Patch panel"},
+        {"id": "b", "text": "Hub", "explanation": "A hub is an active device that repeats signals. The cable runs do not end in it."},
+        {"id": "c", "text": "Switch", "explanation": "The switch is the device the short patch cables go to, not the place where the cable runs end."},
+        {"id": "d", "text": "Optical network terminal (ONT)", "explanation": "An ONT connects a building to a fibre internet service."}
+      ],
+      "answer": "a",
+      "explanation": "A patch panel is a passive panel where cable runs end. It makes it easy to move connections with short patch cables, without touching the cable in the walls."
+    },
+    {
+      "id": "220-1201-2.5-004",
+      "objective": "2.5",
+      "type": "single-answer-choice",
+      "prompt": "A technician must install an IP camera that needs Power over Ethernet (PoE), but the switch does not supply PoE. What can they add?",
+      "options": [
+        {"id": "a", "text": "A patch panel", "explanation": "A patch panel is passive and gives no power."},
+        {"id": "b", "text": "A hub", "explanation": "A hub repeats signals but does not supply PoE."},
+        {"id": "c", "text": "A cable modem", "explanation": "A cable modem connects to a cable internet service. It does not power devices."},
+        {"id": "d", "text": "A PoE injector"}
+      ],
+      "answer": "d",
+      "explanation": "A PoE injector sits between the switch and the device and adds power to the Ethernet cable."
+    },
+    {
+      "id": "220-1201-2.5-005",
+      "objective": "2.5",
+      "type": "single-answer-choice",
+      "prompt": "A home has fibre to the premises. Which device converts the fibre signal for the home network?",
+      "options": [
+        {"id": "a", "text": "DSL modem", "explanation": "A DSL modem works over telephone lines, not fibre."},
+        {"id": "b", "text": "Optical network terminal (ONT)"},
+        {"id": "c", "text": "Cable modem", "explanation": "A cable modem works over coaxial cable, not fibre."},
+        {"id": "d", "text": "Wireless access point", "explanation": "An access point gives Wi-Fi to devices. It does not end a fibre connection."}
+      ],
+      "answer": "b",
+      "explanation": "An ONT ends the provider's fibre at the customer's premises and gives an Ethernet connection to the router."
+    },
+    {
+      "id": "220-1201-2.5-006",
+      "objective": "2.5",
+      "type": "single-answer-choice",
+      "prompt": "Which PoE standard, also called PoE+, supplies up to 30 W per port?",
+      "options": [
+        {"id": "a", "text": "802.3af", "explanation": "802.3af (the first PoE standard) supplies up to 15.4 W per port."},
+        {"id": "b", "text": "802.3at"},
+        {"id": "c", "text": "802.3bt", "explanation": "802.3bt supplies 60 W or more per port."},
+        {"id": "d", "text": "802.11ac", "explanation": "802.11ac is a Wi-Fi standard, not a PoE standard."}
+      ],
+      "answer": "b",
+      "explanation": "802.3at, or PoE+, supplies up to 30 W per port. That is enough for devices such as pan-tilt cameras and many access points."
+    }
+  ]
+}

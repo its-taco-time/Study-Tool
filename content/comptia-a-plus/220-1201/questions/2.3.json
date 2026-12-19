@@ -1,0 +1,74 @@
+{
+  "questions": [
+    {
+      "id": "220-1201-2.3-001",
+      "objective": "2.3",
+      "type": "single-answer-choice",
+      "prompt": "A company wants one server to collect log messages from all its routers, switches and firewalls. Which type of server does this?",
+      "options": [
+        {"id": "a", "text": "AAA server", "explanation": "An AAA server handles authentication, authorization and accounting of user access. It is not a general log collector."},
+        {"id": "b", "text": "DHCP server", "explanation": "A DHCP server gives IP addresses to devices. It does not collect logs."},
+        {"id": "c", "text": "Syslog server"},
+        {"id": "d", "text": "Proxy server", "explanation": "A proxy server sends requests on behalf of clients. It does not collect device logs."}
+      ],
+      "answer": "c",
+      "explanation": "A syslog server receives log messages from many devices over the network and keeps them in one place for review and alerts."
+    },
+    {
+      "id": "220-1201-2.3-002",
+      "objective": "2.3",
+      "type": "single-answer-choice",
+      "prompt": "A website runs on four identical web servers. Which device sends each visitor's request to one of the servers, so no single server is overloaded?",
+      "options": [
+        {"id": "a", "text": "Load balancer"},
+        {"id": "b", "text": "Proxy server", "explanation": "A proxy server sends clients' outbound requests on their behalf, often to cache or filter them. It does not spread inbound requests over servers."},
+        {"id": "c", "text": "Unified threat management (UTM) appliance", "explanation": "A UTM appliance combines security functions such as firewall and intrusion prevention. It does not share load between servers."},
+        {"id": "d", "text": "Spam gateway", "explanation": "A spam gateway filters incoming email. It does not handle web requests."}
+      ],
+      "answer": "a",
+      "explanation": "A load balancer shares incoming requests between several servers. This improves performance, and the site stays available if one server fails."
+    },
+    {
+      "id": "220-1201-2.3-003",
+      "objective": "2.3",
+      "type": "single-answer-choice",
+      "prompt": "A school wants all students' web requests to go through one server that keeps copies of popular pages and blocks some websites. Which type of server is this?",
+      "options": [
+        {"id": "a", "text": "Load balancer", "explanation": "A load balancer spreads incoming requests over several servers. It does not cache or filter users' browsing."},
+        {"id": "b", "text": "DNS server", "explanation": "A DNS server resolves names to IP addresses. It does not fetch, cache or filter web pages."},
+        {"id": "c", "text": "Syslog server", "explanation": "A syslog server collects log messages. It does not handle web traffic."},
+        {"id": "d", "text": "Proxy server"}
+      ],
+      "answer": "d",
+      "explanation": "A proxy server makes web requests on behalf of clients. It can cache pages to save bandwidth and filter which sites users may visit."
+    },
+    {
+      "id": "220-1201-2.3-004",
+      "objective": "2.3",
+      "type": "single-answer-choice",
+      "prompt": "A small business wants one appliance that gives it a firewall, intrusion prevention, antivirus scanning and content filtering. What should it buy?",
+      "options": [
+        {"id": "a", "text": "A load balancer", "explanation": "A load balancer spreads traffic over servers. It does not provide these security functions."},
+        {"id": "b", "text": "A unified threat management (UTM) appliance"},
+        {"id": "c", "text": "A spam gateway", "explanation": "A spam gateway only filters email."},
+        {"id": "d", "text": "A proxy server", "explanation": "A proxy server can filter web content, but it does not also give firewall, intrusion prevention and antivirus."}
+      ],
+      "answer": "b",
+      "explanation": "A UTM appliance combines several security functions in one box, which suits small offices with no separate security devices."
+    },
+    {
+      "id": "220-1201-2.3-005",
+      "objective": "2.3",
+      "type": "single-answer-choice",
+      "prompt": "A water treatment plant uses a system to monitor and control pumps and valves at many sites. What is this type of system called?",
+      "options": [
+        {"id": "a", "text": "Internet of Things (IoT)", "explanation": "IoT is a broad term for connected everyday devices, such as smart thermostats and cameras. The control system for industrial processes is SCADA."},
+        {"id": "b", "text": "Authentication, authorization and accounting (AAA)", "explanation": "AAA controls and records user access to a network. It does not control industrial equipment."},
+        {"id": "c", "text": "Supervisory control and data acquisition (SCADA)"},
+        {"id": "d", "text": "Unified threat management (UTM)", "explanation": "UTM is a security appliance. It does not control industrial equipment."}
+      ],
+      "answer": "c",
+      "explanation": "SCADA systems monitor and control industrial processes such as utilities and factories. Many are older embedded systems that need careful protection."
+    }
+  ]
+}

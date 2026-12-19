@@ -1,0 +1,88 @@
+{
+  "questions": [
+    {
+      "id": "220-1201-2.1-001",
+      "objective": "2.1",
+      "type": "single-answer-choice",
+      "prompt": "A technician needs to connect to a Windows PC's desktop from another office using Remote Desktop. Which port does this use by default?",
+      "options": [
+        {"id": "a", "text": "TCP 22", "explanation": "Port 22 is SSH, which gives a text-based command line, not a Windows desktop."},
+        {"id": "b", "text": "TCP 443", "explanation": "Port 443 is HTTPS, for secure web traffic."},
+        {"id": "c", "text": "TCP 3389"},
+        {"id": "d", "text": "TCP 445", "explanation": "Port 445 is SMB, for Windows file and printer sharing."}
+      ],
+      "answer": "c",
+      "explanation": "Remote Desktop Protocol (RDP) listens on TCP port 3389 by default and gives a full graphical desktop of the remote Windows PC."
+    },
+    {
+      "id": "220-1201-2.1-002",
+      "objective": "2.1",
+      "type": "single-answer-choice",
+      "prompt": "An administrator wants to manage a switch's command line from another building, and the session must be encrypted. Which protocol should they use?",
+      "options": [
+        {"id": "a", "text": "Telnet", "explanation": "Telnet gives remote command-line access, but it sends everything, including passwords, as plain text."},
+        {"id": "b", "text": "SSH"},
+        {"id": "c", "text": "SNMP", "explanation": "SNMP collects status from and sends settings to devices for monitoring. It is not an interactive command line."},
+        {"id": "d", "text": "RDP", "explanation": "RDP gives a graphical Windows desktop. Network switches do not run it."}
+      ],
+      "answer": "b",
+      "explanation": "SSH (TCP port 22) gives an encrypted, interactive command-line session. It replaced Telnet for remote management."
+    },
+    {
+      "id": "220-1201-2.1-003",
+      "objective": "2.1",
+      "type": "single-answer-choice",
+      "prompt": "Which statement describes User Datagram Protocol (UDP)?",
+      "options": [
+        {"id": "a", "text": "It sets up a connection with a three-way handshake before it sends data.", "explanation": "The three-way handshake is how TCP sets up a connection. UDP does not set one up."},
+        {"id": "b", "text": "It resends any data that does not arrive.", "explanation": "Resending lost data is a TCP feature. UDP does not track whether data arrives."},
+        {"id": "c", "text": "It sends data without a connection and does not confirm delivery."},
+        {"id": "d", "text": "It encrypts all data it carries.", "explanation": "Neither UDP nor TCP encrypts data. Encryption comes from protocols such as TLS that run on top of them."}
+      ],
+      "answer": "c",
+      "explanation": "UDP is connectionless and does not confirm delivery. This low overhead suits traffic where speed matters more than a perfect copy, such as DNS lookups, streaming and voice calls."
+    },
+    {
+      "id": "220-1201-2.1-004",
+      "objective": "2.1",
+      "type": "single-answer-choice",
+      "prompt": "A user reads email on a phone, a laptop and a desktop, and wants every device to show the same folders and read messages. Which protocol and default port should the mail client use?",
+      "options": [
+        {"id": "a", "text": "IMAP on port 143"},
+        {"id": "b", "text": "POP3 on port 110", "explanation": "POP3 downloads messages to one device and usually deletes them from the server, so the devices do not stay in step."},
+        {"id": "c", "text": "SMTP on port 25", "explanation": "SMTP sends email between servers and from clients. It does not get messages from a mailbox."},
+        {"id": "d", "text": "LDAP on port 389", "explanation": "LDAP queries directory services such as user accounts. It does not handle email."}
+      ],
+      "answer": "a",
+      "explanation": "IMAP keeps messages and folders on the mail server, so every device sees the same mailbox. Its default port is TCP 143."
+    },
+    {
+      "id": "220-1201-2.1-005",
+      "objective": "2.1",
+      "type": "single-answer-choice",
+      "prompt": "Windows file shares on a modern network use SMB directly over TCP, without NetBIOS. Which port does this use?",
+      "options": [
+        {"id": "a", "text": "TCP 139", "explanation": "Port 139 is the NetBIOS Session Service. Older SMB ran over NetBIOS on this port, but direct SMB uses 445."},
+        {"id": "b", "text": "TCP 389", "explanation": "Port 389 is LDAP, for directory queries."},
+        {"id": "c", "text": "TCP 3389", "explanation": "Port 3389 is RDP, for remote desktop."},
+        {"id": "d", "text": "TCP 445"}
+      ],
+      "answer": "d",
+      "explanation": "SMB (also called CIFS) runs directly over TCP port 445 on modern Windows networks for file and printer sharing."
+    },
+    {
+      "id": "220-1201-2.1-006",
+      "objective": "2.1",
+      "type": "single-answer-choice",
+      "prompt": "A new PC has no IP address yet and asks the network for one. Which transport and ports does this request use?",
+      "options": [
+        {"id": "a", "text": "TCP 67 and 68", "explanation": "DHCP does not use TCP. A client with no IP address cannot set up a TCP connection, so DHCP uses UDP broadcasts."},
+        {"id": "b", "text": "UDP 67 and 68"},
+        {"id": "c", "text": "UDP 53", "explanation": "UDP port 53 is DNS, for resolving names to addresses."},
+        {"id": "d", "text": "TCP 20 and 21", "explanation": "Ports 20 and 21 are FTP, for file transfer."}
+      ],
+      "answer": "b",
+      "explanation": "DHCP uses UDP. The server listens on port 67 and the client uses port 68."
+    }
+  ]
+}

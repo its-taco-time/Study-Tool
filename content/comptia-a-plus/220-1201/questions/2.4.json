@@ -1,0 +1,74 @@
+{
+  "questions": [
+    {
+      "id": "220-1201-2.4-001",
+      "objective": "2.4",
+      "type": "single-answer-choice",
+      "prompt": "Which DNS record maps a host name to an IPv6 address?",
+      "options": [
+        {"id": "a", "text": "A", "explanation": "An A record maps a host name to an IPv4 address."},
+        {"id": "b", "text": "AAAA"},
+        {"id": "c", "text": "CNAME", "explanation": "A CNAME record makes one name an alias of another name. It does not hold an address."},
+        {"id": "d", "text": "MX", "explanation": "An MX record names the mail servers for a domain."}
+      ],
+      "answer": "b",
+      "explanation": "An AAAA (\"quad A\") record holds an IPv6 address for a host name."
+    },
+    {
+      "id": "220-1201-2.4-002",
+      "objective": "2.4",
+      "type": "single-answer-choice",
+      "prompt": "Which DNS record tells other mail servers where to deliver email for a domain?",
+      "options": [
+        {"id": "a", "text": "A", "explanation": "An A record gives a host's IPv4 address, but it does not say which host takes the domain's email."},
+        {"id": "b", "text": "TXT", "explanation": "TXT records hold text, such as SPF, DKIM and DMARC policies. They do not say where to deliver email."},
+        {"id": "c", "text": "CNAME", "explanation": "A CNAME record makes one name an alias of another."},
+        {"id": "d", "text": "MX"}
+      ],
+      "answer": "d",
+      "explanation": "An MX (mail exchanger) record names the servers that accept email for a domain, each with a priority."
+    },
+    {
+      "id": "220-1201-2.4-003",
+      "objective": "2.4",
+      "type": "single-answer-choice",
+      "prompt": "A network printer must always get the same IP address from the DHCP server. What should the administrator set up?",
+      "options": [
+        {"id": "a", "text": "A DHCP reservation for the printer's MAC address"},
+        {"id": "b", "text": "A DHCP exclusion for the address", "explanation": "An exclusion stops the DHCP server from giving out an address at all. It does not tie the address to the printer."},
+        {"id": "c", "text": "A longer lease time", "explanation": "A longer lease means the printer keeps its address for longer, but it can still get a different one later."},
+        {"id": "d", "text": "A second DHCP scope", "explanation": "A scope is a range of addresses to give out. A new one does not tie an address to the printer."}
+      ],
+      "answer": "a",
+      "explanation": "A reservation ties an IP address to a device's MAC address, so the DHCP server always gives that device the same address."
+    },
+    {
+      "id": "220-1201-2.4-004",
+      "objective": "2.4",
+      "type": "single-answer-choice",
+      "prompt": "A domain publishes a TXT record that lists the mail servers allowed to send email for it. What is this record?",
+      "options": [
+        {"id": "a", "text": "DKIM", "explanation": "DKIM signs each message with a key. The domain publishes the public key in DNS so receivers can check the signature."},
+        {"id": "b", "text": "DMARC", "explanation": "DMARC tells receivers what to do with mail that fails SPF or DKIM checks, and where to send reports."},
+        {"id": "c", "text": "SPF"},
+        {"id": "d", "text": "MX", "explanation": "An MX record says where to deliver incoming email, not which servers may send it."}
+      ],
+      "answer": "c",
+      "explanation": "Sender Policy Framework (SPF) lists the servers allowed to send mail for a domain. Receivers use it to spot spoofed senders."
+    },
+    {
+      "id": "220-1201-2.4-005",
+      "objective": "2.4",
+      "type": "single-answer-choice",
+      "prompt": "An office wants guest devices kept apart from staff devices, but both connect to the same physical switch. What should the administrator configure?",
+      "options": [
+        {"id": "a", "text": "A VPN", "explanation": "A VPN makes an encrypted tunnel across another network, usually for remote access. It does not separate devices on one switch."},
+        {"id": "b", "text": "A VLAN"},
+        {"id": "c", "text": "A new DHCP scope", "explanation": "A scope only sets which addresses are given out. It does not keep the traffic apart by itself."},
+        {"id": "d", "text": "A CNAME record", "explanation": "A CNAME record is a DNS alias. It has no effect on traffic between devices."}
+      ],
+      "answer": "b",
+      "explanation": "A VLAN splits one physical switch into separate logical networks. Traffic between VLANs must pass through a router or firewall, where it can be controlled."
+    }
+  ]
+}

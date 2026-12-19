@@ -1,0 +1,74 @@
+{
+  "questions": [
+    {
+      "id": "220-1201-2.8-001",
+      "objective": "2.8",
+      "type": "single-answer-choice",
+      "prompt": "A technician must find which patch panel port connects to a wall jack in an office. Which tool should they use?",
+      "options": [
+        {"id": "a", "text": "Loopback plug", "explanation": "A loopback plug tests a port by sending its signal back to it. It does not trace cables."},
+        {"id": "b", "text": "Toner probe"},
+        {"id": "c", "text": "Crimper", "explanation": "A crimper attaches connectors to cables."},
+        {"id": "d", "text": "Wi-Fi analyzer", "explanation": "A Wi-Fi analyzer measures wireless signals. It does not trace cables."}
+      ],
+      "answer": "b",
+      "explanation": "A toner puts a tone on the cable at the wall jack, and the probe picks up that tone at the patch panel to find the right port."
+    },
+    {
+      "id": "220-1201-2.8-002",
+      "objective": "2.8",
+      "type": "single-answer-choice",
+      "prompt": "Which tool attaches an RJ45 connector to the end of an Ethernet cable?",
+      "options": [
+        {"id": "a", "text": "Crimper"},
+        {"id": "b", "text": "Punchdown tool", "explanation": "A punchdown tool pushes wires into a patch panel or keystone jack. It does not fit RJ45 plugs."},
+        {"id": "c", "text": "Cable tester", "explanation": "A cable tester checks a finished cable. It does not attach connectors."},
+        {"id": "d", "text": "Cable stripper", "explanation": "A cable stripper removes the outer jacket. It does not attach connectors."}
+      ],
+      "answer": "a",
+      "explanation": "A crimper presses the RJ45 connector's pins into the wires and secures the connector to the cable."
+    },
+    {
+      "id": "220-1201-2.8-003",
+      "objective": "2.8",
+      "type": "single-answer-choice",
+      "prompt": "Which tool pushes each wire of a cable into the terminal block on the back of a patch panel?",
+      "options": [
+        {"id": "a", "text": "Crimper", "explanation": "A crimper attaches RJ45 plugs to cable ends."},
+        {"id": "b", "text": "Toner probe", "explanation": "A toner probe traces cables. It does not terminate them."},
+        {"id": "c", "text": "Punchdown tool"},
+        {"id": "d", "text": "Loopback plug", "explanation": "A loopback plug tests ports."}
+      ],
+      "answer": "c",
+      "explanation": "A punchdown tool pushes each wire into the terminal block and cuts off the extra wire in one action."
+    },
+    {
+      "id": "220-1201-2.8-004",
+      "objective": "2.8",
+      "type": "single-answer-choice",
+      "prompt": "Users complain of slow Wi-Fi in a crowded apartment block. Which tool helps the technician choose the least busy channel?",
+      "options": [
+        {"id": "a", "text": "Cable tester", "explanation": "A cable tester checks wired cables."},
+        {"id": "b", "text": "Network tap", "explanation": "A network tap copies traffic from a wired link for monitoring."},
+        {"id": "c", "text": "Wi-Fi analyzer"},
+        {"id": "d", "text": "Toner probe", "explanation": "A toner probe traces wired cables."}
+      ],
+      "answer": "c",
+      "explanation": "A Wi-Fi analyzer shows nearby networks, their channels and signal strengths, so the technician can pick the least crowded channel."
+    },
+    {
+      "id": "220-1201-2.8-005",
+      "objective": "2.8",
+      "type": "single-answer-choice",
+      "prompt": "A technician wants to check that a network card's port can send and receive, without connecting it to a network. Which tool should they use?",
+      "options": [
+        {"id": "a", "text": "Network tap", "explanation": "A network tap copies traffic between two devices for monitoring. It needs a working link."},
+        {"id": "b", "text": "Cable tester", "explanation": "A cable tester checks a cable, not the network card's port."},
+        {"id": "c", "text": "Toner probe", "explanation": "A toner probe traces cables."},
+        {"id": "d", "text": "Loopback plug"}
+      ],
+      "answer": "d",
+      "explanation": "A loopback plug connects the port's transmit pins to its receive pins, so the port receives what it sends. This shows whether the port works."
+    }
+  ]
+}
