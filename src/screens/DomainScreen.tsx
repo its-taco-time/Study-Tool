@@ -8,6 +8,7 @@ import { domainProgress, objectiveProgress } from '@/progress/progress'
 import { useAttempts } from '@/storage/useLearnerStore'
 import { NotFoundScreen } from './NotFoundScreen'
 import { PageHeader } from './PageHeader'
+import type { PracticeLinkState } from './PracticeScreen'
 import { paths } from './paths'
 import { ProgressSummary } from './ProgressSummary'
 
@@ -15,6 +16,7 @@ export function DomainScreen() {
   const { certification, exam, domain } = useRouteContent()
   const attempts = useAttempts()
   if (!certification || !exam || !domain) return <NotFoundScreen />
+  const returnHere: PracticeLinkState = { returnTo: paths.domain(certification, exam, domain) }
 
   return (
     <>
@@ -30,6 +32,13 @@ export function DomainScreen() {
         <section aria-label="Domain progress">
           {attempts && <ProgressSummary progress={domainProgress(domain, attempts)} />}
         </section>
+        {domain.objectives.some((objective) => practisableQuestions(objective).length > 0) && (
+          <Button asChild className="self-start">
+            <Link to={paths.practice(certification, exam, { domains: [domain.number], objectives: [] })} state={returnHere}>
+              Practise this Domain
+            </Link>
+          </Button>
+        )}
       </PageHeader>
 
       <Card>
@@ -44,7 +53,11 @@ export function DomainScreen() {
                 </div>
                 {practisableQuestions(objective).length > 0 && (
                   <Button asChild variant="outline" size="sm" className="shrink-0 self-center">
-                    <Link to={paths.practice(certification, exam, domain, objective)} aria-label={`Practise ${objective.number}`}>
+                    <Link
+                      to={paths.practice(certification, exam, { domains: [], objectives: [objective.number] })}
+                      state={returnHere}
+                      aria-label={`Practise ${objective.number}`}
+                    >
                       Practise
                     </Link>
                   </Button>

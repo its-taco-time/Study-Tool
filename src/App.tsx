@@ -24,8 +24,8 @@ export function App({ library, store }: { library: Library; store: LearnerStore 
                 <Route path="reports" element={<ReportsScreen />} />
                 <Route path=":certificationId" element={<CertificationScreen />} />
                 <Route path=":certificationId/:examCode" element={<ExamScreen />} />
+                <Route path=":certificationId/:examCode/practice" element={<PracticeScreen />} />
                 <Route path=":certificationId/:examCode/:domainNumber" element={<DomainScreen />} />
-                <Route path=":certificationId/:examCode/:domainNumber/:objectiveNumber/practice" element={<PracticeScreen />} />
                 <Route path="*" element={<NotFoundScreen />} />
               </Routes>
             </main>
