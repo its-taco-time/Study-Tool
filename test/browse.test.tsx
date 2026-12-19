@@ -28,10 +28,11 @@ test('learner browses from Certification to Exam to Domains to Objectives', asyn
   await user.click(widgets)
   expect(await screen.findByRole('heading', { name: /Widgets/ })).toBeInTheDocument()
   const objectives = within(screen.getByRole('list', { name: 'Objectives' })).getAllByRole('listitem')
-  expect(objectives.map((item) => item.textContent)).toEqual([
-    '1.1Explain how widgets workPractise',
-    '1.2Given a scenario, install a widget',
-  ])
+  expect(objectives).toHaveLength(2)
+  expect(within(objectives[0]!).getByText('1.1')).toBeInTheDocument()
+  expect(within(objectives[0]!).getByText('Explain how widgets work')).toBeInTheDocument()
+  expect(within(objectives[1]!).getByText('1.2')).toBeInTheDocument()
+  expect(within(objectives[1]!).getByText('Given a scenario, install a widget')).toBeInTheDocument()
   expect(screen.queryByText('Compare and contrast gadgets')).not.toBeInTheDocument()
 
   // Back up the hierarchy through the breadcrumb

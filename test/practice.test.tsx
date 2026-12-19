@@ -37,12 +37,14 @@ test('learner answers a single-answer choice Question incorrectly, then moves to
   expect(within(feedback).getByText('Incorrect')).toBeInTheDocument()
   expect(within(feedback).getByText('0 of 1 Point')).toBeInTheDocument()
   expect(within(feedback).getByText("A widget's one job is to widget.")).toBeInTheDocument()
-  const options = within(feedback).getAllByRole('listitem')
-  expect(options.map((option) => option.textContent)).toEqual([
-    'It widgetsCorrect answer',
-    'It gadgetsGadgeting is what gadgets do.',
-    'Nothing at allYour answerEvery widget does something.',
-  ])
+  const [correctOption, otherWrongOption, chosenOption] = within(feedback).getAllByRole('listitem')
+  expect(within(correctOption!).getByText('It widgets')).toBeInTheDocument()
+  expect(within(correctOption!).getByText('Correct answer')).toBeInTheDocument()
+  expect(within(correctOption!).queryByText('Your answer')).not.toBeInTheDocument()
+  expect(within(otherWrongOption!).getByText('Gadgeting is what gadgets do.')).toBeInTheDocument()
+  expect(within(chosenOption!).getByText('Nothing at all')).toBeInTheDocument()
+  expect(within(chosenOption!).getByText('Your answer')).toBeInTheDocument()
+  expect(within(chosenOption!).getByText('Every widget does something.')).toBeInTheDocument()
   expect(within(feedback).getByText('Objective 1.1: Explain how widgets work')).toBeInTheDocument()
 
   await user.click(within(feedback).getByRole('button', { name: 'Next Question' }))

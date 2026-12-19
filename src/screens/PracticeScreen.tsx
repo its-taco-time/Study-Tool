@@ -6,14 +6,18 @@ import { Card, CardContent } from '@/components/ui/card'
 import type { Objective } from '@/content/library'
 import type { Question } from '@/content/questions'
 import { useRouteContent } from '@/content/useLibrary'
-import { interactionTypeFor } from '@/interactions'
+import { interactionTypeFor, practisableQuestions } from '@/interactions'
+import type { InteractionType } from '@/interactions/interactionType'
 import { NotFoundScreen } from './NotFoundScreen'
 import { PageHeader } from './PageHeader'
 import { paths } from './paths'
 
-/** The Objective's Questions whose Interaction Type the app can present. */
-export function practisableQuestions(objective: Objective): Question[] {
-  return objective.questions.filter((question) => interactionTypeFor(question))
+/**
+ * The learner's answer once submitted. It is wrapped so that "not submitted yet"
+ * (no SubmittedAnswer) stays distinct from any answer value an Interaction Type uses.
+ */
+interface SubmittedAnswer {
+  value: unknown
 }
 
 /** Practice on one Objective: its Questions in turn, with feedback after each. */
@@ -21,7 +25,7 @@ export function PracticeScreen() {
   const { certification, exam, domain, objective } = useRouteContent()
   const [position, setPosition] = useState(0)
   /** The learner's answer to the current Question, once submitted. */
-  const [answer, setAnswer] = useState<{ value: unknown }>()
+  const [answer, setAnswer] = useState<SubmittedAnswer>()
 
   if (!certification || !exam || !domain || !objective) return <NotFoundScreen />
 
@@ -48,6 +52,7 @@ export function PracticeScreen() {
           // A new Question starts with a clean answer form.
           key={question.id}
           question={question}
+          interaction={interactionTypeFor(question)!}
           number={position + 1}
           total={questions.length}
           objective={objective}
@@ -80,6 +85,7 @@ export function PracticeScreen() {
 
 function QuestionCard({
   question,
+  interaction,
   number,
   total,
   objective,
@@ -88,15 +94,14 @@ function QuestionCard({
   next,
 }: {
   question: Question
+  interaction: InteractionType<Question, unknown>
   number: number
   total: number
   objective: Objective
-  answer: { value: unknown } | undefined
+  answer: SubmittedAnswer | undefined
   onSubmit: (answer: unknown) => void
   next: React.ReactNode
 }) {
-  const interaction = interactionTypeFor(question)!
-
   return (
     <Card>
       <CardContent className="flex flex-col gap-4">
@@ -108,25 +113,27 @@ function QuestionCard({
         {answer === undefined ? (
           <interaction.Answering question={question} onSubmit={onSubmit} />
         ) : (
-          <Feedback question={question} objective={objective} answer={answer.value} next={next} />
+          <QuestionFeedback question={question} interaction={interaction} objective={objective} answer={answer.value} next={next} />
         )}
       </CardContent>
     </Card>
   )
 }
 
-function Feedback({
+/** What the learner sees after answering: the verdict, Points, explanations and the Objective tested. */
+function QuestionFeedback({
   question,
+  interaction,
   objective,
   answer,
   next,
 }: {
   question: Question
+  interaction: InteractionType<Question, unknown>
   objective: Objective
   answer: unknown
   next: React.ReactNode
 }) {
-  const interaction = interactionTypeFor(question)!
   const available = interaction.parts(question)
   const earned = interaction.score(question, answer)
   const correct = earned === available

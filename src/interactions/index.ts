@@ -1,3 +1,4 @@
+import type { Objective } from '@/content/library'
 import type { Question } from '@/content/questions'
 import type { InteractionType } from './interactionType'
 import { singleAnswerChoice } from './singleAnswerChoice'
@@ -18,4 +19,9 @@ const interactionTypes: { [T in Question['type']]?: InteractionType<QuestionOfTy
  */
 export function interactionTypeFor(question: Question): InteractionType<Question, unknown> | undefined {
   return interactionTypes[question.type] as InteractionType<Question, unknown> | undefined
+}
+
+/** The Objective's Questions whose Interaction Type the app can present. */
+export function practisableQuestions(objective: Objective): Question[] {
+  return objective.questions.filter((question) => interactionTypeFor(question))
 }
