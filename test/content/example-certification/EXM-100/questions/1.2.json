@@ -1,0 +1,19 @@
+{
+  "questions": [
+    {
+      "id": "exm-100-1.2-001",
+      "objective": "1.2",
+      "type": "multiple-answer-choice",
+      "prompt": "Which tools are needed to install a widget?",
+      "choose": 2,
+      "options": [
+        { "id": "a", "text": "A spanner" },
+        { "id": "b", "text": "A hammer", "explanation": "Hammering dents the widget's casing." },
+        { "id": "c", "text": "A screwdriver" },
+        { "id": "d", "text": "A saw", "explanation": "Nothing needs cutting to fit a widget." }
+      ],
+      "answer": ["a", "c"],
+      "explanation": "A widget is bolted on with a spanner and its cover is screwed down with a screwdriver."
+    }
+  ]
+}
