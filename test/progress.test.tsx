@@ -65,19 +65,19 @@ test('Mastery and Coverage roll up to each Domain and the Exam', async () => {
   await openDomain(user, /Widgets/)
   await practise1_1(user, ONE_RIGHT_ONE_WRONG)
 
-  // The Domain's own figures, on its screen
+  // The Domain's own figures, on its screen: 1 of 2 Points; 2 of its 3 Questions attempted
   const widgetsHeader = await screen.findByRole('region', { name: 'Domain progress' })
   expect(await within(widgetsHeader).findByText('Mastery 50%')).toBeInTheDocument()
-  expect(within(widgetsHeader).getByText('Coverage 100%')).toBeInTheDocument()
+  expect(within(widgetsHeader).getByText('Coverage 67%')).toBeInTheDocument()
 
   await user.click(screen.getByRole('link', { name: 'Example Exam One' }))
   const examProgress = await screen.findByRole('region', { name: 'Exam progress' })
-  // 1 of 2 Points; 2 of the Exam's 3 Questions attempted
+  // 1 of 2 Points; 2 of the Exam's 4 Questions attempted
   expect(await within(examProgress).findByText('Mastery 50%')).toBeInTheDocument()
-  expect(within(examProgress).getByText('Coverage 67%')).toBeInTheDocument()
+  expect(within(examProgress).getByText('Coverage 50%')).toBeInTheDocument()
   const widgets = screen.getByRole('link', { name: /Widgets/ })
   expect(within(widgets).getByText('Mastery 50%')).toBeInTheDocument()
-  expect(within(widgets).getByText('Coverage 100%')).toBeInTheDocument()
+  expect(within(widgets).getByText('Coverage 67%')).toBeInTheDocument()
   const gadgets = screen.getByRole('link', { name: /Gadgets/ })
   expect(within(gadgets).getByText('No Attempts yet')).toBeInTheDocument()
   expect(within(gadgets).getByText('Coverage 0%')).toBeInTheDocument()
@@ -89,9 +89,9 @@ test('Mastery and Coverage roll up to each Domain and the Exam', async () => {
   await user.click(await screen.findByRole('link', { name: 'Finish Practice' }))
   await user.click(screen.getByRole('link', { name: 'Example Exam One' }))
 
-  // Points pool across Objectives: 2 of 3, not the average of 50% and 100%
+  // Points pool across Objectives: 2 of 3, not the average of 50% and 100%; 3 of 4 Questions attempted
   const examAfter = await screen.findByRole('region', { name: 'Exam progress' })
   expect(await within(examAfter).findByText('Mastery 67%')).toBeInTheDocument()
-  expect(within(examAfter).getByText('Coverage 100%')).toBeInTheDocument()
+  expect(within(examAfter).getByText('Coverage 75%')).toBeInTheDocument()
   expect(within(screen.getByRole('link', { name: /Gadgets/ })).getByText('Mastery 100%')).toBeInTheDocument()
 })
