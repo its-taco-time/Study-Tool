@@ -1,0 +1,62 @@
+{
+  "questions": [
+    {
+      "id": "220-1201-1.2-001",
+      "objective": "1.2",
+      "type": "single-answer-choice",
+      "prompt": "A user wants to pay at a shop by holding their phone near the card reader. Which technology makes this possible?",
+      "options": [
+        {"id": "a", "text": "Bluetooth", "explanation": "Bluetooth connects devices over about 10 metres, such as headphones. Contactless payment terminals do not use it."},
+        {"id": "b", "text": "Near-field communication (NFC)"},
+        {"id": "c", "text": "Infrared (IR)", "explanation": "Infrared needs a clear line of sight and is mostly used for remote controls, not for payments."},
+        {"id": "d", "text": "Wi-Fi Direct", "explanation": "Wi-Fi Direct links two devices over Wi-Fi to share files or print. It is not used for tap-to-pay."}
+      ],
+      "answer": "b",
+      "explanation": "NFC works only over a few centimetres, so the phone must be held close to the reader. Mobile wallets use it for contactless payments."
+    },
+    {
+      "id": "220-1201-1.2-002",
+      "objective": "1.2",
+      "type": "single-answer-choice",
+      "prompt": "A user's new wireless earbuds do not show up on their phone. What must the user do before the phone can connect to them the first time?",
+      "options": [
+        {"id": "a", "text": "Put the earbuds in pairing mode so the phone can find them"},
+        {"id": "b", "text": "Connect the earbuds to the same Wi-Fi network as the phone", "explanation": "Wireless earbuds connect with Bluetooth, not Wi-Fi."},
+        {"id": "c", "text": "Turn on the phone's mobile hotspot", "explanation": "A hotspot shares the phone's mobile data with other devices. It does not help Bluetooth devices connect."},
+        {"id": "d", "text": "Turn on NFC and tap the earbuds on a card reader", "explanation": "Card readers are for payments. Some earbuds can use NFC to start pairing, but they still pair over Bluetooth with the phone."}
+      ],
+      "answer": "a",
+      "explanation": "Bluetooth devices must be paired before they connect the first time. Pairing mode makes the earbuds discoverable, so the phone can find them and pair, sometimes with a PIN or code."
+    },
+    {
+      "id": "220-1201-1.2-003",
+      "objective": "1.2",
+      "type": "single-answer-choice",
+      "prompt": "A user wants one device that connects their laptop to two external monitors, wired network and several USB devices through a single cable when they sit at their desk. What should the technician recommend?",
+      "options": [
+        {"id": "a", "text": "A USB flash drive", "explanation": "A flash drive only stores files. It does not connect monitors or a network."},
+        {"id": "b", "text": "A docking station"},
+        {"id": "c", "text": "A Bluetooth keyboard", "explanation": "A keyboard is one input device. It does not connect monitors or a network."},
+        {"id": "d", "text": "A screen protector", "explanation": "A screen protector guards a display from scratches. It has no connections."}
+      ],
+      "answer": "b",
+      "explanation": "A docking station connects to the laptop with one cable, often USB-C or Thunderbolt, and gives it display outputs, an Ethernet port, USB ports and often power."
+    },
+    {
+      "id": "220-1201-1.2-004",
+      "objective": "1.2",
+      "type": "multiple-answer-choice",
+      "prompt": "Which TWO are wireless ways to connect accessories to a mobile device?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "Bluetooth"},
+        {"id": "b", "text": "USB-C", "explanation": "USB-C is a wired connector."},
+        {"id": "c", "text": "Near-field communication (NFC)"},
+        {"id": "d", "text": "Lightning", "explanation": "Lightning is a wired connector used on older Apple devices."},
+        {"id": "e", "text": "Micro-USB", "explanation": "Micro-USB is a wired connector used on older devices."}
+      ],
+      "answer": ["a", "c"],
+      "explanation": "Bluetooth and NFC are both wireless. Bluetooth connects accessories such as headsets and keyboards, and NFC works over a few centimetres for payments and quick pairing. USB-C, Lightning and Micro-USB are wired connectors."
+    }
+  ]
+}

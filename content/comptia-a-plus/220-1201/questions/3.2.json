@@ -1,0 +1,62 @@
+{
+  "questions": [
+    {
+      "id": "220-1201-3.2-001",
+      "objective": "3.2",
+      "type": "single-answer-choice",
+      "prompt": "A technician is making Ethernet patch cables from Cat 6 cable. Which connector should they crimp on each end?",
+      "options": [
+        {"id": "a", "text": "RJ11", "explanation": "RJ11 is a smaller connector with fewer contacts, used for telephone lines."},
+        {"id": "b", "text": "RJ45"},
+        {"id": "c", "text": "F type", "explanation": "F-type connectors screw onto coaxial cable, for cable TV and cable modems."},
+        {"id": "d", "text": "LC", "explanation": "LC is a fibre optic connector. Cat 6 is copper twisted pair."}
+      ],
+      "answer": "b",
+      "explanation": "Twisted pair Ethernet cable such as Cat 5e and Cat 6 uses the 8-pin RJ45 connector."
+    },
+    {
+      "id": "220-1201-3.2-002",
+      "objective": "3.2",
+      "type": "single-answer-choice",
+      "prompt": "A network cable must run between two buildings 2 km apart and must not be affected by electrical interference. Which type of cable is best?",
+      "options": [
+        {"id": "a", "text": "Cat 6 unshielded twisted pair", "explanation": "Copper twisted pair Ethernet is limited to about 100 metres and can pick up electrical interference."},
+        {"id": "b", "text": "Coaxial cable", "explanation": "Coaxial cable is copper. It resists some interference, but it is not used for long Ethernet runs like this."},
+        {"id": "c", "text": "Single-mode fibre optic"},
+        {"id": "d", "text": "Cat 5e shielded twisted pair", "explanation": "Shielding helps with interference, but copper Ethernet is still limited to about 100 metres."}
+      ],
+      "answer": "c",
+      "explanation": "Fibre optic cable carries light, not electricity, so electrical interference does not affect it. Single-mode fibre can carry data for many kilometres."
+    },
+    {
+      "id": "220-1201-3.2-003",
+      "objective": "3.2",
+      "type": "single-answer-choice",
+      "prompt": "Which video connector carries only an analog signal?",
+      "options": [
+        {"id": "a", "text": "HDMI", "explanation": "HDMI carries digital video and audio."},
+        {"id": "b", "text": "DisplayPort", "explanation": "DisplayPort carries digital video and audio."},
+        {"id": "c", "text": "VGA"},
+        {"id": "d", "text": "USB-C", "explanation": "USB-C can carry digital video, for example in DisplayPort Alternate Mode."}
+      ],
+      "answer": "c",
+      "explanation": "VGA uses a 15-pin DE15 connector and carries analog video only. It carries no audio."
+    },
+    {
+      "id": "220-1201-3.2-004",
+      "objective": "3.2",
+      "type": "multiple-answer-choice",
+      "prompt": "Which TWO connectors are used to connect internal storage drives to a motherboard?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "SATA"},
+        {"id": "b", "text": "M.2"},
+        {"id": "c", "text": "RJ45", "explanation": "RJ45 is a network connector."},
+        {"id": "d", "text": "DVI", "explanation": "DVI is a video connector for displays."},
+        {"id": "e", "text": "HDMI", "explanation": "HDMI is a video and audio connector for displays."}
+      ],
+      "answer": ["a", "b"],
+      "explanation": "SATA connects hard disk drives and 2.5-inch SSDs with a data cable. M.2 is a slot on the motherboard that holds small SSDs directly, using SATA or NVMe."
+    }
+  ]
+}
