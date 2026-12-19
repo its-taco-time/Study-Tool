@@ -1,0 +1,61 @@
+{
+  "questions": [
+    {
+      "id": "220-1201-3.3-001",
+      "objective": "3.3",
+      "type": "single-answer-choice",
+      "prompt": "A technician is buying more memory for a laptop. Which module form factor should they look for?",
+      "options": [
+        {"id": "a", "text": "DIMM", "explanation": "DIMMs are full-size modules for desktop PCs and servers. They do not fit laptop memory slots."},
+        {"id": "b", "text": "SODIMM"},
+        {"id": "c", "text": "M.2", "explanation": "M.2 is a slot for SSDs and some expansion cards, not for system memory."},
+        {"id": "d", "text": "PCIe", "explanation": "PCIe is an expansion bus for cards such as graphics cards, not for system memory."}
+      ],
+      "answer": "b",
+      "explanation": "A small outline DIMM (SODIMM) is a shorter memory module made for laptops and other small computers."
+    },
+    {
+      "id": "220-1201-3.3-002",
+      "objective": "3.3",
+      "type": "single-answer-choice",
+      "prompt": "A file server must detect and correct single-bit memory errors so that it does not crash or corrupt data. Which type of RAM should it use?",
+      "options": [
+        {"id": "a", "text": "Error-correcting code (ECC) RAM"},
+        {"id": "b", "text": "Non-ECC RAM", "explanation": "Non-ECC RAM cannot detect or correct memory errors. It is common in desktop PCs."},
+        {"id": "c", "text": "SODIMM RAM", "explanation": "SODIMM is a module size for laptops. It says nothing about error correction."},
+        {"id": "d", "text": "Virtual RAM", "explanation": "Virtual RAM uses space on a storage drive when physical memory is full. It does not correct memory errors."}
+      ],
+      "answer": "a",
+      "explanation": "ECC RAM stores extra check bits so it can find and fix single-bit errors. Servers use it where reliability matters. The motherboard and CPU must support it."
+    },
+    {
+      "id": "220-1201-3.3-003",
+      "objective": "3.3",
+      "type": "single-answer-choice",
+      "prompt": "A desktop motherboard supports dual-channel memory and has four slots. The user has two identical memory modules. How should the technician install them for the best performance?",
+      "options": [
+        {"id": "a", "text": "In the two slots next to each other, starting from the CPU", "explanation": "On most boards, slots next to each other are on the same channel, so the modules would not run in dual-channel mode."},
+        {"id": "b", "text": "In the matching slots of each channel, as the motherboard manual shows"},
+        {"id": "c", "text": "In any two slots, because slot choice does not affect performance", "explanation": "Slot choice matters. The wrong slots stop dual-channel mode and reduce memory bandwidth."},
+        {"id": "d", "text": "One module only, because two modules slow the memory down", "explanation": "Two matching modules in the right slots let dual-channel mode double the memory bandwidth."}
+      ],
+      "answer": "b",
+      "explanation": "Dual-channel mode needs one module on each channel. The manual shows the matching slots, which are often colour-coded and usually not next to each other."
+    },
+    {
+      "id": "220-1201-3.3-004",
+      "objective": "3.3",
+      "type": "multiple-answer-choice",
+      "prompt": "A technician is adding memory to a desktop PC that uses DDR4. Which TWO statements are true?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "A DDR5 module will not fit in a DDR4 slot."},
+        {"id": "b", "text": "DDR4 and DDR5 modules can be mixed in the same PC.", "explanation": "A motherboard supports only one generation of DDR memory, so the two cannot be mixed."},
+        {"id": "c", "text": "The notch on the module must line up with the key in the slot."},
+        {"id": "d", "text": "Any module will work as long as its capacity is larger.", "explanation": "The module must also match the motherboard's memory type and form factor. Capacity alone is not enough."}
+      ],
+      "answer": ["a", "c"],
+      "explanation": "Each DDR generation has its notch in a different place, so a module from another generation cannot be pushed into the slot. Lining up the notch with the key in the slot also stops the module going in backwards."
+    }
+  ]
+}
