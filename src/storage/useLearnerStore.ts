@@ -1,5 +1,5 @@
 import { createContext, use, useEffect, useState } from 'react'
-import type { Attempt, LearnerStore } from './learnerStore'
+import type { Attempt, LearnerStore, Report } from './learnerStore'
 
 export const LearnerStoreContext = createContext<LearnerStore | null>(null)
 
@@ -26,4 +26,23 @@ export function useAttempts(): Attempt[] | undefined {
   }, [store])
 
   return attempts
+}
+
+/** Every Report made, oldest first, read when the screen opens. Undefined until read. */
+export function useReports(): Report[] | undefined {
+  const store = useLearnerStore()
+  const [reports, setReports] = useState<Report[]>()
+
+  useEffect(() => {
+    let current = true
+    store.reports().then(
+      (all) => current && setReports(all),
+      (error: unknown) => console.error('Could not read Reports', error),
+    )
+    return () => {
+      current = false
+    }
+  }, [store])
+
+  return reports
 }

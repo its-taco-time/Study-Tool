@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 import { useLibrary } from '@/content/useLibrary'
 import { LinkCard } from './LinkCard'
 import { PageHeader } from './PageHeader'
@@ -19,6 +20,11 @@ export function CertificationsScreen() {
           </li>
         ))}
       </ul>
+      <nav aria-label="More">
+        <Link to={paths.reports()} className="text-sm text-muted-foreground underline-offset-4 hover:underline">
+          Reports
+        </Link>
+      </nav>
     </>
   )
 }

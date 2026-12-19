@@ -9,6 +9,7 @@ import { ExamScreen } from '@/screens/ExamScreen'
 import { DomainScreen } from '@/screens/DomainScreen'
 import { NotFoundScreen } from '@/screens/NotFoundScreen'
 import { PracticeScreen } from '@/screens/PracticeScreen'
+import { ReportsScreen } from '@/screens/ReportsScreen'
 
 // Hash routing works on GitHub Pages and offline without server rewrites.
 export function App({ library, store }: { library: Library; store: LearnerStore }) {
@@ -20,6 +21,7 @@ export function App({ library, store }: { library: Library; store: LearnerStore 
             <main className="mx-auto flex max-w-3xl flex-col gap-6 p-4 sm:p-6">
               <Routes>
                 <Route index element={<CertificationsScreen />} />
+                <Route path="reports" element={<ReportsScreen />} />
                 <Route path=":certificationId" element={<CertificationScreen />} />
                 <Route path=":certificationId/:examCode" element={<ExamScreen />} />
                 <Route path=":certificationId/:examCode/:domainNumber" element={<DomainScreen />} />
