@@ -29,7 +29,7 @@ test('learner browses from Certification to Exam to Domains to Objectives', asyn
   expect(await screen.findByRole('heading', { name: /Widgets/ })).toBeInTheDocument()
   const objectives = within(screen.getByRole('list', { name: 'Objectives' })).getAllByRole('listitem')
   expect(objectives.map((item) => item.textContent)).toEqual([
-    '1.1Explain how widgets work',
+    '1.1Explain how widgets workPractise',
     '1.2Given a scenario, install a widget',
   ])
   expect(screen.queryByText('Compare and contrast gadgets')).not.toBeInTheDocument()

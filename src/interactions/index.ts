@@ -1,0 +1,21 @@
+import type { Question } from '@/content/questions'
+import type { InteractionType } from './interactionType'
+import { singleAnswerChoice } from './singleAnswerChoice'
+
+type QuestionOfType<T extends Question['type']> = Extract<Question, { type: T }>
+
+/**
+ * Every Interaction Type the app can present, by its `type` in the Question Bank.
+ * Each module's answer type is its own, so the registry erases it.
+ */
+const interactionTypes: { [T in Question['type']]?: InteractionType<QuestionOfType<T>, any> } = {
+  'single-answer-choice': singleAnswerChoice,
+}
+
+/**
+ * The Interaction Type that presents `question`, or undefined if the app
+ * cannot present it yet. Its answers are opaque outside the module.
+ */
+export function interactionTypeFor(question: Question): InteractionType<Question, unknown> | undefined {
+  return interactionTypes[question.type] as InteractionType<Question, unknown> | undefined
+}

@@ -1,0 +1,29 @@
+{
+  "questions": [
+    {
+      "id": "exm-100-1.1-001",
+      "objective": "1.1",
+      "type": "single-answer-choice",
+      "prompt": "What does a widget do?",
+      "options": [
+        { "id": "a", "text": "It widgets" },
+        { "id": "b", "text": "It gadgets", "explanation": "Gadgeting is what gadgets do." },
+        { "id": "c", "text": "Nothing at all", "explanation": "Every widget does something." }
+      ],
+      "answer": "a",
+      "explanation": "A widget's one job is to widget."
+    },
+    {
+      "id": "exm-100-1.1-002",
+      "objective": "1.1",
+      "type": "single-answer-choice",
+      "prompt": "Which part turns a widget?",
+      "options": [
+        { "id": "a", "text": "The flange", "explanation": "The flange holds the widget together." },
+        { "id": "b", "text": "The sprocket" }
+      ],
+      "answer": "b",
+      "explanation": "The sprocket turns the widget."
+    }
+  ]
+}
