@@ -1,0 +1,74 @@
+{
+  "questions": [
+    {
+      "id": "220-1201-2.7-001",
+      "objective": "2.7",
+      "type": "single-answer-choice",
+      "prompt": "Which internet connection type usually has the highest latency?",
+      "options": [
+        {"id": "a", "text": "Fibre", "explanation": "Fibre has very low latency."},
+        {"id": "b", "text": "Cable", "explanation": "Cable latency is usually low."},
+        {"id": "c", "text": "Geostationary satellite"},
+        {"id": "d", "text": "DSL", "explanation": "DSL latency is usually low, though speed falls with distance."}
+      ],
+      "answer": "c",
+      "explanation": "A geostationary satellite orbits about 36,000 km up, so every signal travels a long way to it and back. This adds a large delay. Low-orbit satellite services reduce this."
+    },
+    {
+      "id": "220-1201-2.7-002",
+      "objective": "2.7",
+      "type": "single-answer-choice",
+      "prompt": "A user's phone connects to their wireless earbuds and smartwatch. What type of network is this?",
+      "options": [
+        {"id": "a", "text": "PAN"},
+        {"id": "b", "text": "LAN", "explanation": "A LAN covers a building or site, such as an office."},
+        {"id": "c", "text": "MAN", "explanation": "A MAN covers a city."},
+        {"id": "d", "text": "WAN", "explanation": "A WAN covers large areas, such as countries."}
+      ],
+      "answer": "a",
+      "explanation": "A personal area network (PAN) links devices around one person, usually over Bluetooth."
+    },
+    {
+      "id": "220-1201-2.7-003",
+      "objective": "2.7",
+      "type": "single-answer-choice",
+      "prompt": "A city council links its offices in buildings across the city into one network. What type of network is this?",
+      "options": [
+        {"id": "a", "text": "LAN", "explanation": "A LAN covers one building or site."},
+        {"id": "b", "text": "PAN", "explanation": "A PAN links devices around one person."},
+        {"id": "c", "text": "WAN", "explanation": "A WAN covers much larger areas, such as countries or continents."},
+        {"id": "d", "text": "MAN"}
+      ],
+      "answer": "d",
+      "explanation": "A metropolitan area network (MAN) connects sites across a town or city."
+    },
+    {
+      "id": "220-1201-2.7-004",
+      "objective": "2.7",
+      "type": "single-answer-choice",
+      "prompt": "Which type of network gives servers block-level access to shared storage?",
+      "options": [
+        {"id": "a", "text": "WLAN", "explanation": "A WLAN is a wireless local area network for general devices."},
+        {"id": "b", "text": "SAN"},
+        {"id": "c", "text": "PAN", "explanation": "A PAN links devices around one person."},
+        {"id": "d", "text": "MAN", "explanation": "A MAN connects sites across a city."}
+      ],
+      "answer": "b",
+      "explanation": "A storage area network (SAN) is a dedicated, high-speed network that presents storage to servers as if it were local disks."
+    },
+    {
+      "id": "220-1201-2.7-005",
+      "objective": "2.7",
+      "type": "single-answer-choice",
+      "prompt": "A rural home's internet connection runs over its telephone line, and its speed depends on the distance to the provider's equipment. What type of connection is this?",
+      "options": [
+        {"id": "a", "text": "Cable", "explanation": "Cable internet runs over the coaxial cable used for cable TV."},
+        {"id": "b", "text": "Fibre", "explanation": "Fibre uses optical cable, not telephone lines."},
+        {"id": "c", "text": "DSL"},
+        {"id": "d", "text": "Wireless internet service provider (WISP)", "explanation": "A WISP sends the connection by radio from a tower to an antenna on the building."}
+      ],
+      "answer": "c",
+      "explanation": "DSL runs over existing copper telephone lines. The further the home is from the provider's equipment, the slower the connection."
+    }
+  ]
+}

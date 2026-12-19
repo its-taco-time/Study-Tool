@@ -1,0 +1,73 @@
+{
+  "questions": [
+    {
+      "id": "220-1201-2.2-001",
+      "objective": "2.2",
+      "type": "single-answer-choice",
+      "prompt": "In North America, which Wi-Fi band has only three 20 MHz channels that do not overlap?",
+      "options": [
+        {"id": "a", "text": "2.4 GHz"},
+        {"id": "b", "text": "5 GHz", "explanation": "The 5 GHz band has many more non-overlapping 20 MHz channels, which is one reason it suffers less interference."},
+        {"id": "c", "text": "6 GHz", "explanation": "The 6 GHz band, added with Wi-Fi 6E, has the most room of all, with dozens of non-overlapping 20 MHz channels."}
+      ],
+      "answer": "a",
+      "explanation": "The 2.4 GHz band has only three non-overlapping 20 MHz channels in North America: 1, 6 and 11. Nearby access points should use these to avoid interfering with each other."
+    },
+    {
+      "id": "220-1201-2.2-002",
+      "objective": "2.2",
+      "type": "single-answer-choice",
+      "prompt": "Which Wi-Fi generation added the 6 GHz band?",
+      "options": [
+        {"id": "a", "text": "Wi-Fi 4 (802.11n)", "explanation": "Wi-Fi 4 uses the 2.4 GHz and 5 GHz bands."},
+        {"id": "b", "text": "Wi-Fi 5 (802.11ac)", "explanation": "Wi-Fi 5 uses the 5 GHz band only."},
+        {"id": "c", "text": "802.11g", "explanation": "802.11g uses the 2.4 GHz band only."},
+        {"id": "d", "text": "Wi-Fi 6E (802.11ax)"}
+      ],
+      "answer": "d",
+      "explanation": "Wi-Fi 6E is 802.11ax extended into the 6 GHz band. Plain Wi-Fi 6 uses 2.4 GHz and 5 GHz."
+    },
+    {
+      "id": "220-1201-2.2-003",
+      "objective": "2.2",
+      "type": "single-answer-choice",
+      "prompt": "A customer pays at a shop by holding their phone a few centimetres from the card terminal. Which technology does this use?",
+      "options": [
+        {"id": "a", "text": "Bluetooth", "explanation": "Bluetooth connects devices such as headsets over several metres after pairing. Tap-to-pay does not use it."},
+        {"id": "b", "text": "NFC"},
+        {"id": "c", "text": "RFID", "explanation": "RFID readers read tags, often from further away and often one way. Tap-to-pay uses NFC, a very short-range technology built for two-way exchange."},
+        {"id": "d", "text": "Wi-Fi Direct", "explanation": "Wi-Fi Direct links two devices over Wi-Fi without an access point, over far longer distances than a tap."}
+      ],
+      "answer": "b",
+      "explanation": "Near-field communication (NFC) works only over a few centimetres, which suits contactless payment and quick pairing."
+    },
+    {
+      "id": "220-1201-2.2-004",
+      "objective": "2.2",
+      "type": "single-answer-choice",
+      "prompt": "An administrator changes an access point's channel width from 20 MHz to 80 MHz. What is the main effect?",
+      "options": [
+        {"id": "a", "text": "The access point's range increases.", "explanation": "Channel width does not increase range. Wider channels can even reduce the usable range a little."},
+        {"id": "b", "text": "Throughput falls, but there is less interference.", "explanation": "This is the opposite: wider channels allow more throughput and make interference more likely."},
+        {"id": "c", "text": "Possible throughput increases, but fewer non-overlapping channels are left."},
+        {"id": "d", "text": "The access point moves from the 2.4 GHz band to the 5 GHz band.", "explanation": "Channel width does not choose the band. The band is a separate setting."}
+      ],
+      "answer": "c",
+      "explanation": "A wider channel carries more data at once, but it takes up more of the band. That leaves fewer non-overlapping channels for nearby networks."
+    },
+    {
+      "id": "220-1201-2.2-005",
+      "objective": "2.2",
+      "type": "single-answer-choice",
+      "prompt": "A laptop several rooms away from an access point gets a usable 2.4 GHz signal but a weak 5 GHz signal. What is the most likely reason?",
+      "options": [
+        {"id": "a", "text": "2.4 GHz signals travel further and pass through walls better than 5 GHz signals."},
+        {"id": "b", "text": "The 5 GHz band has fewer channels than the 2.4 GHz band.", "explanation": "The 5 GHz band has more channels, and the number of channels does not affect range."},
+        {"id": "c", "text": "2.4 GHz gives higher maximum throughput than 5 GHz.", "explanation": "5 GHz usually gives higher throughput. Throughput is also not what decides range."},
+        {"id": "d", "text": "The laptop does not support 5 GHz.", "explanation": "The laptop receives a 5 GHz signal, so it supports 5 GHz."}
+      ],
+      "answer": "a",
+      "explanation": "Lower frequencies lose less strength over distance and through walls. 2.4 GHz reaches further, and 5 GHz is faster at short range."
+    }
+  ]
+}

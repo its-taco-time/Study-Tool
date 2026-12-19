@@ -1,0 +1,74 @@
+{
+  "questions": [
+    {
+      "id": "220-1201-2.6-001",
+      "objective": "2.6",
+      "type": "single-answer-choice",
+      "prompt": "A PC on a SOHO network shows the IPv4 address 169.254.20.7. What does this mean?",
+      "options": [
+        {"id": "a", "text": "The PC could not get an address from a DHCP server, so it gave itself an APIPA address."},
+        {"id": "b", "text": "An administrator set a static address on the PC.", "explanation": "169.254.x.x addresses are assigned automatically by the PC itself, not set by hand."},
+        {"id": "c", "text": "The PC got a public address from the ISP.", "explanation": "169.254.0.0/16 is a link-local range. It is never used as a public address."},
+        {"id": "d", "text": "The PC is using IPv6.", "explanation": "This is an IPv4 address. IPv6 link-local addresses start with fe80::."}
+      ],
+      "answer": "a",
+      "explanation": "When a Windows PC cannot reach a DHCP server, it uses Automatic Private IP Addressing (APIPA) to give itself a 169.254.x.x address. It can then talk only to other devices on the same link."
+    },
+    {
+      "id": "220-1201-2.6-002",
+      "objective": "2.6",
+      "type": "single-answer-choice",
+      "prompt": "Which of these is a private IPv4 address?",
+      "options": [
+        {"id": "a", "text": "172.32.5.10", "explanation": "The private range is 172.16.0.0 to 172.31.255.255, so 172.32.x.x is public."},
+        {"id": "b", "text": "8.8.8.8", "explanation": "8.8.8.8 is a public address."},
+        {"id": "c", "text": "172.16.5.10"},
+        {"id": "d", "text": "192.169.1.10", "explanation": "The private range is 192.168.x.x, so 192.169.x.x is public."}
+      ],
+      "answer": "c",
+      "explanation": "The private IPv4 ranges are 10.0.0.0/8, 172.16.0.0/12 (172.16.0.0 to 172.31.255.255) and 192.168.0.0/16. They are not routed on the internet."
+    },
+    {
+      "id": "220-1201-2.6-003",
+      "objective": "2.6",
+      "type": "single-answer-choice",
+      "prompt": "A PC has the address 192.168.1.50 with a 255.255.255.0 subnet mask. Which setting tells it where to send traffic for the internet?",
+      "options": [
+        {"id": "a", "text": "Subnet mask", "explanation": "The subnet mask tells the PC which addresses are on its local network. It does not say where to send other traffic."},
+        {"id": "b", "text": "Default gateway"},
+        {"id": "c", "text": "DNS server", "explanation": "The DNS server turns names into addresses. It does not forward traffic."},
+        {"id": "d", "text": "DHCP server", "explanation": "The DHCP server hands out settings, including the gateway, but it does not forward traffic."}
+      ],
+      "answer": "b",
+      "explanation": "The default gateway is usually the router's address on the local network. The PC sends it all traffic for addresses outside its own network."
+    },
+    {
+      "id": "220-1201-2.6-004",
+      "objective": "2.6",
+      "type": "single-answer-choice",
+      "prompt": "A game console behind a SOHO router needs other players to reach it on one UDP port. Which setting allows this with the least exposure?",
+      "options": [
+        {"id": "a", "text": "Port forwarding for that port to the console"},
+        {"id": "b", "text": "Put the console in the DMZ", "explanation": "A DMZ sends all unsolicited inbound traffic to the console, on every port. It works but exposes far more than needed."},
+        {"id": "c", "text": "MAC filtering", "explanation": "MAC filtering controls which devices may join the network. It does not allow inbound traffic."},
+        {"id": "d", "text": "Content filtering", "explanation": "Content filtering blocks outbound access to some websites. It does not allow inbound traffic."}
+      ],
+      "answer": "a",
+      "explanation": "Port forwarding sends inbound traffic for one port through NAT to one internal device, and leaves every other port closed."
+    },
+    {
+      "id": "220-1201-2.6-005",
+      "objective": "2.6",
+      "type": "single-answer-choice",
+      "prompt": "Which wireless security option on a new SOHO router gives the strongest protection?",
+      "options": [
+        {"id": "a", "text": "WEP", "explanation": "WEP is broken and can be cracked in minutes."},
+        {"id": "b", "text": "WPA", "explanation": "WPA uses TKIP, which has known weaknesses and is no longer recommended."},
+        {"id": "c", "text": "WPA2-Personal", "explanation": "WPA2 with AES is still widely used, but WPA3 adds protection against offline password guessing."},
+        {"id": "d", "text": "WPA3-Personal"}
+      ],
+      "answer": "d",
+      "explanation": "WPA3-Personal uses Simultaneous Authentication of Equals (SAE), which resists offline password guessing. Use it when every device supports it."
+    }
+  ]
+}
