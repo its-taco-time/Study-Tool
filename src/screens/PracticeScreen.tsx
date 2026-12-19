@@ -12,6 +12,7 @@ import { newId } from '@/storage/learnerStore'
 import { useLearnerStore } from '@/storage/useLearnerStore'
 import { NotFoundScreen } from './NotFoundScreen'
 import { PageHeader } from './PageHeader'
+import { ReportQuestion } from './ReportQuestion'
 import { paths } from './paths'
 
 /**
@@ -189,6 +190,8 @@ function QuestionFeedback({
       <p className="text-sm text-muted-foreground">
         Objective {objective.number}: {objective.text}
       </p>
+
+      <ReportQuestion question={question} />
 
       <div>{next}</div>
     </section>

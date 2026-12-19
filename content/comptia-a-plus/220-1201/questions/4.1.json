@@ -1,0 +1,61 @@
+{
+  "questions": [
+    {
+      "id": "220-1201-4.1-001",
+      "objective": "4.1",
+      "type": "single-answer-choice",
+      "prompt": "A company wants to run several virtual machines on a server with no host operating system installed first. Which type of hypervisor should it use?",
+      "options": [
+        {"id": "a", "text": "Type 1 (bare-metal) hypervisor"},
+        {"id": "b", "text": "Type 2 (hosted) hypervisor", "explanation": "A Type 2 hypervisor runs as an application on top of a host operating system such as Windows or macOS."},
+        {"id": "c", "text": "A container engine", "explanation": "Containers share the host operating system's kernel. They need a host operating system and are not full virtual machines."},
+        {"id": "d", "text": "An emulator for a different CPU type", "explanation": "An emulator copies different hardware in software. It is slow and still runs on a host operating system."}
+      ],
+      "answer": "a",
+      "explanation": "A Type 1 hypervisor installs directly on the hardware and runs the virtual machines itself. It is used on servers because it has less overhead than a hosted hypervisor."
+    },
+    {
+      "id": "220-1201-4.1-002",
+      "objective": "4.1",
+      "type": "single-answer-choice",
+      "prompt": "A user installs a hypervisor on their Windows 11 laptop, but it reports that hardware virtualization is not available. What should the technician check first?",
+      "options": [
+        {"id": "a", "text": "That virtualization support (such as Intel VT-x or AMD-V) is turned on in the UEFI/BIOS settings"},
+        {"id": "b", "text": "That the laptop has a dedicated graphics card", "explanation": "Hypervisors do not need a dedicated graphics card to run virtual machines."},
+        {"id": "c", "text": "That the laptop is connected to a wired network", "explanation": "The network connection does not affect whether the CPU's virtualization features are available."},
+        {"id": "d", "text": "That the hard drive is formatted as FAT32", "explanation": "The file system does not control CPU virtualization support. Windows 11 also uses NTFS for its system drive."}
+      ],
+      "answer": "a",
+      "explanation": "Most modern CPUs support hardware virtualization, but it is often turned off in the firmware by default. It must be turned on in UEFI/BIOS before a hypervisor can use it."
+    },
+    {
+      "id": "220-1201-4.1-003",
+      "objective": "4.1",
+      "type": "multiple-answer-choice",
+      "prompt": "Which TWO are good reasons to use virtual machines?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "To test software in an isolated sandbox that does not affect the host"},
+        {"id": "b", "text": "To run an older operating system that a legacy application needs"},
+        {"id": "c", "text": "To make the host computer run faster", "explanation": "Virtual machines share the host's CPU, memory and storage, so they add load rather than speed the host up."},
+        {"id": "d", "text": "To avoid the need for any operating system licences", "explanation": "Each guest operating system still needs its own licence."}
+      ],
+      "answer": ["a", "b"],
+      "explanation": "A virtual machine is isolated from the host, so it is a safe place to test software. It can also run an older operating system for a legacy application without keeping old hardware."
+    },
+    {
+      "id": "220-1201-4.1-004",
+      "objective": "4.1",
+      "type": "single-answer-choice",
+      "prompt": "A technician plans to run three virtual machines at the same time on one desktop. Each virtual machine needs 8 GB of RAM, and the host operating system needs 8 GB. What is the least amount of RAM the desktop needs?",
+      "options": [
+        {"id": "a", "text": "8 GB", "explanation": "This is enough only for the host operating system."},
+        {"id": "b", "text": "24 GB", "explanation": "This covers the three virtual machines but leaves nothing for the host operating system."},
+        {"id": "c", "text": "32 GB"},
+        {"id": "d", "text": "16 GB", "explanation": "This covers the host and only one virtual machine."}
+      ],
+      "answer": "c",
+      "explanation": "Virtual machines running at the same time each use their own share of the host's RAM. Three virtual machines at 8 GB plus 8 GB for the host is 32 GB."
+    }
+  ]
+}

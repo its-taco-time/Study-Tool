@@ -6,7 +6,15 @@
  */
 
 import type { ExamFile } from './library'
-import type { ChoiceOption, Question } from './questions'
+import type {
+  MatchingPair,
+  MatchingQuestion,
+  MultipleAnswerChoiceQuestion,
+  Question,
+  SingleAnswerChoiceQuestion,
+} from './questions'
+
+const INTERACTION_TYPES: Question['type'][] = ['single-answer-choice', 'multiple-answer-choice', 'matching']
 
 export interface ContentProblem {
   /** The content file, as given to the check. */
@@ -94,25 +102,16 @@ function checkShape(question: unknown): string[] {
   if (!isText(question.prompt)) problems.push('needs a prompt')
   if (!isText(question.explanation)) problems.push('needs an explanation')
 
-  if (question.type !== 'single-answer-choice' && question.type !== 'multiple-answer-choice') {
+  if (!INTERACTION_TYPES.includes(question.type as Question['type'])) {
     problems.push(`has unknown Interaction Type ${JSON.stringify(question.type)}`)
     return problems
   }
 
-  const options = question.options
-  if (!Array.isArray(options) || options.length < 2 || !options.every(isOption)) {
-    problems.push('needs a list of options, each with an ID and text')
-  } else {
-    const ids = new Set<string>()
-    for (const option of options) {
-      if (ids.has(option.id)) problems.push(`has more than one option with ID ${option.id}`)
-      ids.add(option.id)
-    }
-  }
+  problems.push(...checkEntries(question.options, 'option'))
 
   if (question.type === 'single-answer-choice') {
     if (!isText(question.answer)) problems.push('needs an answer key naming one option')
-  } else {
+  } else if (question.type === 'multiple-answer-choice') {
     const answer = question.answer
     if (!Array.isArray(answer) || answer.length === 0 || !answer.every(isText)) {
       problems.push('needs an answer key listing the correct options')
@@ -120,6 +119,12 @@ function checkShape(question: unknown): string[] {
     const choose = question.choose
     if (typeof choose !== 'number' || !Number.isInteger(choose) || choose < 2) {
       problems.push('needs a "Choose N" that is a whole number of 2 or more')
+    }
+  } else {
+    problems.push(...checkEntries(question.targets, 'target'))
+    const answer = question.answer
+    if (!Array.isArray(answer) || answer.length === 0 || !answer.every(isPair)) {
+      problems.push('needs an answer key listing pairs, each with a target and an option')
     }
   }
 
@@ -137,6 +142,14 @@ function checkRules(question: Question, exam: ExamFile, fileObjective: string): 
     problems.push(`refers to Objective ${question.objective}, so it belongs in questions/${question.objective}.json`)
   }
 
+  if (question.type === 'matching') problems.push(...checkPairs(question))
+  else problems.push(...checkChoiceAnswerKey(question))
+
+  return problems
+}
+
+function checkChoiceAnswerKey(question: SingleAnswerChoiceQuestion | MultipleAnswerChoiceQuestion): string[] {
+  const problems: string[] = []
   const correct = new Set(typeof question.answer === 'string' ? [question.answer] : question.answer)
   const optionIds = new Set(question.options.map((option) => option.id))
 
@@ -156,6 +169,48 @@ function checkRules(question: Question, exam: ExamFile, fileObjective: string): 
     }
   }
 
+  return problems
+}
+
+/** Each target needs exactly one pair, and each option can be in one pair at most. */
+function checkPairs(question: MatchingQuestion): string[] {
+  const problems: string[] = []
+  const optionIds = new Set(question.options.map((option) => option.id))
+  const targetIds = new Set(question.targets.map((target) => target.id))
+  const pairsPerTarget = new Map<string, number>()
+  const pairsPerOption = new Map<string, number>()
+
+  for (const pair of question.answer) {
+    if (!targetIds.has(pair.target)) problems.push(`answer key refers to target ${pair.target}, which does not exist`)
+    if (!optionIds.has(pair.option)) problems.push(`answer key refers to option ${pair.option}, which does not exist`)
+    pairsPerTarget.set(pair.target, (pairsPerTarget.get(pair.target) ?? 0) + 1)
+    pairsPerOption.set(pair.option, (pairsPerOption.get(pair.option) ?? 0) + 1)
+  }
+
+  for (const target of question.targets) {
+    const pairs = pairsPerTarget.get(target.id) ?? 0
+    if (pairs === 0) problems.push(`target ${target.id} has no pair in the answer key`)
+    if (pairs > 1) problems.push(`target ${target.id} is in more than one pair in the answer key`)
+  }
+  for (const [option, pairs] of pairsPerOption) {
+    if (pairs > 1 && optionIds.has(option)) problems.push(`option ${option} is in more than one pair in the answer key`)
+  }
+
+  return problems
+}
+
+/** Checks a list of options or targets: each needs an ID and text, and IDs must not repeat. */
+function checkEntries(entries: unknown, kind: 'option' | 'target'): string[] {
+  const fewest = kind === 'option' ? 2 : 1
+  if (!Array.isArray(entries) || entries.length < fewest || !entries.every(isEntry)) {
+    return [`needs a list of ${kind}s, each with an ID and text`]
+  }
+  const problems: string[] = []
+  const ids = new Set<string>()
+  for (const entry of entries) {
+    if (ids.has(entry.id)) problems.push(`has more than one ${kind} with ID ${entry.id}`)
+    ids.add(entry.id)
+  }
   return problems
 }
 
@@ -179,6 +234,10 @@ function isText(value: unknown): value is string {
   return typeof value === 'string' && value.trim() !== ''
 }
 
-function isOption(value: unknown): value is ChoiceOption {
+function isEntry(value: unknown): value is { id: string; text: string } {
   return isRecord(value) && isText(value.id) && isText(value.text)
+}
+
+function isPair(value: unknown): value is MatchingPair {
+  return isRecord(value) && isText(value.target) && isText(value.option)
 }

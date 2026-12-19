@@ -25,14 +25,33 @@ export interface Attempt {
 /** What the app supplies to record an Attempt; the store adds the ID, time and device. */
 export type NewAttempt = Pick<Attempt, 'questionId' | 'answer' | 'pointsEarned' | 'pointsAvailable' | 'sessionId'>
 
+/** A note the learner attaches to a Question that seems wrong or unclear, so it can be fixed in the Question Bank. */
+export interface Report {
+  /** Globally unique. */
+  id: string
+  questionId: string
+  note: string
+  /** When the Report was made, as an ISO 8601 time in UTC. */
+  reportedAt: string
+  /** The device the Report was made on. */
+  deviceId: string
+}
+
+/** What the app supplies to make a Report; the store adds the ID, time and device. */
+export type NewReport = Pick<Report, 'questionId' | 'note'>
+
 export interface LearnerStore {
   recordAttempt(attempt: NewAttempt): Promise<Attempt>
   /** Every Attempt recorded, oldest first. */
   attempts(): Promise<Attempt[]>
+  recordReport(report: NewReport): Promise<Report>
+  /** Every Report made, oldest first. */
+  reports(): Promise<Report[]>
 }
 
-const DATABASE_VERSION = 1
+const DATABASE_VERSION = 2
 const ATTEMPTS = 'attempts'
+const REPORTS = 'reports'
 /** Facts about this device, keyed by name. */
 const DEVICE = 'device'
 const DEVICE_ID = 'deviceId'
@@ -53,6 +72,8 @@ export function openLearnerStore(name = 'study-tool'): LearnerStore {
   const ready = openDatabase(name).then(async (db) => ({ db, deviceId: await deviceIdOf(db) }))
   /** Attempts recorded on this device keep their order even within one millisecond. */
   let lastAnsweredAt = 0
+  /** Reports made on this device keep their order even within one millisecond. */
+  let lastReportedAt = 0
   let askedForPersistence = false
 
   return {
@@ -82,6 +103,22 @@ export function openLearnerStore(name = 'study-tool'): LearnerStore {
       const all = await request<Attempt[]>(db.transaction(ATTEMPTS).objectStore(ATTEMPTS).getAll())
       return all.sort((a, b) => a.answeredAt.localeCompare(b.answeredAt))
     },
+
+    async recordReport(newReport) {
+      const { db, deviceId } = await ready
+      lastReportedAt = Math.max(Date.now(), lastReportedAt + 1)
+      const report: Report = { ...newReport, id: newId(), reportedAt: new Date(lastReportedAt).toISOString(), deviceId }
+      const transaction = db.transaction(REPORTS, 'readwrite')
+      transaction.objectStore(REPORTS).add(report)
+      await completion(transaction)
+      return report
+    },
+
+    async reports() {
+      const { db } = await ready
+      const all = await request<Report[]>(db.transaction(REPORTS).objectStore(REPORTS).getAll())
+      return all.sort((a, b) => a.reportedAt.localeCompare(b.reportedAt))
+    },
   }
 }
 
@@ -96,10 +133,14 @@ async function askForPersistentStorage(): Promise<void> {
 
 function openDatabase(name: string): Promise<IDBDatabase> {
   const opening = indexedDB.open(name, DATABASE_VERSION)
-  opening.onupgradeneeded = () => {
+  opening.onupgradeneeded = (event) => {
     const db = opening.result
-    db.createObjectStore(ATTEMPTS, { keyPath: 'id' })
-    db.createObjectStore(DEVICE)
+    // Each step adds what its version brought, so a database from any earlier version catches up.
+    if (event.oldVersion < 1) {
+      db.createObjectStore(ATTEMPTS, { keyPath: 'id' })
+      db.createObjectStore(DEVICE)
+    }
+    if (event.oldVersion < 2) db.createObjectStore(REPORTS, { keyPath: 'id' })
   }
   return request(opening)
 }
