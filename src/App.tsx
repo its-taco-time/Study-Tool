@@ -9,9 +9,11 @@ import { ExamScreen } from '@/screens/ExamScreen'
 import { DomainScreen } from '@/screens/DomainScreen'
 import { NotFoundScreen } from '@/screens/NotFoundScreen'
 import { PracticeScreen } from '@/screens/PracticeScreen'
+import type { AppUpdate } from '@/pwa/appUpdate'
+import { UpdatePrompt } from '@/pwa/UpdatePrompt'
 
 // Hash routing works on GitHub Pages and offline without server rewrites.
-export function App({ library, store }: { library: Library; store: LearnerStore }) {
+export function App({ library, store, update }: { library: Library; store: LearnerStore; update?: AppUpdate }) {
   return (
     <LibraryContext value={library}>
       <LearnerStoreContext value={store}>
@@ -27,6 +29,7 @@ export function App({ library, store }: { library: Library; store: LearnerStore 
                 <Route path="*" element={<NotFoundScreen />} />
               </Routes>
             </main>
+            {update && <UpdatePrompt update={update} />}
           </div>
         </HashRouter>
       </LearnerStoreContext>
