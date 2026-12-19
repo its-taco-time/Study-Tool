@@ -79,9 +79,9 @@ _Avoid_: Mark, credit
 ## Progress
 
 **Mastery**:
-The share of available Points earned across the learner's 10 most recent Attempts on an Objective's Questions. It rolls up to Domains and Exams.
+The share of available Points earned across the learner's 10 most recent Attempts on an Objective's Questions. It rolls up to Domains and Exams by pooling: the Points from each Objective's 10 most recent Attempts are added together, so Domain weightings play no part.
 _Avoid_: Accuracy, proficiency, score
 
 **Coverage**:
-The share of an Objective's Questions the learner has attempted at least once. It rolls up to Domains and Exams.
+The share of an Objective's Questions the learner has attempted at least once. It rolls up to Domains and Exams by pooling: Questions attempted ÷ all Questions in the Domain or Exam.
 _Avoid_: Completion, progress
