@@ -1,0 +1,5 @@
+{
+  "id": "example-certification",
+  "name": "Example Certification",
+  "exams": ["EXM-100"]
+}

@@ -1,0 +1,80 @@
+/**
+ * The content model: Certification → Exam → Domain → Objective.
+ * Nothing here is specific to any one awarding body. A new Certification
+ * is added by adding content files alone.
+ *
+ * Content layout (relative to a content root):
+ *   <certification-folder>/certification.json
+ *   <certification-folder>/<exam-code>/exam.json
+ */
+
+export interface Objective {
+  /** Official number, such as "2.1". */
+  number: string
+  /** Official wording. */
+  text: string
+}
+
+export interface Domain {
+  /** Official number, such as "2.0". */
+  number: string
+  name: string
+  /** Official weighting, as a whole percentage of the Exam. */
+  weighting: number
+  objectives: Objective[]
+}
+
+export interface Exam {
+  /** The exam code, which identifies this Exam version. */
+  code: string
+  name: string
+  /** The most Questions the real Exam has. */
+  questionLimit: number
+  timeLimitMinutes: number
+  passMark: number
+  /** The scale used for estimated scores. */
+  scale: { min: number; max: number }
+  domains: Domain[]
+}
+
+export interface Certification {
+  id: string
+  name: string
+  exams: Exam[]
+}
+
+export interface Library {
+  certifications: Certification[]
+}
+
+interface CertificationFile {
+  id: string
+  name: string
+  /** Exam codes, in the order the learner sees them. */
+  exams: string[]
+}
+
+/**
+ * Builds the Library from content files, keyed by path as `import.meta.glob`
+ * gives them. It trusts the files' shape: checking content files is a separate build step.
+ */
+export function loadLibrary(files: Record<string, unknown>): Library {
+  const certifications: Certification[] = []
+
+  for (const [path, file] of Object.entries(files)) {
+    if (!path.endsWith('/certification.json')) continue
+    const folder = path.slice(0, -'certification.json'.length)
+    const certification = file as CertificationFile
+
+    const exams = certification.exams.map((code) => {
+      const exam = files[`${folder}${code}/exam.json`]
+      if (!exam) throw new Error(`Exam ${code} is listed in ${path} but ${folder}${code}/exam.json is missing`)
+      return exam as Exam
+    })
+
+    certifications.push({ id: certification.id, name: certification.name, exams })
+  }
+
+  certifications.sort((a, b) => a.name.localeCompare(b.name))
+  return { certifications }
+}

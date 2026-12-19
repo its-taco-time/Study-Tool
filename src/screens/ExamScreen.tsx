@@ -1,0 +1,50 @@
+import { Badge } from '@/components/ui/badge'
+import { useRouteContent } from '@/content/useLibrary'
+import { LinkCard } from './LinkCard'
+import { NotFoundScreen } from './NotFoundScreen'
+import { PageHeader } from './PageHeader'
+import { paths } from './paths'
+
+export function ExamScreen() {
+  const { certification, exam } = useRouteContent()
+  if (!certification || !exam) return <NotFoundScreen />
+
+  return (
+    <>
+      <PageHeader
+        trail={[
+          { label: 'Certifications', to: paths.home() },
+          { label: certification.name, to: paths.certification(certification) },
+        ]}
+        title={exam.name}
+      >
+        <ul className="flex flex-wrap gap-2" aria-label="Exam facts">
+          <li><Badge>{exam.code}</Badge></li>
+          <li><Badge variant="outline">{exam.questionLimit} Questions</Badge></li>
+          <li><Badge variant="outline">{exam.timeLimitMinutes} minutes</Badge></li>
+          <li>
+            <Badge variant="outline">
+              Pass mark {exam.passMark} (scale {exam.scale.min}–{exam.scale.max})
+            </Badge>
+          </li>
+        </ul>
+      </PageHeader>
+
+      <section className="flex flex-col gap-3">
+        <h2 className="font-heading text-lg font-medium">Domains</h2>
+        <ul className="flex flex-col gap-3" aria-label="Domains">
+          {exam.domains.map((domain) => (
+            <li key={domain.number}>
+              <LinkCard
+                to={paths.domain(certification, exam, domain)}
+                title={domain.name}
+                leading={<Badge variant="secondary" className="font-mono">{domain.number}</Badge>}
+                trailing={<span className="text-sm font-medium tabular-nums">{domain.weighting}%</span>}
+              />
+            </li>
+          ))}
+        </ul>
+      </section>
+    </>
+  )
+}

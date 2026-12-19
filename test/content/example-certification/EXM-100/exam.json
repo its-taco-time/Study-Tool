@@ -1,0 +1,27 @@
+{
+  "code": "EXM-100",
+  "name": "Example Exam One",
+  "questionLimit": 40,
+  "timeLimitMinutes": 60,
+  "passMark": 650,
+  "scale": { "min": 100, "max": 900 },
+  "domains": [
+    {
+      "number": "1.0",
+      "name": "Widgets",
+      "weighting": 60,
+      "objectives": [
+        { "number": "1.1", "text": "Explain how widgets work" },
+        { "number": "1.2", "text": "Given a scenario, install a widget" }
+      ]
+    },
+    {
+      "number": "2.0",
+      "name": "Gadgets",
+      "weighting": 40,
+      "objectives": [
+        { "number": "2.1", "text": "Compare and contrast gadgets" }
+      ]
+    }
+  ]
+}
