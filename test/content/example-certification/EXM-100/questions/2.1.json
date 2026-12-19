@@ -1,0 +1,16 @@
+{
+  "questions": [
+    {
+      "id": "exm-100-2.1-001",
+      "objective": "2.1",
+      "type": "single-answer-choice",
+      "prompt": "Which is bigger, a gadget or a gizmo?",
+      "options": [
+        { "id": "a", "text": "A gadget" },
+        { "id": "b", "text": "A gizmo", "explanation": "Gizmos fit inside gadgets." }
+      ],
+      "answer": "a",
+      "explanation": "A gadget holds several gizmos."
+    }
+  ]
+}

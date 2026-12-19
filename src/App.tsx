@@ -1,6 +1,8 @@
 import { HashRouter, Route, Routes } from 'react-router'
 import type { Library } from '@/content/library'
 import { LibraryContext } from '@/content/useLibrary'
+import type { LearnerStore } from '@/storage/learnerStore'
+import { LearnerStoreContext } from '@/storage/useLearnerStore'
 import { CertificationsScreen } from '@/screens/CertificationsScreen'
 import { CertificationScreen } from '@/screens/CertificationScreen'
 import { ExamScreen } from '@/screens/ExamScreen'
@@ -9,23 +11,25 @@ import { NotFoundScreen } from '@/screens/NotFoundScreen'
 import { PracticeScreen } from '@/screens/PracticeScreen'
 
 // Hash routing works on GitHub Pages and offline without server rewrites.
-export function App({ library }: { library: Library }) {
+export function App({ library, store }: { library: Library; store: LearnerStore }) {
   return (
     <LibraryContext value={library}>
-      <HashRouter>
-        <div className="min-h-svh bg-background text-foreground">
-          <main className="mx-auto flex max-w-3xl flex-col gap-6 p-4 sm:p-6">
-            <Routes>
-              <Route index element={<CertificationsScreen />} />
-              <Route path=":certificationId" element={<CertificationScreen />} />
-              <Route path=":certificationId/:examCode" element={<ExamScreen />} />
-              <Route path=":certificationId/:examCode/:domainNumber" element={<DomainScreen />} />
-              <Route path=":certificationId/:examCode/:domainNumber/:objectiveNumber/practice" element={<PracticeScreen />} />
-              <Route path="*" element={<NotFoundScreen />} />
-            </Routes>
-          </main>
-        </div>
-      </HashRouter>
+      <LearnerStoreContext value={store}>
+        <HashRouter>
+          <div className="min-h-svh bg-background text-foreground">
+            <main className="mx-auto flex max-w-3xl flex-col gap-6 p-4 sm:p-6">
+              <Routes>
+                <Route index element={<CertificationsScreen />} />
+                <Route path=":certificationId" element={<CertificationScreen />} />
+                <Route path=":certificationId/:examCode" element={<ExamScreen />} />
+                <Route path=":certificationId/:examCode/:domainNumber" element={<DomainScreen />} />
+                <Route path=":certificationId/:examCode/:domainNumber/:objectiveNumber/practice" element={<PracticeScreen />} />
+                <Route path="*" element={<NotFoundScreen />} />
+              </Routes>
+            </main>
+          </div>
+        </HashRouter>
+      </LearnerStoreContext>
     </LibraryContext>
   )
 }

@@ -4,12 +4,16 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import { useRouteContent } from '@/content/useLibrary'
 import { practisableQuestions } from '@/interactions'
+import { domainProgress, objectiveProgress } from '@/progress/progress'
+import { useAttempts } from '@/storage/useLearnerStore'
 import { NotFoundScreen } from './NotFoundScreen'
 import { PageHeader } from './PageHeader'
 import { paths } from './paths'
+import { ProgressSummary } from './ProgressSummary'
 
 export function DomainScreen() {
   const { certification, exam, domain } = useRouteContent()
+  const attempts = useAttempts()
   if (!certification || !exam || !domain) return <NotFoundScreen />
 
   return (
@@ -23,6 +27,9 @@ export function DomainScreen() {
         title={`${domain.number} ${domain.name}`}
       >
         <p className="text-sm text-muted-foreground">{domain.weighting}% of the Exam</p>
+        <section aria-label="Domain progress">
+          {attempts && <ProgressSummary progress={domainProgress(domain, attempts)} />}
+        </section>
       </PageHeader>
 
       <Card>
@@ -31,7 +38,10 @@ export function DomainScreen() {
             {domain.objectives.map((objective) => (
               <li key={objective.number} className="flex items-baseline gap-3 py-3 first:pt-0 last:pb-0">
                 <Badge variant="secondary" className="shrink-0 font-mono">{objective.number}</Badge>
-                <span className="flex-1">{objective.text}</span>
+                <div className="flex flex-1 flex-col gap-1">
+                  <span>{objective.text}</span>
+                  {attempts && <ProgressSummary progress={objectiveProgress(objective, attempts)} />}
+                </div>
                 {practisableQuestions(objective).length > 0 && (
                   <Button asChild variant="outline" size="sm" className="shrink-0 self-center">
                     <Link to={paths.practice(certification, exam, domain, objective)} aria-label={`Practise ${objective.number}`}>
