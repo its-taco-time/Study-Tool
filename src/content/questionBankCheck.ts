@@ -41,11 +41,11 @@ export function checkQuestionBank(files: Record<string, string>): ContentProblem
     const match = QUESTION_FILE.exec(file)
     if (!match) continue
     const fileObjective = match[2]!
-    const report = (rule: string, questionId?: string) => problems.push({ file, questionId, rule })
+    const addProblem = (rule: string, questionId?: string) => problems.push({ file, questionId, rule })
 
     const exam = readExam(files, `${match[1]}exam.json`)
     if (!exam) {
-      report(`is not in an Exam folder: ${match[1]}exam.json is missing or broken`)
+      addProblem(`is not in an Exam folder: ${match[1]}exam.json is missing or broken`)
       continue
     }
 
@@ -53,29 +53,31 @@ export function checkQuestionBank(files: Record<string, string>): ContentProblem
     try {
       content = JSON.parse(text)
     } catch (error) {
-      report(`is not valid JSON (${(error as Error).message})`)
+      addProblem(`is not valid JSON (${(error as Error).message})`)
       continue
     }
     if (!isRecord(content) || !Array.isArray(content.questions)) {
-      report('needs a "questions" list')
+      addProblem('needs a "questions" list')
       continue
     }
 
     content.questions.forEach((raw: unknown, index) => {
       const questionId = isRecord(raw) && isText(raw.id) ? raw.id : `#${index + 1}`
 
+      if (isRecord(raw) && isText(raw.id)) {
+        const firstSeenIn = seenIds.get(raw.id)
+        if (firstSeenIn) addProblem(`ID is already used in ${firstSeenIn}`, questionId)
+        else seenIds.set(raw.id, file)
+      }
+
       const shapeProblems = checkShape(raw)
       if (shapeProblems.length > 0) {
-        for (const rule of shapeProblems) report(rule, questionId)
+        for (const rule of shapeProblems) addProblem(rule, questionId)
         return
       }
       const question = raw as Question
 
-      const firstSeenIn = seenIds.get(question.id)
-      if (firstSeenIn) report(`ID is already used in ${firstSeenIn}`, questionId)
-      else seenIds.set(question.id, file)
-
-      for (const rule of checkRules(question, exam, fileObjective)) report(rule, questionId)
+      for (const rule of checkRules(question, exam, fileObjective)) addProblem(rule, questionId)
     })
   }
 

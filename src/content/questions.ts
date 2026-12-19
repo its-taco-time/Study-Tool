@@ -39,9 +39,3 @@ export interface MultipleAnswerChoiceQuestion extends QuestionBase {
 }
 
 export type Question = SingleAnswerChoiceQuestion | MultipleAnswerChoiceQuestion
-
-export type InteractionType = Question['type']
-
-export interface QuestionFile {
-  questions: Question[]
-}

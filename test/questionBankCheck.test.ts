@@ -170,3 +170,11 @@ test('rejects a Question file that is not in an Exam folder', () => {
     `${file}: is not in an Exam folder: content/example-certification/EXM-999/exam.json is missing or broken`,
   ])
 })
+
+test('reports a duplicate ID even when the Question has other problems', () => {
+  const files = contentWith({ [QUESTIONS_1_1]: { questions: [singleAnswer(), singleAnswer({ prompt: '' })] } })
+  expect(messages(files)).toEqual([
+    `${QUESTIONS_1_1}: Question exm-100-1.1-001: ID is already used in ${QUESTIONS_1_1}`,
+    `${QUESTIONS_1_1}: Question exm-100-1.1-001: needs a prompt`,
+  ])
+})
