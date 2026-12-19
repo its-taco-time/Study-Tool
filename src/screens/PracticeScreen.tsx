@@ -8,6 +8,8 @@ import type { Question } from '@/content/questions'
 import { useRouteContent } from '@/content/useLibrary'
 import { interactionTypeFor, practisableQuestions } from '@/interactions'
 import type { InteractionType } from '@/interactions/interactionType'
+import { newId } from '@/storage/learnerStore'
+import { useLearnerStore } from '@/storage/useLearnerStore'
 import { NotFoundScreen } from './NotFoundScreen'
 import { PageHeader } from './PageHeader'
 import { paths } from './paths'
@@ -26,6 +28,10 @@ export function PracticeScreen() {
   const [position, setPosition] = useState(0)
   /** The learner's answer to the current Question, once submitted. */
   const [answer, setAnswer] = useState<SubmittedAnswer>()
+  const store = useLearnerStore()
+  /** Every Attempt in this Practice session shares the session's ID. */
+  const [sessionId] = useState(newId)
+  const [saveFailed, setSaveFailed] = useState(false)
 
   if (!certification || !exam || !domain || !objective) return <NotFoundScreen />
 
@@ -57,7 +63,25 @@ export function PracticeScreen() {
           total={questions.length}
           objective={objective}
           answer={answer}
-          onSubmit={(value) => setAnswer({ value })}
+          onSubmit={(value) => {
+            setAnswer({ value })
+            const interaction = interactionTypeFor(question)!
+            store
+              .recordAttempt({
+                questionId: question.id,
+                answer: value,
+                pointsEarned: interaction.score(question, value),
+                pointsAvailable: interaction.parts(question),
+                sessionId,
+              })
+              .then(
+                () => setSaveFailed(false),
+                (error: unknown) => {
+                  console.error('Could not record the Attempt', error)
+                  setSaveFailed(true)
+                },
+              )
+          }}
           next={
             position + 1 < questions.length ? (
               <Button
@@ -78,6 +102,12 @@ export function PracticeScreen() {
         />
       ) : (
         <p className="text-muted-foreground">There are no Questions to practise for this Objective yet.</p>
+      )}
+
+      {saveFailed && (
+        <p role="alert" className="text-sm text-destructive">
+          Your last answer could not be saved on this device, so it does not count towards your progress.
+        </p>
       )}
     </>
   )
