@@ -5,6 +5,7 @@ import { useAttempts } from '@/storage/useLearnerStore'
 import { LinkCard } from './LinkCard'
 import { NotFoundScreen } from './NotFoundScreen'
 import { PageHeader } from './PageHeader'
+import { PracticeScopePicker } from './PracticeScopePicker'
 import { paths } from './paths'
 import { ProgressSummary } from './ProgressSummary'
 
@@ -53,6 +54,8 @@ export function ExamScreen() {
           ))}
         </ul>
       </section>
+
+      <PracticeScopePicker certification={certification} exam={exam} />
     </>
   )
 }
