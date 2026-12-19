@@ -1,0 +1,18 @@
+{
+  "code": "EXM-200",
+  "name": "Example Exam Two",
+  "questionLimit": 20,
+  "timeLimitMinutes": 30,
+  "passMark": 700,
+  "scale": { "min": 100, "max": 900 },
+  "domains": [
+    {
+      "number": "1.0",
+      "name": "Widget parts",
+      "weighting": 100,
+      "objectives": [
+        { "number": "1.1", "text": "Match widget parts to their jobs" }
+      ]
+    }
+  ]
+}
