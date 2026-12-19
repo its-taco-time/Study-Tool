@@ -38,4 +38,29 @@ export interface MultipleAnswerChoiceQuestion extends QuestionBase {
   answer: string[]
 }
 
-export type Question = SingleAnswerChoiceQuestion | MultipleAnswerChoiceQuestion
+/** Something the learner places, or a place it goes, in a matching Question. */
+export interface MatchingEntry {
+  /** Unique among the Question's options, or among its targets; the answer key refers to it. */
+  id: string
+  text: string
+}
+
+/** One correct pair in a matching Question's answer key. */
+export interface MatchingPair {
+  /** The id of a target. */
+  target: string
+  /** The id of the option that belongs on that target. */
+  option: string
+}
+
+export interface MatchingQuestion extends QuestionBase {
+  type: 'matching'
+  /** What the learner places, such as port numbers. There may be more options than targets. */
+  options: MatchingEntry[]
+  /** Where the options go, such as protocols. Each target takes one option. */
+  targets: MatchingEntry[]
+  /** One pair for each target. Each pair is one Part. */
+  answer: MatchingPair[]
+}
+
+export type Question = SingleAnswerChoiceQuestion | MultipleAnswerChoiceQuestion | MatchingQuestion
