@@ -1,4 +1,4 @@
-import type { Certification, Domain, Exam } from '@/content/library'
+import type { Certification, Domain, Exam, Objective } from '@/content/library'
 
 export const paths = {
   home: () => '/',
@@ -7,4 +7,6 @@ export const paths = {
     `${paths.certification(certification)}/${encodeURIComponent(exam.code)}`,
   domain: (certification: Certification, exam: Exam, domain: Domain) =>
     `${paths.exam(certification, exam)}/${encodeURIComponent(domain.number)}`,
+  practice: (certification: Certification, exam: Exam, domain: Domain, objective: Objective) =>
+    `${paths.domain(certification, exam, domain)}/${encodeURIComponent(objective.number)}/practice`,
 }

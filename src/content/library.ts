@@ -6,13 +6,18 @@
  * Content layout (relative to a content root):
  *   <certification-folder>/certification.json
  *   <certification-folder>/<exam-code>/exam.json
+ *   <certification-folder>/<exam-code>/questions/<objective-number>.json
  */
+
+import type { Question } from './questions'
 
 export interface Objective {
   /** Official number, such as "2.1". */
   number: string
   /** Official wording. */
   text: string
+  /** The Objective's Questions in the Question Bank, in file order. */
+  questions: Question[]
 }
 
 export interface Domain {
@@ -47,6 +52,15 @@ export interface Library {
   certifications: Certification[]
 }
 
+/** An Exam as its exam.json holds it: Objectives come without their Questions. */
+export type ExamFile = Omit<Exam, 'domains'> & {
+  domains: (Omit<Domain, 'objectives'> & { objectives: Omit<Objective, 'questions'>[] })[]
+}
+
+interface QuestionFile {
+  questions: Question[]
+}
+
 interface CertificationFile {
   id: string
   name: string
@@ -67,9 +81,9 @@ export function loadLibrary(files: Record<string, unknown>): Library {
     const certification = file as CertificationFile
 
     const exams = certification.exams.map((code) => {
-      const exam = files[`${folder}${code}/exam.json`]
+      const exam = files[`${folder}${code}/exam.json`] as ExamFile | undefined
       if (!exam) throw new Error(`Exam ${code} is listed in ${path} but ${folder}${code}/exam.json is missing`)
-      return exam as Exam
+      return withQuestions(exam, (objective) => files[`${folder}${code}/questions/${objective}.json`] as QuestionFile | undefined)
     })
 
     certifications.push({ id: certification.id, name: certification.name, exams })
@@ -77,4 +91,17 @@ export function loadLibrary(files: Record<string, unknown>): Library {
 
   certifications.sort((a, b) => a.name.localeCompare(b.name))
   return { certifications }
+}
+
+function withQuestions(exam: ExamFile, questionFile: (objective: string) => QuestionFile | undefined): Exam {
+  return {
+    ...exam,
+    domains: exam.domains.map((domain) => ({
+      ...domain,
+      objectives: domain.objectives.map((objective) => ({
+        ...objective,
+        questions: questionFile(objective.number)?.questions ?? [],
+      })),
+    })),
+  }
 }

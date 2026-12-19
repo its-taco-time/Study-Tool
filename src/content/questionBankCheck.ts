@@ -5,7 +5,7 @@
  * Keep this module free of browser and Vite APIs: the build runs it from vite.config.ts.
  */
 
-import type { Exam } from './library'
+import type { ExamFile } from './library'
 import type { ChoiceOption, Question } from './questions'
 
 export interface ContentProblem {
@@ -127,7 +127,7 @@ function checkShape(question: unknown): string[] {
 }
 
 /** Checks a well-shaped Question, from the file for `fileObjective`, against the content rules. */
-function checkRules(question: Question, exam: Exam, fileObjective: string): string[] {
+function checkRules(question: Question, exam: ExamFile, fileObjective: string): string[] {
   const problems: string[] = []
 
   const objectives = exam.domains.flatMap((domain) => domain.objectives.map((objective) => objective.number))
@@ -159,12 +159,12 @@ function checkRules(question: Question, exam: Exam, fileObjective: string): stri
   return problems
 }
 
-function readExam(files: Record<string, string>, path: string): Exam | undefined {
+function readExam(files: Record<string, string>, path: string): ExamFile | undefined {
   const text = files[path]
   if (text === undefined) return undefined
   try {
     const exam: unknown = JSON.parse(text)
-    return isRecord(exam) && Array.isArray(exam.domains) ? (exam as unknown as Exam) : undefined
+    return isRecord(exam) && Array.isArray(exam.domains) ? (exam as unknown as ExamFile) : undefined
   } catch {
     return undefined
   }

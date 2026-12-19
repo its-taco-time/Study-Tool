@@ -1,6 +1,9 @@
+import { Link } from 'react-router'
 import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import { useRouteContent } from '@/content/useLibrary'
+import { practisableQuestions } from '@/interactions'
 import { NotFoundScreen } from './NotFoundScreen'
 import { PageHeader } from './PageHeader'
 import { paths } from './paths'
@@ -28,7 +31,14 @@ export function DomainScreen() {
             {domain.objectives.map((objective) => (
               <li key={objective.number} className="flex items-baseline gap-3 py-3 first:pt-0 last:pb-0">
                 <Badge variant="secondary" className="shrink-0 font-mono">{objective.number}</Badge>
-                <span>{objective.text}</span>
+                <span className="flex-1">{objective.text}</span>
+                {practisableQuestions(objective).length > 0 && (
+                  <Button asChild variant="outline" size="sm" className="shrink-0 self-center">
+                    <Link to={paths.practice(certification, exam, domain, objective)} aria-label={`Practise ${objective.number}`}>
+                      Practise
+                    </Link>
+                  </Button>
+                )}
               </li>
             ))}
           </ul>
