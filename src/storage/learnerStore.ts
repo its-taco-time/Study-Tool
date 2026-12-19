@@ -25,13 +25,20 @@ export interface Attempt {
 /** What the app supplies to record an Attempt; the store adds the ID, time and device. */
 export type NewAttempt = Pick<Attempt, 'questionId' | 'answer' | 'pointsEarned' | 'pointsAvailable' | 'sessionId'>
 
-/** What a Practice session covers, by the IDs the Library uses. */
-export interface PracticeScope {
-  certificationId: string
-  examCode: string
-  domainNumber: string
-  objectiveNumber: string
+/** A note the learner attaches to a Question that seems wrong or unclear, so it can be fixed in the Question Bank. */
+export interface Report {
+  /** Globally unique. */
+  id: string
+  questionId: string
+  note: string
+  /** When the Report was made, as an ISO 8601 time in UTC. */
+  reportedAt: string
+  /** The device the Report was made on. */
+  deviceId: string
 }
+
+/** What the app supplies to make a Report; the store adds the ID, time and device. */
+export type NewReport = Pick<Report, 'questionId' | 'note'>
 
 /**
  * Where the learner is in a Practice session that has not finished, saved after
@@ -41,7 +48,10 @@ export interface PracticeScope {
 export interface UnfinishedPractice {
   /** The session's ID, shared by its Attempts. */
   sessionId: string
-  scope: PracticeScope
+  certificationId: string
+  examCode: string
+  /** The chosen Domains and Objectives, by official number. Neither chosen means the whole Exam. */
+  scope: { domains: string[]; objectives: string[] }
   /** The session's Questions, in the order they are served. */
   questionIds: string[]
   /** The index in `questionIds` of the Question the learner is on. */
@@ -54,6 +64,9 @@ export interface LearnerStore {
   recordAttempt(attempt: NewAttempt): Promise<Attempt>
   /** Every Attempt recorded, oldest first. */
   attempts(): Promise<Attempt[]>
+  recordReport(report: NewReport): Promise<Report>
+  /** Every Report made, oldest first. */
+  reports(): Promise<Report[]>
   /** Saves where the learner is in a Practice session, replacing any unfinished session. */
   savePractice(practice: UnfinishedPractice): Promise<void>
   /** The Practice session the learner has not finished or discarded, if any. */
@@ -62,8 +75,9 @@ export interface LearnerStore {
   endPractice(sessionId: string): Promise<void>
 }
 
-const DATABASE_VERSION = 2
+const DATABASE_VERSION = 3
 const ATTEMPTS = 'attempts'
+const REPORTS = 'reports'
 /** At most one record: the unfinished Practice session. */
 const PRACTICE = 'practice'
 const UNFINISHED = 'unfinished'
@@ -87,6 +101,8 @@ export function openLearnerStore(name = 'study-tool'): LearnerStore {
   const ready = openDatabase(name).then(async (db) => ({ db, deviceId: await deviceIdOf(db) }))
   /** Attempts recorded on this device keep their order even within one millisecond. */
   let lastAnsweredAt = 0
+  /** Reports made on this device keep their order even within one millisecond. */
+  let lastReportedAt = 0
   let askedForPersistence = false
 
   return {
@@ -115,6 +131,22 @@ export function openLearnerStore(name = 'study-tool'): LearnerStore {
       const { db } = await ready
       const all = await request<Attempt[]>(db.transaction(ATTEMPTS).objectStore(ATTEMPTS).getAll())
       return all.sort((a, b) => a.answeredAt.localeCompare(b.answeredAt))
+    },
+
+    async recordReport(newReport) {
+      const { db, deviceId } = await ready
+      lastReportedAt = Math.max(Date.now(), lastReportedAt + 1)
+      const report: Report = { ...newReport, id: newId(), reportedAt: new Date(lastReportedAt).toISOString(), deviceId }
+      const transaction = db.transaction(REPORTS, 'readwrite')
+      transaction.objectStore(REPORTS).add(report)
+      await completion(transaction)
+      return report
+    },
+
+    async reports() {
+      const { db } = await ready
+      const all = await request<Report[]>(db.transaction(REPORTS).objectStore(REPORTS).getAll())
+      return all.sort((a, b) => a.reportedAt.localeCompare(b.reportedAt))
     },
 
     async savePractice(practice) {
@@ -154,11 +186,13 @@ function openDatabase(name: string): Promise<IDBDatabase> {
   const opening = indexedDB.open(name, DATABASE_VERSION)
   opening.onupgradeneeded = (event) => {
     const db = opening.result
+    // Each step adds what its version brought, so a database from any earlier version catches up.
     if (event.oldVersion < 1) {
       db.createObjectStore(ATTEMPTS, { keyPath: 'id' })
       db.createObjectStore(DEVICE)
     }
-    if (event.oldVersion < 2) db.createObjectStore(PRACTICE)
+    if (event.oldVersion < 2) db.createObjectStore(REPORTS, { keyPath: 'id' })
+    if (event.oldVersion < 3) db.createObjectStore(PRACTICE)
   }
   return request(opening)
 }

@@ -9,10 +9,13 @@ import { ExamScreen } from '@/screens/ExamScreen'
 import { DomainScreen } from '@/screens/DomainScreen'
 import { NotFoundScreen } from '@/screens/NotFoundScreen'
 import { PracticeScreen } from '@/screens/PracticeScreen'
+import type { AppUpdate } from '@/pwa/appUpdate'
+import { UpdatePrompt } from '@/pwa/UpdatePrompt'
+import { ReportsScreen } from '@/screens/ReportsScreen'
 import { ResumePracticeOffer } from '@/screens/ResumePracticeOffer'
 
 // Hash routing works on GitHub Pages and offline without server rewrites.
-export function App({ library, store }: { library: Library; store: LearnerStore }) {
+export function App({ library, store, update }: { library: Library; store: LearnerStore; update?: AppUpdate }) {
   return (
     <LibraryContext value={library}>
       <LearnerStoreContext value={store}>
@@ -22,13 +25,15 @@ export function App({ library, store }: { library: Library; store: LearnerStore 
               <ResumePracticeOffer />
               <Routes>
                 <Route index element={<CertificationsScreen />} />
+                <Route path="reports" element={<ReportsScreen />} />
                 <Route path=":certificationId" element={<CertificationScreen />} />
                 <Route path=":certificationId/:examCode" element={<ExamScreen />} />
+                <Route path=":certificationId/:examCode/practice" element={<PracticeScreen />} />
                 <Route path=":certificationId/:examCode/:domainNumber" element={<DomainScreen />} />
-                <Route path=":certificationId/:examCode/:domainNumber/:objectiveNumber/practice" element={<PracticeScreen />} />
                 <Route path="*" element={<NotFoundScreen />} />
               </Routes>
             </main>
+            {update && <UpdatePrompt update={update} />}
           </div>
         </HashRouter>
       </LearnerStoreContext>

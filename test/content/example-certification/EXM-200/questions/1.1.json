@@ -1,0 +1,27 @@
+{
+  "questions": [
+    {
+      "id": "exm-200-1.1-001",
+      "objective": "1.1",
+      "type": "matching",
+      "prompt": "Match each widget part to its job.",
+      "options": [
+        { "id": "sprocket", "text": "Sprocket" },
+        { "id": "flange", "text": "Flange" },
+        { "id": "grommet", "text": "Grommet" },
+        { "id": "doohickey", "text": "Doohickey" }
+      ],
+      "targets": [
+        { "id": "turns", "text": "Turns the widget" },
+        { "id": "holds", "text": "Holds the widget together" },
+        { "id": "seals", "text": "Seals the widget" }
+      ],
+      "answer": [
+        { "target": "turns", "option": "sprocket" },
+        { "target": "holds", "option": "flange" },
+        { "target": "seals", "option": "grommet" }
+      ],
+      "explanation": "The sprocket turns the widget, the flange holds it together and the grommet seals it. A doohickey is not a widget part."
+    }
+  ]
+}

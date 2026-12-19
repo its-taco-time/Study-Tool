@@ -33,7 +33,7 @@ test('learner answers some Questions, the app is closed, then resumes at the sam
 
   const second = renderApp()
   const offer = await resumeOffer()
-  expect(within(offer).getByText(/1\.1 Explain how widgets work/)).toBeInTheDocument()
+  expect(within(offer).getByText(/Example Exam One: 1\.1\. Question 2 of 2/)).toBeInTheDocument()
   await second.user.click(within(offer).getByRole('button', { name: 'Resume' }))
 
   expect(await screen.findByRole('heading', { name: 'Practice: 1.1' })).toBeInTheDocument()
@@ -42,8 +42,11 @@ test('learner answers some Questions, the app is closed, then resumes at the sam
   expect(screen.queryByRole('region', { name: 'Unfinished Practice' })).not.toBeInTheDocument()
 
   await answer(second.user, 'The sprocket')
-  await second.user.click(screen.getByRole('link', { name: 'Finish Practice' }))
-  await screen.findByRole('heading', { name: /Widgets/ })
+  await second.user.click(screen.getByRole('button', { name: 'Finish Practice' }))
+  // The summary counts the answer given before the app was closed, too.
+  expect(await screen.findByText('2 Questions answered')).toBeInTheDocument()
+  await second.user.click(screen.getByRole('link', { name: 'Done' }))
+  await screen.findByRole('heading', { name: 'Example Exam One' })
   second.unmount()
 
   const attempts = await openLearnerStore().attempts()

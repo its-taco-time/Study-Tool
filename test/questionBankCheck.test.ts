@@ -41,6 +41,30 @@ function multipleAnswer(overrides: Record<string, unknown> = {}) {
   }
 }
 
+function matching(overrides: Record<string, unknown> = {}) {
+  return {
+    id: 'exm-100-1.1-003',
+    objective: '1.1',
+    type: 'matching',
+    prompt: 'Match each widget part to its job.',
+    options: [
+      { id: 'sprocket', text: 'Sprocket' },
+      { id: 'flange', text: 'Flange' },
+      { id: 'doohickey', text: 'Doohickey' },
+    ],
+    targets: [
+      { id: 'turns', text: 'Turns the widget' },
+      { id: 'holds', text: 'Holds the widget together' },
+    ],
+    answer: [
+      { target: 'turns', option: 'sprocket' },
+      { target: 'holds', option: 'flange' },
+    ],
+    explanation: 'The sprocket turns the widget and the flange holds it together.',
+    ...overrides,
+  }
+}
+
 /** Content files as the build reads them: path → raw text. */
 function contentWith(questionFiles: Record<string, unknown>): Record<string, string> {
   const files: Record<string, string> = {
@@ -57,8 +81,8 @@ function messages(files: Record<string, string>): string[] {
   return checkQuestionBank(files).map(formatProblem)
 }
 
-test('accepts well-formed single-answer and multiple-answer choice Questions', () => {
-  const files = contentWith({ [QUESTIONS_1_1]: { questions: [singleAnswer(), multipleAnswer()] } })
+test('accepts well-formed single-answer choice, multiple-answer choice and matching Questions', () => {
+  const files = contentWith({ [QUESTIONS_1_1]: { questions: [singleAnswer(), multipleAnswer(), matching()] } })
   expect(checkQuestionBank(files)).toEqual([])
 })
 
@@ -90,6 +114,58 @@ test('rejects answer keys that refer to options that do not exist', () => {
   expect(messages(files)).toEqual([
     `${QUESTIONS_1_1}: Question exm-100-1.1-001: answer key refers to option z, which does not exist`,
     `${QUESTIONS_1_1}: Question exm-100-1.1-002: answer key refers to option y, which does not exist`,
+  ])
+})
+
+test('rejects a matching Question with no explanation', () => {
+  const files = contentWith({ [QUESTIONS_1_1]: { questions: [matching({ explanation: ' ' })] } })
+  expect(messages(files)).toEqual([`${QUESTIONS_1_1}: Question exm-100-1.1-003: needs an explanation`])
+})
+
+test('rejects matching pairs that refer to options or targets that do not exist', () => {
+  const files = contentWith({
+    [QUESTIONS_1_1]: {
+      questions: [
+        matching({
+          answer: [
+            { target: 'turns', option: 'gizmo' },
+            { target: 'holds', option: 'flange' },
+            { target: 'spins', option: 'doohickey' },
+          ],
+        }),
+      ],
+    },
+  })
+  expect(messages(files)).toEqual([
+    `${QUESTIONS_1_1}: Question exm-100-1.1-003: answer key refers to option gizmo, which does not exist`,
+    `${QUESTIONS_1_1}: Question exm-100-1.1-003: answer key refers to target spins, which does not exist`,
+  ])
+})
+
+test('rejects a matching answer key that does not pair every target with exactly one option', () => {
+  const files = contentWith({
+    [QUESTIONS_1_1]: {
+      questions: [
+        matching({
+          answer: [
+            { target: 'turns', option: 'sprocket' },
+            { target: 'turns', option: 'flange' },
+          ],
+        }),
+        matching({
+          id: 'exm-100-1.1-004',
+          answer: [
+            { target: 'turns', option: 'sprocket' },
+            { target: 'holds', option: 'sprocket' },
+          ],
+        }),
+      ],
+    },
+  })
+  expect(messages(files)).toEqual([
+    `${QUESTIONS_1_1}: Question exm-100-1.1-003: target turns is in more than one pair in the answer key`,
+    `${QUESTIONS_1_1}: Question exm-100-1.1-003: target holds has no pair in the answer key`,
+    `${QUESTIONS_1_1}: Question exm-100-1.1-004: option sprocket is in more than one pair in the answer key`,
   ])
 })
 
@@ -151,6 +227,17 @@ test.each([
   ['a single answer key', singleAnswer({ answer: ['a'] }), 'Question exm-100-1.1-001: needs an answer key naming one option'],
   ['a list answer key', multipleAnswer({ answer: 'a' }), 'Question exm-100-1.1-002: needs an answer key listing the correct options'],
   ['a "Choose N"', multipleAnswer({ choose: undefined }), 'Question exm-100-1.1-002: needs a "Choose N" that is a whole number of 2 or more'],
+  ['targets', matching({ targets: [] }), 'Question exm-100-1.1-003: needs a list of targets, each with an ID and text'],
+  [
+    'unique target IDs',
+    matching({ targets: [{ id: 'turns', text: 'Turns' }, { id: 'turns', text: 'Also turns' }] }),
+    'Question exm-100-1.1-003: has more than one target with ID turns',
+  ],
+  [
+    'an answer key of pairs',
+    matching({ answer: ['sprocket', 'flange'] }),
+    'Question exm-100-1.1-003: needs an answer key listing pairs, each with a target and an option',
+  ],
 ])('rejects a Question without %s', (_, question, expected) => {
   const files = contentWith({ [QUESTIONS_1_1]: { questions: [question] } })
   expect(messages(files)).toEqual([`${QUESTIONS_1_1}: ${expected}`])

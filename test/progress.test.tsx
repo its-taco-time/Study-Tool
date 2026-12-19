@@ -8,15 +8,16 @@ async function openDomain(user: ReturnType<typeof renderApp>['user'], domain: Re
   await user.click(await screen.findByRole('link', { name: domain }))
 }
 
-/** Practises every Question of Objective 1.1, choosing each answer in turn, then finishes. */
+/** Practises every Question of Objective 1.1, choosing each answer in turn, then finishes and goes back. */
 async function practise1_1(user: ReturnType<typeof renderApp>['user'], answers: [string, string]) {
   await user.click(await screen.findByRole('link', { name: 'Practise 1.1' }))
   for (const [index, answer] of answers.entries()) {
     await user.click(await screen.findByRole('radio', { name: answer }))
     await user.click(screen.getByRole('button', { name: 'Submit answer' }))
     const last = index === answers.length - 1
-    await user.click(await screen.findByRole(last ? 'link' : 'button', { name: last ? 'Finish Practice' : 'Next Question' }))
+    await user.click(await screen.findByRole('button', { name: last ? 'Finish Practice' : 'Next Question' }))
   }
+  await user.click(await screen.findByRole('link', { name: 'Done' }))
 }
 
 const RIGHT: [string, string] = ['It widgets', 'The sprocket']
@@ -86,7 +87,8 @@ test('Mastery and Coverage roll up to each Domain and the Exam', async () => {
   await user.click(await screen.findByRole('link', { name: 'Practise 2.1' }))
   await user.click(await screen.findByRole('radio', { name: 'A gadget' }))
   await user.click(screen.getByRole('button', { name: 'Submit answer' }))
-  await user.click(await screen.findByRole('link', { name: 'Finish Practice' }))
+  await user.click(await screen.findByRole('button', { name: 'Finish Practice' }))
+  await user.click(await screen.findByRole('link', { name: 'Done' }))
   await user.click(screen.getByRole('link', { name: 'Example Exam One' }))
 
   // Points pool across Objectives: 2 of 3, not the average of 50% and 100%; 3 of 4 Questions attempted

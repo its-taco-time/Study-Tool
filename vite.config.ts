@@ -4,6 +4,7 @@ import path from 'node:path'
 import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
+import { VitePWA } from 'vite-plugin-pwa'
 import { checkQuestionBank, formatProblem } from './src/content/questionBankCheck.ts'
 
 /** Fails the build if any content file breaks the Question Bank check. */
@@ -27,10 +28,46 @@ function questionBankCheck(): Plugin {
   }
 }
 
+/**
+ * Makes the app installable and fully usable offline. The service worker pre-caches every built
+ * file, which includes the whole Question Bank (it is bundled into the JavaScript). A new version
+ * waits until the learner accepts the update prompt.
+ */
+function offlineApp() {
+  return VitePWA({
+    registerType: 'prompt',
+    injectRegister: false,
+    // The manifest icons are pre-cached without being listed here.
+    includeAssets: ['favicon.ico', 'icon.svg', 'apple-touch-icon-180x180.png'],
+    manifest: {
+      name: 'Study Tool',
+      short_name: 'Study Tool',
+      description: 'Offline study for certification exams such as CompTIA A+ and Network+.',
+      theme_color: '#171717',
+      background_color: '#ffffff',
+      display: 'standalone',
+      start_url: '.',
+      scope: '.',
+      icons: [
+        { src: 'pwa-64x64.png', sizes: '64x64', type: 'image/png' },
+        { src: 'pwa-192x192.png', sizes: '192x192', type: 'image/png' },
+        { src: 'pwa-512x512.png', sizes: '512x512', type: 'image/png' },
+        { src: 'maskable-icon-512x512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+      ],
+    },
+    workbox: {
+      globPatterns: ['**/*.{html,js,css,woff2}'],
+      // The Question Bank makes the main bundle large; it must still be pre-cached.
+      maximumFileSizeToCacheInBytes: 20 * 1024 * 1024,
+      cleanupOutdatedCaches: true,
+    },
+  })
+}
+
 // GitHub Pages serves the app from /<repo-name>/.
 export default defineConfig({
   base: '/Study-Tool/',
-  plugins: [questionBankCheck(), react(), tailwindcss()],
+  plugins: [questionBankCheck(), react(), tailwindcss(), offlineApp()],
   resolve: {
     alias: { '@': path.resolve(import.meta.dirname, './src') },
   },
