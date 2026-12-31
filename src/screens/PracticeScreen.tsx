@@ -9,7 +9,7 @@ import { useRouteContent } from '@/content/useLibrary'
 import { interactionTypeFor, scoreAnswer } from '@/interactions'
 import type { InteractionType } from '@/interactions/interactionType'
 import { type Attempt, newId, type UnfinishedPractice } from '@/storage/learnerStore'
-import { useAttempts, useLearnerStore } from '@/storage/useLearnerStore'
+import { useAttempts, useLearnerStore, useUnfinishedPractice } from '@/storage/useLearnerStore'
 import {
   isWholeExam,
   objectivesInScope,
@@ -22,6 +22,7 @@ import { NotFoundScreen } from './NotFoundScreen'
 import { PageHeader } from './PageHeader'
 import { QuestionFeedback } from './QuestionFeedback'
 import { paths } from './paths'
+import { SavedDataUnavailable } from './SavedDataUnavailable'
 
 /**
  * The learner's answer once submitted. It is wrapped so that "not submitted yet"
@@ -35,8 +36,11 @@ interface SubmittedAnswer {
 export interface PracticeLinkState {
   /** Where to send the learner back to when the session is over. */
   returnTo?: string
-  /** An unfinished session to continue, instead of starting a new one. */
-  resume?: UnfinishedPractice
+  /**
+   * The session ID of the unfinished session to continue, instead of starting a new one.
+   * The browser keeps this across a reload, so where the learner is comes from the store.
+   */
+  resume?: string
 }
 
 /** Practice on the chosen scope: its Questions in turn, with feedback after each, then a summary. */
@@ -44,7 +48,6 @@ export function PracticeScreen() {
   const { certification, exam } = useRouteContent()
   const [searchParams] = useSearchParams()
   const location = useLocation()
-  const attempts = useAttempts()
 
   if (!certification || !exam) return <NotFoundScreen />
   const scope = scopeFromSearch(searchParams)
@@ -54,10 +57,6 @@ export function PracticeScreen() {
   const examPath = paths.exam(certification, exam)
   const linkState = location.state as PracticeLinkState | null
   const returnTo = linkState?.returnTo ?? examPath
-  const resume =
-    linkState?.resume?.certificationId === certification.id && linkState.resume.examCode === exam.code
-      ? linkState.resume
-      : undefined
 
   return (
     <>
@@ -72,19 +71,56 @@ export function PracticeScreen() {
         {objectives.length === 1 && <p className="text-sm text-muted-foreground">{objectives[0]!.text}</p>}
       </PageHeader>
 
-      {attempts ? (
-        <PracticeSession
-          // A new scope, or a resumed session, starts a new session component.
-          key={`${location.search}|${resume?.sessionId ?? ''}`}
-          {...(resume
-            ? resumedSession(exam, scope, attempts, resume)
-            : { items: practiceItems(exam, scope, attempts), results: [], position: 0, sessionId: newId() })}
-          returnTo={returnTo}
-          savedScope={{ certificationId: certification.id, examCode: exam.code, scope }}
-        />
-      ) : (
-        <p className="text-muted-foreground">Loading…</p>
+      <StoredPractice
+        // Each visit reads the store again, and starts a new session or resumes one. An
+        // address typed by hand has no key of its own, so the path and scope count too.
+        key={`${location.key}|${location.pathname}${location.search}`}
+        exam={exam}
+        resume={linkState?.resume}
+        returnTo={returnTo}
+        savedScope={{ certificationId: certification.id, examCode: exam.code, scope }}
+      />
+    </>
+  )
+}
+
+/** What the saved session records about its scope, so it can be resumed. */
+type SavedScope = Pick<UnfinishedPractice, 'certificationId' | 'examCode' | 'scope'>
+
+/** Reads the learner's data, then starts a new session, or continues the one to `resume` if it is still unfinished. */
+function StoredPractice({
+  exam,
+  resume,
+  returnTo,
+  savedScope,
+}: {
+  exam: Exam
+  resume: string | undefined
+  returnTo: string
+  savedScope: SavedScope
+}) {
+  const attempts = useAttempts()
+  const unfinished = useUnfinishedPractice()
+  if (attempts.status === 'reading' || unfinished.status === 'reading') {
+    return <p className="text-muted-foreground">Loading…</p>
+  }
+
+  const { scope } = savedScope
+  const recorded = attempts.value ?? []
+  const saved = unfinished.value?.sessionId === resume ? unfinished.value : undefined
+
+  return (
+    <>
+      {(attempts.status === 'failed' || unfinished.status === 'failed') && (
+        <SavedDataUnavailable>You can still practise, but your answers may not be saved.</SavedDataUnavailable>
       )}
+      <PracticeSession
+        {...(saved
+          ? resumedSession(exam, scope, recorded, saved)
+          : { items: practiceItems(exam, scope, recorded), results: [], position: 0, sessionId: newId() })}
+        returnTo={returnTo}
+        savedScope={savedScope}
+      />
     </>
   )
 }
@@ -139,16 +175,16 @@ function PracticeSession({
   results: resultsAtStart,
   position: positionAtStart,
   answer: answerAtStart,
-  sessionId,
+  sessionId: sessionIdAtStart,
   returnTo,
   savedScope,
 }: SessionStart & {
   returnTo: string
-  /** What the saved session records about its scope, so it can be resumed. */
-  savedScope: Pick<UnfinishedPractice, 'certificationId' | 'examCode' | 'scope'>
+  savedScope: SavedScope
 }) {
   /** The order is fixed when the session starts, so answering a Question does not move it. */
   const [items] = useState(itemsAtStart)
+  const [sessionId] = useState(sessionIdAtStart)
   const [position, setPosition] = useState(positionAtStart)
   /** The learner's answer to the current Question, once submitted. */
   const [answer, setAnswer] = useState<SubmittedAnswer | undefined>(answerAtStart)
