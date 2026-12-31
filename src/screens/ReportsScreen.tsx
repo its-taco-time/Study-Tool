@@ -1,7 +1,6 @@
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
-import type { Library } from '@/content/library'
-import type { Question } from '@/content/questions'
+import { findQuestion } from '@/content/library'
 import { useLibrary } from '@/content/useLibrary'
 import type { Report } from '@/storage/learnerStore'
 import { useReports } from '@/storage/useLearnerStore'
@@ -40,7 +39,7 @@ export function ReportsScreen() {
                       <p className="font-medium">{found?.question.prompt ?? 'This Question is no longer in the Question Bank.'}</p>
                       <p className="text-sm text-muted-foreground">
                         <code>{report.questionId}</code>
-                        {found && ` · ${found.examCode} Objective ${found.objectiveNumber}`}
+                        {found && ` · ${found.exam.code} Objective ${found.objective.number}`}
                       </p>
                       <p className="whitespace-pre-wrap">{report.note}</p>
                       <p className="text-xs text-muted-foreground">
@@ -65,18 +64,4 @@ export function ReportsScreen() {
 function exportHref(reports: Report[]): string {
   const file = { exportedAt: new Date().toISOString(), reports }
   return `data:application/json;charset=utf-8,${encodeURIComponent(JSON.stringify(file, null, 2))}`
-}
-
-function findQuestion(
-  library: Library,
-  questionId: string,
-): { question: Question; examCode: string; objectiveNumber: string } | undefined {
-  for (const certification of library.certifications)
-    for (const exam of certification.exams)
-      for (const domain of exam.domains)
-        for (const objective of domain.objectives) {
-          const question = objective.questions.find((q) => q.id === questionId)
-          if (question) return { question, examCode: exam.code, objectiveNumber: objective.number }
-        }
-  return undefined
 }

@@ -23,8 +23,11 @@ export interface AnsweringProps<Q extends Interaction | PerformanceBasedQuestion
 export interface InteractionType<Q extends Interaction | PerformanceBasedQuestion, Answer> {
   /** Shows the Question's answer controls, which report each change and the submitted answer. */
   Answering: ComponentType<AnsweringProps<Q, Answer>>
-  /** Shows the given answer against the answer key, with why each wrong choice is wrong. */
-  Feedback: ComponentType<{ question: Q; answer: Answer }>
+  /**
+   * Shows the given answer against the answer key, with why each wrong choice is wrong.
+   * Without an answer, for a Question left unanswered, it shows only the answer key.
+   */
+  Feedback: ComponentType<{ question: Q; answer?: Answer }>
   /** Whether an answer could be submitted, rather than being only part-way. */
   isComplete: (question: Q, answer: Answer) => boolean
   /** The number of Parts, which is also the Points available. */

@@ -88,7 +88,7 @@ function Answering({
 }
 
 /** Each Task with its Points, and the answer given against the answer key. */
-function Feedback({ question, answer }: { question: PerformanceBasedQuestion; answer: TaskAnswers }) {
+function Feedback({ question, answer = {} }: { question: PerformanceBasedQuestion; answer?: TaskAnswers }) {
   const headingId = useId()
 
   return (
@@ -105,11 +105,8 @@ function Feedback({ question, answer }: { question: PerformanceBasedQuestion; an
               <p className="text-sm tabular-nums">
                 {taskScore(task, answer)} of {available} Point{available === 1 ? '' : 's'}
               </p>
-              {task.id in answer ? (
-                <TaskFeedback question={task} answer={answer[task.id]} />
-              ) : (
-                <p className="text-sm text-muted-foreground">You did not answer this Task.</p>
-              )}
+              {!(task.id in answer) && <p className="text-sm text-muted-foreground">You did not answer this Task.</p>}
+              <TaskFeedback question={task} answer={answer[task.id]} />
             </section>
           </li>
         )

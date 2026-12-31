@@ -20,7 +20,7 @@ import {
 } from '@/practice/practiceScope'
 import { NotFoundScreen } from './NotFoundScreen'
 import { PageHeader } from './PageHeader'
-import { ReportQuestion } from './ReportQuestion'
+import { QuestionFeedback } from './QuestionFeedback'
 import { paths } from './paths'
 
 /**
@@ -336,56 +336,14 @@ function QuestionCard({
         {answer === undefined ? (
           <interaction.Answering question={question} onSubmit={onSubmit} />
         ) : (
-          <QuestionFeedback question={question} interaction={interaction} objective={objective} answer={answer.value} next={next} />
+          <QuestionFeedback
+            question={question}
+            objective={objective}
+            scored={{ answer, ...scoreAnswer(question, answer.value) }}
+            next={next}
+          />
         )}
       </CardContent>
     </Card>
-  )
-}
-
-/** What the learner sees after answering: the verdict, Points, explanations and the Objective tested. */
-function QuestionFeedback({
-  question,
-  interaction,
-  objective,
-  answer,
-  next,
-}: {
-  question: Question
-  interaction: InteractionType<Question, unknown>
-  objective: Objective
-  answer: unknown
-  next: React.ReactNode
-}) {
-  const available = interaction.parts(question)
-  const earned = interaction.score(question, answer)
-  const correct = earned === available
-
-  return (
-    <section aria-label="Feedback" className="flex flex-col gap-4">
-      <div className="flex flex-wrap items-center gap-2">
-        <Badge variant={correct ? 'default' : 'destructive'} className="h-6 px-3 text-sm">
-          {correct ? 'Correct' : 'Incorrect'}
-        </Badge>
-        <span className="text-sm font-medium tabular-nums">
-          {earned} of {available} Point{available === 1 ? '' : 's'}
-        </span>
-      </div>
-
-      <interaction.Feedback question={question} answer={answer} />
-
-      <div className="flex flex-col gap-1">
-        <h2 className="font-heading font-medium">Explanation</h2>
-        <p>{question.explanation}</p>
-      </div>
-
-      <p className="text-sm text-muted-foreground">
-        Objective {objective.number}: {objective.text}
-      </p>
-
-      <ReportQuestion question={question} />
-
-      <div>{next}</div>
-    </section>
   )
 }
