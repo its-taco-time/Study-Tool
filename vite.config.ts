@@ -16,7 +16,7 @@ function questionBankCheck(): Plugin {
       const root = import.meta.dirname
       const files: Record<string, string> = {}
       for (const entry of fs.readdirSync(path.join(root, 'content'), { recursive: true, encoding: 'utf8' })) {
-        if (!entry.endsWith('.json')) continue
+        if (!entry.endsWith('.json') && !entry.endsWith('.svg')) continue
         const file = `content/${entry.split(path.sep).join('/')}`
         files[file] = fs.readFileSync(path.join(root, file), 'utf8')
       }
@@ -56,7 +56,7 @@ function offlineApp() {
       ],
     },
     workbox: {
-      globPatterns: ['**/*.{html,js,css,woff2}'],
+      globPatterns: ['**/*.{html,js,css,woff2,svg}'],
       // The Question Bank makes the main bundle large; it must still be pre-cached.
       maximumFileSizeToCacheInBytes: 20 * 1024 * 1024,
       cleanupOutdatedCaches: true,
