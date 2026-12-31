@@ -1,0 +1,159 @@
+{
+  "questions": [
+    {
+      "id": "220-1202-1.9-001",
+      "objective": "1.9",
+      "type": "matching",
+      "prompt": "Match each Linux file to what it holds. One of the options is not needed.",
+      "options": [
+        {"id": "a", "text": "/etc/hosts"},
+        {"id": "b", "text": "/etc/shadow"},
+        {"id": "c", "text": "/etc/resolv.conf"},
+        {"id": "d", "text": "/etc/passwd"},
+        {"id": "e", "text": "/etc/fstab"}
+      ],
+      "targets": [
+        {"id": "1", "text": "User account names, IDs and home folders"},
+        {"id": "2", "text": "Encrypted (hashed) user passwords"},
+        {"id": "3", "text": "Host names and IP addresses that this system resolves itself"},
+        {"id": "4", "text": "File systems to mount at start-up"}
+      ],
+      "answer": [
+        {"target": "1", "option": "d"},
+        {"target": "2", "option": "b"},
+        {"target": "3", "option": "a"},
+        {"target": "4", "option": "e"}
+      ],
+      "explanation": "passwd lists the accounts, while shadow holds the password hashes and only root can read it. hosts maps names to addresses, and fstab lists what to mount. resolv.conf is not needed: it names the DNS servers."
+    },
+    {
+      "id": "220-1202-1.9-002",
+      "objective": "1.9",
+      "type": "single-answer-choice",
+      "prompt": "A Linux user runs a script with ./backup.sh and gets \"Permission denied\". They own the file, and ls -l shows -rw-r--r--. Which command fixes this?",
+      "options": [
+        {"id": "a", "text": "chown root backup.sh", "explanation": "This changes the owner. The file still cannot be executed."},
+        {"id": "b", "text": "mv backup.sh /tmp", "explanation": "This moves the file and keeps the same permissions."},
+        {"id": "c", "text": "chmod u+x backup.sh"},
+        {"id": "d", "text": "cat backup.sh", "explanation": "This only shows the file's text."}
+      ],
+      "answer": "c",
+      "explanation": "The listing shows read and write rights but no execute right. chmod u+x adds the execute permission for the owner."
+    },
+    {
+      "id": "220-1202-1.9-003",
+      "objective": "1.9",
+      "type": "single-answer-choice",
+      "prompt": "A technician is signed in to a Linux server with a normal account. They must run one command as root and then carry on as themselves. Which command should they put in front of it?",
+      "options": [
+        {"id": "a", "text": "sudo"},
+        {"id": "b", "text": "su", "explanation": "This opens a new session as another user. It is not placed in front of one command."},
+        {"id": "c", "text": "man", "explanation": "This shows the manual page of a command."},
+        {"id": "d", "text": "grep", "explanation": "This searches text for a pattern."}
+      ],
+      "answer": "a",
+      "explanation": "sudo runs a single command with root rights, if the user is allowed to. It is safer than staying signed in as root."
+    },
+    {
+      "id": "220-1202-1.9-004",
+      "objective": "1.9",
+      "type": "single-answer-choice",
+      "prompt": "A Linux server reports that its root file system is full. A technician first confirms how much space is free on each mounted file system. Which command should they use?",
+      "options": [
+        {"id": "a", "text": "ls -l", "explanation": "This lists files in a folder with their details."},
+        {"id": "b", "text": "ps aux", "explanation": "This lists running processes."},
+        {"id": "c", "text": "du -sh", "explanation": "This adds up the size of a folder. It does not show free space on file systems."},
+        {"id": "d", "text": "df -h"}
+      ],
+      "answer": "d",
+      "explanation": "df reports used and free space for each mounted file system, and -h shows sizes in easy units. du is useful next, to find the large folders."
+    },
+    {
+      "id": "220-1202-1.9-005",
+      "objective": "1.9",
+      "type": "single-answer-choice",
+      "prompt": "A technician must find every line that contains the word \"error\" in a long log file on Linux. Which command fits best?",
+      "options": [
+        {"id": "a", "text": "dig error app.log", "explanation": "dig sends DNS queries."},
+        {"id": "b", "text": "find error app.log", "explanation": "find looks for files by name, size or date, not for text inside a file."},
+        {"id": "c", "text": "cat error app.log", "explanation": "This tries to show two files named error and app.log in full."},
+        {"id": "d", "text": "grep error app.log"}
+      ],
+      "answer": "d",
+      "explanation": "grep searches text for a pattern and prints each line that matches."
+    },
+    {
+      "id": "220-1202-1.9-006",
+      "objective": "1.9",
+      "type": "ordering",
+      "prompt": "Put the stages of a Linux system start in order, from first to last.",
+      "items": [
+        {"id": "a", "text": "The kernel starts and mounts the root file system"},
+        {"id": "b", "text": "The UEFI firmware checks the hardware"},
+        {"id": "c", "text": "The bootloader loads"},
+        {"id": "d", "text": "The sign-in prompt appears"},
+        {"id": "e", "text": "systemd starts as the first process"}
+      ],
+      "answer": ["b", "c", "a", "e", "d"],
+      "explanation": "The firmware hands control to the bootloader, which loads the kernel. The kernel starts systemd, and systemd starts the services that lead to the sign-in prompt."
+    },
+    {
+      "id": "220-1202-1.9-007",
+      "objective": "1.9",
+      "type": "multiple-answer-choice",
+      "prompt": "Which TWO commands can install or update packages on common Linux distributions?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "top", "explanation": "This shows running processes and their resource use."},
+        {"id": "b", "text": "curl", "explanation": "This transfers data from or to a URL. It does not manage packages."},
+        {"id": "c", "text": "dnf"},
+        {"id": "d", "text": "apt"},
+        {"id": "e", "text": "nano", "explanation": "This is a text editor."}
+      ],
+      "answer": ["c", "d"],
+      "explanation": "Debian and Ubuntu use apt, and Fedora and Red Hat Enterprise Linux use dnf. Both also install the other packages that a program needs."
+    },
+    {
+      "id": "220-1202-1.9-008",
+      "objective": "1.9",
+      "type": "matching",
+      "prompt": "Match each Linux command to its purpose.",
+      "options": [
+        {"id": "a", "text": "top"},
+        {"id": "b", "text": "man"},
+        {"id": "c", "text": "dig"},
+        {"id": "d", "text": "cp"},
+        {"id": "e", "text": "pwd"}
+      ],
+      "targets": [
+        {"id": "1", "text": "Shows the current folder"},
+        {"id": "2", "text": "Copies a file"},
+        {"id": "3", "text": "Shows a live list of processes"},
+        {"id": "4", "text": "Queries a DNS server"},
+        {"id": "5", "text": "Opens a command's help pages"}
+      ],
+      "answer": [
+        {"target": "1", "option": "e"},
+        {"target": "2", "option": "d"},
+        {"target": "3", "option": "a"},
+        {"target": "4", "option": "c"},
+        {"target": "5", "option": "b"}
+      ],
+      "explanation": "pwd prints the working directory, and cp copies files. top updates its list of processes live, dig asks for DNS records, and man opens the manual."
+    },
+    {
+      "id": "220-1202-1.9-009",
+      "objective": "1.9",
+      "type": "single-answer-choice",
+      "prompt": "A Linux data volume, /dev/sdb1, has file system errors after a power cut. What must a technician do to it before they repair it with fsck?",
+      "options": [
+        {"id": "a", "text": "Add the volume to /etc/fstab", "explanation": "This sets the volume to mount at start-up. It does not prepare it for a repair."},
+        {"id": "b", "text": "Format the volume", "explanation": "This would erase the data that they want to save."},
+        {"id": "c", "text": "Unmount the volume"},
+        {"id": "d", "text": "Change the volume's owner", "explanation": "The owner of the files does not matter for the repair."}
+      ],
+      "answer": "c",
+      "explanation": "fsck changes the file system directly. If the volume is still mounted and in use, the repair can cause more damage."
+    }
+  ]
+}

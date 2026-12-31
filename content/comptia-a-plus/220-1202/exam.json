@@ -1,0 +1,74 @@
+{
+  "code": "220-1202",
+  "name": "Core 2",
+  "questionLimit": 90,
+  "timeLimitMinutes": 90,
+  "passMark": 700,
+  "scale": { "min": 100, "max": 900 },
+  "domains": [
+    {
+      "number": "1.0",
+      "name": "Operating Systems",
+      "weighting": 28,
+      "objectives": [
+        { "number": "1.1", "text": "Explain common operating system (OS) types and their purposes" },
+        { "number": "1.2", "text": "Given a scenario, perform OS installations and upgrades in a diverse environment" },
+        { "number": "1.3", "text": "Compare and contrast basic features of Microsoft Windows editions" },
+        { "number": "1.4", "text": "Given a scenario, use Microsoft Windows operating system features and tools" },
+        { "number": "1.5", "text": "Given a scenario, use the appropriate Microsoft command-line tools" },
+        { "number": "1.6", "text": "Given a scenario, configure Microsoft Windows settings" },
+        { "number": "1.7", "text": "Given a scenario, configure Microsoft Windows networking features on a client/desktop" },
+        { "number": "1.8", "text": "Explain common features and tools of the macOS/desktop operating system" },
+        { "number": "1.9", "text": "Identify common features and tools of the Linux client/desktop operating system" },
+        { "number": "1.10", "text": "Given a scenario, install applications according to requirements" },
+        { "number": "1.11", "text": "Given a scenario, install and configure cloud-based productivity tools" }
+      ]
+    },
+    {
+      "number": "2.0",
+      "name": "Security",
+      "weighting": 28,
+      "objectives": [
+        { "number": "2.1", "text": "Summarize various security measures and their purposes" },
+        { "number": "2.2", "text": "Given a scenario, configure and apply basic Microsoft Windows OS security settings" },
+        { "number": "2.3", "text": "Compare and contrast wireless security protocols and authentication methods" },
+        { "number": "2.4", "text": "Summarize types of malware and tools/methods for detection, removal, and prevention" },
+        { "number": "2.5", "text": "Compare and contrast common social engineering attacks, threats, and vulnerabilities" },
+        { "number": "2.6", "text": "Given a scenario, implement procedures for basic small office/home office (SOHO) malware removal" },
+        { "number": "2.7", "text": "Given a scenario, apply workstation security options and hardening techniques" },
+        { "number": "2.8", "text": "Given a scenario, apply common methods for securing mobile devices" },
+        { "number": "2.9", "text": "Compare and contrast common data destruction and disposal methods" },
+        { "number": "2.10", "text": "Given a scenario, apply security settings on SOHO wireless and wired networks" },
+        { "number": "2.11", "text": "Given a scenario, configure relevant security settings in a browser" }
+      ]
+    },
+    {
+      "number": "3.0",
+      "name": "Software Troubleshooting",
+      "weighting": 23,
+      "objectives": [
+        { "number": "3.1", "text": "Given a scenario, troubleshoot common Windows OS issues" },
+        { "number": "3.2", "text": "Given a scenario, troubleshoot common mobile OS and application issues" },
+        { "number": "3.3", "text": "Given a scenario, troubleshoot common mobile OS and application security issues" },
+        { "number": "3.4", "text": "Given a scenario, troubleshoot common personal computer (PC) security issues" }
+      ]
+    },
+    {
+      "number": "4.0",
+      "name": "Operational Procedures",
+      "weighting": 21,
+      "objectives": [
+        { "number": "4.1", "text": "Given a scenario, implement best practices associated with documentation and support systems information management" },
+        { "number": "4.2", "text": "Given a scenario, apply change management procedures" },
+        { "number": "4.3", "text": "Given a scenario, implement workstation backup and recovery methods" },
+        { "number": "4.4", "text": "Given a scenario, use common safety procedures" },
+        { "number": "4.5", "text": "Summarize environmental impacts and local environment controls" },
+        { "number": "4.6", "text": "Explain the importance of prohibited content/activity and privacy, licensing, and policy concepts" },
+        { "number": "4.7", "text": "Given a scenario, use proper communication techniques and professionalism" },
+        { "number": "4.8", "text": "Explain the basics of scripting" },
+        { "number": "4.9", "text": "Given a scenario, use remote access technologies" },
+        { "number": "4.10", "text": "Explain basic concepts related to artificial intelligence (AI)" }
+      ]
+    }
+  ]
+}

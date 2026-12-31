@@ -1,0 +1,144 @@
+{
+  "questions": [
+    {
+      "id": "220-1202-1.7-001",
+      "objective": "1.7",
+      "type": "single-answer-choice",
+      "prompt": "A company has 150 PCs. The administrator wants to manage all user accounts and security settings from one place, and staff must be able to sign in at any PC. What should the PCs join?",
+      "options": [
+        {"id": "a", "text": "A virtual private network", "explanation": "A VPN gives an encrypted connection. It does not manage accounts."},
+        {"id": "b", "text": "A private network profile", "explanation": "A profile only sets firewall and discovery rules for one PC's connection."},
+        {"id": "c", "text": "A domain"},
+        {"id": "d", "text": "A workgroup", "explanation": "In a workgroup, each PC keeps its own accounts, so nothing is managed centrally."}
+      ],
+      "answer": "c",
+      "explanation": "In a domain, servers called domain controllers hold the accounts and policies. One account works on every PC in the domain."
+    },
+    {
+      "id": "220-1202-1.7-002",
+      "objective": "1.7",
+      "type": "single-answer-choice",
+      "prompt": "A game server program runs on a Windows PC, but other PCs on the LAN cannot connect to it. When a technician turns off Defender Firewall for a minute, they can connect. What is the best permanent fix?",
+      "options": [
+        {"id": "a", "text": "Set a public profile for the network", "explanation": "The public profile is stricter and blocks more incoming traffic."},
+        {"id": "b", "text": "Give the PC a new static IP address", "explanation": "The PCs connect when the firewall is off, so the address already works."},
+        {"id": "c", "text": "Leave the firewall off on this PC", "explanation": "This works but exposes every service on the PC to attack."},
+        {"id": "d", "text": "Allow the program through the firewall"}
+      ],
+      "answer": "d",
+      "explanation": "The test proves that the firewall blocks the traffic. An exception for this one program fixes it and keeps the rest of the protection."
+    },
+    {
+      "id": "220-1202-1.7-003",
+      "objective": "1.7",
+      "type": "single-answer-choice",
+      "prompt": "A PC opens files on local servers by name and by IP address, but it cannot reach anything on the internet, even by IP address. Other PCs on the same switch have no problem. Which setting on the PC should the technician check?",
+      "options": [
+        {"id": "a", "text": "The network profile type", "explanation": "A public or private profile does not stop the PC from reaching the internet."},
+        {"id": "b", "text": "The workgroup name", "explanation": "The workgroup name does not affect internet access."},
+        {"id": "c", "text": "The preferred DNS server", "explanation": "DNS turns names into addresses, but here even IP addresses fail."},
+        {"id": "d", "text": "The default gateway"}
+      ],
+      "answer": "d",
+      "explanation": "Traffic for other networks goes to the default gateway. A wrong or missing gateway leaves local access working and blocks everything else."
+    },
+    {
+      "id": "220-1202-1.7-004",
+      "objective": "1.7",
+      "type": "matching",
+      "prompt": "Match each IP setting to what it does. One of the options is not needed.",
+      "options": [
+        {"id": "a", "text": "DNS server"},
+        {"id": "b", "text": "Default gateway"},
+        {"id": "c", "text": "Proxy server"},
+        {"id": "d", "text": "Subnet mask"},
+        {"id": "e", "text": "Static address"}
+      ],
+      "targets": [
+        {"id": "1", "text": "Shows which addresses are on the local network"},
+        {"id": "2", "text": "Turns names into IP addresses"},
+        {"id": "3", "text": "Receives traffic meant for other networks"},
+        {"id": "4", "text": "Fetches web pages for the browser and can filter them"}
+      ],
+      "answer": [
+        {"target": "1", "option": "d"},
+        {"target": "2", "option": "a"},
+        {"target": "3", "option": "b"},
+        {"target": "4", "option": "c"}
+      ],
+      "explanation": "The subnet mask separates local from remote addresses, and the gateway takes the remote traffic. The DNS server resolves names, and a proxy sits between the browser and the web. A static address is not needed: it is an address set by hand."
+    },
+    {
+      "id": "220-1202-1.7-005",
+      "objective": "1.7",
+      "type": "single-answer-choice",
+      "prompt": "A user takes a laptop to an airport and connects to its free Wi-Fi. Windows asks about the network. Which choice protects the laptop best?",
+      "options": [
+        {"id": "a", "text": "Domain profile", "explanation": "Windows uses this automatically when it reaches the company's domain."},
+        {"id": "b", "text": "Public profile"},
+        {"id": "c", "text": "Metered connection", "explanation": "This limits background data. It does not block other devices."},
+        {"id": "d", "text": "Private profile", "explanation": "This lets other devices discover the PC, which is unsafe among strangers."}
+      ],
+      "answer": "b",
+      "explanation": "The public profile hides the PC from other devices and uses stricter firewall rules. It is right for any network that the user does not trust."
+    },
+    {
+      "id": "220-1202-1.7-006",
+      "objective": "1.7",
+      "type": "single-answer-choice",
+      "prompt": "A user on a train connects a laptop to their phone's hotspot. Windows and OneDrive use most of the monthly data allowance in one trip. What should the technician set up for this connection?",
+      "options": [
+        {"id": "a", "text": "Set a proxy server for it", "explanation": "A proxy passes on web traffic. It does not make Windows save data."},
+        {"id": "b", "text": "Set it as a metered connection"},
+        {"id": "c", "text": "Set a static IP address for it", "explanation": "A fixed address does not lower data use."},
+        {"id": "d", "text": "Set it as a private network", "explanation": "This changes discovery and firewall rules, not data use."}
+      ],
+      "answer": "b",
+      "explanation": "Windows delays most updates and other background downloads on a metered connection. OneDrive can also pause its sync."
+    },
+    {
+      "id": "220-1202-1.7-007",
+      "objective": "1.7",
+      "type": "multiple-answer-choice",
+      "prompt": "A user on the office LAN wants to open the shared folder \"plans\" on the server \"FS1\". Which TWO methods will work?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "Map a drive letter to \\\\FS1\\plans"},
+        {"id": "b", "text": "Type C:\\FS1\\plans in File Explorer", "explanation": "This is a path on the user's own drive, not on the server."},
+        {"id": "c", "text": "Type FS1.plans in the Run box", "explanation": "This is not a valid path to a shared folder."},
+        {"id": "d", "text": "Add FS1 as a printer in Settings", "explanation": "This adds printers, not shared folders."},
+        {"id": "e", "text": "Type \\\\FS1\\plans in File Explorer"}
+      ],
+      "answer": ["a", "e"],
+      "explanation": "Windows reaches shared folders with a UNC path in the form \\\\server\\share. The user can type it or map it to a drive letter."
+    },
+    {
+      "id": "220-1202-1.7-008",
+      "objective": "1.7",
+      "type": "single-answer-choice",
+      "prompt": "A sales manager often works in places with no Wi-Fi. They need internet access on their Windows laptop without a phone or any other extra device. Which connection type should the laptop have?",
+      "options": [
+        {"id": "a", "text": "WWAN"},
+        {"id": "b", "text": "Ethernet", "explanation": "A wired connection needs a cable to a network."},
+        {"id": "c", "text": "WLAN", "explanation": "This is Wi-Fi, which is not available in these places."},
+        {"id": "d", "text": "VPN", "explanation": "A VPN runs over an existing internet connection. It does not provide one."}
+      ],
+      "answer": "a",
+      "explanation": "A WWAN (wireless wide area network) adapter connects to the mobile phone network with a SIM or eSIM. It works wherever there is signal."
+    },
+    {
+      "id": "220-1202-1.7-009",
+      "objective": "1.7",
+      "type": "single-answer-choice",
+      "prompt": "A user works from home. Email and public websites work, but the file server at the office does not open. It opens without trouble when the user is in the office. What should the user do first?",
+      "options": [
+        {"id": "a", "text": "Restart the home router", "explanation": "The internet connection works, so the router is not the problem."},
+        {"id": "b", "text": "Turn on network discovery", "explanation": "Discovery finds devices on the local home network, not at the office."},
+        {"id": "c", "text": "Change the DNS server", "explanation": "Public sites work, so DNS is working. A public DNS server cannot give access to a private server."},
+        {"id": "d", "text": "Connect to the company's VPN"}
+      ],
+      "answer": "d",
+      "explanation": "The file server is only reachable from inside the office network. A VPN connects the home PC to that network through an encrypted tunnel."
+    }
+  ]
+}

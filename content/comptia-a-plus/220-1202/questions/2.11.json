@@ -1,0 +1,102 @@
+{
+  "questions": [
+    {
+      "id": "220-1202-2.11-001",
+      "objective": "2.11",
+      "type": "single-answer-choice",
+      "prompt": "A technician downloads an installer from a vendor's site. The site also lists a SHA-256 value for the file. Why should the technician compare this value with the hash of the download?",
+      "options": [
+        {"id": "a", "text": "To check that the file has a valid licence", "explanation": "A hash says nothing about licences."},
+        {"id": "b", "text": "To check that the file is the newest version", "explanation": "A hash does not show how new a file is."},
+        {"id": "c", "text": "To check that the file will run on this PC", "explanation": "A hash does not test compatibility."},
+        {"id": "d", "text": "To check that the file was not changed"}
+      ],
+      "answer": "d",
+      "explanation": "The same file always gives the same hash. If the values differ, the download is damaged or someone has changed it."
+    },
+    {
+      "id": "220-1202-2.11-002",
+      "objective": "2.11",
+      "type": "single-answer-choice",
+      "prompt": "A user shares a PC in a library. They want the browser to forget the history, cookies and form data as soon as they close the window. What should they use?",
+      "options": [
+        {"id": "a", "text": "A pop-up blocker", "explanation": "This stops extra windows from opening. The history is still saved."},
+        {"id": "b", "text": "A private browsing window"},
+        {"id": "c", "text": "A secure DNS service", "explanation": "This encrypts name lookups. The browser still saves the history."},
+        {"id": "d", "text": "A browser sign-in with sync", "explanation": "This would save the user's data to an account on a shared PC."}
+      ],
+      "answer": "b",
+      "explanation": "A private window deletes its local history, cookies and form data when it closes. It does not hide the user from websites or from the network."
+    },
+    {
+      "id": "220-1202-2.11-003",
+      "objective": "2.11",
+      "type": "single-answer-choice",
+      "prompt": "One website shows an old, broken page layout on a user's PC. The same site looks correct in a private window on that PC and on other PCs. What should the user try first?",
+      "options": [
+        {"id": "a", "text": "Change the PC's DNS server", "explanation": "The same PC opens the correct site in a private window, so DNS works."},
+        {"id": "b", "text": "Turn off the pop-up blocker", "explanation": "This affects extra windows, not the layout of an old page."},
+        {"id": "c", "text": "Reinstall the browser from the vendor", "explanation": "This is slow and not a first step for one site."},
+        {"id": "d", "text": "Clear the browser's cached data"}
+      ],
+      "answer": "d",
+      "explanation": "The browser uses old saved copies of the site's files. A private window starts without them, which is why the page looks correct there."
+    },
+    {
+      "id": "220-1202-2.11-004",
+      "objective": "2.11",
+      "type": "multiple-answer-choice",
+      "prompt": "A browser on one PC has started to show extra adverts on every website. A technician suspects an extension. Which TWO steps should they take?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "Save all passwords in a text file first", "explanation": "Plain text gives malware easy access to the passwords."},
+        {"id": "b", "text": "Install needed extensions only from the official store"},
+        {"id": "c", "text": "Remove extensions that the user does not know"},
+        {"id": "d", "text": "Turn off automatic updates for the browser", "explanation": "Updates fix security flaws, so they should stay on."},
+        {"id": "e", "text": "Accept the certificate warning on each site", "explanation": "Warnings point to possible danger and should not be ignored."}
+      ],
+      "answer": ["b", "c"],
+      "explanation": "Extensions can read and change every page. Removing unknown ones and using the official store lowers the risk of a harmful one."
+    },
+    {
+      "id": "220-1202-2.11-005",
+      "objective": "2.11",
+      "type": "matching",
+      "prompt": "Match each browser feature to the need it meets. One of the options is not needed.",
+      "options": [
+        {"id": "a", "text": "Password manager"},
+        {"id": "b", "text": "Ad blocker"},
+        {"id": "c", "text": "Secure DNS"},
+        {"id": "d", "text": "Private mode"},
+        {"id": "e", "text": "Data sync"}
+      ],
+      "targets": [
+        {"id": "1", "text": "The same bookmarks on a laptop and a phone"},
+        {"id": "2", "text": "Encrypted lookups of website names"},
+        {"id": "3", "text": "Pages without adverts"},
+        {"id": "4", "text": "A different strong password for every site"}
+      ],
+      "answer": [
+        {"target": "1", "option": "e"},
+        {"target": "2", "option": "c"},
+        {"target": "3", "option": "b"},
+        {"target": "4", "option": "a"}
+      ],
+      "explanation": "Sync copies browser data between signed-in devices, and secure DNS encrypts name lookups. An ad blocker removes adverts, and a password manager creates and stores passwords. Private mode is not needed: it forgets local history."
+    },
+    {
+      "id": "220-1202-2.11-006",
+      "objective": "2.11",
+      "type": "single-answer-choice",
+      "prompt": "A company wants all web traffic from its browsers to pass through one server that checks and logs it. Which browser or system setting should the technician change?",
+      "options": [
+        {"id": "a", "text": "The pop-up blocker rules", "explanation": "These only control extra windows."},
+        {"id": "b", "text": "The browser sync account", "explanation": "This copies bookmarks and settings between devices."},
+        {"id": "c", "text": "The default search engine", "explanation": "This only changes which site answers searches."},
+        {"id": "d", "text": "The proxy server address"}
+      ],
+      "answer": "d",
+      "explanation": "With a proxy set, the browser sends its requests to the proxy server. The server can filter and log them before they go to the internet."
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "questions": [
+    {
+      "id": "220-1202-4.5-001",
+      "objective": "4.5",
+      "type": "single-answer-choice",
+      "prompt": "A cleaner spills a bottle of a chemical that the company uses on printer parts. Which document tells staff how to clean it up safely and what first aid to give?",
+      "options": [
+        {"id": "a", "text": "The user licence agreement", "explanation": "This sets the terms for software."},
+        {"id": "b", "text": "The certificate of destruction", "explanation": "This proves that drives or records were destroyed."},
+        {"id": "c", "text": "The safety data sheet"},
+        {"id": "d", "text": "The service level agreement", "explanation": "This sets the level of a service."}
+      ],
+      "answer": "c",
+      "explanation": "A safety data sheet (SDS) comes with each dangerous product. It covers storage, handling, spills, first aid and disposal."
+    },
+    {
+      "id": "220-1202-4.5-002",
+      "objective": "4.5",
+      "type": "single-answer-choice",
+      "prompt": "The lights in an office get dim for a few seconds several times a day, and PCs without protection restart. A meter shows that the mains voltage drops each time but never goes to zero. What should the technician install?",
+      "options": [
+        {"id": "a", "text": "An extension lead for each PC", "explanation": "This gives more sockets but no protection."},
+        {"id": "b", "text": "A surge suppressor for each PC", "explanation": "This protects against voltage that is too high, not too low."},
+        {"id": "c", "text": "A UPS for each PC"},
+        {"id": "d", "text": "A larger power supply in each PC", "explanation": "More watts do not replace the missing mains voltage."}
+      ],
+      "answer": "c",
+      "explanation": "These are under-voltage events. A UPS has a battery that gives steady power when the mains voltage drops or fails."
+    },
+    {
+      "id": "220-1202-4.5-003",
+      "objective": "4.5",
+      "type": "single-answer-choice",
+      "prompt": "Which device protects a PC from a short, sudden rise in mains voltage but gives no power during a blackout?",
+      "options": [
+        {"id": "a", "text": "A UPS", "explanation": "This also has a battery that gives power for a time in a blackout."},
+        {"id": "b", "text": "A power inverter", "explanation": "This changes DC into AC. It is not a protection device."},
+        {"id": "c", "text": "A surge suppressor"},
+        {"id": "d", "text": "A remote-controlled plug", "explanation": "This only turns the power on and off from a distance."}
+      ],
+      "answer": "c",
+      "explanation": "A surge suppressor takes in extra voltage before it reaches the PC. It has no battery, so a UPS is needed for a blackout."
+    },
+    {
+      "id": "220-1202-4.5-004",
+      "objective": "4.5",
+      "type": "multiple-answer-choice",
+      "prompt": "Which TWO items should NOT go in the normal office rubbish?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "Worn plastic cable ties", "explanation": "These contain no dangerous material."},
+        {"id": "b", "text": "Dry wipes used to clean a screen", "explanation": "These hold only a little dust and are normal waste."},
+        {"id": "c", "text": "Used lithium-ion laptop batteries"},
+        {"id": "d", "text": "Old toner cartridges"},
+        {"id": "e", "text": "Foam packing from a new monitor", "explanation": "This is ordinary packaging and contains no dangerous material."}
+      ],
+      "answer": ["c", "d"],
+      "explanation": "Batteries can catch fire and contain harmful materials, and toner can pollute. Both need special recycling, often through the maker or a local collection point."
+    },
+    {
+      "id": "220-1202-4.5-005",
+      "objective": "4.5",
+      "type": "matching",
+      "prompt": "Match each control to the problem it solves best.",
+      "options": [
+        {"id": "a", "text": "Toner vacuum"},
+        {"id": "b", "text": "Humidifier"},
+        {"id": "c", "text": "Compressed air, used outdoors"},
+        {"id": "d", "text": "Better ventilation"}
+      ],
+      "targets": [
+        {"id": "1", "text": "Loose dust fills the fans of a desktop PC"},
+        {"id": "2", "text": "Fine black powder has leaked inside a laser printer"},
+        {"id": "3", "text": "Dry winter air causes many static shocks"},
+        {"id": "4", "text": "Hot air collects in a closed server cupboard"}
+      ],
+      "answer": [
+        {"target": "1", "option": "c"},
+        {"target": "2", "option": "a"},
+        {"target": "3", "option": "b"},
+        {"target": "4", "option": "d"}
+      ],
+      "explanation": "Compressed air blows out loose dust, and outdoors it does not spread in the office. Toner is so fine that it needs a special vacuum. A humidifier lowers static, and ventilation removes the heat."
+    },
+    {
+      "id": "220-1202-4.5-006",
+      "objective": "4.5",
+      "type": "single-answer-choice",
+      "prompt": "A small company must choose a place for its new server. Which place is best?",
+      "options": [
+        {"id": "a", "text": "A closed cupboard with no vents", "explanation": "Heat has no way out."},
+        {"id": "b", "text": "A cool, dry room with good airflow"},
+        {"id": "c", "text": "A sunny room beside a window", "explanation": "Direct sun heats the server."},
+        {"id": "d", "text": "A damp basement below water pipes", "explanation": "Damp air and leaks can damage the server."}
+      ],
+      "answer": "b",
+      "explanation": "Servers need a steady temperature, moderate humidity and moving air. Heat and moisture shorten the life of the parts."
+    }
+  ]
+}

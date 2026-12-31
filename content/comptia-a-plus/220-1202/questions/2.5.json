@@ -1,0 +1,172 @@
+{
+  "questions": [
+    {
+      "id": "220-1202-2.5-001",
+      "objective": "2.5",
+      "type": "matching",
+      "prompt": "Match each social engineering attack to its example. One of the options is not needed.",
+      "options": [
+        {"id": "a", "text": "Vishing"},
+        {"id": "b", "text": "Whaling"},
+        {"id": "c", "text": "Quishing (QR code phishing)"},
+        {"id": "d", "text": "Smishing"},
+        {"id": "e", "text": "Tailgating"}
+      ],
+      "targets": [
+        {"id": "1", "text": "A caller pretends to be the bank and asks for a PIN"},
+        {"id": "2", "text": "A text message has a link to a fake parcel site"},
+        {"id": "3", "text": "A fake email about a court case is written for the chief executive"},
+        {"id": "4", "text": "A sticker on a parking machine leads phones to a fake payment site"}
+      ],
+      "answer": [
+        {"target": "1", "option": "a"},
+        {"target": "2", "option": "d"},
+        {"target": "3", "option": "b"},
+        {"target": "4", "option": "c"}
+      ],
+      "explanation": "Vishing uses voice calls, smishing uses text messages, and whaling aims at senior leaders. QR code phishing sends the victim to a fake site. Tailgating is not needed: it means following someone through a secure door."
+    },
+    {
+      "id": "220-1202-2.5-002",
+      "objective": "2.5",
+      "type": "single-answer-choice",
+      "prompt": "A finance worker gets an email that names their manager, their current project and a real supplier. It asks them to open an attached invoice. The supplier did not send it. No other staff got it. What type of attack is this?",
+      "options": [
+        {"id": "a", "text": "Smishing", "explanation": "This uses text messages, not email."},
+        {"id": "b", "text": "Whaling", "explanation": "This aims at senior leaders, such as a chief executive."},
+        {"id": "c", "text": "Spear phishing"},
+        {"id": "d", "text": "Dumpster diving", "explanation": "This is a search through rubbish for useful information, not an email."}
+      ],
+      "answer": "c",
+      "explanation": "Spear phishing is written for one person or a small group. The real details make the message easier to believe."
+    },
+    {
+      "id": "220-1202-2.5-003",
+      "objective": "2.5",
+      "type": "single-answer-choice",
+      "prompt": "A user types their PIN in a busy café while a stranger behind them watches the keys. What is this attack called?",
+      "options": [
+        {"id": "a", "text": "Impersonation", "explanation": "The attacker would pretend to be someone else, but this one only watches."},
+        {"id": "b", "text": "Dumpster diving", "explanation": "This is a search through rubbish for useful information."},
+        {"id": "c", "text": "Tailgating", "explanation": "This means following someone through a secure door."},
+        {"id": "d", "text": "Shoulder surfing"}
+      ],
+      "answer": "d",
+      "explanation": "Shoulder surfing means looking at someone's screen or keys to steal information. A privacy filter and care in public places help to prevent it."
+    },
+    {
+      "id": "220-1202-2.5-004",
+      "objective": "2.5",
+      "type": "single-answer-choice",
+      "prompt": "Thousands of infected home devices from many countries send requests to an online shop at the same moment. Real customers cannot open the site. What type of attack is this?",
+      "options": [
+        {"id": "a", "text": "Brute force", "explanation": "This tries many passwords. It does not aim to block real customers."},
+        {"id": "b", "text": "DDoS"},
+        {"id": "c", "text": "DoS", "explanation": "This comes from a single source, but here thousands of devices attack."},
+        {"id": "d", "text": "On-path", "explanation": "This secretly reads or changes traffic between two parties."}
+      ],
+      "answer": "b",
+      "explanation": "A distributed denial-of-service attack floods a target from many devices at once. The number of sources makes it hard to block."
+    },
+    {
+      "id": "220-1202-2.5-005",
+      "objective": "2.5",
+      "type": "single-answer-choice",
+      "prompt": "In a hotel, a laptop finds two networks with the same name, \"Hotel-Guest\". One has a very strong signal and comes from a guest's room. Users who join it see a fake sign-in page. What is this?",
+      "options": [
+        {"id": "a", "text": "An evil twin"},
+        {"id": "b", "text": "An insider threat", "explanation": "This comes from someone inside the organisation, such as an employee."},
+        {"id": "c", "text": "A supply chain attack", "explanation": "This reaches the victim through a trusted supplier."},
+        {"id": "d", "text": "A zero-day attack", "explanation": "This uses a flaw that the vendor does not know about or has not fixed."}
+      ],
+      "answer": "a",
+      "explanation": "An evil twin is a fake access point that copies a real network's name. The attacker can then read traffic or steal passwords."
+    },
+    {
+      "id": "220-1202-2.5-006",
+      "objective": "2.5",
+      "type": "single-answer-choice",
+      "prompt": "A web form asks for a user name. An attacker types ' OR 1=1 -- in the box, and the site shows every customer record. What type of attack is this?",
+      "options": [
+        {"id": "a", "text": "A dictionary attack", "explanation": "This tries common words as passwords."},
+        {"id": "b", "text": "ARP spoofing", "explanation": "This sends false address data on a local network."},
+        {"id": "c", "text": "SQL injection"},
+        {"id": "d", "text": "Cross-site scripting", "explanation": "This makes a site run harmful script in other visitors' browsers."}
+      ],
+      "answer": "c",
+      "explanation": "The attacker's text became part of a database command. Sites prevent this if they check input and never build commands directly from it."
+    },
+    {
+      "id": "220-1202-2.5-007",
+      "objective": "2.5",
+      "type": "single-answer-choice",
+      "prompt": "An attacker posts a comment with hidden script on a forum. When other users read the page, the script runs in their browsers and sends their session cookies to the attacker. What type of attack is this?",
+      "options": [
+        {"id": "a", "text": "Business email compromise", "explanation": "This uses a company mailbox to trick people into sending money or data."},
+        {"id": "b", "text": "DNS spoofing", "explanation": "This sends users to a wrong address. Here, they are on the real site."},
+        {"id": "c", "text": "SQL injection", "explanation": "This sends commands to the site's database, not to visitors' browsers."},
+        {"id": "d", "text": "Cross-site scripting"}
+      ],
+      "answer": "d",
+      "explanation": "In cross-site scripting (XSS), a trusted site delivers the attacker's script to its visitors. The browser runs it because it seems to come from the site."
+    },
+    {
+      "id": "220-1202-2.5-008",
+      "objective": "2.5",
+      "type": "multiple-answer-choice",
+      "prompt": "A company lets staff use their own phones and laptops for work. Which TWO risks does this BYOD choice bring?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "The company must buy more hardware for staff", "explanation": "Staff bring their own devices, so the company usually buys less."},
+        {"id": "b", "text": "Company data may stay on a leaver's device"},
+        {"id": "c", "text": "Staff lose access to their own personal files", "explanation": "The devices belong to the staff, so they keep their files."},
+        {"id": "d", "text": "Devices may lack the latest security patches"},
+        {"id": "e", "text": "Company servers may need a new operating system", "explanation": "Personal devices do not change what the servers run."}
+      ],
+      "answer": ["b", "d"],
+      "explanation": "The company does not fully control personal devices. They may be out of date or badly protected, and work data can leave with the person."
+    },
+    {
+      "id": "220-1202-2.5-009",
+      "objective": "2.5",
+      "type": "single-answer-choice",
+      "prompt": "Attackers use a flaw in a program before its vendor knows about the flaw. No patch exists. What is this called?",
+      "options": [
+        {"id": "a", "text": "A non-compliant system", "explanation": "This means that a device does not follow the company's security rules."},
+        {"id": "b", "text": "An unpatched system", "explanation": "This means a patch exists but nobody installed it."},
+        {"id": "c", "text": "A zero-day attack"},
+        {"id": "d", "text": "An end-of-life system", "explanation": "This means the vendor no longer supports the product at all."}
+      ],
+      "answer": "c",
+      "explanation": "The vendor has had zero days to fix the flaw. Tools that look for strange behaviour can help until a patch is ready."
+    },
+    {
+      "id": "220-1202-2.5-010",
+      "objective": "2.5",
+      "type": "single-answer-choice",
+      "prompt": "A supplier's real mailbox is taken over. The attacker reads old messages, then writes to a customer from that mailbox and asks them to pay the next invoice to a new bank account. What type of attack is this?",
+      "options": [
+        {"id": "a", "text": "Dumpster diving", "explanation": "This is a search through rubbish for information."},
+        {"id": "b", "text": "Business email compromise"},
+        {"id": "c", "text": "Cross-site scripting", "explanation": "This runs script in a visitor's browser. No website is involved here."},
+        {"id": "d", "text": "Denial of service", "explanation": "This stops a service from working, but here the email works."}
+      ],
+      "answer": "b",
+      "explanation": "Business email compromise uses a real or convincing company mailbox to trick people into sending money or data. A phone call to a known number can confirm a change of bank details."
+    },
+    {
+      "id": "220-1202-2.5-011",
+      "objective": "2.5",
+      "type": "single-answer-choice",
+      "prompt": "Attackers break into a software maker's build system and add harmful code to an official, signed update. Thousands of customers install it. What type of attack is this?",
+      "options": [
+        {"id": "a", "text": "A supply chain attack"},
+        {"id": "b", "text": "A brute-force attack", "explanation": "This guesses passwords by trying many combinations."},
+        {"id": "c", "text": "An on-path attack", "explanation": "This changes traffic on its way. Here, the update was harmful from the start."},
+        {"id": "d", "text": "A business email compromise", "explanation": "This uses a trusted mailbox to trick people. Here, a software update did the harm."}
+      ],
+      "answer": "a",
+      "explanation": "A supply chain or pipeline attack reaches victims through a supplier that they trust. The signed update looks completely normal."
+    }
+  ]
+}

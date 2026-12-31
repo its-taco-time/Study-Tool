@@ -1,0 +1,144 @@
+{
+  "questions": [
+    {
+      "id": "220-1202-2.7-001",
+      "objective": "2.7",
+      "type": "single-answer-choice",
+      "prompt": "Several staff leave their desks without locking their PCs. The company wants PCs to protect themselves after five minutes without use. What should the administrator set up?",
+      "options": [
+        {"id": "a", "text": "A UEFI password on each PC", "explanation": "This protects the firmware or the start of the PC, not an open session."},
+        {"id": "b", "text": "A lockout after failed sign-ins", "explanation": "This reacts to wrong passwords, but these users are already signed in."},
+        {"id": "c", "text": "A shorter password expiry period", "explanation": "This makes users change passwords more often. It does not lock an open PC."},
+        {"id": "d", "text": "An automatic screen lock with a password"}
+      ],
+      "answer": "d",
+      "explanation": "A timeout locks the screen after a set time without use. The user must sign in again to continue."
+    },
+    {
+      "id": "220-1202-2.7-002",
+      "objective": "2.7",
+      "type": "single-answer-choice",
+      "prompt": "Security logs show 4,000 wrong passwords in one hour for the same user account. Which setting would best slow down this attack?",
+      "options": [
+        {"id": "a", "text": "Set log-in times to office hours", "explanation": "The attacker could still guess all day during office hours."},
+        {"id": "b", "text": "Let passwords last for a longer time", "explanation": "This gives an attacker more time to guess the password."},
+        {"id": "c", "text": "Lock the account after several failures"},
+        {"id": "d", "text": "Turn off AutoRun for USB drives", "explanation": "This stops programs that start from USB drives. It does not affect sign-ins."}
+      ],
+      "answer": "c",
+      "explanation": "An account lockout blocks sign-ins for a time after a few wrong passwords. The attacker can then try only a handful of guesses."
+    },
+    {
+      "id": "220-1202-2.7-003",
+      "objective": "2.7",
+      "type": "multiple-answer-choice",
+      "prompt": "A laptop with customer records may be stolen while a sales worker travels. Which TWO measures protect the data BEST if a thief takes the laptop while it is turned off?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "A disabled AutoRun feature", "explanation": "This stops programs on USB drives from starting by themselves."},
+        {"id": "b", "text": "Full drive encryption"},
+        {"id": "c", "text": "A disabled Guest account", "explanation": "The thief could still remove the drive and read it."},
+        {"id": "d", "text": "A screen lock after five minutes", "explanation": "The laptop is already off, so this timer does nothing."},
+        {"id": "e", "text": "A strong sign-in password"}
+      ],
+      "answer": ["b", "e"],
+      "explanation": "Encryption makes the drive unreadable in another PC. A strong password stops the thief from starting Windows and simply signing in."
+    },
+    {
+      "id": "220-1202-2.7-004",
+      "objective": "2.7",
+      "type": "single-answer-choice",
+      "prompt": "A company buys network cameras that all come with the user name \"admin\" and the password \"admin\". What should the technician do before they connect the cameras to the network?",
+      "options": [
+        {"id": "a", "text": "Change the default credentials"},
+        {"id": "b", "text": "Turn on automatic screen locks", "explanation": "Cameras have no user session to lock."},
+        {"id": "c", "text": "Set the accounts to expire", "explanation": "An expired account locks out the company. The default password also works until then."},
+        {"id": "d", "text": "Limit the log-in hours", "explanation": "The published password would still work during the allowed hours."}
+      ],
+      "answer": "a",
+      "explanation": "Attackers know the default names and passwords of many devices. A new, unique password closes this easy way in."
+    },
+    {
+      "id": "220-1202-2.7-005",
+      "objective": "2.7",
+      "type": "single-answer-choice",
+      "prompt": "A contractor will work for a company from 1 March to 31 May. The administrator wants the contractor's access to stop by itself at the end. What should they set?",
+      "options": [
+        {"id": "a", "text": "A limit on log-in hours", "explanation": "This controls the time of day, not the last day of work."},
+        {"id": "b", "text": "A limit on failed sign-ins", "explanation": "This reacts to wrong passwords. It does not end access on a date."},
+        {"id": "c", "text": "An expiry date for the account"},
+        {"id": "d", "text": "An expiry date for the password", "explanation": "The contractor could set a new password and continue."}
+      ],
+      "answer": "c",
+      "explanation": "Account expiration disables the account on the chosen date. Nobody has to remember to do it."
+    },
+    {
+      "id": "220-1202-2.7-006",
+      "objective": "2.7",
+      "type": "single-answer-choice",
+      "prompt": "Staff found USB sticks in the car park and plugged them in. Programs on the sticks started by themselves. Which setting should the administrator change on the PCs?",
+      "options": [
+        {"id": "a", "text": "Require longer passwords", "explanation": "A password does not stop a program from starting on a USB stick."},
+        {"id": "b", "text": "Disable the Guest account", "explanation": "The staff used their own accounts, so this does not help."},
+        {"id": "c", "text": "Disable AutoRun"},
+        {"id": "d", "text": "Restrict log-in times", "explanation": "The staff plug in the sticks during normal hours."}
+      ],
+      "answer": "c",
+      "explanation": "AutoRun and AutoPlay can start content from removable media as soon as it is connected. When they are off, nothing starts without an action by the user."
+    },
+    {
+      "id": "220-1202-2.7-007",
+      "objective": "2.7",
+      "type": "single-answer-choice",
+      "prompt": "A user must have a different long password for each of 30 websites. They now keep them in a text file on the desktop. What should a technician recommend?",
+      "options": [
+        {"id": "a", "text": "One strong password for all sites", "explanation": "If one site leaks the password, attackers can use it on all the others."},
+        {"id": "b", "text": "A printed list under the keyboard", "explanation": "Anyone at the desk could read it."},
+        {"id": "c", "text": "A password manager"},
+        {"id": "d", "text": "A hidden attribute on the text file", "explanation": "Any user can choose to show hidden files, and the text is not encrypted."}
+      ],
+      "answer": "c",
+      "explanation": "A password manager keeps passwords in an encrypted store and can create a unique one for each site. The user remembers only one strong master password."
+    },
+    {
+      "id": "220-1202-2.7-008",
+      "objective": "2.7",
+      "type": "matching",
+      "prompt": "Match each hardening measure to the risk it reduces. One of the options is not needed.",
+      "options": [
+        {"id": "a", "text": "Disabled Guest account"},
+        {"id": "b", "text": "Disabled unused services"},
+        {"id": "c", "text": "Data-at-rest encryption"},
+        {"id": "d", "text": "Password expiry"},
+        {"id": "e", "text": "UEFI password"}
+      ],
+      "targets": [
+        {"id": "1", "text": "A visitor changes the boot order to start from a USB stick"},
+        {"id": "2", "text": "A thief reads a drive that they removed from a PC"},
+        {"id": "3", "text": "Someone uses a PC without any named account"},
+        {"id": "4", "text": "An attacker connects to a program that nobody needs"}
+      ],
+      "answer": [
+        {"target": "1", "option": "e"},
+        {"target": "2", "option": "c"},
+        {"target": "3", "option": "a"},
+        {"target": "4", "option": "b"}
+      ],
+      "explanation": "A UEFI password protects the firmware settings, and encryption protects the data on a drive. Without a Guest account, each person needs a named account, and fewer services give attackers fewer ways in. Password expiry is not needed: it limits how long a stolen password works."
+    },
+    {
+      "id": "220-1202-2.7-009",
+      "objective": "2.7",
+      "type": "single-answer-choice",
+      "prompt": "Which of these passwords is the strongest choice for a user named Alex Hill who works at Northway?",
+      "options": [
+        {"id": "a", "text": "Northway2026!", "explanation": "It uses the company name and the year, so it is easy to guess."},
+        {"id": "b", "text": "AlexHill-Northway-1990-Alex", "explanation": "It is long, but it uses the user's own name, their employer and what looks like a year of birth."},
+        {"id": "c", "text": "P@ssw0rd123456789", "explanation": "It is a very common password with simple swaps, and attack tools try these first."},
+        {"id": "d", "text": "copper-Violin7-tundra-Maple"}
+      ],
+      "answer": "d",
+      "explanation": "Length and unpredictability make a password strong. Several unrelated words with other characters are hard to guess and still easy to remember."
+    }
+  ]
+}

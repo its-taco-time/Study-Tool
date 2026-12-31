@@ -1,0 +1,186 @@
+{
+  "questions": [
+    {
+      "id": "220-1202-2.1-001",
+      "objective": "2.1",
+      "type": "single-answer-choice",
+      "prompt": "Cars could drive from a public road straight into the glass front of an office. People on foot must still be able to walk in freely. What should the company install?",
+      "options": [
+        {"id": "a", "text": "Bollards"},
+        {"id": "b", "text": "Badge readers", "explanation": "These control who opens a door. They do not stop a car, and they limit people on foot."},
+        {"id": "c", "text": "Magnetometers", "explanation": "These detect metal carried by people. They do not stop a car."},
+        {"id": "d", "text": "Motion sensors", "explanation": "These detect movement and can raise an alarm, but they block nothing."}
+      ],
+      "answer": "a",
+      "explanation": "Bollards are strong posts that stop vehicles but leave gaps for people to walk through."
+    },
+    {
+      "id": "220-1202-2.1-002",
+      "objective": "2.1",
+      "type": "single-answer-choice",
+      "prompt": "A data centre must make sure that only one person enters for each badge check. Staff should pass through two doors, and the second door opens only when the first is closed. What does this describe?",
+      "options": [
+        {"id": "a", "text": "An access control vestibule"},
+        {"id": "b", "text": "A biometric door lock", "explanation": "This checks a person's body feature at one door. Someone could still follow them in."},
+        {"id": "c", "text": "A magnetometer checkpoint", "explanation": "This looks for metal objects. It does not need two linked doors."},
+        {"id": "d", "text": "A guarded reception desk", "explanation": "A guard can check people, but this describes linked doors."}
+      ],
+      "answer": "a",
+      "explanation": "An access control vestibule holds a person between two linked doors. It stops others from following an authorised person inside."
+    },
+    {
+      "id": "220-1202-2.1-003",
+      "objective": "2.1",
+      "type": "matching",
+      "prompt": "Match each physical security control to its purpose. One of the options is not needed.",
+      "options": [
+        {"id": "a", "text": "Fence"},
+        {"id": "b", "text": "Motion sensor"},
+        {"id": "c", "text": "Video surveillance"},
+        {"id": "d", "text": "Equipment lock"},
+        {"id": "e", "text": "Magnetometer"}
+      ],
+      "targets": [
+        {"id": "1", "text": "Detects metal objects that a visitor carries"},
+        {"id": "2", "text": "Records events so staff can review them later"},
+        {"id": "3", "text": "Fixes a laptop or server to a desk or rack"},
+        {"id": "4", "text": "Raises an alert when something moves in an empty room"}
+      ],
+      "answer": [
+        {"target": "1", "option": "e"},
+        {"target": "2", "option": "c"},
+        {"target": "3", "option": "d"},
+        {"target": "4", "option": "b"}
+      ],
+      "explanation": "A magnetometer is a metal detector, and cameras record events. An equipment lock stops theft of a device, and a motion sensor notices movement. A fence is not needed: it keeps people outside an area."
+    },
+    {
+      "id": "220-1202-2.1-004",
+      "objective": "2.1",
+      "type": "single-answer-choice",
+      "prompt": "An accounts clerk has access to payroll, the web server and the staff files of all departments. Their job needs only payroll. Which security principle does this break?",
+      "options": [
+        {"id": "a", "text": "Multifactor authentication", "explanation": "This is about how users prove who they are, not what they may open."},
+        {"id": "b", "text": "Single sign-on", "explanation": "This is one sign-in for many systems. It does not say how much access a user gets."},
+        {"id": "c", "text": "Least privilege"},
+        {"id": "d", "text": "Data loss prevention", "explanation": "This stops sensitive data from leaving. It does not set each user's rights."}
+      ],
+      "answer": "c",
+      "explanation": "Least privilege means that users get only the access that their job needs. Extra rights increase the damage if the account is stolen."
+    },
+    {
+      "id": "220-1202-2.1-005",
+      "objective": "2.1",
+      "type": "multiple-answer-choice",
+      "prompt": "A company wants true multifactor authentication for staff who already type a password. Which TWO additions would provide a second factor?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "A fingerprint scan"},
+        {"id": "b", "text": "The answer to a secret question", "explanation": "This is also something the user knows."},
+        {"id": "c", "text": "A PIN stored on the server", "explanation": "This is also something the user knows."},
+        {"id": "d", "text": "A code from an authenticator app"},
+        {"id": "e", "text": "A second, longer password", "explanation": "This is also something the user knows, so it is the same factor."}
+      ],
+      "answer": ["a", "d"],
+      "explanation": "Factors must be of different kinds. The app proves something the user has, and a fingerprint proves something the user is."
+    },
+    {
+      "id": "220-1202-2.1-006",
+      "objective": "2.1",
+      "type": "single-answer-choice",
+      "prompt": "An administrator needs full rights on a server for one hour of repair work. The company wants those rights to be granted on request and to disappear by themselves afterwards. What does it need?",
+      "options": [
+        {"id": "a", "text": "Single sign-on", "explanation": "This lets one sign-in open many systems. It does not time-limit admin rights."},
+        {"id": "b", "text": "Role-based group membership", "explanation": "The rights would stay until someone removes the user from the group."},
+        {"id": "c", "text": "Just-in-time access"},
+        {"id": "d", "text": "Mobile device management", "explanation": "This controls phones and laptops, not temporary rights on a server."}
+      ],
+      "answer": "c",
+      "explanation": "Just-in-time access gives higher rights only when they are needed and for a short time. An attacker who steals the account later finds no admin rights."
+    },
+    {
+      "id": "220-1202-2.1-007",
+      "objective": "2.1",
+      "type": "single-answer-choice",
+      "prompt": "Staff sign in once with their company account and can then open the payroll, travel and training websites without another password. Different vendors run these sites. Which standard lets the company pass the sign-in result to each site?",
+      "options": [
+        {"id": "a", "text": "SAML"},
+        {"id": "b", "text": "TOTP", "explanation": "This creates short-lived codes. It does not pass sign-in results between sites."},
+        {"id": "c", "text": "ACL", "explanation": "This is a list of permissions on a resource."},
+        {"id": "d", "text": "DLP", "explanation": "This stops sensitive data from leaving the company."}
+      ],
+      "answer": "a",
+      "explanation": "Security Assertion Markup Language (SAML) lets an identity provider tell other sites that a user has signed in. This makes single sign-on across vendors possible."
+    },
+    {
+      "id": "220-1202-2.1-008",
+      "objective": "2.1",
+      "type": "single-answer-choice",
+      "prompt": "A security system checks every request, even from devices inside the office. It checks the user, the device and the access rights each time and trusts nothing because of its location. Which model is this?",
+      "options": [
+        {"id": "a", "text": "Single sign-on", "explanation": "This reduces the number of sign-ins and does not check every request."},
+        {"id": "b", "text": "Zero Trust"},
+        {"id": "c", "text": "Perimeter security", "explanation": "This model trusts devices inside the network, which is the opposite."},
+        {"id": "d", "text": "Least privilege", "explanation": "This limits how much access a user has. It is only one part of the model described."}
+      ],
+      "answer": "b",
+      "explanation": "Zero Trust means \"never trust, always verify\". Being on the internal network gives no automatic access."
+    },
+    {
+      "id": "220-1202-2.1-009",
+      "objective": "2.1",
+      "type": "matching",
+      "prompt": "Match each access management term to its description.",
+      "options": [
+        {"id": "a", "text": "MDM"},
+        {"id": "b", "text": "SSO"},
+        {"id": "c", "text": "DLP"},
+        {"id": "d", "text": "ACL"},
+        {"id": "e", "text": "PAM"}
+      ],
+      "targets": [
+        {"id": "1", "text": "Controls and records the use of administrator accounts"},
+        {"id": "2", "text": "Applies security settings to phones and tablets from one place"},
+        {"id": "3", "text": "Blocks card numbers from being sent out by email"},
+        {"id": "4", "text": "Opens many systems after one sign-in"},
+        {"id": "5", "text": "Lists who may read or change a file"}
+      ],
+      "answer": [
+        {"target": "1", "option": "e"},
+        {"target": "2", "option": "a"},
+        {"target": "3", "option": "c"},
+        {"target": "4", "option": "b"},
+        {"target": "5", "option": "d"}
+      ],
+      "explanation": "Privileged access management (PAM) protects administrator accounts, and mobile device management (MDM) controls mobile devices. Data loss prevention (DLP) stops sensitive data from leaving. Single sign-on (SSO) needs one sign-in, and an access control list (ACL) holds permissions."
+    },
+    {
+      "id": "220-1202-2.1-010",
+      "objective": "2.1",
+      "type": "single-answer-choice",
+      "prompt": "A company sends sign-in codes by SMS. An attacker tricks the phone company into moving an employee's number to a new SIM and gets the codes. Which replacement best prevents this attack?",
+      "options": [
+        {"id": "a", "text": "Longer codes sent by SMS", "explanation": "Longer codes still go to the attacker's SIM."},
+        {"id": "b", "text": "Codes made by an authenticator app"},
+        {"id": "c", "text": "Codes read out in a voice call", "explanation": "The attacker controls the phone number, so they also get the calls."},
+        {"id": "d", "text": "SMS codes that expire sooner", "explanation": "The attacker gets the codes at once, so a shorter life does not help."}
+      ],
+      "answer": "b",
+      "explanation": "An authenticator app makes the codes on the device itself. They do not depend on the phone number, so a stolen number is of no use."
+    },
+    {
+      "id": "220-1202-2.1-011",
+      "objective": "2.1",
+      "type": "single-answer-choice",
+      "prompt": "Which access method identifies a person by the pattern of blood vessels at the back of the eye?",
+      "options": [
+        {"id": "a", "text": "Smart card reader", "explanation": "This reads a chip on a card, which is something the person has."},
+        {"id": "b", "text": "Facial recognition", "explanation": "This compares the shape and features of the whole face."},
+        {"id": "c", "text": "Palm print scanner", "explanation": "This reads the lines or veins of the hand."},
+        {"id": "d", "text": "Retina scanner"}
+      ],
+      "answer": "d",
+      "explanation": "A retina scanner reads the blood vessels at the back of the eye. The pattern is unique to each person and hard to copy."
+    }
+  ]
+}

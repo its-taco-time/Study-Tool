@@ -1,0 +1,131 @@
+{
+  "questions": [
+    {
+      "id": "220-1202-4.1-001",
+      "objective": "4.1",
+      "type": "single-answer-choice",
+      "prompt": "A technician opens a ticket that says only \"PC broken, please help\". They must start work without calls back and forth. Which information was missing from the ticket?",
+      "options": [
+        {"id": "a", "text": "A clear description of the problem"},
+        {"id": "b", "text": "The purchase price of the user's PC", "explanation": "This belongs in asset records. It does not help to diagnose the fault."},
+        {"id": "c", "text": "The end date of the PC's warranty", "explanation": "This belongs in asset records. It does not say what is wrong with the PC."},
+        {"id": "d", "text": "The full list of installed updates", "explanation": "The technician can look this up. The user need not provide it."}
+      ],
+      "answer": "a",
+      "explanation": "A good ticket says what happens, when it started and any error message. The technician can then plan the first steps before contact with the user."
+    },
+    {
+      "id": "220-1202-4.1-002",
+      "objective": "4.1",
+      "type": "single-answer-choice",
+      "prompt": "A technician has worked on a ticket for two hours and tried three fixes without success. The ticket now goes to the second-line team. What should the technician add to the ticket?",
+      "options": [
+        {"id": "a", "text": "A guess at who caused the problem", "explanation": "Blame does not help the next team to fix the fault."},
+        {"id": "b", "text": "A note that the problem is not fixed yet", "explanation": "This does not tell the next team what was tried."},
+        {"id": "c", "text": "Notes on each step tried and its result"},
+        {"id": "d", "text": "A request that the user explains it again", "explanation": "This wastes the user's time. The ticket should hold the details."}
+      ],
+      "answer": "c",
+      "explanation": "Clear progress notes stop the next team from repeating the same work. They also give clues about the cause."
+    },
+    {
+      "id": "220-1202-4.1-003",
+      "objective": "4.1",
+      "type": "single-answer-choice",
+      "prompt": "A technician finds a laptop on a desk with only a sticker that shows a number and a barcode. They need to know who uses it and when its warranty ends. Where should they look?",
+      "options": [
+        {"id": "a", "text": "The acceptable use policy", "explanation": "This sets rules for how staff may use equipment."},
+        {"id": "b", "text": "The service level agreement", "explanation": "This sets response times and quality of service."},
+        {"id": "c", "text": "The asset management database"},
+        {"id": "d", "text": "The knowledge base articles", "explanation": "These explain how to solve problems. They do not list who has which laptop."}
+      ],
+      "answer": "c",
+      "explanation": "The asset tag's number identifies the laptop in the inventory. The record holds the assigned user, the warranty and other details."
+    },
+    {
+      "id": "220-1202-4.1-004",
+      "objective": "4.1",
+      "type": "matching",
+      "prompt": "Match each support document to its purpose. One of the options is not needed.",
+      "options": [
+        {"id": "a", "text": "SLA"},
+        {"id": "b", "text": "SOP"},
+        {"id": "c", "text": "Incident report"},
+        {"id": "d", "text": "Off-boarding checklist"},
+        {"id": "e", "text": "Knowledge base article"}
+      ],
+      "targets": [
+        {"id": "1", "text": "Lists the exact steps to install a software package"},
+        {"id": "2", "text": "States how quickly a provider must respond to a fault"},
+        {"id": "3", "text": "Makes sure a leaver returns the laptop and loses access"},
+        {"id": "4", "text": "Helps staff fix a known problem by themselves"}
+      ],
+      "answer": [
+        {"target": "1", "option": "b"},
+        {"target": "2", "option": "a"},
+        {"target": "3", "option": "d"},
+        {"target": "4", "option": "e"}
+      ],
+      "explanation": "A standard operating procedure (SOP) gives the steps for a routine task. A service level agreement (SLA) sets targets, the off-boarding checklist covers leavers, and knowledge base articles share solutions. An incident report is not needed: it records what happened in one event."
+    },
+    {
+      "id": "220-1202-4.1-005",
+      "objective": "4.1",
+      "type": "single-answer-choice",
+      "prompt": "Four tickets arrive at the same time. Which one should get the highest severity?",
+      "options": [
+        {"id": "a", "text": "One printer on a shared floor has a paper jam", "explanation": "This affects few people, and they can use another printer."},
+        {"id": "b", "text": "A manager wants a new mouse", "explanation": "This is a request with little effect on work."},
+        {"id": "c", "text": "One user needs a second monitor", "explanation": "This is a request. The user can still work."},
+        {"id": "d", "text": "The till system is down in all shops"}
+      ],
+      "answer": "d",
+      "explanation": "Severity depends on how many people are affected and how badly. Without tills, all of the shops lose sales."
+    },
+    {
+      "id": "220-1202-4.1-006",
+      "objective": "4.1",
+      "type": "multiple-answer-choice",
+      "prompt": "A new employee starts on Monday. Which TWO tasks belong on the new-user setup checklist?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "Wipe the drive of the employee's new laptop at the end", "explanation": "This belongs on the checklist for a leaver."},
+        {"id": "b", "text": "Record the laptop assigned to the employee"},
+        {"id": "c", "text": "Create an account with the right access rights"},
+        {"id": "d", "text": "Collect the employee's badge and disable the account", "explanation": "This belongs on the checklist for a leaver."},
+        {"id": "e", "text": "Close all of the open tickets of the department", "explanation": "This has nothing to do with a new employee."}
+      ],
+      "answer": ["b", "c"],
+      "explanation": "The checklist makes sure that a new employee has the account, access and equipment that they need. The asset record must show who has the laptop."
+    },
+    {
+      "id": "220-1202-4.1-007",
+      "objective": "4.1",
+      "type": "ordering",
+      "prompt": "Put the stages of an asset's life in order, from first to last.",
+      "items": [
+        {"id": "a", "text": "The company buys the laptops"},
+        {"id": "b", "text": "IT adds asset tags to the delivered laptops"},
+        {"id": "c", "text": "The department asks for new laptops"},
+        {"id": "d", "text": "IT wipes and disposes of the old laptops"},
+        {"id": "e", "text": "Staff use the tagged laptops"}
+      ],
+      "answer": ["c", "a", "b", "e", "d"],
+      "explanation": "The procurement life cycle starts with a request and a purchase. The laptops can be tagged only after delivery, are then used and are disposed of at the end."
+    },
+    {
+      "id": "220-1202-4.1-008",
+      "objective": "4.1",
+      "type": "single-answer-choice",
+      "prompt": "A technician fixed an unusual printer fault after hours of research. Two weeks later, another technician starts the same research for another user. What would have prevented this?",
+      "options": [
+        {"id": "a", "text": "A higher severity on the first ticket", "explanation": "Severity sets the order of work. It does not share the solution."},
+        {"id": "b", "text": "A knowledge base article on the fix"},
+        {"id": "c", "text": "A shorter response time in the SLA", "explanation": "The second technician would still have to do the research."},
+        {"id": "d", "text": "A new asset tag on the printer", "explanation": "A tag identifies the printer but does not explain the fault."}
+      ],
+      "answer": "b",
+      "explanation": "A knowledge base stores solutions so that others can find them. An article saves time when the same fault appears again."
+    }
+  ]
+}

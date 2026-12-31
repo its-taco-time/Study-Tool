@@ -1,0 +1,104 @@
+{
+  "questions": [
+    {
+      "id": "220-1202-4.7-001",
+      "objective": "4.7",
+      "type": "single-answer-choice",
+      "prompt": "A customer says, \"My computer is doing that thing again.\" Which reply helps the technician most?",
+      "options": [
+        {"id": "a", "text": "\"What do you see on the screen when it happens?\""},
+        {"id": "b", "text": "\"Is it broken again?\"", "explanation": "This is a yes or no question and gives no new detail."},
+        {"id": "c", "text": "\"You probably clicked on something bad, didn't you?\"", "explanation": "This blames the customer and gives no useful detail."},
+        {"id": "d", "text": "\"Did you restart it?\"", "explanation": "This is a yes or no question and does not explain what \"that thing\" is."}
+      ],
+      "answer": "a",
+      "explanation": "An open-ended question invites the customer to describe the problem in their own words. The technician can then ask about details."
+    },
+    {
+      "id": "220-1202-4.7-002",
+      "objective": "4.7",
+      "type": "single-answer-choice",
+      "prompt": "An angry customer says that the last technician wasted their time. What should the technician do?",
+      "options": [
+        {"id": "a", "text": "Ask the customer to calm down or call again later", "explanation": "This makes the customer feel ignored."},
+        {"id": "b", "text": "Say that other customers have much worse problems", "explanation": "This dismisses the customer's concern."},
+        {"id": "c", "text": "Listen, then confirm the problem in their own words"},
+        {"id": "d", "text": "Explain that the other technician was right to do it", "explanation": "This starts an argument and does not solve the problem."}
+      ],
+      "answer": "c",
+      "explanation": "Calm listening shows respect. A restatement of the problem proves that the technician understood and moves the talk to a solution."
+    },
+    {
+      "id": "220-1202-4.7-003",
+      "objective": "4.7",
+      "type": "single-answer-choice",
+      "prompt": "A technician explains a repair to a customer who has no technical knowledge. Which sentence is best?",
+      "options": [
+        {"id": "a", "text": "\"Your NAND cells are worn, so I will clone the GPT partitions now.\"", "explanation": "The customer will not understand these technical terms."},
+        {"id": "b", "text": "\"Your SSD has SMART errors, so I will image the NVMe volume.\"", "explanation": "The customer will not understand these technical terms."},
+        {"id": "c", "text": "\"It is too complicated to explain, so please just trust me on this.\"", "explanation": "This is rude and leaves the customer without information."},
+        {"id": "d", "text": "\"The part that stores your files is failing, so I will copy them.\""}
+      ],
+      "answer": "d",
+      "explanation": "Plain language tells the customer what is wrong and what happens next. Technical terms and short forms confuse people."
+    },
+    {
+      "id": "220-1202-4.7-004",
+      "objective": "4.7",
+      "type": "multiple-answer-choice",
+      "prompt": "A technician works at a customer's desk. Which TWO actions show professional behaviour?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "Take a personal call while the scan runs", "explanation": "This is a distraction and shows little respect for the customer."},
+        {"id": "b", "text": "Read an open letter that lies on the desk", "explanation": "This may be private, and the technician should not read it."},
+        {"id": "c", "text": "Post a photo of the messy desk online", "explanation": "Customers' matters must never go on social media."},
+        {"id": "d", "text": "Ask before moving papers on the desk"},
+        {"id": "e", "text": "Put the phone on silent during the visit"}
+      ],
+      "answer": ["d", "e"],
+      "explanation": "A technician should avoid distractions and respect the customer's property and privacy."
+    },
+    {
+      "id": "220-1202-4.7-005",
+      "objective": "4.7",
+      "type": "single-answer-choice",
+      "prompt": "A technician will be 25 minutes late for a visit because of traffic. What should they do?",
+      "options": [
+        {"id": "a", "text": "Arrive late and shorten the repair", "explanation": "The customer waits, and the work may suffer."},
+        {"id": "b", "text": "Call the customer and give a new time"},
+        {"id": "c", "text": "Explain the delay when they arrive", "explanation": "The customer would wait without knowing why."},
+        {"id": "d", "text": "Cancel the visit without a call", "explanation": "The customer would lose the day and still have the problem."}
+      ],
+      "answer": "b",
+      "explanation": "Punctuality matters, but delays happen. An early call lets the customer plan their time."
+    },
+    {
+      "id": "220-1202-4.7-006",
+      "objective": "4.7",
+      "type": "single-answer-choice",
+      "prompt": "A repair will cost almost as much as a new laptop. What should the technician do before they start work?",
+      "options": [
+        {"id": "a", "text": "Start the repair and send the bill afterwards", "explanation": "The customer did not agree to the high cost."},
+        {"id": "b", "text": "Offer both options with their costs and times"},
+        {"id": "c", "text": "Order a new laptop and tell the customer later", "explanation": "The customer must make this choice."},
+        {"id": "d", "text": "Refuse the job and close the customer's ticket", "explanation": "This does not help the customer."}
+      ],
+      "answer": "b",
+      "explanation": "The customer decides between repair and replacement. Clear costs and times set the right expectations."
+    },
+    {
+      "id": "220-1202-4.7-007",
+      "objective": "4.7",
+      "type": "single-answer-choice",
+      "prompt": "A technician fixed a customer's email problem on Monday. Which action on Wednesday is the best follow-up?",
+      "options": [
+        {"id": "a", "text": "Close the ticket and wait for the next problem", "explanation": "The technician does not know whether the fix lasted."},
+        {"id": "b", "text": "Contact the customer to check that it still works"},
+        {"id": "c", "text": "Send the customer an advert for a new laptop", "explanation": "This does not check the repair."},
+        {"id": "d", "text": "Sign in to the customer's mailbox to read new emails", "explanation": "This breaks the customer's privacy."}
+      ],
+      "answer": "b",
+      "explanation": "A short follow-up confirms that the fix worked and shows care. The result should go in the ticket's notes."
+    }
+  ]
+}

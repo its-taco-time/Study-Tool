@@ -1,0 +1,172 @@
+{
+  "questions": [
+    {
+      "id": "220-1202-2.2-001",
+      "objective": "2.2",
+      "type": "single-answer-choice",
+      "prompt": "A user belongs to a group with Full Control on a shared folder's share permissions. The NTFS permissions give the group only Read. The user opens the folder over the network. What can they do?",
+      "options": [
+        {"id": "a", "text": "Read the files only"},
+        {"id": "b", "text": "Take ownership of the files", "explanation": "This needs Full Control in NTFS, and the group has only Read."},
+        {"id": "c", "text": "See the folder but open no files", "explanation": "Read permission lets them open the files."},
+        {"id": "d", "text": "Read and change the files", "explanation": "The stricter NTFS permission blocks changes."}
+      ],
+      "answer": "a",
+      "explanation": "When a user connects over the network, both sets of permissions apply and the stricter result wins. Here, NTFS allows only Read."
+    },
+    {
+      "id": "220-1202-2.2-002",
+      "objective": "2.2",
+      "type": "single-answer-choice",
+      "prompt": "A user signs in at the PC itself and deletes files in a folder. The folder is shared, and its share permission is Read. How was this possible?",
+      "options": [
+        {"id": "a", "text": "Share permissions apply only to administrators", "explanation": "They apply to anyone who connects over the network."},
+        {"id": "b", "text": "Share permissions are lost after a restart", "explanation": "They stay in place after a restart."},
+        {"id": "c", "text": "Share permissions replace NTFS permissions locally", "explanation": "NTFS permissions always apply, and share permissions do not apply locally."},
+        {"id": "d", "text": "Share permissions apply only over the network"}
+      ],
+      "answer": "d",
+      "explanation": "A user at the PC itself is limited only by NTFS permissions. This is why NTFS permissions should protect the folder as well."
+    },
+    {
+      "id": "220-1202-2.2-003",
+      "objective": "2.2",
+      "type": "single-answer-choice",
+      "prompt": "A technician signs in with an administrator account and opens Command Prompt. The command sfc /scannow says that they must be an administrator. What should they do?",
+      "options": [
+        {"id": "a", "text": "Use Run as administrator to open it"},
+        {"id": "b", "text": "Turn off real-time virus protection", "explanation": "The antivirus is not the cause of a rights message."},
+        {"id": "c", "text": "Turn off User Account Control in Settings", "explanation": "This weakens security and is not needed to run one program."},
+        {"id": "d", "text": "Sign in with the Guest account", "explanation": "The Guest account has fewer rights."}
+      ],
+      "answer": "a",
+      "explanation": "UAC starts programs with standard rights, even for administrators. Run as administrator gives this window the full rights after a prompt."
+    },
+    {
+      "id": "220-1202-2.2-004",
+      "objective": "2.2",
+      "type": "single-answer-choice",
+      "prompt": "A sales manager carries customer data on a USB stick. The company wants the whole stick to be encrypted and to open on other Windows PCs with a password. Which feature should it use?",
+      "options": [
+        {"id": "a", "text": "Windows Hello", "explanation": "This is a way to sign in. It does not encrypt drives."},
+        {"id": "b", "text": "NTFS permissions", "explanation": "Someone who takes ownership on another PC can get past these. They do not encrypt data."},
+        {"id": "c", "text": "BitLocker To Go"},
+        {"id": "d", "text": "Encrypting File System", "explanation": "EFS encrypts single files for one user's account. It does not open them on other PCs with a password."}
+      ],
+      "answer": "c",
+      "explanation": "BitLocker To Go encrypts removable drives. The user types the password to unlock the stick on another Windows PC."
+    },
+    {
+      "id": "220-1202-2.2-005",
+      "objective": "2.2",
+      "type": "multiple-answer-choice",
+      "prompt": "An administrator wants every member of the Sales department to get the same mapped drive when they sign in, no matter which domain PC they use. Which TWO Active Directory features can do this?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "BitLocker recovery keys", "explanation": "These unlock encrypted drives. They do not map folders."},
+        {"id": "b", "text": "A new domain controller", "explanation": "This adds a server for sign-ins but does not map drives."},
+        {"id": "c", "text": "Group Policy"},
+        {"id": "d", "text": "A local user account on each PC", "explanation": "Local accounts are not managed by the domain and do not map drives by themselves."},
+        {"id": "e", "text": "A log-in script"}
+      ],
+      "answer": ["c", "e"],
+      "explanation": "A log-in script can run a command that maps the drive. A Group Policy drive mapping linked to the Sales organisational unit does the same."
+    },
+    {
+      "id": "220-1202-2.2-006",
+      "objective": "2.2",
+      "type": "single-answer-choice",
+      "prompt": "Staff often sign in at different domain PCs and complain that their Documents folder is empty on each new PC. The company also wants these files to be on the backed-up server. What should the administrator set up?",
+      "options": [
+        {"id": "a", "text": "A guest account on each PC", "explanation": "A guest account does not bring a user's files to the PC."},
+        {"id": "b", "text": "A larger local drive", "explanation": "The files would still stay on one PC."},
+        {"id": "c", "text": "Folder redirection"},
+        {"id": "d", "text": "File inheritance", "explanation": "This passes permissions from a folder to its contents."}
+      ],
+      "answer": "c",
+      "explanation": "Folder redirection makes Documents point to a server share. The user sees the same files on every PC, and the server backup includes them."
+    },
+    {
+      "id": "220-1202-2.2-007",
+      "objective": "2.2",
+      "type": "single-answer-choice",
+      "prompt": "A PC joined a domain as a member of the default Computers container. It does not get the policies that other Marketing PCs get. The policies are linked to the Marketing organisational unit. What should the administrator do?",
+      "options": [
+        {"id": "a", "text": "Move the PC's object to the Marketing OU"},
+        {"id": "b", "text": "Rename the PC so its name includes Marketing", "explanation": "Policies follow the object's place in the directory, not its name."},
+        {"id": "c", "text": "Add the PC's user to the local administrators", "explanation": "This gives the user more rights but does not apply the policies."},
+        {"id": "d", "text": "Remove the PC from the domain for good", "explanation": "The PC would then get no domain policies at all."}
+      ],
+      "answer": "a",
+      "explanation": "Group Policy applies to objects inside the organisational unit that it is linked to. Moving the computer object makes the policies apply after a refresh."
+    },
+    {
+      "id": "220-1202-2.2-008",
+      "objective": "2.2",
+      "type": "single-answer-choice",
+      "prompt": "A third-party antivirus was removed from a PC. Windows Security now shows that Defender's real-time protection is off. What should the technician do FIRST to protect the PC?",
+      "options": [
+        {"id": "a", "text": "Block all inbound firewall ports", "explanation": "This does not stop malware that arrives in downloads or email."},
+        {"id": "b", "text": "Schedule a weekly full scan", "explanation": "This leaves the PC without live protection between scans."},
+        {"id": "c", "text": "Turn on BitLocker encryption", "explanation": "This protects data on a stolen drive. It does not stop malware."},
+        {"id": "d", "text": "Turn on real-time protection"}
+      ],
+      "answer": "d",
+      "explanation": "Real-time protection checks files as they are opened or saved. After it is on, the technician can update the definitions and run a scan."
+    },
+    {
+      "id": "220-1202-2.2-009",
+      "objective": "2.2",
+      "type": "matching",
+      "prompt": "Match each sign-in or account option to its description. One of the options is not needed.",
+      "options": [
+        {"id": "a", "text": "Windows Hello face"},
+        {"id": "b", "text": "Local account"},
+        {"id": "c", "text": "Microsoft account"},
+        {"id": "d", "text": "Standard user"},
+        {"id": "e", "text": "Power user"}
+      ],
+      "targets": [
+        {"id": "1", "text": "Runs apps but needs an administrator to install most software"},
+        {"id": "2", "text": "Signs in with an infrared camera"},
+        {"id": "3", "text": "Signs in to Windows and syncs settings through the cloud"},
+        {"id": "4", "text": "Exists on one PC only and works without the internet"}
+      ],
+      "answer": [
+        {"target": "1", "option": "d"},
+        {"target": "2", "option": "a"},
+        {"target": "3", "option": "c"},
+        {"target": "4", "option": "b"}
+      ],
+      "explanation": "A standard user has limited rights, and Windows Hello can use the user's face. A Microsoft account links the PC to the cloud, while a local account belongs to one PC. Power user is not needed: it is an old group kept for compatibility."
+    },
+    {
+      "id": "220-1202-2.2-010",
+      "objective": "2.2",
+      "type": "single-answer-choice",
+      "prompt": "A folder on an NTFS drive holds 500 files. An administrator gives a group the Modify permission on the folder, and the group can then change all 500 files. Which NTFS feature caused this?",
+      "options": [
+        {"id": "a", "text": "Inheritance"},
+        {"id": "b", "text": "Folder redirection", "explanation": "This moves user folders to another place."},
+        {"id": "c", "text": "Encryption", "explanation": "This scrambles files and does not pass on permissions."},
+        {"id": "d", "text": "File attributes", "explanation": "These mark files as hidden or read-only, for example."}
+      ],
+      "answer": "a",
+      "explanation": "By default, files and subfolders take their permissions from the folder above them. An administrator can turn this off for a folder that needs different rights."
+    },
+    {
+      "id": "220-1202-2.2-011",
+      "objective": "2.2",
+      "type": "single-answer-choice",
+      "prompt": "An internal web program on a Windows PC listens on TCP port 8443. Different program files may use the port, so the rule must not depend on the program. What should the technician create in Defender Firewall?",
+      "options": [
+        {"id": "a", "text": "An exclusion for the port in Defender Antivirus", "explanation": "Antivirus exclusions skip files in scans. They do not open ports."},
+        {"id": "b", "text": "An inbound rule for the program", "explanation": "The program file may change, so this rule would not always match."},
+        {"id": "c", "text": "An inbound rule for the port"},
+        {"id": "d", "text": "An outbound rule for the port", "explanation": "The connections come in to the PC, so an outbound rule does not help."}
+      ],
+      "answer": "c",
+      "explanation": "A port rule allows traffic to a port, whichever program uses it. Clients start the connections, so the rule must be inbound."
+    }
+  ]
+}

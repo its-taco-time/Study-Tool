@@ -1,0 +1,130 @@
+{
+  "questions": [
+    {
+      "id": "220-1202-1.1-001",
+      "objective": "1.1",
+      "type": "matching",
+      "prompt": "Match each file system to its description. One of the options is not needed.",
+      "options": [
+        {"id": "a", "text": "NTFS"},
+        {"id": "b", "text": "APFS"},
+        {"id": "c", "text": "ext4"},
+        {"id": "d", "text": "ReFS"},
+        {"id": "e", "text": "exFAT"}
+      ],
+      "targets": [
+        {"id": "1", "text": "Default file system on current Mac computers"},
+        {"id": "2", "text": "Microsoft file system built to resist data corruption on large server volumes"},
+        {"id": "3", "text": "Journaling file system used by default in Ubuntu and Debian"},
+        {"id": "4", "text": "Default file system for the Windows system drive, with file permissions"}
+      ],
+      "answer": [
+        {"target": "1", "option": "b"},
+        {"target": "2", "option": "d"},
+        {"target": "3", "option": "c"},
+        {"target": "4", "option": "a"}
+      ],
+      "explanation": "Macs use APFS, Windows system drives use NTFS, and Ubuntu and Debian use ext4. ReFS is Microsoft's resilient file system for large volumes. exFAT is not needed: it is a simple format for flash drives."
+    },
+    {
+      "id": "220-1202-1.1-002",
+      "objective": "1.1",
+      "type": "single-answer-choice",
+      "prompt": "A user copies a 6 GB video to a USB stick and sees an error that the file is too large. The stick has 25 GB free, and smaller files copy without trouble. Which file system is on the stick?",
+      "options": [
+        {"id": "a", "text": "NTFS", "explanation": "NTFS handles files far bigger than 6 GB, so this copy would work."},
+        {"id": "b", "text": "APFS", "explanation": "APFS handles very large files, and Windows cannot open it without extra software."},
+        {"id": "c", "text": "exFAT", "explanation": "exFAT handles files far bigger than 6 GB, so this copy would work."},
+        {"id": "d", "text": "FAT32"}
+      ],
+      "answer": "d",
+      "explanation": "FAT32 cannot store a single file of 4 GB or more, however much free space there is. Reformatting the stick as exFAT removes this limit."
+    },
+    {
+      "id": "220-1202-1.1-003",
+      "objective": "1.1",
+      "type": "matching",
+      "prompt": "Match each operating system to its best description.",
+      "options": [
+        {"id": "a", "text": "Android"},
+        {"id": "b", "text": "ChromeOS"},
+        {"id": "c", "text": "iPadOS"},
+        {"id": "d", "text": "Linux"},
+        {"id": "e", "text": "macOS"}
+      ],
+      "targets": [
+        {"id": "1", "text": "Made by Google for low-cost laptops that mostly use web apps"},
+        {"id": "2", "text": "Used on phones from many different makers, such as Samsung"},
+        {"id": "3", "text": "Runs on Apple tablets and supports the Apple Pencil"},
+        {"id": "4", "text": "Runs on Apple laptops and desktops"},
+        {"id": "5", "text": "Open-source system offered in many distributions, common on servers"}
+      ],
+      "answer": [
+        {"target": "1", "option": "b"},
+        {"target": "2", "option": "a"},
+        {"target": "3", "option": "c"},
+        {"target": "4", "option": "e"},
+        {"target": "5", "option": "d"}
+      ],
+      "explanation": "ChromeOS centres on the web browser, and Android runs on phones from many makers. Apple uses iPadOS for tablets and macOS for computers. Linux is open source and comes in many distributions."
+    },
+    {
+      "id": "220-1202-1.1-004",
+      "objective": "1.1",
+      "type": "multiple-answer-choice",
+      "prompt": "A business still uses an operating system that its vendor stopped supporting last year. The business has no paid support extension. Which TWO results should it expect?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "The computers will stop starting up", "explanation": "An unsupported system still runs. It just gets no more fixes."},
+        {"id": "b", "text": "The user files will become read-only", "explanation": "End of support does not change file permissions."},
+        {"id": "c", "text": "New versions of apps may refuse to install"},
+        {"id": "d", "text": "The licence will change to a free one", "explanation": "End of support does not change the licence terms."},
+        {"id": "e", "text": "New security flaws will stay unpatched"}
+      ],
+      "answer": ["c", "e"],
+      "explanation": "After end of life, the vendor no longer releases security fixes, and app makers slowly stop supporting the old system. The computers keep working, but the risk grows."
+    },
+    {
+      "id": "220-1202-1.1-005",
+      "objective": "1.1",
+      "type": "single-answer-choice",
+      "prompt": "A user downloads an .exe installer for a photo editor and tries to open it on a Mac. It does not run. The file is complete and passes a malware scan. What is the most likely reason?",
+      "options": [
+        {"id": "a", "text": "The file needs administrator rights", "explanation": "Administrator rights do not let macOS run a program made for another system."},
+        {"id": "b", "text": "The Mac has an outdated web browser", "explanation": "The browser only downloaded the file, and the file is complete."},
+        {"id": "c", "text": "The program was built for Windows"},
+        {"id": "d", "text": "The Mac has too little free memory", "explanation": "Low memory makes programs slow. It is not why a Mac cannot open an .exe file."}
+      ],
+      "answer": "c",
+      "explanation": "Programs are built for one operating system. An .exe file is a Windows program, so the user needs the macOS version of the photo editor."
+    },
+    {
+      "id": "220-1202-1.1-006",
+      "objective": "1.1",
+      "type": "single-answer-choice",
+      "prompt": "Which file system does Red Hat Enterprise Linux use by default for its main volumes?",
+      "options": [
+        {"id": "a", "text": "ReFS", "explanation": "ReFS is a Microsoft file system for Windows."},
+        {"id": "b", "text": "XFS"},
+        {"id": "c", "text": "NTFS", "explanation": "NTFS is the default for Windows system drives."},
+        {"id": "d", "text": "APFS", "explanation": "APFS is Apple's file system."}
+      ],
+      "answer": "b",
+      "explanation": "XFS is a high-performance journaling file system that handles very large files and volumes. Red Hat Enterprise Linux has used it by default since version 7."
+    },
+    {
+      "id": "220-1202-1.1-007",
+      "objective": "1.1",
+      "type": "single-answer-choice",
+      "prompt": "A five-year-old phone works well and has plenty of free storage. The user reads about a new version of its operating system, but the phone says it is up to date and never offers it. What is the most likely reason?",
+      "options": [
+        {"id": "a", "text": "The phone's storage is almost full", "explanation": "The phone has plenty of free storage."},
+        {"id": "b", "text": "The maker no longer updates that model"},
+        {"id": "c", "text": "The phone's battery holds too little charge", "explanation": "A low battery can delay an install, but the phone would still offer the update."},
+        {"id": "d", "text": "The phone is not signed in to an account", "explanation": "System updates do not normally depend on being signed in to an account."}
+      ],
+      "answer": "b",
+      "explanation": "Makers support each model with system updates for a limited time. After that, the phone still works but gets no new versions."
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "questions": [
+    {
+      "id": "220-1202-4.8-001",
+      "objective": "4.8",
+      "type": "matching",
+      "prompt": "Match each script file type to its description. One of the options is not needed.",
+      "options": [
+        {"id": "a", "text": ".js"},
+        {"id": "b", "text": ".ps1"},
+        {"id": "c", "text": ".py"},
+        {"id": "d", "text": ".bat"},
+        {"id": "e", "text": ".sh"}
+      ],
+      "targets": [
+        {"id": "1", "text": "PowerShell script"},
+        {"id": "2", "text": "Script for a Linux shell such as Bash"},
+        {"id": "3", "text": "Batch file for the Windows Command Prompt"},
+        {"id": "4", "text": "Python script"}
+      ],
+      "answer": [
+        {"target": "1", "option": "b"},
+        {"target": "2", "option": "e"},
+        {"target": "3", "option": "d"},
+        {"target": "4", "option": "c"}
+      ],
+      "explanation": "PowerShell uses .ps1, Linux shells use .sh, the Windows Command Prompt uses .bat, and Python uses .py. The .js type is not needed: it is a JavaScript file, often used in web pages."
+    },
+    {
+      "id": "220-1202-4.8-002",
+      "objective": "4.8",
+      "type": "single-answer-choice",
+      "prompt": "An administrator opens an old Windows log-in script. It starts with Set net = CreateObject(\"WScript.Network\") and then net.MapNetworkDrive \"S:\", \"\\\\FS1\\sales\". Which file type is this script?",
+      "options": [
+        {"id": "a", "text": ".bat", "explanation": "A batch file would use a command such as net use to map the drive."},
+        {"id": "b", "text": ".sh", "explanation": "This is for Linux and macOS shells, which have no CreateObject function."},
+        {"id": "c", "text": ".py", "explanation": "Python does not use the word Set or CreateObject in this way."},
+        {"id": "d", "text": ".vbs"}
+      ],
+      "answer": "d",
+      "explanation": "CreateObject and the WScript objects belong to VBScript, which uses .vbs files. Microsoft is removing VBScript from Windows, so new scripts normally use PowerShell."
+    },
+    {
+      "id": "220-1202-4.8-003",
+      "objective": "4.8",
+      "type": "single-answer-choice",
+      "prompt": "A technician finds a script on a forum that promises to clean up Windows. What should they do BEFORE they run it on 50 office PCs?",
+      "options": [
+        {"id": "a", "text": "Read the code and test it on one test PC"},
+        {"id": "b", "text": "Turn off the antivirus so that it runs faster", "explanation": "This removes protection just when it is needed."},
+        {"id": "c", "text": "Run it on all of the PCs outside office hours", "explanation": "Damage at night is still damage."},
+        {"id": "d", "text": "Run it on all of the PCs as an administrator", "explanation": "This gives an unknown script full power."}
+      ],
+      "answer": "a",
+      "explanation": "An unknown script may contain malware or change settings by accident. A check of the code and a test limit the damage to one PC."
+    },
+    {
+      "id": "220-1202-4.8-004",
+      "objective": "4.8",
+      "type": "single-answer-choice",
+      "prompt": "A script reads thousands of files. It opens each file but never closes it. After an hour, the PC runs out of memory and crashes. What is the cause?",
+      "options": [
+        {"id": "a", "text": "A wrong file type for the script", "explanation": "The script would not run at all."},
+        {"id": "b", "text": "A missing network drive", "explanation": "The script reads files for an hour without a problem."},
+        {"id": "c", "text": "Mishandled resources in the script"},
+        {"id": "d", "text": "Malware hidden in the script", "explanation": "The script does its job. It only fails to close files."}
+      ],
+      "answer": "c",
+      "explanation": "Each open file uses memory. A script must free the resources that it uses, or the system can slow down and crash."
+    },
+    {
+      "id": "220-1202-4.8-005",
+      "objective": "4.8",
+      "type": "multiple-answer-choice",
+      "prompt": "Which TWO tasks are good uses for a script that runs each night?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "Decide which new laptop model to buy", "explanation": "This needs human judgement."},
+        {"id": "b", "text": "Restart the kiosk PCs after closing time"},
+        {"id": "c", "text": "Approve requests for higher access rights", "explanation": "A person must judge whether each user really needs the access."},
+        {"id": "d", "text": "Replace a faulty fan in a server", "explanation": "This needs physical work by a technician."},
+        {"id": "e", "text": "Copy the changed files to a backup server"}
+      ],
+      "answer": ["b", "e"],
+      "explanation": "Scripts suit tasks that repeat and always follow the same steps, such as backups and restarts."
+    },
+    {
+      "id": "220-1202-4.8-006",
+      "objective": "4.8",
+      "type": "single-answer-choice",
+      "prompt": "An administrator needs a list of the installed memory and Windows version of 200 domain PCs by this afternoon. What is the most efficient way?",
+      "options": [
+        {"id": "a", "text": "Ask each user to fill in a form by hand", "explanation": "This is slow, and users make mistakes."},
+        {"id": "b", "text": "Look up the PCs' data on the original invoices", "explanation": "Memory and Windows versions may have changed since then."},
+        {"id": "c", "text": "Visit each PC and open System Information", "explanation": "200 visits take far too long."},
+        {"id": "d", "text": "Run a PowerShell script against all of the PCs"}
+      ],
+      "answer": "d",
+      "explanation": "A script can ask every PC for the same information and save the results in one file. This is a common use of basic automation."
+    },
+    {
+      "id": "220-1202-4.8-007",
+      "objective": "4.8",
+      "type": "single-answer-choice",
+      "prompt": "A log-in script maps drive H: for all staff. After a small edit, the drive no longer appears for anyone, and a security setting on every PC is also off. Which risk of scripts does this show?",
+      "options": [
+        {"id": "a", "text": "Unintended changes to system settings"},
+        {"id": "b", "text": "A slow start of the web browser on each PC", "explanation": "The problem is with settings, not with browser speed."},
+        {"id": "c", "text": "A lack of storage on the file server", "explanation": "The script changed. The server's storage did not."},
+        {"id": "d", "text": "A high cost of licences for scripts", "explanation": "Scripts like this need no licence."}
+      ],
+      "answer": "a",
+      "explanation": "One mistake in a script reaches every PC that runs it. Edits should be reviewed and tested before they go live."
+    }
+  ]
+}

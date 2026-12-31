@@ -1,0 +1,130 @@
+{
+  "questions": [
+    {
+      "id": "220-1202-2.10-001",
+      "objective": "2.10",
+      "type": "single-answer-choice",
+      "prompt": "A technician sets up a new wireless router in a home office. Which change should they make FIRST to stop others from taking control of the router?",
+      "options": [
+        {"id": "a", "text": "Set up a guest network", "explanation": "This separates visitors but does not protect the administrator page."},
+        {"id": "b", "text": "Reserve an address for the printer", "explanation": "This is useful but does not add protection."},
+        {"id": "c", "text": "Choose a new Wi-Fi channel", "explanation": "This can reduce interference but does not protect the settings."},
+        {"id": "d", "text": "Set a new administrator password"}
+      ],
+      "answer": "d",
+      "explanation": "Default router passwords are published online. A new, strong password keeps others out of the settings."
+    },
+    {
+      "id": "220-1202-2.10-002",
+      "objective": "2.10",
+      "type": "single-answer-choice",
+      "prompt": "A small shop wants to offer Wi-Fi to its customers. Customers must not be able to reach the shop's till or file server. What should the technician turn on?",
+      "options": [
+        {"id": "a", "text": "A guest network"},
+        {"id": "b", "text": "UPnP", "explanation": "This lets devices open ports by themselves. It does not separate users."},
+        {"id": "c", "text": "Port forwarding", "explanation": "This sends internet traffic to a device inside the shop. It adds risk."},
+        {"id": "d", "text": "A hidden SSID", "explanation": "This hides the name but does not separate customers from the shop's devices."}
+      ],
+      "answer": "a",
+      "explanation": "A guest network gives visitors internet access but keeps them away from the main network."
+    },
+    {
+      "id": "220-1202-2.10-003",
+      "objective": "2.10",
+      "type": "single-answer-choice",
+      "prompt": "A user finds that a game console opened several ports on their router without asking. The user wants every open port to be set by hand. Which router feature should they turn off?",
+      "options": [
+        {"id": "a", "text": "NAT", "explanation": "This lets devices share one public address. Without it, the network may lose internet access."},
+        {"id": "b", "text": "DHCP", "explanation": "This gives out IP addresses. It does not open ports."},
+        {"id": "c", "text": "UPnP"},
+        {"id": "d", "text": "SSID broadcast", "explanation": "This shows the network's name to nearby devices."}
+      ],
+      "answer": "c",
+      "explanation": "Universal Plug and Play lets devices open ports automatically. Malware can use this too, so it is safer to turn it off if nobody needs it."
+    },
+    {
+      "id": "220-1202-2.10-004",
+      "objective": "2.10",
+      "type": "single-answer-choice",
+      "prompt": "A small firm runs one web server that customers must reach from the internet. If attackers take over this server, they must not be able to reach the office PCs. Where should the technician place it?",
+      "options": [
+        {"id": "a", "text": "On the same subnet as the PCs", "explanation": "Attackers on the server could then reach the PCs directly."},
+        {"id": "b", "text": "In a screened subnet"},
+        {"id": "c", "text": "Behind a hidden wireless name", "explanation": "A hidden SSID does not affect traffic from the internet."},
+        {"id": "d", "text": "On the guest Wi-Fi network", "explanation": "This is for visitors who browse the web, not for a public server."}
+      ],
+      "answer": "b",
+      "explanation": "A screened subnet, once called a DMZ, sits between the internet and the internal network. The firewall limits traffic from it to the office PCs."
+    },
+    {
+      "id": "220-1202-2.10-005",
+      "objective": "2.10",
+      "type": "single-answer-choice",
+      "prompt": "A user at home wants to reach their own media server from the internet on one TCP port. All other incoming traffic should stay blocked. What should they configure on the router?",
+      "options": [
+        {"id": "a", "text": "IP filtering for the server", "explanation": "This blocks or allows certain addresses. It does not send a port to the server."},
+        {"id": "b", "text": "Port forwarding to the server"},
+        {"id": "c", "text": "Content filtering on the router", "explanation": "This blocks types of website for users inside the network."},
+        {"id": "d", "text": "A screened subnet for all devices", "explanation": "This exposes more devices than needed."}
+      ],
+      "answer": "b",
+      "explanation": "A port forwarding rule sends traffic for one port to one internal device. The router still blocks all other incoming traffic."
+    },
+    {
+      "id": "220-1202-2.10-006",
+      "objective": "2.10",
+      "type": "multiple-answer-choice",
+      "prompt": "A technician secures a small office's wireless network. Which TWO settings add real protection for the traffic and the router?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "Remote management open to the internet", "explanation": "This lets attackers reach the administrator page."},
+        {"id": "b", "text": "Firmware updates from the router's maker"},
+        {"id": "c", "text": "An open network with a hidden name", "explanation": "The traffic is not encrypted, and tools can still find the network."},
+        {"id": "d", "text": "WPA3 encryption with a strong password"},
+        {"id": "e", "text": "A Wi-Fi name that includes the company name", "explanation": "This tells attackers whose network it is."}
+      ],
+      "answer": ["b", "d"],
+      "explanation": "WPA3 encrypts the wireless traffic, and firmware updates fix security flaws in the router. The other settings make attacks easier or protect nothing."
+    },
+    {
+      "id": "220-1202-2.10-007",
+      "objective": "2.10",
+      "type": "matching",
+      "prompt": "Match each router setting to what it does. One of the options is not needed.",
+      "options": [
+        {"id": "a", "text": "HTTPS management"},
+        {"id": "b", "text": "Disabled SSID broadcast"},
+        {"id": "c", "text": "IP filtering"},
+        {"id": "d", "text": "Content filtering"},
+        {"id": "e", "text": "Port forwarding"}
+      ],
+      "targets": [
+        {"id": "1", "text": "Blocks websites by category, such as gambling"},
+        {"id": "2", "text": "Blocks traffic to or from certain addresses"},
+        {"id": "3", "text": "Leaves the network's name out of the usual Wi-Fi list"},
+        {"id": "4", "text": "Encrypts the connection to the router's settings page"}
+      ],
+      "answer": [
+        {"target": "1", "option": "d"},
+        {"target": "2", "option": "c"},
+        {"target": "3", "option": "b"},
+        {"target": "4", "option": "a"}
+      ],
+      "explanation": "Content filtering works on types of website, and IP filtering works on addresses. A disabled broadcast hides the name, and HTTPS protects the administrator's session. Port forwarding is not needed: it sends outside traffic to an inside device."
+    },
+    {
+      "id": "220-1202-2.10-008",
+      "objective": "2.10",
+      "type": "single-answer-choice",
+      "prompt": "A cable runs from a small office's router to a network socket in a public waiting room. Nobody uses the socket, but a visitor plugged a laptop into it and got an IP address. What is the best fix?",
+      "options": [
+        {"id": "a", "text": "Disable that port on the router"},
+        {"id": "b", "text": "Turn on content filtering", "explanation": "This blocks some websites, but the visitor would still be on the network."},
+        {"id": "c", "text": "Hide the wireless network name", "explanation": "The visitor used a cable, not Wi-Fi."},
+        {"id": "d", "text": "Change the wireless password", "explanation": "The wired socket does not ask for the Wi-Fi password."}
+      ],
+      "answer": "a",
+      "explanation": "A disabled port gives no connection at all. Unused ports should stay off, especially if they lead to public places."
+    }
+  ]
+}
