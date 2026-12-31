@@ -1,4 +1,4 @@
-import { act, screen, within } from '@testing-library/react'
+import { act, screen, waitFor, within } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import type { Exam, Library } from '@/content/library'
 import type { Question } from '@/content/questions'
@@ -382,7 +382,7 @@ describe('the countdown', () => {
 
     const second = renderApp({ library })
     await second.user.click(within(await offer()).getByRole('button', { name: 'Discard' }))
-    expect(screen.queryByRole('region', { name: 'Unfinished Mock Exam' })).not.toBeInTheDocument()
+    await waitFor(() => expect(screen.queryByRole('region', { name: 'Unfinished Mock Exam' })).not.toBeInTheDocument())
     await openMockExam(second.user)
     expect(await screen.findByRole('button', { name: 'Start Mock Exam' })).toBeInTheDocument()
     second.unmount()

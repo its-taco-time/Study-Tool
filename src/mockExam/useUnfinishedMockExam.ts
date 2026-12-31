@@ -36,10 +36,11 @@ export function useUnfinishedMockExam(): {
     unfinished: saved && resumableMockExam(library, saved),
     discard() {
       if (!saved) return
-      setSaved(undefined)
-      store
-        .discardMockExam(saved.sessionId)
-        .catch((error: unknown) => console.error('Could not discard the Mock Exam', error))
+      // The offer stays until the Mock Exam is really gone, so a quick reload cannot bring it back.
+      store.discardMockExam(saved.sessionId).then(
+        () => setSaved(undefined),
+        (error: unknown) => console.error('Could not discard the Mock Exam', error),
+      )
     },
   }
 }
