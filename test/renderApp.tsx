@@ -1,7 +1,7 @@
 import { render } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { App } from '@/App'
-import { loadLibrary } from '@/content/library'
+import { type Library, loadLibrary } from '@/content/library'
 import { openLearnerStore } from '@/storage/learnerStore'
 import type { AppUpdate } from '@/pwa/appUpdate'
 
@@ -11,11 +11,14 @@ const testContentFiles = import.meta.glob('./content/**/*.json', { eager: true, 
 /**
  * Opens the app at its start screen, as the learner would. Each test starts with empty storage;
  * calling this again in the same test reopens the app over the same storage.
+ * Pass a `library` for a test that needs other content.
  */
-export function renderApp({ update }: { update?: AppUpdate } = {}) {
+export function renderApp({
+  update,
+  library = loadLibrary(testContentFiles),
+}: { update?: AppUpdate; library?: Library } = {}) {
   window.location.hash = ''
   const user = userEvent.setup()
-  const library = loadLibrary(testContentFiles)
   const { unmount } = render(<App library={library} store={openLearnerStore()} update={update} />)
   return { user, unmount }
 }

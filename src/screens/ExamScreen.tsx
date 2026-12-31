@@ -1,4 +1,6 @@
+import { Link } from 'react-router'
 import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
 import { useRouteContent } from '@/content/useLibrary'
 import { domainProgress, examProgress } from '@/progress/progress'
 import { useAttempts } from '@/storage/useLearnerStore'
@@ -36,6 +38,9 @@ export function ExamScreen() {
         <section aria-label="Exam progress">
           {attempts && <ProgressSummary progress={examProgress(exam, attempts)} />}
         </section>
+        <Button asChild className="self-start">
+          <Link to={paths.mockExam(certification, exam)}>Mock Exam</Link>
+        </Button>
       </PageHeader>
 
       <section className="flex flex-col gap-3">

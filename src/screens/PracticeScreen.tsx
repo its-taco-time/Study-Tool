@@ -6,7 +6,7 @@ import { Card, CardContent } from '@/components/ui/card'
 import type { Exam, Objective } from '@/content/library'
 import type { Question } from '@/content/questions'
 import { useRouteContent } from '@/content/useLibrary'
-import { interactionTypeFor } from '@/interactions'
+import { interactionTypeFor, scoreAnswer } from '@/interactions'
 import type { InteractionType } from '@/interactions/interactionType'
 import { type Attempt, newId, type UnfinishedPractice } from '@/storage/learnerStore'
 import { useAttempts, useLearnerStore } from '@/storage/useLearnerStore'
@@ -189,9 +189,7 @@ function PracticeSession({
         onSubmit={(value) => {
           setAnswer({ value })
           savePlace({ position, answer: { value } })
-          const interaction = interactionTypeFor(question)!
-          const pointsEarned = interaction.score(question, value)
-          const pointsAvailable = interaction.parts(question)
+          const { pointsEarned, pointsAvailable } = scoreAnswer(question, value)
           setResults([...results, { item, pointsEarned, pointsAvailable }])
           store
             .recordAttempt({ questionId: question.id, answer: value, pointsEarned, pointsAvailable, sessionId })

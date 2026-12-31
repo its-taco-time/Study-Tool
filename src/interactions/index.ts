@@ -27,6 +27,12 @@ export function interactionTypeFor(question: Question): InteractionType<Question
   return interactionTypes[question.type] as InteractionType<Question, unknown> | undefined
 }
 
+/** The Points an answer earns, out of those available for its Question. */
+export function scoreAnswer(question: Question, answer: unknown): { pointsEarned: number; pointsAvailable: number } {
+  const interaction = interactionTypeFor(question)!
+  return { pointsEarned: interaction.score(question, answer), pointsAvailable: interaction.parts(question) }
+}
+
 /** The Objective's Questions whose Interaction Type the app can present. */
 export function practisableQuestions(objective: Objective): Question[] {
   return objective.questions.filter((question) => interactionTypeFor(question))
