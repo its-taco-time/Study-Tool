@@ -52,7 +52,7 @@ function Answering({ question, onSubmit }: { question: SingleAnswerChoiceQuestio
   )
 }
 
-function Feedback({ question, answer }: { question: SingleAnswerChoiceQuestion; answer: OptionId }) {
+function Feedback({ question, answer }: { question: SingleAnswerChoiceQuestion; answer?: OptionId }) {
   return (
     <ul className="flex flex-col gap-2" aria-label="Options">
       {question.options.map((option) => {

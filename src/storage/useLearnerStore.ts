@@ -1,5 +1,5 @@
 import { createContext, use, useEffect, useState } from 'react'
-import type { Attempt, LearnerStore, Report } from './learnerStore'
+import type { Attempt, LearnerStore, MockExamRecord, Report } from './learnerStore'
 
 export const LearnerStoreContext = createContext<LearnerStore | null>(null)
 
@@ -45,4 +45,23 @@ export function useReports(): Report[] | undefined {
   }, [store])
 
   return reports
+}
+
+/** Every finished Mock Exam, oldest first, read when the screen opens. Undefined until read. */
+export function useMockExams(): MockExamRecord[] | undefined {
+  const store = useLearnerStore()
+  const [mockExams, setMockExams] = useState<MockExamRecord[]>()
+
+  useEffect(() => {
+    let current = true
+    store.mockExams().then(
+      (all) => current && setMockExams(all),
+      (error: unknown) => console.error('Could not read Mock Exam results', error),
+    )
+    return () => {
+      current = false
+    }
+  }, [store])
+
+  return mockExams
 }

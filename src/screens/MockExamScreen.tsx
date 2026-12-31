@@ -1,21 +1,15 @@
 import { useEffect, useEffectEvent, useState } from 'react'
-import { Link } from 'react-router'
-import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
-import type { Domain, Exam } from '@/content/library'
+import type { Certification, Domain, Exam } from '@/content/library'
 import type { Question } from '@/content/questions'
 import { useRouteContent } from '@/content/useLibrary'
 import { interactionTypeFor, scoreAnswer } from '@/interactions'
-import {
-  type MockExamAnswer,
-  type MockExamResult,
-  drawMockExam,
-  mockExamResult,
-  planMockExam,
-} from '@/mockExam/mockExam'
-import { type LearnerStore, newId } from '@/storage/learnerStore'
+import { type MockExamAnswer, drawMockExam, planMockExam, scoreMockExam } from '@/mockExam/mockExam'
+import { type LearnerStore, type ScoredQuestion, newId } from '@/storage/learnerStore'
 import { useLearnerStore } from '@/storage/useLearnerStore'
+import { MockExamHistory } from './MockExamHistory'
+import { MockExamOutcome } from './MockExamOutcome'
 import { NotFoundScreen } from './NotFoundScreen'
 import { PageHeader } from './PageHeader'
 import { paths } from './paths'
@@ -35,31 +29,54 @@ export function MockExamScreen() {
         ]}
         title={`Mock Exam: ${exam.name}`}
       />
-      <MockExam key={exam.code} exam={exam} examPath={paths.exam(certification, exam)} />
+      <MockExam key={exam.code} certification={certification} exam={exam} />
     </>
   )
 }
 
 /** A Mock Exam that is over. */
 interface FinishedMockExam {
-  result: MockExamResult
+  /** Every Question, in the order asked. */
+  questions: ScoredQuestion[]
   timedOut: boolean
 }
 
-function MockExam({ exam, examPath }: { exam: Exam; examPath: string }) {
+function MockExam({ certification, exam }: { certification: Certification; exam: Exam }) {
   const store = useLearnerStore()
   const [questions, setQuestions] = useState<Question[]>()
   const [finished, setFinished] = useState<FinishedMockExam>()
   const [saveFailed, setSaveFailed] = useState(false)
+  const [historyFailed, setHistoryFailed] = useState(false)
 
   if (!questions) {
-    return <MockExamIntroduction exam={exam} onStart={() => setQuestions(drawMockExam(exam))} />
+    return (
+      <>
+        <MockExamIntroduction exam={exam} onStart={() => setQuestions(drawMockExam(exam))} />
+        <MockExamHistory certification={certification} exam={exam} />
+      </>
+    )
   }
-  if (finished) return <MockExamSummary exam={exam} examPath={examPath} {...finished} saveFailed={saveFailed} />
+  if (finished) {
+    return (
+      <MockExamOutcome
+        exam={exam}
+        doneTo={paths.exam(certification, exam)}
+        {...finished}
+        saveFailed={saveFailed}
+        historyFailed={historyFailed}
+      />
+    )
+  }
 
   function finish(asked: Question[], answers: MockExamAnswer[], timedOut: boolean) {
-    setFinished({ result: mockExamResult(exam, asked, answers), timedOut })
-    recordAttempts(store, answers).catch((error: unknown) => {
+    const scored = scoreMockExam(exam, asked, answers)
+    const sessionId = newId()
+    setFinished({ questions: scored, timedOut })
+    store.recordMockExam({ sessionId, examCode: exam.code, questions: scored, timedOut }).catch((error: unknown) => {
+      console.error('Could not record the Mock Exam', error)
+      setHistoryFailed(true)
+    })
+    recordAttempts(store, sessionId, answers).catch((error: unknown) => {
       console.error('Could not record the Attempts', error)
       setSaveFailed(true)
     })
@@ -75,8 +92,7 @@ function MockExam({ exam, examPath }: { exam: Exam; examPath: string }) {
 }
 
 /** Records an Attempt for each answered Question. An unanswered one is not an Attempt, so it does not affect progress. */
-async function recordAttempts(store: LearnerStore, answers: MockExamAnswer[]) {
-  const sessionId = newId()
+async function recordAttempts(store: LearnerStore, sessionId: string, answers: MockExamAnswer[]) {
   await Promise.all(
     answers.map(({ question, answer, answeredAt }) =>
       store.recordAttempt({ questionId: question.id, answer, answeredAt, ...scoreAnswer(question, answer), sessionId }),
@@ -184,67 +200,4 @@ function MockExamQuestions({
 function clock(milliseconds: number) {
   const seconds = Math.max(0, Math.ceil(milliseconds / 1000))
   return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`
-}
-
-/** The percentage of Points earned, to one decimal place and rounded down, so only a perfect result reads 100%. */
-function percentage(pointsEarned: number, pointsAvailable: number) {
-  return `${Math.floor((pointsEarned * 1000) / pointsAvailable) / 10}%`
-}
-
-/** The result: the percentage of Points, the estimated scaled score and pass or fail. */
-function MockExamSummary({
-  exam,
-  examPath,
-  result,
-  timedOut,
-  saveFailed,
-}: FinishedMockExam & {
-  exam: Exam
-  examPath: string
-  saveFailed: boolean
-}) {
-  const { pointsEarned, pointsAvailable, unanswered, scaledScore, passed } = result
-
-  return (
-    <Card>
-      <CardContent>
-        <section aria-labelledby="mock-exam-result" className="flex flex-col gap-4">
-          <h2 id="mock-exam-result" className="font-heading text-lg font-medium">
-            Mock Exam result
-          </h2>
-          {timedOut && <p>Time ran out, so the Mock Exam was submitted for you.</p>}
-          <div className="flex items-center gap-3">
-            <Badge variant={passed ? 'default' : 'destructive'} className="h-6 px-3 text-sm">
-              {passed ? 'Pass' : 'Fail'}
-            </Badge>
-            <span className="text-2xl font-medium tabular-nums">{percentage(pointsEarned, pointsAvailable)}</span>
-            <span className="text-sm text-muted-foreground tabular-nums">
-              {pointsEarned} of {pointsAvailable} Points
-            </span>
-          </div>
-          <div className="flex flex-col gap-1">
-            <p className="font-medium tabular-nums">Estimated score: {scaledScore}</p>
-            <p className="text-sm text-muted-foreground">
-              The pass mark is {exam.passMark}, on a scale of {exam.scale.min}–{exam.scale.max}. This score is only an estimate:
-              the real Exam may turn Points into a score in another way.
-            </p>
-          </div>
-          {unanswered > 0 && (
-            <p className="text-sm">
-              {unanswered === 1 ? '1 Question was' : `${unanswered} Questions were`} not answered. Unanswered Questions score
-              zero here, but do not change your progress.
-            </p>
-          )}
-          {saveFailed && (
-            <p role="alert" className="text-sm text-destructive">
-              Some of your answers could not be saved on this device, so they do not count towards your progress.
-            </p>
-          )}
-          <Button asChild size="lg" className="self-start">
-            <Link to={examPath}>Done</Link>
-          </Button>
-        </section>
-      </CardContent>
-    </Card>
-  )
 }

@@ -9,6 +9,7 @@
 import type { Domain, Exam } from '@/content/library'
 import type { Question } from '@/content/questions'
 import { interactionTypeFor, practisableQuestions, scoreAnswer } from '@/interactions'
+import type { ScoredQuestion } from '@/storage/learnerStore'
 
 /** How big a Mock Exam the Question Bank allows. */
 export interface MockExamPlan {
@@ -58,10 +59,29 @@ export interface MockExamResult {
   passed: boolean
 }
 
-/** Scores every Question of a Mock Exam. An unanswered Question earns nothing, but its Points still count as available. */
-export function mockExamResult(exam: Exam, questions: Question[], answers: MockExamAnswer[]): MockExamResult {
-  const pointsAvailable = questions.reduce((sum, question) => sum + interactionTypeFor(question)!.parts(question), 0)
-  const pointsEarned = answers.reduce((sum, { question, answer }) => sum + scoreAnswer(question, answer).pointsEarned, 0)
+/**
+ * Scores every Question of a Mock Exam, in the order asked. An unanswered Question earns
+ * nothing, but its Points still count as available.
+ */
+export function scoreMockExam(exam: Exam, questions: Question[], answers: MockExamAnswer[]): ScoredQuestion[] {
+  const domainNumbers = new Map(
+    exam.domains.flatMap((domain) => questionsIn(domain).map((question) => [question.id, domain.number])),
+  )
+  return questions.map((question) => {
+    const given = answers.find((answer) => answer.question.id === question.id)
+    return {
+      questionId: question.id,
+      domainNumber: domainNumbers.get(question.id)!,
+      ...(given
+        ? { answer: { value: given.answer }, ...scoreAnswer(question, given.answer) }
+        : { pointsEarned: 0, pointsAvailable: interactionTypeFor(question)!.parts(question) }),
+    }
+  })
+}
+
+/** The result of a Mock Exam on `exam`, from its scored Questions. */
+export function mockExamResult(exam: Exam, questions: ScoredQuestion[]): MockExamResult {
+  const { pointsEarned, pointsAvailable } = totalPoints(questions)
 
   // A straight line from the bottom of the scale to the top. It is rounded down, so a
   // score just under the pass mark never reads as having reached it.
@@ -70,9 +90,36 @@ export function mockExamResult(exam: Exam, questions: Question[], answers: MockE
   return {
     pointsEarned,
     pointsAvailable,
-    unanswered: questions.length - answers.length,
+    unanswered: questions.filter((question) => !question.answer).length,
     scaledScore,
     passed: scaledScore >= exam.passMark,
+  }
+}
+
+/** The percentage of Points earned, to one decimal place and rounded down, so only a perfect result reads 100%. */
+export function percentage(pointsEarned: number, pointsAvailable: number) {
+  return `${Math.floor((pointsEarned * 1000) / pointsAvailable) / 10}%`
+}
+
+/** One Domain's share of a Mock Exam result. */
+export interface DomainResult {
+  domain: Domain
+  pointsEarned: number
+  pointsAvailable: number
+}
+
+/** The result split by Domain, in Exam order. A Domain that no Question came from is left out. */
+export function mockExamResultByDomain(exam: Exam, questions: ScoredQuestion[]): DomainResult[] {
+  return exam.domains.flatMap((domain) => {
+    const ofDomain = questions.filter((question) => question.domainNumber === domain.number)
+    return ofDomain.length > 0 ? [{ domain, ...totalPoints(ofDomain) }] : []
+  })
+}
+
+function totalPoints(questions: ScoredQuestion[]) {
+  return {
+    pointsEarned: questions.reduce((sum, question) => sum + question.pointsEarned, 0),
+    pointsAvailable: questions.reduce((sum, question) => sum + question.pointsAvailable, 0),
   }
 }
 

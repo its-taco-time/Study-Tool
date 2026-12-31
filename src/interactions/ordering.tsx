@@ -159,13 +159,13 @@ function MoveButton({
   )
 }
 
-function Feedback({ question, answer }: { question: OrderingQuestion; answer: ItemIds }) {
+function Feedback({ question, answer }: { question: OrderingQuestion; answer?: ItemIds }) {
   const itemText = (id: string | undefined) => question.items.find((item) => item.id === id)?.text ?? 'Nothing'
 
   return (
     <ol className="flex flex-col gap-2" aria-label="Order">
       {question.answer.map((correctId, position) => {
-        const givenId = answer[position]
+        const givenId = answer?.[position]
         const isCorrect = givenId === correctId
         return (
           <li
@@ -180,7 +180,7 @@ function Feedback({ question, answer }: { question: OrderingQuestion; answer: It
               </div>
             ) : (
               <div className="flex flex-col gap-1">
-                <span className="text-destructive">{`Your answer: ${itemText(givenId)}`}</span>
+                {answer && <span className="text-destructive">{`Your answer: ${itemText(givenId)}`}</span>}
                 <span>{`Correct answer: ${itemText(correctId)}`}</span>
               </div>
             )}

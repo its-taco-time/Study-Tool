@@ -52,6 +52,21 @@ export interface Library {
   certifications: Certification[]
 }
 
+/** Finds a Question by its ID, with the Exam and Objective it belongs to. Undefined if it has left the Question Bank. */
+export function findQuestion(
+  library: Library,
+  questionId: string,
+): { question: Question; exam: Exam; objective: Objective } | undefined {
+  for (const certification of library.certifications)
+    for (const exam of certification.exams)
+      for (const domain of exam.domains)
+        for (const objective of domain.objectives) {
+          const question = objective.questions.find((q) => q.id === questionId)
+          if (question) return { question, exam, objective }
+        }
+  return undefined
+}
+
 /** An Exam as its exam.json holds it: Objectives come without their Questions. */
 export type ExamFile = Omit<Exam, 'domains'> & {
   domains: (Omit<Domain, 'objectives'> & { objectives: Omit<Objective, 'questions'>[] })[]

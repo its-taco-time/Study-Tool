@@ -10,8 +10,11 @@ import type { Question } from '@/content/questions'
 export interface InteractionType<Q extends Question, Answer> {
   /** Shows the Question's answer controls and calls `onSubmit` with the learner's answer. */
   Answering: ComponentType<{ question: Q; onSubmit: (answer: Answer) => void }>
-  /** Shows the given answer against the answer key, with why each wrong choice is wrong. */
-  Feedback: ComponentType<{ question: Q; answer: Answer }>
+  /**
+   * Shows the given answer against the answer key, with why each wrong choice is wrong.
+   * Without an answer, for a Question left unanswered, it shows only the answer key.
+   */
+  Feedback: ComponentType<{ question: Q; answer?: Answer }>
   /** The number of Parts, which is also the Points available. */
   parts: (question: Q) => number
   /** The Points earned: one for each Part answered correctly. */

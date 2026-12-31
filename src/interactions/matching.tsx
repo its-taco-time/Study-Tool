@@ -229,14 +229,14 @@ function Chip({ className, ...props }: React.ComponentProps<'button'>) {
   )
 }
 
-function Feedback({ question, answer }: { question: MatchingQuestion; answer: Placements }) {
+function Feedback({ question, answer }: { question: MatchingQuestion; answer?: Placements }) {
   const optionText = (id: string | undefined) => question.options.find((option) => option.id === id)?.text ?? 'Nothing'
 
   return (
     <ul className="flex flex-col gap-2" aria-label="Pairs">
       {question.targets.map((target) => {
         const correctId = question.answer.find((pair) => pair.target === target.id)?.option
-        const givenId = answer[target.id]
+        const givenId = answer?.[target.id]
         const isCorrect = givenId === correctId
         return (
           <li
@@ -251,7 +251,7 @@ function Feedback({ question, answer }: { question: MatchingQuestion; answer: Pl
               </div>
             ) : (
               <>
-                <span className="text-destructive">{`Your answer: ${optionText(givenId)}`}</span>
+                {answer && <span className="text-destructive">{`Your answer: ${optionText(givenId)}`}</span>}
                 <span>{`Correct answer: ${optionText(correctId)}`}</span>
               </>
             )}
