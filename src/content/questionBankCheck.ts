@@ -5,7 +5,7 @@
  * Keep this module free of browser and Vite APIs: the build runs it from vite.config.ts.
  */
 
-import { initialValue, isCorrect } from './configSettings'
+import { initialValue, isCorrect } from './configSettings.ts'
 import type { ExamFile } from './library'
 import type {
   ConfigField,
@@ -19,8 +19,12 @@ import type {
   Ordering,
   Question,
   SimulatedConfigForm,
+  SimulatedTerminal,
   SingleAnswerChoice,
+  TerminalCommand,
+  TerminalGoal,
 } from './questions'
+import { terminalShells } from './terminalScript.ts'
 
 const INTERACTION_TYPES: Interaction['type'][] = [
   'single-answer-choice',
@@ -28,6 +32,7 @@ const INTERACTION_TYPES: Interaction['type'][] = [
   'matching',
   'ordering',
   'hotspot',
+  'simulated-terminal',
   'simulated-config-form',
 ]
 
@@ -179,6 +184,7 @@ function checkInteractionShape(question: Record<string, unknown>): string[] {
     }
     return problems
   }
+  if (question.type === 'simulated-terminal') return checkTerminalShape(question)
 
   if (question.type === 'simulated-config-form') {
     if (!isText(question.title)) problems.push('needs a title')
@@ -242,6 +248,7 @@ function checkAnswerKey(question: Interaction, imageText: ImageText): string[] {
   if (question.type === 'matching') return checkPairs(question)
   if (question.type === 'ordering') return checkOrder(question)
   if (question.type === 'hotspot') return [...checkImageFile(question, imageText), ...checkRegions(question)]
+  if (question.type === 'simulated-terminal') return checkTerminalScript(question)
   if (question.type === 'simulated-config-form') return checkSettings(question)
   return checkChoiceAnswerKey(question)
 }
@@ -315,6 +322,61 @@ function checkOrder(question: Ordering): string[] {
   // Shown in the correct order, the Question would answer itself.
   if (problems.length === 0 && itemIds.every((id, position) => question.answer[position] === id)) {
     problems.push('lists its items already in the correct order')
+  }
+
+  return problems
+}
+
+/** Checks the fields a simulated terminal needs. */
+function checkTerminalShape(question: Record<string, unknown>): string[] {
+  const problems: string[] = []
+
+  if (!isText(question.shell) || !Object.hasOwn(terminalShells, question.shell)) {
+    const known = Object.keys(terminalShells).map((shell) => `"${shell}"`)
+    problems.push(`needs a shell, either ${known.join(' or ')}`)
+  }
+  if (!isText(question.shellPrompt)) problems.push('needs a shell prompt, such as "C:\\\\>"')
+
+  const { commands, answer } = question
+  if (!Array.isArray(commands) || commands.length === 0 || !commands.every(isCommand)) {
+    problems.push('needs a list of commands, each with an ID, one or more ways to type it, and its output')
+  } else {
+    problems.push(...checkUniqueIds(commands, 'command'))
+  }
+  if (!Array.isArray(answer) || answer.length === 0 || !answer.every(isGoal)) {
+    problems.push('needs an answer key listing goals, each with an ID, text and one or more commands')
+  } else {
+    problems.push(...checkUniqueIds(answer, 'goal'))
+  }
+
+  return problems
+}
+
+/** Each typed line must run one command, and each command must count towards one goal at most. */
+function checkTerminalScript(question: SimulatedTerminal): string[] {
+  const problems: string[] = []
+  const { normalise } = terminalShells[question.shell]
+
+  const commandTypedAs = new Map<string, string>()
+  for (const command of question.commands) {
+    for (const accepted of command.accepts) {
+      const typed = normalise(accepted)
+      const other = commandTypedAs.get(typed)
+      if (other !== undefined && other !== command.id) {
+        problems.push(`commands ${other} and ${command.id} can both be typed as "${accepted}"`)
+      }
+      commandTypedAs.set(typed, command.id)
+    }
+  }
+
+  const commandIds = new Set(question.commands.map((command) => command.id))
+  const commandsInGoals = new Set<string>()
+  for (const goal of question.answer) {
+    for (const id of new Set(goal.commands)) {
+      if (!commandIds.has(id)) problems.push(`goal ${goal.id} refers to command ${id}, which does not exist`)
+      else if (commandsInGoals.has(id)) problems.push(`command ${id} is in more than one goal`)
+      commandsInGoals.add(id)
+    }
   }
 
   return problems
@@ -478,6 +540,19 @@ function isRegion(value: unknown): value is HotspotRegion {
 /** A whole number above zero. */
 function isSize(value: unknown): value is number {
   return Number.isInteger(value) && (value as number) > 0
+}
+
+/** The output may be empty, because some commands print nothing. */
+function isCommand(value: unknown): value is TerminalCommand {
+  return isRecord(value) && isText(value.id) && isTextList(value.accepts) && typeof value.output === 'string'
+}
+
+function isGoal(value: unknown): value is TerminalGoal {
+  return isRecord(value) && isText(value.id) && isText(value.text) && isTextList(value.commands)
+}
+
+function isTextList(value: unknown): value is string[] {
+  return Array.isArray(value) && value.length > 0 && value.every(isText)
 }
 
 function isField(value: unknown): value is ConfigField {

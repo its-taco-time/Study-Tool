@@ -65,6 +65,24 @@ function matching(overrides: Record<string, unknown> = {}) {
   }
 }
 
+function simulatedTerminal(overrides: Record<string, unknown> = {}) {
+  return {
+    id: 'exm-100-1.1-008',
+    objective: '1.1',
+    type: 'simulated-terminal',
+    prompt: 'Make the widget turn.',
+    shell: 'windows',
+    shellPrompt: 'C:\\>',
+    commands: [
+      { id: 'spin', accepts: ['widget /spin', 'widget /s'], output: '' },
+      { id: 'status', accepts: ['widget'], output: 'The widget is stopped.' },
+    ],
+    answer: [{ id: 'turn', text: 'Make the widget turn', commands: ['spin'] }],
+    explanation: 'The /spin switch turns the widget.',
+    ...overrides,
+  }
+}
+
 function ordering(overrides: Record<string, unknown> = {}) {
   return {
     id: 'exm-100-1.1-005',
@@ -152,6 +170,7 @@ function performanceBased(overrides: Record<string, unknown> = {}) {
       task(matching({ id: 'match' })),
       task(ordering({ id: 'fit' })),
       task(hotspot({ id: 'find' })),
+      task(simulatedTerminal({ id: 'restart' })),
       task(configForm({ id: 'set-up' })),
     ],
     explanation: 'The sprocket had worn out.',
@@ -292,6 +311,82 @@ test('rejects an ordering Question that shows its items already in the correct o
   expect(messages(files)).toEqual([
     `${QUESTIONS_1_1}: Question exm-100-1.1-005: lists its items already in the correct order`,
   ])
+})
+
+test('accepts a simulated terminal, with a command that prints nothing', () => {
+  const files = contentWith({ [QUESTIONS_1_1]: { questions: [simulatedTerminal()] } })
+  expect(messages(files)).toEqual([])
+})
+
+test.each([
+  ['a known shell', simulatedTerminal({ shell: 'dos' }), ['needs a shell, either "windows" or "linux"']],
+  ['a shell prompt', simulatedTerminal({ shellPrompt: undefined }), ['needs a shell prompt, such as "C:\\\\>"']],
+  [
+    'commands',
+    simulatedTerminal({ commands: [] }),
+    ['needs a list of commands, each with an ID, one or more ways to type it, and its output'],
+  ],
+  [
+    'output for every command',
+    simulatedTerminal({ commands: [{ id: 'spin', accepts: ['spin'] }] }),
+    ['needs a list of commands, each with an ID, one or more ways to type it, and its output'],
+  ],
+  [
+    'an answer key of goals',
+    simulatedTerminal({ answer: ['spin'] }),
+    ['needs an answer key listing goals, each with an ID, text and one or more commands'],
+  ],
+  [
+    'unique command and goal IDs',
+    simulatedTerminal({
+      commands: [
+        { id: 'spin', accepts: ['widget /spin'], output: '' },
+        { id: 'spin', accepts: ['widget /stop'], output: '' },
+      ],
+      answer: [
+        { id: 'turn', text: 'Turn it', commands: ['spin'] },
+        { id: 'turn', text: 'Turn it again', commands: ['spin'] },
+      ],
+    }),
+    ['has more than one command with ID spin', 'has more than one goal with ID turn'],
+  ],
+  [
+    'commands that exist behind every goal',
+    simulatedTerminal({ answer: [{ id: 'turn', text: 'Turn it', commands: ['spin', 'twirl'] }] }),
+    ['goal turn refers to command twirl, which does not exist'],
+  ],
+  [
+    'a separate command for each goal',
+    simulatedTerminal({
+      answer: [
+        { id: 'turn', text: 'Turn it', commands: ['spin'] },
+        { id: 'look', text: 'Look at it', commands: ['status', 'spin'] },
+      ],
+    }),
+    ['command spin is in more than one goal'],
+  ],
+  [
+    'one meaning for each typed command',
+    simulatedTerminal({
+      commands: [
+        { id: 'spin', accepts: ['widget /spin'], output: '' },
+        { id: 'status', accepts: ['widget', 'WIDGET/SPIN'], output: 'Stopped' },
+      ],
+    }),
+    ['commands spin and status can both be typed as "WIDGET/SPIN"'],
+  ],
+])('rejects a simulated terminal without %s', (_, question, expected) => {
+  const files = contentWith({ [QUESTIONS_1_1]: { questions: [question] } })
+  expect(messages(files)).toEqual(expected.map((rule) => `${QUESTIONS_1_1}: Question exm-100-1.1-008: ${rule}`))
+})
+
+test('commands that differ only in case are different commands in a Linux shell', () => {
+  const commands = [
+    { id: 'spin', accepts: ['widget -s'], output: '' },
+    { id: 'status', accepts: ['widget -S'], output: 'Stopped' },
+  ]
+  const files = contentWith({ [QUESTIONS_1_1]: { questions: [simulatedTerminal({ shell: 'linux', commands })] } })
+  expect(messages(files)).toEqual([])
 })
 
 test('rejects a multiple-answer choice Question whose "Choose N" is not its number of correct options', () => {
