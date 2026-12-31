@@ -7,9 +7,10 @@
  *   <certification-folder>/certification.json
  *   <certification-folder>/<exam-code>/exam.json
  *   <certification-folder>/<exam-code>/questions/<objective-number>.json
+ *   <certification-folder>/<exam-code>/images/<name>.svg
  */
 
-import type { Question } from './questions'
+import type { Interaction, Question } from './questions'
 
 export interface Objective {
   /** Official number, such as "2.1". */
@@ -85,9 +86,10 @@ interface CertificationFile {
 
 /**
  * Builds the Library from content files, keyed by path as `import.meta.glob`
- * gives them. It trusts the files' shape: checking content files is a separate build step.
+ * gives them, and from the addresses of image files, keyed by path in the same way.
+ * It trusts the files' shape: checking content files is a separate build step.
  */
-export function loadLibrary(files: Record<string, unknown>): Library {
+export function loadLibrary(files: Record<string, unknown>, imageAddresses: Record<string, string> = {}): Library {
   const certifications: Certification[] = []
 
   for (const [path, file] of Object.entries(files)) {
@@ -98,7 +100,10 @@ export function loadLibrary(files: Record<string, unknown>): Library {
     const exams = certification.exams.map((code) => {
       const exam = files[`${folder}${code}/exam.json`] as ExamFile | undefined
       if (!exam) throw new Error(`Exam ${code} is listed in ${path} but ${folder}${code}/exam.json is missing`)
-      return withQuestions(exam, (objective) => files[`${folder}${code}/questions/${objective}.json`] as QuestionFile | undefined)
+      return withQuestions(exam, (objective) => {
+        const questionFile = files[`${folder}${code}/questions/${objective}.json`] as QuestionFile | undefined
+        return questionFile?.questions.map((question) => withImageAddresses(question, `${folder}${code}/`, imageAddresses))
+      })
     })
 
     certifications.push({ id: certification.id, name: certification.name, exams })
@@ -108,15 +113,27 @@ export function loadLibrary(files: Record<string, unknown>): Library {
   return { certifications }
 }
 
-function withQuestions(exam: ExamFile, questionFile: (objective: string) => QuestionFile | undefined): Exam {
+function withQuestions(exam: ExamFile, questionsFor: (objective: string) => Question[] | undefined): Exam {
   return {
     ...exam,
     domains: exam.domains.map((domain) => ({
       ...domain,
       objectives: domain.objectives.map((objective) => ({
         ...objective,
-        questions: questionFile(objective.number)?.questions ?? [],
+        questions: questionsFor(objective.number) ?? [],
       })),
     })),
   }
+}
+
+/** Points every image in the Question, or in its Tasks, at the address the app loads it from. */
+function withImageAddresses(question: Question, examFolder: string, imageAddresses: Record<string, string>): Question {
+  function resolve<T extends Interaction>(interaction: T): T {
+    if (interaction.type !== 'hotspot') return interaction
+    const path = `${examFolder}${interaction.image.src}`
+    const src = imageAddresses[path]
+    if (src === undefined) throw new Error(`${interaction.id} uses image ${path}, which is missing`)
+    return { ...interaction, image: { ...interaction.image, src } }
+  }
+  return question.type === 'performance-based' ? { ...question, tasks: question.tasks.map(resolve) } : resolve(question)
 }

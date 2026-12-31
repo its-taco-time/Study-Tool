@@ -3,8 +3,8 @@ import { checkQuestionBank, formatProblem } from '@/content/questionBankCheck'
 import type { ExamFile } from '@/content/library'
 import type { Question } from '@/content/questions'
 
-/** The real A+ Core 1 content files, as raw text keyed by path. */
-const files = import.meta.glob<string>('/content/**/*.json', { eager: true, query: '?raw', import: 'default' })
+/** The real content files, with their images, as raw text keyed by path. */
+const files = import.meta.glob<string>('/content/**/*.{json,svg}', { eager: true, query: '?raw', import: 'default' })
 
 const CORE_1_QUESTIONS = /^\/content\/comptia-a-plus\/220-1201\/questions\/[^/]+\.json$/
 
@@ -24,7 +24,7 @@ test('every A+ Core 1 Objective has Questions', () => {
   expect(objectives.filter((objective) => !covered.has(objective))).toEqual([])
 })
 
-test('the A+ Core 1 Question Bank uses every Interaction Type the app has', () => {
+test('the A+ Core 1 Question Bank uses every choice and drag-and-drop Interaction Type', () => {
   const types = new Set(core1Questions.map((question) => question.type))
 
   expect([...types].sort()).toEqual(['matching', 'multiple-answer-choice', 'ordering', 'performance-based', 'single-answer-choice'])
