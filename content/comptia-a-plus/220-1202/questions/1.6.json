@@ -1,0 +1,144 @@
+{
+  "questions": [
+    {
+      "id": "220-1202-1.6-001",
+      "objective": "1.6",
+      "type": "single-answer-choice",
+      "prompt": "A user says that all files on their PC look like \"report\" and \"photo\", with no .docx or .jpg at the end. They want to see the file types in the names. Which Control Panel item has this setting?",
+      "options": [
+        {"id": "a", "text": "File Explorer Options"},
+        {"id": "b", "text": "Ease of Access Center", "explanation": "This has settings for vision, hearing and movement, not for file names."},
+        {"id": "c", "text": "Indexing Options", "explanation": "This controls which folders Windows Search indexes, not how names are shown."},
+        {"id": "d", "text": "Programs and Features", "explanation": "This removes programs and Windows features. It does not change file names."}
+      ],
+      "answer": "a",
+      "explanation": "The View tab of File Explorer Options has the box \"Hide extensions for known file types\". Clearing it shows the full names."
+    },
+    {
+      "id": "220-1202-1.6-002",
+      "objective": "1.6",
+      "type": "single-answer-choice",
+      "prompt": "A user's USB sound adapter often stops working after a few minutes without use while the PC is still on. Unplugging it and plugging it back in fixes it. The adapter works well on another PC. Which power setting should the technician turn off?",
+      "options": [
+        {"id": "a", "text": "Fast startup", "explanation": "This affects how the PC shuts down and starts, not devices while it is on."},
+        {"id": "b", "text": "USB selective suspend"},
+        {"id": "c", "text": "Hibernate after", "explanation": "This turns the whole PC off after a delay, but the PC stays on here."},
+        {"id": "d", "text": "Turn off the display", "explanation": "This affects only the screen."}
+      ],
+      "answer": "b",
+      "explanation": "USB selective suspend cuts power to idle USB devices to save energy. Some devices do not wake up properly, so turning it off keeps them running."
+    },
+    {
+      "id": "220-1202-1.6-003",
+      "objective": "1.6",
+      "type": "single-answer-choice",
+      "prompt": "A user closes their laptop's lid when they connect it to an external monitor at their desk. Each time, the laptop goes to sleep. What should the technician change in Power Options?",
+      "options": [
+        {"id": "a", "text": "The wait before the display turns off", "explanation": "This is a timer for an idle screen. It does not react to the lid."},
+        {"id": "b", "text": "The action for closing the lid"},
+        {"id": "c", "text": "The minimum processor state", "explanation": "This affects speed and energy use, not sleep."},
+        {"id": "d", "text": "The action for the power button", "explanation": "The user does not press the power button."}
+      ],
+      "answer": "b",
+      "explanation": "Power Options lets the user choose what happens when the lid closes. \"Do nothing\" when plugged in keeps the laptop awake."
+    },
+    {
+      "id": "220-1202-1.6-004",
+      "objective": "1.6",
+      "type": "matching",
+      "prompt": "Match each Control Panel item to the task it is used for. One of the options is not needed.",
+      "options": [
+        {"id": "a", "text": "Indexing Options"},
+        {"id": "b", "text": "Sound"},
+        {"id": "c", "text": "Programs and Features"},
+        {"id": "d", "text": "Mail"},
+        {"id": "e", "text": "Internet Options"}
+      ],
+      "targets": [
+        {"id": "1", "text": "Remove a desktop program that is no longer needed"},
+        {"id": "2", "text": "Add a folder so that searches find its files faster"},
+        {"id": "3", "text": "Choose which microphone is the default"},
+        {"id": "4", "text": "Set the security level for a zone of websites"}
+      ],
+      "answer": [
+        {"target": "1", "option": "c"},
+        {"target": "2", "option": "a"},
+        {"target": "3", "option": "b"},
+        {"target": "4", "option": "e"}
+      ],
+      "explanation": "Programs and Features uninstalls desktop programs, and Indexing Options sets the folders that Windows Search covers. Sound manages playback and recording devices, and Internet Options holds the security zones. Mail is not needed: it manages Outlook profiles."
+    },
+    {
+      "id": "220-1202-1.6-005",
+      "objective": "1.6",
+      "type": "single-answer-choice",
+      "prompt": "A user wants their laptop to use no power at all overnight but open again with all their programs and documents as they left them. Which option should they choose?",
+      "options": [
+        {"id": "a", "text": "Sleep", "explanation": "Sleep keeps the session in RAM, which uses a little power all night."},
+        {"id": "b", "text": "Hibernate"},
+        {"id": "c", "text": "Shut down", "explanation": "A shutdown closes the programs and documents."},
+        {"id": "d", "text": "Restart", "explanation": "A restart closes everything and leaves the laptop on."}
+      ],
+      "answer": "b",
+      "explanation": "Hibernate saves the session to the drive and turns the laptop off. The next start loads the session again."
+    },
+    {
+      "id": "220-1202-1.6-006",
+      "objective": "1.6",
+      "type": "multiple-answer-choice",
+      "prompt": "A user's PC shows the wrong time zone and uses the wrong date format for their country. Another user cannot read small text on their screen and needs a larger pointer. Which TWO areas of Settings will the technician need?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "Time and Language"},
+        {"id": "b", "text": "Apps", "explanation": "This manages installed and default apps."},
+        {"id": "c", "text": "Gaming", "explanation": "This holds game features, such as Game Mode."},
+        {"id": "d", "text": "Privacy", "explanation": "This controls what apps can use, such as the camera and location."},
+        {"id": "e", "text": "Ease of Access (Accessibility)"}
+      ],
+      "answer": ["a", "e"],
+      "explanation": "Time and Language holds the time zone and regional formats. Ease of Access, called Accessibility in Windows 11, holds text size and pointer settings."
+    },
+    {
+      "id": "220-1202-1.6-007",
+      "objective": "1.6",
+      "type": "single-answer-choice",
+      "prompt": "A user says that the camera shows a black picture in every video call app. The camera works in the UEFI test tool, and Device Manager shows no errors. Which Settings area should the technician check first?",
+      "options": [
+        {"id": "a", "text": "Accounts", "explanation": "This manages sign-in and user accounts, not camera access."},
+        {"id": "b", "text": "Gaming", "explanation": "This holds game features and does not control camera access."},
+        {"id": "c", "text": "Personalisation", "explanation": "This changes colours, themes and backgrounds."},
+        {"id": "d", "text": "Privacy"}
+      ],
+      "answer": "d",
+      "explanation": "The privacy settings can block camera access for all apps. The hardware and driver work, so a blocked permission is the most likely cause."
+    },
+    {
+      "id": "220-1202-1.6-008",
+      "objective": "1.6",
+      "type": "single-answer-choice",
+      "prompt": "Outlook on a user's PC opens with an old, damaged email profile. A technician wants to create a new profile without opening Outlook. Which Control Panel item should they use?",
+      "options": [
+        {"id": "a", "text": "Mail"},
+        {"id": "b", "text": "Internet Options", "explanation": "This holds web security and connection settings."},
+        {"id": "c", "text": "User Accounts", "explanation": "This manages Windows accounts, not Outlook profiles."},
+        {"id": "d", "text": "Devices and Printers", "explanation": "This lists printers and other connected devices."}
+      ],
+      "answer": "a",
+      "explanation": "The Mail item lets a technician add, remove or repair Outlook profiles and data files while Outlook is closed."
+    },
+    {
+      "id": "220-1202-1.6-009",
+      "objective": "1.6",
+      "type": "single-answer-choice",
+      "prompt": "A driver fault on a PC comes back each time the user shuts down and turns the PC on again. The fault always goes away after a restart. A technician finds that a shutdown does not make Windows load its drivers afresh. Which power feature explains this?",
+      "options": [
+        {"id": "a", "text": "Fast startup"},
+        {"id": "b", "text": "Balanced power plan", "explanation": "A power plan sets speed and timers. It does not change how a shutdown works."},
+        {"id": "c", "text": "USB selective suspend", "explanation": "This turns off idle USB devices while Windows runs."},
+        {"id": "d", "text": "Sleep mode", "explanation": "The PC is shut down here, not put to sleep."}
+      ],
+      "answer": "a",
+      "explanation": "With fast startup, a shutdown saves the Windows core and drivers to disk and loads them next time. A restart does a full start, and turning the feature off makes every start a full one."
+    }
+  ]
+}

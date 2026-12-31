@@ -6,17 +6,20 @@ import type { Report } from '@/storage/learnerStore'
 import { useReports } from '@/storage/useLearnerStore'
 import { PageHeader } from './PageHeader'
 import { paths } from './paths'
+import { SavedDataUnavailable } from './SavedDataUnavailable'
 
 /** The learner's Reports, so the Questions can be fixed in the Question Bank. */
 export function ReportsScreen() {
   const library = useLibrary()
-  const reports = useReports()
+  const { status, value: reports } = useReports()
 
   return (
     <>
       <PageHeader trail={[{ label: 'Certifications', to: paths.home() }]} title="Reports">
         <p className="text-sm text-muted-foreground">Questions you have Reported as wrong or unclear.</p>
       </PageHeader>
+
+      {status === 'failed' && <SavedDataUnavailable>Try to close the app and open it again.</SavedDataUnavailable>}
 
       {reports === undefined ? null : reports.length === 0 ? (
         <p className="text-muted-foreground">You have not Reported any Questions.</p>

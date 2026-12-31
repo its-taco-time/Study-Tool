@@ -1,0 +1,130 @@
+{
+  "questions": [
+    {
+      "id": "220-1202-4.6-001",
+      "objective": "4.6",
+      "type": "single-answer-choice",
+      "prompt": "A technician finds what looks like illegal material on a company PC during a repair. The company's policy covers this case. What should they do FIRST?",
+      "options": [
+        {"id": "a", "text": "Copy the files to a personal USB stick", "explanation": "This breaks the chain of custody and may itself be illegal."},
+        {"id": "b", "text": "Ask the user why the files are there", "explanation": "This warns the user, who could then destroy evidence."},
+        {"id": "c", "text": "Delete the files and finish the repair", "explanation": "This destroys evidence."},
+        {"id": "d", "text": "Stop work and report it to management"}
+      ],
+      "answer": "d",
+      "explanation": "The technician should leave the PC as it is and report the find through the right channel. Management then decides about contact with law enforcement."
+    },
+    {
+      "id": "220-1202-4.6-002",
+      "objective": "4.6",
+      "type": "single-answer-choice",
+      "prompt": "A drive with evidence passed through the hands of three people before it reached a court. The court asks who had it, when and why. Which record answers this?",
+      "options": [
+        {"id": "a", "text": "The asset inventory list", "explanation": "This lists equipment and users, not each person who handled the evidence."},
+        {"id": "b", "text": "The acceptable use policy", "explanation": "This sets rules for how staff may use IT equipment."},
+        {"id": "c", "text": "The change request form", "explanation": "This describes a planned change to a system."},
+        {"id": "d", "text": "The chain of custody"}
+      ],
+      "answer": "d",
+      "explanation": "The chain of custody records every person who held the evidence, with dates and reasons. A gap in it can make the evidence worthless."
+    },
+    {
+      "id": "220-1202-4.6-003",
+      "objective": "4.6",
+      "type": "ordering",
+      "prompt": "An investigator collects evidence from a PC that is still on. Put the sources in order, from the one that is lost most quickly to the one that lasts longest.",
+      "items": [
+        {"id": "a", "text": "Backup tapes in an archive"},
+        {"id": "b", "text": "Files on the SSD"},
+        {"id": "c", "text": "CPU registers and cache"},
+        {"id": "d", "text": "RAM"}
+      ],
+      "answer": ["c", "d", "b", "a"],
+      "explanation": "The order of volatility starts with data that changes or disappears first. The CPU cache changes all the time, RAM is lost without power, files on a drive stay, and archived tapes last longest."
+    },
+    {
+      "id": "220-1202-4.6-004",
+      "objective": "4.6",
+      "type": "single-answer-choice",
+      "prompt": "An investigator needs to study the contents of a suspect's drive. How should they work with it to protect the evidence?",
+      "options": [
+        {"id": "a", "text": "Work on the suspect's PC as usual", "explanation": "Normal use changes the evidence."},
+        {"id": "b", "text": "Work on the original drive in a new PC", "explanation": "Windows may change files and dates on the original."},
+        {"id": "c", "text": "Work on printed lists of the file names", "explanation": "These do not show the contents or deleted data."},
+        {"id": "d", "text": "Work on an exact copy of the drive"}
+      ],
+      "answer": "d",
+      "explanation": "A bit-by-bit copy holds all of the data, and hashes prove that it matches. The original stays unchanged and locked away."
+    },
+    {
+      "id": "220-1202-4.6-005",
+      "objective": "4.6",
+      "type": "matching",
+      "prompt": "Match each term to its best example. One of the options is not needed.",
+      "options": [
+        {"id": "a", "text": "NDA"},
+        {"id": "b", "text": "Government-issued ID"},
+        {"id": "c", "text": "EULA"},
+        {"id": "d", "text": "Payment card data"},
+        {"id": "e", "text": "Healthcare data"}
+      ],
+      "targets": [
+        {"id": "1", "text": "A list of patients and their medicines"},
+        {"id": "2", "text": "A card number with its expiry date"},
+        {"id": "3", "text": "A scan of a passport"},
+        {"id": "4", "text": "A signed promise not to share a client's secrets"}
+      ],
+      "answer": [
+        {"target": "1", "option": "e"},
+        {"target": "2", "option": "d"},
+        {"target": "3", "option": "b"},
+        {"target": "4", "option": "a"}
+      ],
+      "explanation": "Medical records, card details and passport scans all need special protection by law or contract. A non-disclosure agreement (NDA) is a promise to keep information secret. A EULA is not needed: it sets the terms for a software user."
+    },
+    {
+      "id": "220-1202-4.6-006",
+      "objective": "4.6",
+      "type": "single-answer-choice",
+      "prompt": "A technician finds that 30 office PCs run a photo program whose free licence allows \"personal, non-commercial use only\". What should the company do?",
+      "options": [
+        {"id": "a", "text": "Buy corporate licences or remove it"},
+        {"id": "b", "text": "Copy one user's licence key to all PCs", "explanation": "One personal key does not cover 30 business PCs."},
+        {"id": "c", "text": "Keep it, because the program is free", "explanation": "It is free only for personal use, not for a business."},
+        {"id": "d", "text": "Keep it, but hide it from the staff", "explanation": "This still breaks the licence terms."}
+      ],
+      "answer": "a",
+      "explanation": "A licence sets who may use the software and for what. Business use needs a licence that allows it, or the company risks legal action."
+    },
+    {
+      "id": "220-1202-4.6-007",
+      "objective": "4.6",
+      "type": "multiple-answer-choice",
+      "prompt": "Which TWO statements describe open-source software correctly?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "It has no licence terms at all", "explanation": "It has a licence, and some have strict conditions."},
+        {"id": "b", "text": "Anyone may view its source code"},
+        {"id": "c", "text": "It stops working after one year", "explanation": "This describes a subscription, not open-source software."},
+        {"id": "d", "text": "Its licence lets users change the program"},
+        {"id": "e", "text": "It may never be used by a business", "explanation": "Most open-source licences allow business use."}
+      ],
+      "answer": ["b", "d"],
+      "explanation": "Open-source licences let people see, change and share the code. Users must still follow the conditions of the licence."
+    },
+    {
+      "id": "220-1202-4.6-008",
+      "objective": "4.6",
+      "type": "single-answer-choice",
+      "prompt": "A company wants to remind all staff of the rules for its computers each time they sign in. Staff must click \"OK\" before they continue. What should the administrator set up?",
+      "options": [
+        {"id": "a", "text": "A poster with the MNDA", "explanation": "A poster does not ask for a click, and an MNDA is about secrets between two parties."},
+        {"id": "b", "text": "A splash screen with the AUP"},
+        {"id": "c", "text": "An email with the full EULA", "explanation": "A EULA covers one program, and an email does not appear at each sign-in."},
+        {"id": "d", "text": "A folder with the DRM rules", "explanation": "DRM controls the copying of digital content, and a folder is easy to miss."}
+      ],
+      "answer": "b",
+      "explanation": "A splash screen can show the acceptable use policy (AUP) before sign-in. The click shows that the user has seen the rules."
+    }
+  ]
+}

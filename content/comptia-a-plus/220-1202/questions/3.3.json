@@ -1,0 +1,255 @@
+{
+  "questions": [
+    {
+      "id": "220-1202-3.3-001",
+      "objective": "3.3",
+      "type": "single-answer-choice",
+      "prompt": "A user installed a paid game for free from an unknown website. Now their Android phone shows adverts over every app, and other apps open by themselves. What should the technician do first?",
+      "options": [
+        {"id": "a", "text": "Turn on battery saver mode and restart the phone", "explanation": "This limits background work but leaves the bad app on the phone."},
+        {"id": "b", "text": "Install a second launcher app over the first one", "explanation": "This changes the home screen and does not remove the malware."},
+        {"id": "c", "text": "Clear the cache of each app that shows adverts", "explanation": "The adverts cover every app, so those apps are not the cause."},
+        {"id": "d", "text": "Uninstall the game and run a malware scan"}
+      ],
+      "answer": "d",
+      "explanation": "The trouble started with an app from an unofficial source. Removing it and scanning for more malware deals with the cause."
+    },
+    {
+      "id": "220-1202-3.3-002",
+      "objective": "3.3",
+      "type": "single-answer-choice",
+      "prompt": "A company's email app stops working on an employee's own phone. The app says that the phone's security was changed. The employee had removed the maker's limits to install custom themes. What must the employee do to use the app again?",
+      "options": [
+        {"id": "a", "text": "Set a longer PIN on the lock screen", "explanation": "The app objects to the changed system, not to the PIN."},
+        {"id": "b", "text": "Restore the maker's original system"},
+        {"id": "c", "text": "Delete the custom themes from the phone", "explanation": "The phone would still have root access after this."},
+        {"id": "d", "text": "Reinstall the email app from the store", "explanation": "The app would find the same change again."}
+      ],
+      "answer": "b",
+      "explanation": "A rooted or jailbroken phone loses important protection, so company apps often refuse to run. The original system must be put back."
+    },
+    {
+      "id": "220-1202-3.3-003",
+      "objective": "3.3",
+      "type": "single-answer-choice",
+      "prompt": "A technician checks a sales worker's Android phone and finds that USB debugging is on. The worker does not write apps and followed an online guide to turn it on. What should the technician do?",
+      "options": [
+        {"id": "a", "text": "Turn off the phone's NFC", "explanation": "NFC is a separate feature and does not affect USB debugging."},
+        {"id": "b", "text": "Remove the phone's SIM card", "explanation": "This stops mobile service but leaves debugging on."},
+        {"id": "c", "text": "Replace the phone's USB cable", "explanation": "The cable is not the risk. The setting is."},
+        {"id": "d", "text": "Turn off developer mode"}
+      ],
+      "answer": "d",
+      "explanation": "Developer mode has tools such as USB debugging that give a connected computer deep access. A normal user does not need it, so it should be off."
+    },
+    {
+      "id": "220-1202-3.3-004",
+      "objective": "3.3",
+      "type": "single-answer-choice",
+      "prompt": "A user searches for their bank's app in the official store. One result has the bank's logo but a slightly different name, an unknown developer and only 40 downloads. The bank has two million customers. What is this app most likely to be?",
+      "options": [
+        {"id": "a", "text": "A beta version of the app", "explanation": "The bank would publish a beta version under its own developer name."},
+        {"id": "b", "text": "An outdated version of the app", "explanation": "A store shows the current version, from the real developer."},
+        {"id": "c", "text": "A spoofed app"},
+        {"id": "d", "text": "A regional version of the app", "explanation": "This would also show the bank as the developer."}
+      ],
+      "answer": "c",
+      "explanation": "Application spoofing copies the look of a real app to steal sign-in details. The unknown developer and the low number of downloads are warning signs."
+    },
+    {
+      "id": "220-1202-3.3-005",
+      "objective": "3.3",
+      "type": "single-answer-choice",
+      "prompt": "A phone company warns a user that they have used all of their monthly data in six days. The user's habits have not changed, and nobody shares the connection. What should the user do first?",
+      "options": [
+        {"id": "a", "text": "Buy a plan with more data", "explanation": "This pays for the problem but does not find its cause."},
+        {"id": "b", "text": "Turn off the phone's Bluetooth", "explanation": "Bluetooth traffic does not count as mobile data."},
+        {"id": "c", "text": "Replace the phone's SIM card", "explanation": "The SIM card does not decide how much data the apps use."},
+        {"id": "d", "text": "Check the data use of each app"}
+      ],
+      "answer": "d",
+      "explanation": "Settings shows how much data each app used. An unknown app or one with very high use may be malware that sends data out."
+    },
+    {
+      "id": "220-1202-3.3-006",
+      "objective": "3.3",
+      "type": "single-answer-choice",
+      "prompt": "A user reads the news on their phone. A page suddenly says \"13 viruses found! Install PhoneCleaner now\" and vibrates the phone. No other app shows a problem. What should the user do?",
+      "options": [
+        {"id": "a", "text": "Install the cleaner and run a scan", "explanation": "The page is a trick, and the app may be malware."},
+        {"id": "b", "text": "Enter the store password to confirm", "explanation": "This would give the password to the scammers."},
+        {"id": "c", "text": "Close the page and install nothing"},
+        {"id": "d", "text": "Call the number on the page for help", "explanation": "The number belongs to the scammers."}
+      ],
+      "answer": "c",
+      "explanation": "A web page cannot scan a phone for viruses. The warning is a scam that tries to make the user install a harmful app."
+    },
+    {
+      "id": "220-1202-3.3-007",
+      "objective": "3.3",
+      "type": "single-answer-choice",
+      "prompt": "A user installed a \"free movie\" app that asked to add a VPN profile. Since then, web pages load slowly or not at all on Wi-Fi and on mobile data. Other phones on the same Wi-Fi work well. What should the technician do?",
+      "options": [
+        {"id": "a", "text": "Forget and rejoin the Wi-Fi network", "explanation": "The problem also happens on mobile data."},
+        {"id": "b", "text": "Remove the app and its VPN profile"},
+        {"id": "c", "text": "Replace the phone's SIM card", "explanation": "The problem also happens on Wi-Fi."},
+        {"id": "d", "text": "Restart the wireless router", "explanation": "Other phones work on it, and mobile data fails too."}
+      ],
+      "answer": "b",
+      "explanation": "The profile sends all traffic through the app maker's servers. They can slow, block or read it, so both the app and the profile must go."
+    },
+    {
+      "id": "220-1202-3.3-008",
+      "objective": "3.3",
+      "type": "single-answer-choice",
+      "prompt": "Private photos from a user's phone appear on the internet. Malware scans of the phone find nothing. The cloud account that holds the photos shows sign-ins from an unknown device abroad. What should the user do FIRST?",
+      "options": [
+        {"id": "a", "text": "Change the cloud account's password and sign out all devices"},
+        {"id": "b", "text": "Delete the photo app from the phone and install it again", "explanation": "The photos in the cloud account would still be open to the attacker."},
+        {"id": "c", "text": "Turn off the phone's location services and its Bluetooth radio", "explanation": "The attacker uses the cloud account, not these features."},
+        {"id": "d", "text": "Reset the phone to factory settings and restore its apps", "explanation": "The phone is clean. The attacker is in the cloud account."}
+      ],
+      "answer": "a",
+      "explanation": "The attacker has access to the cloud account. A new password and a sign-out of all devices shut them out, and MFA should then be turned on."
+    },
+    {
+      "id": "220-1202-3.3-009",
+      "objective": "3.3",
+      "type": "single-answer-choice",
+      "prompt": "A user installs a simple torch app. The app asks for access to contacts, messages and the microphone. What should the user do?",
+      "options": [
+        {"id": "a", "text": "Accept, and restart the phone", "explanation": "The app would get private data that it does not need."},
+        {"id": "b", "text": "Refuse, and turn on developer mode", "explanation": "Developer mode adds risk and does not help."},
+        {"id": "c", "text": "Refuse, and choose another app"},
+        {"id": "d", "text": "Accept, but only on home Wi-Fi", "explanation": "The app could still send private data over Wi-Fi."}
+      ],
+      "answer": "c",
+      "explanation": "A torch needs only the light. Requests for data that has nothing to do with the app's job are a sign of a malicious app."
+    },
+    {
+      "id": "220-1202-3.3-010",
+      "objective": "3.3",
+      "type": "single-answer-choice",
+      "prompt": "A phone is hot and slow all day, even when nobody uses it. The battery page shows that a copy of a popular game uses 90% of the CPU in the background. The game came from an unofficial store. What is the app most likely doing?",
+      "options": [
+        {"id": "a", "text": "Looking for system updates", "explanation": "The phone's own system does this, and it takes little time."},
+        {"id": "b", "text": "Encrypting the user's files", "explanation": "The user would find locked files and a demand for money."},
+        {"id": "c", "text": "Mining cryptocurrency"},
+        {"id": "d", "text": "Recording the user's typing", "explanation": "This needs very little processing power."}
+      ],
+      "answer": "c",
+      "explanation": "A cryptominer uses the phone's processor for the attacker's profit. Constant high CPU use, heat and slow response are typical signs."
+    },
+    {
+      "id": "220-1202-3.3-011",
+      "objective": "3.3",
+      "type": "matching",
+      "prompt": "Match each mobile security term to its meaning. One of the options is not needed.",
+      "options": [
+        {"id": "a", "text": "Application spoofing"},
+        {"id": "b", "text": "Developer mode"},
+        {"id": "c", "text": "Sideloading"},
+        {"id": "d", "text": "Remote wipe"},
+        {"id": "e", "text": "Jailbreaking"}
+      ],
+      "targets": [
+        {"id": "1", "text": "Removing Apple's limits to get full control of an iPhone"},
+        {"id": "2", "text": "Installing an app from outside the official store"},
+        {"id": "3", "text": "Hidden settings for people who build and test apps"},
+        {"id": "4", "text": "Making a fake app that looks like a well-known one"}
+      ],
+      "answer": [
+        {"target": "1", "option": "e"},
+        {"target": "2", "option": "c"},
+        {"target": "3", "option": "b"},
+        {"target": "4", "option": "a"}
+      ],
+      "explanation": "Jailbreaking removes the limits of iOS, and sideloading goes around the official store. Developer mode is meant for app makers, and a spoofed app copies a real one. A remote wipe is not needed: it erases a lost phone."
+    },
+    {
+      "id": "220-1202-3.3-012",
+      "objective": "3.3",
+      "type": "multiple-answer-choice",
+      "prompt": "A company asks why it does not allow rooted or jailbroken phones. Which TWO reasons are correct?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "Security updates from the maker may no longer install"},
+        {"id": "b", "text": "The phone can no longer connect to Wi-Fi networks", "explanation": "A rooted phone can still use Wi-Fi."},
+        {"id": "c", "text": "The phone can no longer make calls or send texts", "explanation": "A rooted phone can still make calls and send texts."},
+        {"id": "d", "text": "Apps can get around the system's security limits"},
+        {"id": "e", "text": "The phone can no longer be locked with a PIN", "explanation": "A rooted phone can still have a screen lock."}
+      ],
+      "answer": ["a", "d"],
+      "explanation": "Root access breaks the walls that keep apps apart, so malware can reach everything. Official updates often fail on a changed system, so flaws stay open."
+    },
+    {
+      "id": "220-1202-3.3-013",
+      "objective": "3.3",
+      "type": "single-answer-choice",
+      "prompt": "A malicious app on an Android phone comes back after each removal and each scan. The user's photos and contacts are safely backed up. What is the best next step?",
+      "options": [
+        {"id": "a", "text": "Move the app to another home screen page", "explanation": "This only moves its icon."},
+        {"id": "b", "text": "Restart the phone and remove the app again", "explanation": "The app has already come back after several removals."},
+        {"id": "c", "text": "Reset the phone to factory settings"},
+        {"id": "d", "text": "Turn off the phone each night", "explanation": "The app would still be there in the morning."}
+      ],
+      "answer": "c",
+      "explanation": "A factory reset erases installed apps and settings, which removes most malware that scans cannot. The user can then restore the clean photos and contacts."
+    },
+    {
+      "id": "220-1202-3.3-014",
+      "objective": "3.3",
+      "type": "single-answer-choice",
+      "prompt": "Several employees installed harmful apps from websites on their company Android phones. All of the phones are enrolled in MDM. Which change best stops this from happening again?",
+      "options": [
+        {"id": "a", "text": "Set a shorter screen lock timeout", "explanation": "This protects a phone that nobody is using. It does not stop installs."},
+        {"id": "b", "text": "Send a weekly email about new apps", "explanation": "A reminder helps a little but does not stop an install."},
+        {"id": "c", "text": "Block installs from unknown sources"},
+        {"id": "d", "text": "Require a longer PIN on all of the phones", "explanation": "A PIN protects a lost phone. It does not stop the user from installing an app."}
+      ],
+      "answer": "c",
+      "explanation": "An MDM policy can allow apps only from the official or company store. Users then cannot install app files from websites."
+    },
+    {
+      "id": "220-1202-3.3-015",
+      "objective": "3.3",
+      "type": "multiple-answer-choice",
+      "prompt": "Which TWO signs most strongly suggest that a phone has a malicious app?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "The phone asks for its PIN after a restart", "explanation": "This is normal protection."},
+        {"id": "b", "text": "An unknown app uploads a lot of data each night"},
+        {"id": "c", "text": "Text messages that the user did not write are sent to contacts"},
+        {"id": "d", "text": "The screen gets darker when the user enters a dark room", "explanation": "Automatic brightness does this."},
+        {"id": "e", "text": "The battery reaches 100% faster with a more powerful charger", "explanation": "A stronger charger normally charges a phone faster."}
+      ],
+      "answer": ["b", "c"],
+      "explanation": "Malware often sends messages to spread itself and uploads stolen data when nobody is watching. The other points are normal behaviour."
+    },
+    {
+      "id": "220-1202-3.3-016",
+      "objective": "3.3",
+      "type": "matching",
+      "prompt": "Match each response to the finding that it fits best.",
+      "options": [
+        {"id": "a", "text": "Report it to the security team"},
+        {"id": "b", "text": "Block a website's notifications"},
+        {"id": "c", "text": "Delete an unknown proxy setting"},
+        {"id": "d", "text": "Update the app from the store"}
+      ],
+      "targets": [
+        {"id": "1", "text": "All web pages go through a server that nobody recognises"},
+        {"id": "2", "text": "An app's maker reports a flaw and has released a fix"},
+        {"id": "3", "text": "The browser shows \"virus\" messages from one site each hour"},
+        {"id": "4", "text": "A company phone sent customer files to an unknown address"}
+      ],
+      "answer": [
+        {"target": "1", "option": "c"},
+        {"target": "2", "option": "d"},
+        {"target": "3", "option": "b"},
+        {"target": "4", "option": "a"}
+      ],
+      "explanation": "An unknown proxy can read web traffic, so it must be removed. An update closes the flaw in an app, and a browser setting stops a site's notifications. A leak of company data is a security incident, so the security team must know."
+    }
+  ]
+}

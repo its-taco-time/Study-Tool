@@ -1,0 +1,103 @@
+{
+  "questions": [
+    {
+      "id": "220-1202-2.3-001",
+      "objective": "2.3",
+      "type": "single-answer-choice",
+      "prompt": "A small office with no servers wants the strongest wireless security that its new access point and laptops support. All devices support every current standard. Which mode should the technician choose?",
+      "options": [
+        {"id": "a", "text": "WPA2 with AES", "explanation": "This is still acceptable, but WPA3 is stronger and all devices support it."},
+        {"id": "b", "text": "WPA3-Personal"},
+        {"id": "c", "text": "WPA with TKIP", "explanation": "TKIP is old and has known weaknesses."},
+        {"id": "d", "text": "WPA2-Enterprise", "explanation": "This needs an authentication server, and the office has none."}
+      ],
+      "answer": "b",
+      "explanation": "WPA3-Personal uses a safer key exchange, so attackers cannot guess the password offline from captured traffic. It needs only a shared password, not a server."
+    },
+    {
+      "id": "220-1202-2.3-002",
+      "objective": "2.3",
+      "type": "single-answer-choice",
+      "prompt": "A company wants each employee to connect to Wi-Fi with their own user name and password, so that one person's access can be removed without a change for everyone else. What must the access points use to check the sign-ins?",
+      "options": [
+        {"id": "a", "text": "A guest network", "explanation": "This separates visitors. It does not check individual accounts."},
+        {"id": "b", "text": "A MAC address list", "explanation": "This checks devices, not user names, and addresses are easy to copy."},
+        {"id": "c", "text": "A RADIUS server"},
+        {"id": "d", "text": "A pre-shared key", "explanation": "Everyone would share this one key, so a change would affect all staff."}
+      ],
+      "answer": "c",
+      "explanation": "In Enterprise mode, the access point passes each sign-in to a RADIUS server. The server checks the user's own account."
+    },
+    {
+      "id": "220-1202-2.3-003",
+      "objective": "2.3",
+      "type": "matching",
+      "prompt": "Match each protocol to its description. One of the options is not needed.",
+      "options": [
+        {"id": "a", "text": "RADIUS"},
+        {"id": "b", "text": "Kerberos"},
+        {"id": "c", "text": "TACACS+"},
+        {"id": "d", "text": "AES"},
+        {"id": "e", "text": "TKIP"}
+      ],
+      "targets": [
+        {"id": "1", "text": "Uses tickets to authenticate users in an Active Directory domain"},
+        {"id": "2", "text": "Often controls administrator access to switches and routers"},
+        {"id": "3", "text": "Old Wi-Fi encryption method that should no longer be used"},
+        {"id": "4", "text": "Strong cipher used by WPA2 and WPA3"}
+      ],
+      "answer": [
+        {"target": "1", "option": "b"},
+        {"target": "2", "option": "c"},
+        {"target": "3", "option": "e"},
+        {"target": "4", "option": "d"}
+      ],
+      "explanation": "Active Directory uses Kerberos tickets, and TACACS+ is common for managing network devices. TKIP is outdated, and AES replaced it. RADIUS is not needed: it usually checks users who join a network through Wi-Fi or a VPN."
+    },
+    {
+      "id": "220-1202-2.3-004",
+      "objective": "2.3",
+      "type": "multiple-answer-choice",
+      "prompt": "A technician sees that an office still uses WPA2 with TKIP. Which TWO changes would improve the security of the wireless encryption?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "Change the channel width", "explanation": "This affects speed and interference, not security."},
+        {"id": "b", "text": "Change the encryption to AES"},
+        {"id": "c", "text": "Hide the network name", "explanation": "This does not encrypt anything, and tools can still find the network."},
+        {"id": "d", "text": "Move the devices to WPA3"},
+        {"id": "e", "text": "Raise the transmit power", "explanation": "This makes the signal reach further, which can even help attackers."}
+      ],
+      "answer": ["b", "d"],
+      "explanation": "AES is a much stronger cipher than TKIP. WPA3 always uses AES-based encryption and adds a safer key exchange."
+    },
+    {
+      "id": "220-1202-2.3-005",
+      "objective": "2.3",
+      "type": "ordering",
+      "prompt": "Put these wireless security settings in order, from weakest to strongest.",
+      "items": [
+        {"id": "a", "text": "WPA3 with AES"},
+        {"id": "b", "text": "WPA with TKIP"},
+        {"id": "c", "text": "WPA2 with AES"},
+        {"id": "d", "text": "WEP"},
+        {"id": "e", "text": "Open network with no encryption"}
+      ],
+      "answer": ["e", "d", "b", "c", "a"],
+      "explanation": "An open network encrypts nothing, and WEP can be broken in minutes. WPA with TKIP was a stopgap, WPA2 with AES is far stronger, and WPA3 improves the key exchange as well."
+    },
+    {
+      "id": "220-1202-2.3-006",
+      "objective": "2.3",
+      "type": "single-answer-choice",
+      "prompt": "A company's network switches use TACACS+ for administrator sign-ins. Which benefit does this protocol give for this job?",
+      "options": [
+        {"id": "a", "text": "It works only over a wireless link", "explanation": "It is used on wired and wireless networks alike."},
+        {"id": "b", "text": "It removes the need for passwords", "explanation": "It checks credentials, which are often passwords."},
+        {"id": "c", "text": "It can approve each command separately"},
+        {"id": "d", "text": "It encrypts the files on the switch", "explanation": "It protects the sign-in traffic, not stored files."}
+      ],
+      "answer": "c",
+      "explanation": "TACACS+ handles authentication, authorisation and accounting as separate parts. An administrator can therefore be allowed to run some commands but not others."
+    }
+  ]
+}

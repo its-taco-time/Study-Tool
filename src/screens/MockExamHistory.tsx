@@ -7,7 +7,7 @@ import { paths } from './paths'
 
 /** The learner's results for one Exam, newest first. Each opens for review. */
 export function MockExamHistory({ certification, exam }: { certification: Certification; exam: Exam }) {
-  const mockExams = useMockExams()
+  const { value: mockExams } = useMockExams()
   if (!mockExams) return null
   const ofExam = mockExams.filter((mockExam) => mockExam.examCode === exam.code).reverse()
 

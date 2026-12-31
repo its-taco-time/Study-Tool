@@ -1,0 +1,133 @@
+{
+  "questions": [
+    {
+      "id": "220-1202-1.8-001",
+      "objective": "1.8",
+      "type": "matching",
+      "prompt": "Match each macOS feature to its description. One of the options is not needed.",
+      "options": [
+        {"id": "a", "text": "Mission Control"},
+        {"id": "b", "text": "Time Machine"},
+        {"id": "c", "text": "FileVault"},
+        {"id": "d", "text": "Keychain"},
+        {"id": "e", "text": "Finder"},
+        {"id": "f", "text": "Spotlight"}
+      ],
+      "targets": [
+        {"id": "1", "text": "Searches the Mac for files and apps"},
+        {"id": "2", "text": "Shows all open windows and desktops at once"},
+        {"id": "3", "text": "Stores passwords and certificates"},
+        {"id": "4", "text": "Browses files and folders"},
+        {"id": "5", "text": "Encrypts the startup drive"}
+      ],
+      "answer": [
+        {"target": "1", "option": "f"},
+        {"target": "2", "option": "a"},
+        {"target": "3", "option": "d"},
+        {"target": "4", "option": "e"},
+        {"target": "5", "option": "c"}
+      ],
+      "explanation": "Spotlight searches, Mission Control shows the open windows, and Keychain stores passwords. Finder is the file manager, and FileVault encrypts the drive. Time Machine is not needed: it makes backups."
+    },
+    {
+      "id": "220-1202-1.8-002",
+      "objective": "1.8",
+      "type": "single-answer-choice",
+      "prompt": "A user opens a .dmg file that they downloaded, and a window shows an app icon beside a shortcut to the Applications folder. What should they do to install the app?",
+      "options": [
+        {"id": "a", "text": "Rename the file from .dmg to .app", "explanation": "A new name does not change a disk image into an app."},
+        {"id": "b", "text": "Drag the app to Applications"},
+        {"id": "c", "text": "Copy the .dmg file to /System", "explanation": "macOS protects this folder, and a disk image does not install from there."},
+        {"id": "d", "text": "Open the file in Disk Utility", "explanation": "The disk image is already open, so this adds nothing."}
+      ],
+      "answer": "b",
+      "explanation": "A .dmg file is a disk image that holds the app. Copying the app to /Applications installs it, and the user can then eject the image."
+    },
+    {
+      "id": "220-1202-1.8-003",
+      "objective": "1.8",
+      "type": "single-answer-choice",
+      "prompt": "One app on a Mac shows a spinning coloured wheel and does not react to clicks. The other apps work well. What should the user try first?",
+      "options": [
+        {"id": "a", "text": "Repair the disk in Disk Utility", "explanation": "The other apps work, so a disk fault is unlikely and this is not the first step."},
+        {"id": "b", "text": "Delete the ~/Library folder", "explanation": "This removes the settings of every app that the user has."},
+        {"id": "c", "text": "Reinstall macOS", "explanation": "This is a last resort. Only one app has a problem."},
+        {"id": "d", "text": "Force Quit the app"}
+      ],
+      "answer": "d",
+      "explanation": "Force Quit (Option + Command + Esc) closes a frozen app without affecting the others. The user can then open it again."
+    },
+    {
+      "id": "220-1202-1.8-004",
+      "objective": "1.8",
+      "type": "single-answer-choice",
+      "prompt": "Which folder on a Mac holds settings and support files for one user's apps only?",
+      "options": [
+        {"id": "a", "text": "~/Library"},
+        {"id": "b", "text": "/Applications", "explanation": "This holds the apps, not one user's settings."},
+        {"id": "c", "text": "/System", "explanation": "This holds macOS itself."},
+        {"id": "d", "text": "/Library", "explanation": "This holds files shared by all users of the Mac."}
+      ],
+      "answer": "a",
+      "explanation": "The ~ sign stands for the user's home folder. Each user has their own hidden Library folder there for app settings and data."
+    },
+    {
+      "id": "220-1202-1.8-005",
+      "objective": "1.8",
+      "type": "single-answer-choice",
+      "prompt": "A company wants to stop staff from using personal Apple Accounts (Apple IDs) for work data on company Macs. It wants central control of the accounts and must keep them when someone leaves. What should it use?",
+      "options": [
+        {"id": "a", "text": "One personal Apple Account shared by all staff", "explanation": "A shared account mixes everyone's data and is not under company control."},
+        {"id": "b", "text": "A local macOS account on each company Mac", "explanation": "A local account signs in to the Mac but gives no company control of iCloud data."},
+        {"id": "c", "text": "Managed Apple Accounts made by the company"},
+        {"id": "d", "text": "A Family Sharing group for the whole company", "explanation": "This is for families. It gives no company ownership of the accounts."}
+      ],
+      "answer": "c",
+      "explanation": "An organisation creates and owns Managed Apple Accounts, once called Managed Apple IDs. The administrator can reset or remove them and limit their features."
+    },
+    {
+      "id": "220-1202-1.8-006",
+      "objective": "1.8",
+      "type": "multiple-answer-choice",
+      "prompt": "A user signs in to the same Apple Account on their Mac and iPhone. Which TWO things can Continuity features let them do?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "Answer an iPhone call on the Mac"},
+        {"id": "b", "text": "Encrypt the Mac's startup drive", "explanation": "FileVault does this."},
+        {"id": "c", "text": "Run Windows programs on the Mac", "explanation": "Continuity connects Apple devices. It does not run Windows software."},
+        {"id": "d", "text": "Partition the Mac's internal drive", "explanation": "Disk Utility does this."},
+        {"id": "e", "text": "Copy text on the iPhone and paste it on the Mac"}
+      ],
+      "answer": ["a", "e"],
+      "explanation": "Continuity links Apple devices that use the same account. It includes a shared clipboard, phone calls on the Mac and Handoff."
+    },
+    {
+      "id": "220-1202-1.8-007",
+      "objective": "1.8",
+      "type": "single-answer-choice",
+      "prompt": "A technician adds an external SSD to a Mac. It must be erased and given a new APFS volume. Which tool should they use?",
+      "options": [
+        {"id": "a", "text": "Keychain Access", "explanation": "This stores passwords and certificates."},
+        {"id": "b", "text": "Disk Utility"},
+        {"id": "c", "text": "Time Machine", "explanation": "This makes backups. It is not the tool to partition and erase drives."},
+        {"id": "d", "text": "Finder", "explanation": "This browses files. It does not manage volumes in this way."}
+      ],
+      "answer": "b",
+      "explanation": "Disk Utility erases, formats, partitions and repairs drives on a Mac."
+    },
+    {
+      "id": "220-1202-1.8-008",
+      "objective": "1.8",
+      "type": "single-answer-choice",
+      "prompt": "A technician must remove an app that a user installed on a Mac from the App Store. The app has no uninstaller. What is the correct method?",
+      "options": [
+        {"id": "a", "text": "Force Quit the app, then restart the Mac at once", "explanation": "This closes the app but leaves it installed."},
+        {"id": "b", "text": "Drag the app from Applications to the Bin (Trash)"},
+        {"id": "c", "text": "Drag the app's icon off the Dock", "explanation": "This removes the shortcut only. The app stays installed."},
+        {"id": "d", "text": "Sign out of the user's Apple Account", "explanation": "This does not remove installed apps."}
+      ],
+      "answer": "b",
+      "explanation": "A macOS app is a single .app package, so moving it to the Bin uninstalls it. Some settings may stay in ~/Library."
+    }
+  ]
+}

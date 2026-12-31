@@ -1,0 +1,270 @@
+{
+  "questions": [
+    {
+      "id": "220-1202-3.2-001",
+      "objective": "3.2",
+      "type": "single-answer-choice",
+      "prompt": "One app on an Android phone closes as soon as the user opens it. Other apps work well, the app is up to date, and a restart did not help. The user does not want to lose the app's saved data. What should they try next?",
+      "options": [
+        {"id": "a", "text": "Clear all of the app's storage", "explanation": "This deletes the app's saved data, which the user wants to keep."},
+        {"id": "b", "text": "Reset the network settings", "explanation": "This does not affect an app that closes at once."},
+        {"id": "c", "text": "Clear the app's cache"},
+        {"id": "d", "text": "Reset the phone to its factory settings", "explanation": "This erases everything and is a last resort."}
+      ],
+      "answer": "c",
+      "explanation": "A damaged cache can crash an app. Clearing it removes only temporary files, so the saved data stays."
+    },
+    {
+      "id": "220-1202-3.2-002",
+      "objective": "3.2",
+      "type": "single-answer-choice",
+      "prompt": "Apps on a phone no longer update. The store says that there is not enough space. The Wi-Fi is fast, and the store account works. What should the user do?",
+      "options": [
+        {"id": "a", "text": "Move closer to the Wi-Fi router", "explanation": "The Wi-Fi is already fast."},
+        {"id": "b", "text": "Turn off automatic brightness", "explanation": "This affects the screen and battery, not storage."},
+        {"id": "c", "text": "Delete unused apps and old videos"},
+        {"id": "d", "text": "Sign out of the store account", "explanation": "The account works, and the message is about space."}
+      ],
+      "answer": "c",
+      "explanation": "An update needs free storage for the download and the installation. Removing large files and unused apps makes space."
+    },
+    {
+      "id": "220-1202-3.2-003",
+      "objective": "3.2",
+      "type": "single-answer-choice",
+      "prompt": "A banking app does not install on an old phone. The store says \"Your device isn't compatible with this version\". The phone has plenty of free space, and its maker stopped its system updates four years ago. What is the most likely cause?",
+      "options": [
+        {"id": "a", "text": "The app needs a newer system version"},
+        {"id": "b", "text": "The app needs a stronger Wi-Fi signal", "explanation": "A weak signal makes a download slow. It does not give this message."},
+        {"id": "c", "text": "The phone needs a new battery", "explanation": "A worn battery does not make the store refuse an app."},
+        {"id": "d", "text": "The phone needs a fresh restart", "explanation": "A restart does not change the phone's system version."}
+      ],
+      "answer": "a",
+      "explanation": "App makers stop supporting old system versions, for security and to use new features. This phone gets no more updates, so the user needs a newer phone or the bank's website."
+    },
+    {
+      "id": "220-1202-3.2-004",
+      "objective": "3.2",
+      "type": "single-answer-choice",
+      "prompt": "An app on a phone has frozen and does not react. When the user swipes it away and opens it again, the same frozen page appears. Other apps work well. What should they try next?",
+      "options": [
+        {"id": "a", "text": "Remove the SIM card", "explanation": "The SIM card does not affect a frozen app."},
+        {"id": "b", "text": "Force stop the app in Settings"},
+        {"id": "c", "text": "Turn on airplane mode", "explanation": "This turns off the radios but does not close the app."},
+        {"id": "d", "text": "Reinstall the phone's system", "explanation": "Only one app has a problem, so this is too big a step."}
+      ],
+      "answer": "b",
+      "explanation": "Swiping away an app does not always end it. A force stop ends all of its processes, so it starts fresh next time."
+    },
+    {
+      "id": "220-1202-3.2-005",
+      "objective": "3.2",
+      "type": "single-answer-choice",
+      "prompt": "A user's phone has become slow in every app over the past few weeks. It has not been restarted for two months. It has plenty of free storage and no new apps. What should the user do first?",
+      "options": [
+        {"id": "a", "text": "Buy more cloud storage", "explanation": "This does not make the phone faster."},
+        {"id": "b", "text": "Replace the battery", "explanation": "Nothing points to the battery, and a free step should come first."},
+        {"id": "c", "text": "Reset it to factory settings", "explanation": "This erases all data and is not a first step."},
+        {"id": "d", "text": "Restart the phone"}
+      ],
+      "answer": "d",
+      "explanation": "A restart closes all processes and frees up memory. It is quick and safe, so it comes first when the whole phone is slow."
+    },
+    {
+      "id": "220-1202-3.2-006",
+      "objective": "3.2",
+      "type": "single-answer-choice",
+      "prompt": "A system update downloads to a phone but does not install. The phone is on strong Wi-Fi and has 60 GB free. Its battery is at 9%, and the charger is not connected. What should the user do?",
+      "options": [
+        {"id": "a", "text": "Reset the phone and try again", "explanation": "This erases the data and does not charge the battery."},
+        {"id": "b", "text": "Change to mobile data and try again", "explanation": "The download is already complete, and the Wi-Fi is strong."},
+        {"id": "c", "text": "Connect the charger and try again"},
+        {"id": "d", "text": "Delete apps to make more space", "explanation": "The phone has 60 GB free."}
+      ],
+      "answer": "c",
+      "explanation": "Phones do not install a system update with a low battery, because a loss of power in the middle could damage the system."
+    },
+    {
+      "id": "220-1202-3.2-007",
+      "objective": "3.2",
+      "type": "single-answer-choice",
+      "prompt": "A phone's battery normally lasts all day, but this week it is flat by noon. The battery's health is good. The battery page in Settings shows that one new weather app used 60% of the charge in the background. What should the user do first?",
+      "options": [
+        {"id": "a", "text": "Update the phone's SIM card", "explanation": "The settings page shows that an app causes the drain."},
+        {"id": "b", "text": "Replace the phone's battery with a new one", "explanation": "The battery's health is good."},
+        {"id": "c", "text": "Buy a more powerful charger", "explanation": "This charges the phone faster but does not stop the drain."},
+        {"id": "d", "text": "Limit the app's background activity"}
+      ],
+      "answer": "d",
+      "explanation": "The app works all the time, even when nobody looks at it. The user can limit its background use and location access, or remove it."
+    },
+    {
+      "id": "220-1202-3.2-008",
+      "objective": "3.2",
+      "type": "single-answer-choice",
+      "prompt": "An Android phone restarts by itself several times a day. It started after the user installed several new apps. In the phone's safe mode, it runs for two days without a restart. What does this show?",
+      "options": [
+        {"id": "a", "text": "The mainboard causes the restarts", "explanation": "Faulty hardware would also cause restarts in safe mode."},
+        {"id": "b", "text": "The charger causes the restarts", "explanation": "The restarts stopped with a change in software, not in charging."},
+        {"id": "c", "text": "One of the new apps causes the restarts"},
+        {"id": "d", "text": "The battery causes the restarts", "explanation": "A bad battery would also cause restarts in safe mode."}
+      ],
+      "answer": "c",
+      "explanation": "Safe mode on Android turns off apps that the user installed. The user should remove the newest apps one at a time and test after each one."
+    },
+    {
+      "id": "220-1202-3.2-009",
+      "objective": "3.2",
+      "type": "single-answer-choice",
+      "prompt": "A user's wireless headphones no longer connect to their phone. The headphones are charged, are close by and show as paired. The user also has them paired with a tablet, which is playing a film. What is the most likely cause?",
+      "options": [
+        {"id": "a", "text": "The phone's NFC feature is turned off", "explanation": "NFC can help with pairing, but the devices are already paired."},
+        {"id": "b", "text": "The headphones are connected to the tablet"},
+        {"id": "c", "text": "The phone's Bluetooth version is too new", "explanation": "New versions of Bluetooth work with older devices."},
+        {"id": "d", "text": "The headphones are out of the phone's range", "explanation": "They are close to the phone."}
+      ],
+      "answer": "b",
+      "explanation": "Many headphones play from one device at a time and connect to the last one used. The user should disconnect them from the tablet and connect them to the phone."
+    },
+    {
+      "id": "220-1202-3.2-010",
+      "objective": "3.2",
+      "type": "single-answer-choice",
+      "prompt": "A company changed its Wi-Fi password last night. This morning, one phone keeps showing \"Authentication problem\" for that network. Phones where the user typed the new password work. What should the technician do on this phone?",
+      "options": [
+        {"id": "a", "text": "Install a new driver for the Wi-Fi adapter", "explanation": "Users do not install drivers on a phone, and only the password changed."},
+        {"id": "b", "text": "Forget the network and join it again"},
+        {"id": "c", "text": "Turn on the Wi-Fi hotspot", "explanation": "This shares the phone's own connection with other devices."},
+        {"id": "d", "text": "Set a static IP address", "explanation": "The phone fails before it gets an IP address."}
+      ],
+      "answer": "b",
+      "explanation": "The phone still uses the old saved password. After it forgets the network, it asks for the new one."
+    },
+    {
+      "id": "220-1202-3.2-011",
+      "objective": "3.2",
+      "type": "single-answer-choice",
+      "prompt": "A user's phone cannot pay at any shop terminal, although the bank card in the payment app is valid. Payments work each time the user takes the phone out of its thick metal case. What is the cause?",
+      "options": [
+        {"id": "a", "text": "The phone's NFC chip has failed", "explanation": "The chip works without the case."},
+        {"id": "b", "text": "The case blocks the NFC signal"},
+        {"id": "c", "text": "The bank has blocked the card", "explanation": "The card works without the case."},
+        {"id": "d", "text": "The payment app is out of date", "explanation": "The app works without the case."}
+      ],
+      "answer": "b",
+      "explanation": "NFC works only over a few centimetres, and metal blocks it. A thin case without metal solves the problem."
+    },
+    {
+      "id": "220-1202-3.2-012",
+      "objective": "3.2",
+      "type": "single-answer-choice",
+      "prompt": "A phone's screen stays upright in every app, even when the user turns the phone on its side. A game that uses the motion sensor still works well. What should the user check first?",
+      "options": [
+        {"id": "a", "text": "The rotation lock setting"},
+        {"id": "b", "text": "The digitizer's calibration", "explanation": "This affects where touches land, not rotation."},
+        {"id": "c", "text": "The motion sensor hardware", "explanation": "The game uses the sensor without trouble, so it works."},
+        {"id": "d", "text": "The screen brightness setting", "explanation": "Brightness does not affect rotation."}
+      ],
+      "answer": "a",
+      "explanation": "The rotation lock keeps the screen upright. It is easy to turn on by accident in the quick settings."
+    },
+    {
+      "id": "220-1202-3.2-013",
+      "objective": "3.2",
+      "type": "single-answer-choice",
+      "prompt": "A tablet rotates its screen in the browser and in the photo app, but one shopping app always stays upright. The rotation lock is off. What is the most likely reason?",
+      "options": [
+        {"id": "a", "text": "The tablet needs more free memory", "explanation": "Low memory slows a tablet. It does not hold one app upright."},
+        {"id": "b", "text": "The app supports only one direction"},
+        {"id": "c", "text": "The tablet's rotation lock is stuck", "explanation": "The lock is off, and it would affect other apps too."},
+        {"id": "d", "text": "The tablet's motion sensor is faulty", "explanation": "The screen rotates in other apps, so the sensor works."}
+      ],
+      "answer": "b",
+      "explanation": "The developer decides whether an app can rotate. Some apps have only an upright layout."
+    },
+    {
+      "id": "220-1202-3.2-014",
+      "objective": "3.2",
+      "type": "single-answer-choice",
+      "prompt": "After a flight, a user's phone shows no mobile signal, no Wi-Fi and no Bluetooth devices. All three worked before the flight. What should the user do first?",
+      "options": [
+        {"id": "a", "text": "Forget the home Wi-Fi network", "explanation": "This would not bring back the mobile signal or Bluetooth."},
+        {"id": "b", "text": "Turn off airplane mode"},
+        {"id": "c", "text": "Reset the network settings", "explanation": "This deletes saved networks. A simple switch should be checked first."},
+        {"id": "d", "text": "Replace the SIM card", "explanation": "A bad SIM would not stop Wi-Fi and Bluetooth."}
+      ],
+      "answer": "b",
+      "explanation": "Airplane mode turns off the phone's radios together. All three stopped at the same time, so this is the likely cause."
+    },
+    {
+      "id": "220-1202-3.2-015",
+      "objective": "3.2",
+      "type": "multiple-answer-choice",
+      "prompt": "A user is away for the day without a charger. Which TWO changes will help their phone's battery last longer?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "Set the screen to stay on longer", "explanation": "The screen is one of the biggest users of power."},
+        {"id": "b", "text": "Allow all apps to refresh in the background", "explanation": "More background work uses more power."},
+        {"id": "c", "text": "Turn on the Wi-Fi hotspot", "explanation": "A hotspot uses a lot of power."},
+        {"id": "d", "text": "Turn on battery saver mode"},
+        {"id": "e", "text": "Lower the screen brightness"}
+      ],
+      "answer": ["d", "e"],
+      "explanation": "The screen uses a lot of energy, so a lower brightness helps. Battery saver mode limits background work and some visual effects."
+    },
+    {
+      "id": "220-1202-3.2-016",
+      "objective": "3.2",
+      "type": "ordering",
+      "prompt": "An app on an Android phone does not work properly. Put these fixes in order, from the one that deletes the least data to the one that deletes the most.",
+      "items": [
+        {"id": "a", "text": "Clear the app's cache"},
+        {"id": "b", "text": "Clear the app's storage"},
+        {"id": "c", "text": "Reset the phone to factory settings"},
+        {"id": "d", "text": "Force stop the app and open it again"}
+      ],
+      "answer": ["d", "a", "b", "c"],
+      "explanation": "A force stop deletes nothing. Clearing the cache removes temporary files, clearing the storage removes the app's settings and data, and a factory reset erases the whole phone."
+    },
+    {
+      "id": "220-1202-3.2-017",
+      "objective": "3.2",
+      "type": "matching",
+      "prompt": "Match each mobile problem to the best first step. One of the options is not needed.",
+      "options": [
+        {"id": "a", "text": "Check the app store status page"},
+        {"id": "b", "text": "Turn off the rotation lock"},
+        {"id": "c", "text": "Turn on NFC"},
+        {"id": "d", "text": "Check for a second system update"},
+        {"id": "e", "text": "Pair the device again"}
+      ],
+      "targets": [
+        {"id": "1", "text": "A car kit is in the phone's Bluetooth list but refuses to connect"},
+        {"id": "2", "text": "A phone does not react to any payment terminal, even without a case"},
+        {"id": "3", "text": "No phone in the office can download any app today"},
+        {"id": "4", "text": "A phone restarts at random since the last system update"}
+      ],
+      "answer": [
+        {"target": "1", "option": "e"},
+        {"target": "2", "option": "c"},
+        {"target": "3", "option": "a"},
+        {"target": "4", "option": "d"}
+      ],
+      "explanation": "A new pairing fixes damaged pairing data, and payments need NFC. If nobody can download apps, the store itself may be down. Makers often fix a faulty system update with another one. The rotation lock is not needed: it affects only how the screen turns."
+    },
+    {
+      "id": "220-1202-3.2-018",
+      "objective": "3.2",
+      "type": "single-answer-choice",
+      "prompt": "A company phone refuses to install a popular video app. The message says that the administrator does not allow it. The phone has free space and a good connection. What is the correct explanation?",
+      "options": [
+        {"id": "a", "text": "The phone's system is too old for the app", "explanation": "The message names the administrator, not the system version."},
+        {"id": "b", "text": "The app store account has expired", "explanation": "An account problem would give a message about signing in."},
+        {"id": "c", "text": "The app is not available in this country", "explanation": "The store would show a message about the region."},
+        {"id": "d", "text": "A management policy blocks the app"}
+      ],
+      "answer": "d",
+      "explanation": "Mobile device management can limit which apps a phone may install. The user should ask the company to approve the app if they need it for work."
+    }
+  ]
+}

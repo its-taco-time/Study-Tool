@@ -14,7 +14,7 @@ import { ProgressSummary } from './ProgressSummary'
 
 export function DomainScreen() {
   const { certification, exam, domain } = useRouteContent()
-  const attempts = useAttempts()
+  const { value: attempts } = useAttempts()
   if (!certification || !exam || !domain) return <NotFoundScreen />
   const returnHere: PracticeLinkState = { returnTo: paths.domain(certification, exam, domain) }
 

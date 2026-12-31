@@ -1,5 +1,5 @@
 import { createContext, use, useEffect, useEffectEvent, useState } from 'react'
-import type { Attempt, LearnerStore, MockExamRecord, Report } from './learnerStore'
+import type { Attempt, LearnerStore, MockExamRecord, Report, UnfinishedPractice } from './learnerStore'
 
 export const LearnerStoreContext = createContext<LearnerStore | null>(null)
 
@@ -9,19 +9,30 @@ export function useLearnerStore(): LearnerStore {
   return store
 }
 
-/** What `read` gives from the store, read when the screen opens. Undefined until read. */
-function useStored<T>(read: (store: LearnerStore) => Promise<T>, name: string): T | undefined {
+/** Learner data on its way from the store. */
+export interface Stored<T> {
+  /** `failed` when the device could not give the data, so it will never arrive. */
+  status: 'reading' | 'read' | 'failed'
+  /** Missing until read. */
+  value?: T
+}
+
+/** What `read` gives from the store, read when the screen opens. */
+function useStored<T>(read: (store: LearnerStore) => Promise<T>, name: string): Stored<T> {
   const store = useLearnerStore()
-  const [stored, setStored] = useState<T>()
+  const [stored, setStored] = useState<Stored<T>>({ status: 'reading' })
   const readStore = useEffectEvent(read)
 
   useEffect(() => {
     let current = true
     readStore(store).then(
       (value) => {
-        if (current) setStored(value)
+        if (current) setStored({ status: 'read', value })
       },
-      (error: unknown) => console.error(`Could not read ${name}`, error),
+      (error: unknown) => {
+        console.error(`Could not read ${name}`, error)
+        if (current) setStored({ status: 'failed' })
+      },
     )
     return () => {
       current = false
@@ -31,17 +42,22 @@ function useStored<T>(read: (store: LearnerStore) => Promise<T>, name: string): 
   return stored
 }
 
-/** Every Attempt recorded, oldest first, read when the screen opens. Undefined until read. */
-export function useAttempts(): Attempt[] | undefined {
+/** Every Attempt recorded, oldest first, read when the screen opens. */
+export function useAttempts(): Stored<Attempt[]> {
   return useStored((store) => store.attempts(), 'Attempts')
 }
 
-/** Every Report made, oldest first, read when the screen opens. Undefined until read. */
-export function useReports(): Report[] | undefined {
+/** Every Report made, oldest first, read when the screen opens. */
+export function useReports(): Stored<Report[]> {
   return useStored((store) => store.reports(), 'Reports')
 }
 
-/** Every finished Mock Exam, oldest first, read when the screen opens. Undefined until read. */
-export function useMockExams(): MockExamRecord[] | undefined {
+/** Every finished Mock Exam, oldest first, read when the screen opens. */
+export function useMockExams(): Stored<MockExamRecord[]> {
   return useStored((store) => store.mockExams(), 'Mock Exam results')
+}
+
+/** The Practice session the learner has not finished or discarded, if any, read when the screen opens. */
+export function useUnfinishedPractice(): Stored<UnfinishedPractice | undefined> {
+  return useStored((store) => store.unfinishedPractice(), 'the unfinished Practice session')
 }

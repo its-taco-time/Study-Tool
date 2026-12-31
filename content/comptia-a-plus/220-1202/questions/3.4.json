@@ -1,0 +1,301 @@
+{
+  "questions": [
+    {
+      "id": "220-1202-3.4-001",
+      "objective": "3.4",
+      "type": "single-answer-choice",
+      "prompt": "A full-screen page says that a user's PC is locked by a virus and gives a phone number. The PC's real antivirus shows no alerts, and other programs still run behind the page. The page has no close button. What should the user do?",
+      "options": [
+        {"id": "a", "text": "Reinstall Windows on the PC", "explanation": "The page is only in the browser, so this is far too big a step."},
+        {"id": "b", "text": "End the browser in Task Manager"},
+        {"id": "c", "text": "Pay the fee to unlock the PC", "explanation": "The PC is not locked. The page is only a trick."},
+        {"id": "d", "text": "Call the number for instructions", "explanation": "The number belongs to scammers who want money or remote access."}
+      ],
+      "answer": "b",
+      "explanation": "This is a fake alert in a web page. Ending the browser closes it, and the user should not restore the old tabs when it opens again."
+    },
+    {
+      "id": "220-1202-3.4-002",
+      "objective": "3.4",
+      "type": "single-answer-choice",
+      "prompt": "A user called the number on a fake virus alert and let the caller connect to their PC. The caller is still moving the mouse. What should the user do FIRST?",
+      "options": [
+        {"id": "a", "text": "Run a full antivirus scan of the PC", "explanation": "The caller would still control the PC during the scan."},
+        {"id": "b", "text": "Disconnect the PC from the network"},
+        {"id": "c", "text": "Take screenshots of the caller's work", "explanation": "This gives the caller more time to steal data."},
+        {"id": "d", "text": "Change passwords from the same PC", "explanation": "The caller could watch the new passwords."}
+      ],
+      "answer": "b",
+      "explanation": "Cutting the connection ends the caller's control at once. The user can then report it, have the PC checked and change passwords from another device."
+    },
+    {
+      "id": "220-1202-3.4-003",
+      "objective": "3.4",
+      "type": "single-answer-choice",
+      "prompt": "Every PC and phone in an office shows a certificate warning for one supplier's website. Other secure sites open without warnings. The warning says that the certificate ended yesterday. Who can fix this?",
+      "options": [
+        {"id": "a", "text": "The user who opened the site", "explanation": "Every device has the warning, so one user's settings are not the cause."},
+        {"id": "b", "text": "The maker of the browser", "explanation": "Different browsers and devices show the same warning."},
+        {"id": "c", "text": "The office's internet provider", "explanation": "Other secure sites work, so the connection is fine."},
+        {"id": "d", "text": "The owner of the website"}
+      ],
+      "answer": "d",
+      "explanation": "The site's certificate has expired, and only its owner can renew it. Users should not enter any data on the site until then."
+    },
+    {
+      "id": "220-1202-3.4-004",
+      "objective": "3.4",
+      "type": "single-answer-choice",
+      "prompt": "One PC shows certificate warnings on every secure website. The clock on its taskbar shows a date three years ago. Other PCs open the same sites without warnings. What should the technician do?",
+      "options": [
+        {"id": "a", "text": "Reset the wireless router", "explanation": "Other PCs on the same network work."},
+        {"id": "b", "text": "Correct the date and time"},
+        {"id": "c", "text": "Renew the certificates of the sites", "explanation": "The certificates work on other PCs."},
+        {"id": "d", "text": "Add each site to the trusted list", "explanation": "This hides the warnings and leaves the real cause."}
+      ],
+      "answer": "b",
+      "explanation": "A certificate is valid only between two dates. With the wrong date, the PC thinks that every certificate is not valid yet."
+    },
+    {
+      "id": "220-1202-3.4-005",
+      "objective": "3.4",
+      "type": "single-answer-choice",
+      "prompt": "A company's internal website uses a certificate from the company's own certificate authority. Domain PCs open it without warnings. A new PC outside the domain shows \"certificate not trusted\" for this site only. What should the technician do?",
+      "options": [
+        {"id": "a", "text": "Set the PC's clock to the right time", "explanation": "A wrong clock would cause warnings on all secure sites."},
+        {"id": "b", "text": "Install the company's root certificate"},
+        {"id": "c", "text": "Turn off certificate checks in the browser", "explanation": "This would remove protection for every website."},
+        {"id": "d", "text": "Clear the browser's cache and cookies", "explanation": "This does not make the PC trust the company's authority."}
+      ],
+      "answer": "b",
+      "explanation": "Domain PCs get the company's root certificate by policy, so they trust its sites. The new PC needs the same certificate in its trusted store."
+    },
+    {
+      "id": "220-1202-3.4-006",
+      "objective": "3.4",
+      "type": "single-answer-choice",
+      "prompt": "A user's searches in one browser go to an unknown search site. It began when they added a \"coupon finder\" extension. Another browser on the same PC works normally. What should the technician do first?",
+      "options": [
+        {"id": "a", "text": "Reinstall the network driver", "explanation": "The other browser uses the same driver and works."},
+        {"id": "b", "text": "Replace the wireless router", "explanation": "The other browser uses the same router and works."},
+        {"id": "c", "text": "Remove the extension"},
+        {"id": "d", "text": "Change the PC's DNS servers", "explanation": "The other browser uses the same DNS and works."}
+      ],
+      "answer": "c",
+      "explanation": "Only one browser has the problem, and it began with the extension. After it is removed, the technician should reset the search engine and start page."
+    },
+    {
+      "id": "220-1202-3.4-007",
+      "objective": "3.4",
+      "type": "single-answer-choice",
+      "prompt": "On one PC, a bank's correct web address opens a fake page in every browser. The PC uses the same DNS server as other PCs, which open the real site. The PC has no proxy set. What should the technician check?",
+      "options": [
+        {"id": "a", "text": "The default gateway", "explanation": "A wrong gateway would stop internet access. It would not send one name to a fake page."},
+        {"id": "b", "text": "The browser's cache", "explanation": "Each browser has its own cache, but every browser on this PC opens the fake page."},
+        {"id": "c", "text": "The subnet mask", "explanation": "This shows which addresses are local. It does not turn names into addresses."},
+        {"id": "d", "text": "The hosts file"}
+      ],
+      "answer": "d",
+      "explanation": "Windows reads the hosts file before it asks a DNS server. Malware can add a line there that sends the bank's name to a false address."
+    },
+    {
+      "id": "220-1202-3.4-008",
+      "objective": "3.4",
+      "type": "single-answer-choice",
+      "prompt": "All browsers on a PC show extra adverts and send some pages to strange sites. Windows settings show that traffic goes through a proxy at an address that nobody knows. The company does not use a proxy. After a malware scan and clean-up, what must the technician also do?",
+      "options": [
+        {"id": "a", "text": "Remove the proxy setting"},
+        {"id": "b", "text": "Update the browsers' bookmarks", "explanation": "Bookmarks do not send traffic through a proxy."},
+        {"id": "c", "text": "Disable the PC's screen lock", "explanation": "This lowers security and has no link to the problem."},
+        {"id": "d", "text": "Increase the browsers' cache size", "explanation": "This does not change where the traffic goes."}
+      ],
+      "answer": "a",
+      "explanation": "A scan may remove the malware but leave the settings that it changed. Traffic would still go through the attacker's proxy."
+    },
+    {
+      "id": "220-1202-3.4-009",
+      "objective": "3.4",
+      "type": "single-answer-choice",
+      "prompt": "A user's documents now end in .locked and do not open. A text file on the desktop demands payment in Bitcoin. The PC still has a connection to the file server. What should the technician do FIRST?",
+      "options": [
+        {"id": "a", "text": "Disconnect the PC from the network"},
+        {"id": "b", "text": "Restore the documents from the backup", "explanation": "The malware is still active and could encrypt the restored files too."},
+        {"id": "c", "text": "Rename the files to their old names", "explanation": "The content is encrypted, so a new name does not help."},
+        {"id": "d", "text": "Pay the money to get the key quickly", "explanation": "Payment does not guarantee a key, and it does not stop the spread."}
+      ],
+      "answer": "a",
+      "explanation": "This is ransomware. Isolating the PC first stops it from encrypting files on the server and on other PCs."
+    },
+    {
+      "id": "220-1202-3.4-010",
+      "objective": "3.4",
+      "type": "ordering",
+      "prompt": "Ransomware has encrypted the files on a PC. A clean offline backup exists. Put the recovery steps in order, from first to last.",
+      "items": [
+        {"id": "a", "text": "Install Windows from clean media"},
+        {"id": "b", "text": "Scan the backup with the antivirus"},
+        {"id": "c", "text": "Erase the infected drive"},
+        {"id": "d", "text": "Copy the scanned files back to the PC"},
+        {"id": "e", "text": "Disconnect the PC from the network"},
+        {"id": "f", "text": "Install antivirus software on the new system"}
+      ],
+      "answer": ["e", "c", "a", "f", "b", "d"],
+      "explanation": "The PC is isolated first so that the malware cannot spread. The drive is erased before Windows is installed, the antivirus needs Windows, and files are copied back only after the scan."
+    },
+    {
+      "id": "220-1202-3.4-011",
+      "objective": "3.4",
+      "type": "single-answer-choice",
+      "prompt": "A technician removed malware from a PC. It can now ping internet addresses by number, but no website opens by name. The network adapter has a fixed DNS server that the company does not know. Other PCs get their DNS from DHCP. What should the technician do?",
+      "options": [
+        {"id": "a", "text": "Disable the firewall", "explanation": "The other traffic works, and this would lower security."},
+        {"id": "b", "text": "Renew the browser's certificates", "explanation": "Names do not resolve at all, so certificates are not the problem."},
+        {"id": "c", "text": "Set DNS to automatic"},
+        {"id": "d", "text": "Replace the network cable", "explanation": "The PC reaches the internet by number, so the cable works."}
+      ],
+      "answer": "c",
+      "explanation": "The malware changed the DNS server, and its server no longer answers. With automatic settings, the PC gets the correct DNS server from DHCP."
+    },
+    {
+      "id": "220-1202-3.4-012",
+      "objective": "3.4",
+      "type": "single-answer-choice",
+      "prompt": "Windows Update fails on one PC, and its service is disabled again after each restart. The user also cannot open the websites of antivirus makers, but all other sites work. What is the most likely cause?",
+      "options": [
+        {"id": "a", "text": "A damaged network cable", "explanation": "Other sites work, so the cable is fine."},
+        {"id": "b", "text": "A slow internet link", "explanation": "Other sites work, and a slow link does not disable a service."},
+        {"id": "c", "text": "Malware on the PC"},
+        {"id": "d", "text": "A full system drive", "explanation": "This can stop updates, but it does not block certain websites."}
+      ],
+      "answer": "c",
+      "explanation": "Malware often blocks updates and security sites to protect itself. A scan from offline media is a good next step."
+    },
+    {
+      "id": "220-1202-3.4-013",
+      "objective": "3.4",
+      "type": "single-answer-choice",
+      "prompt": "Messages about prizes and \"expired antivirus\" appear in the corner of a user's screen all day. Each message shows the browser's name and the address of one unknown website. Malware scans find nothing. What should the technician do?",
+      "options": [
+        {"id": "a", "text": "Turn off the Windows Update service on the PC", "explanation": "Updates have nothing to do with these messages."},
+        {"id": "b", "text": "Block that site's notifications in the browser"},
+        {"id": "c", "text": "Reset the user's Windows password at once", "explanation": "The messages are adverts. They do not show a stolen password."},
+        {"id": "d", "text": "Install an extra antivirus program on the PC", "explanation": "Scans find nothing, and the messages come from a website."}
+      ],
+      "answer": "b",
+      "explanation": "The user probably clicked \"Allow\" when the site asked to send notifications. The permission can be removed in the browser's site settings."
+    },
+    {
+      "id": "220-1202-3.4-014",
+      "objective": "3.4",
+      "type": "single-answer-choice",
+      "prompt": "A user's browser is slow on every website. In a private window, where no extensions run, the same sites load fast. Other programs on the PC run well. What should the technician do next?",
+      "options": [
+        {"id": "a", "text": "Turn off the extensions one by one"},
+        {"id": "b", "text": "Ask the internet provider for more speed", "explanation": "The connection is fast in a private window."},
+        {"id": "c", "text": "Add more memory to the PC", "explanation": "The browser is fast without extensions on the same memory."},
+        {"id": "d", "text": "Update the PC's display driver", "explanation": "The driver is the same in a private window, which works well."}
+      ],
+      "answer": "a",
+      "explanation": "The test shows that an extension slows the browser. Turning them off one at a time finds which one to remove."
+    },
+    {
+      "id": "220-1202-3.4-015",
+      "objective": "3.4",
+      "type": "single-answer-choice",
+      "prompt": "Advert windows open on a user's desktop even when all browsers are closed. They began after the user installed a free video converter. What is the most likely cause?",
+      "options": [
+        {"id": "a", "text": "Adware that came with the converter"},
+        {"id": "b", "text": "A website that sends notifications", "explanation": "These come through a browser, and all browsers are closed."},
+        {"id": "c", "text": "A pop-up blocker that is turned off", "explanation": "The browsers are closed, so their blockers do not matter."},
+        {"id": "d", "text": "A certificate that has expired", "explanation": "This gives a warning in a browser, not adverts."}
+      ],
+      "answer": "a",
+      "explanation": "Free programs often come with adware that runs on its own. The technician should remove it and scan the PC."
+    },
+    {
+      "id": "220-1202-3.4-016",
+      "objective": "3.4",
+      "type": "single-answer-choice",
+      "prompt": "After a malware attack, a user's Documents folder looks empty. The drive has as much used space as before, and the file names appear when the technician turns on the view of hidden items. The malware is gone. What should the technician do?",
+      "options": [
+        {"id": "a", "text": "Format the drive and reinstall Windows", "explanation": "This would delete the files, and the malware is gone."},
+        {"id": "b", "text": "Remove the hidden attribute from the files"},
+        {"id": "c", "text": "Restore the files from the last backup", "explanation": "The files are still there, and an old backup may miss recent changes."},
+        {"id": "d", "text": "Run file recovery software on the drive", "explanation": "This finds deleted files, but these files are not deleted."}
+      ],
+      "answer": "b",
+      "explanation": "Some malware sets the hidden attribute so that files seem to be lost. The technician can clear it in the file properties or with attrib -h."
+    },
+    {
+      "id": "220-1202-3.4-017",
+      "objective": "3.4",
+      "type": "multiple-answer-choice",
+      "prompt": "A user sees a virus alert on the screen. Which TWO signs show that the alert is FALSE?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "It says that a file was moved to quarantine", "explanation": "Real antivirus software does this with harmful files."},
+        {"id": "b", "text": "It asks the user to call a phone number"},
+        {"id": "c", "text": "It appears inside a web page"},
+        {"id": "d", "text": "It names the antivirus that the company installed", "explanation": "A real alert comes from the installed antivirus."},
+        {"id": "e", "text": "It also appears in the antivirus program's own history", "explanation": "A fake web page cannot add entries to the program's history."}
+      ],
+      "answer": ["b", "c"],
+      "explanation": "Real antivirus software shows its alerts in its own window and does not ask for a phone call. A web page cannot scan the PC."
+    },
+    {
+      "id": "220-1202-3.4-018",
+      "objective": "3.4",
+      "type": "multiple-answer-choice",
+      "prompt": "A user often gets pop-ups in one browser, but only on a few websites. Scans find no malware, and there are no extensions. Which TWO steps are the best?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "Install Windows again from clean media", "explanation": "This is far too big a step for a few websites."},
+        {"id": "b", "text": "Install the latest browser update"},
+        {"id": "c", "text": "Turn off the PC's firewall", "explanation": "This lowers security and does not stop pop-ups."},
+        {"id": "d", "text": "Turn on the browser's pop-up blocker"},
+        {"id": "e", "text": "Sign in with an administrator account to browse", "explanation": "This gives harmful pages more power over the PC."}
+      ],
+      "answer": ["b", "d"],
+      "explanation": "The pop-ups come from the websites themselves, so the browser should block them. An up-to-date browser also has fixes for known flaws."
+    },
+    {
+      "id": "220-1202-3.4-019",
+      "objective": "3.4",
+      "type": "matching",
+      "prompt": "Match each cause to the symptom it most likely explains.",
+      "options": [
+        {"id": "a", "text": "Browser hijacker"},
+        {"id": "b", "text": "Ransomware"},
+        {"id": "c", "text": "Cryptominer"},
+        {"id": "d", "text": "Spam-sending malware"}
+      ],
+      "targets": [
+        {"id": "1", "text": "Photos have new file extensions and cannot be opened"},
+        {"id": "2", "text": "Contacts get emails that the user never wrote"},
+        {"id": "3", "text": "The fans run at full speed while the PC is idle"},
+        {"id": "4", "text": "The start page changes back to a strange site each day"}
+      ],
+      "answer": [
+        {"target": "1", "option": "b"},
+        {"target": "2", "option": "d"},
+        {"target": "3", "option": "c"},
+        {"target": "4", "option": "a"}
+      ],
+      "explanation": "Ransomware encrypts files and often renames them. Other malware sends spam from the user's account, a cryptominer keeps the CPU busy, and a hijacker changes browser settings."
+    },
+    {
+      "id": "220-1202-3.4-020",
+      "objective": "3.4",
+      "type": "single-answer-choice",
+      "prompt": "A user says that their PC \"has no network\" since this morning. The technician finds that the antivirus found an active threat and put the PC in network isolation. The network adapter and cable work. What should the technician do next?",
+      "options": [
+        {"id": "a", "text": "Replace the adapter, then restart the PC", "explanation": "The adapter works. The security software blocks the traffic."},
+        {"id": "b", "text": "Uninstall the antivirus, then restart the PC", "explanation": "The PC would then have a threat and no protection."},
+        {"id": "c", "text": "Remove the threat, then end the isolation"},
+        {"id": "d", "text": "End the isolation, then remove the threat", "explanation": "The threat could spread as soon as the PC is back on the network."}
+      ],
+      "answer": "c",
+      "explanation": "The isolation is a protection, not a fault. The PC should go back on the network only when it is clean."
+    }
+  ]
+}

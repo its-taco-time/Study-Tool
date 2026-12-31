@@ -10,7 +10,7 @@ import { paths } from './paths'
 export function PastMockExamScreen() {
   const { certification, exam } = useRouteContent()
   const { mockExamId } = useParams()
-  const mockExams = useMockExams()
+  const { value: mockExams } = useMockExams()
   if (!certification || !exam) return <NotFoundScreen />
   if (!mockExams) return null
 

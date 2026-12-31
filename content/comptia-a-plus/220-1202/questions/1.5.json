@@ -1,0 +1,176 @@
+{
+  "questions": [
+    {
+      "id": "220-1202-1.5-001",
+      "objective": "1.5",
+      "type": "single-answer-choice",
+      "prompt": "A company moved its website to a new server this morning. All PCs except one now open the new site. That one still goes to the old server's IP address. Which command should a technician run on it first?",
+      "options": [
+        {"id": "a", "text": "ipconfig /renew", "explanation": "This asks for a new IP address for the PC. The stored DNS record stays."},
+        {"id": "b", "text": "ipconfig /release", "explanation": "This gives up the PC's own IP address, which is not the problem."},
+        {"id": "c", "text": "ipconfig /displaydns", "explanation": "This only shows the stored DNS records. It does not clear them."},
+        {"id": "d", "text": "ipconfig /flushdns"}
+      ],
+      "answer": "d",
+      "explanation": "The PC still has the old address in its local DNS cache. Clearing the cache makes the PC ask the DNS server again."
+    },
+    {
+      "id": "220-1202-1.5-002",
+      "objective": "1.5",
+      "type": "single-answer-choice",
+      "prompt": "Users report that a link to a remote office is unreliable. A technician wants one command that lists each router on the path and works out the percentage of packets lost at each one. Which command fits?",
+      "options": [
+        {"id": "a", "text": "ping", "explanation": "This tests only the final address, not each router."},
+        {"id": "b", "text": "tracert", "explanation": "This lists the routers and their response times but does not work out loss percentages."},
+        {"id": "c", "text": "pathping"},
+        {"id": "d", "text": "nslookup", "explanation": "This looks up DNS records and does not test the path."}
+      ],
+      "answer": "c",
+      "explanation": "pathping finds the routers on the path, then sends many packets to each one over time. The loss figures show where the fault is."
+    },
+    {
+      "id": "220-1202-1.5-003",
+      "objective": "1.5",
+      "type": "single-answer-choice",
+      "prompt": "A technician suspects that a program on a PC talks to an unknown server. Which command lists the PC's active connections with the process ID that owns each one?",
+      "options": [
+        {"id": "a", "text": "ipconfig /all", "explanation": "This shows the PC's own network settings, not its connections."},
+        {"id": "b", "text": "netstat -ano"},
+        {"id": "c", "text": "tracert -d", "explanation": "This shows the route to one address, not the current connections."},
+        {"id": "d", "text": "net use", "explanation": "This lists mapped network drives, not all connections."}
+      ],
+      "answer": "b",
+      "explanation": "netstat lists connections and listening ports, and the -o switch adds the process ID. Task Manager can then match the ID to a program."
+    },
+    {
+      "id": "220-1202-1.5-004",
+      "objective": "1.5",
+      "type": "ordering",
+      "prompt": "A technician opens diskpart to wipe a second drive and set it up as a data volume. Put the commands in order, from first to last.",
+      "items": [
+        {"id": "a", "text": "select disk 1"},
+        {"id": "b", "text": "format fs=ntfs quick"},
+        {"id": "c", "text": "list disk"},
+        {"id": "d", "text": "clean"},
+        {"id": "e", "text": "create partition primary"}
+      ],
+      "answer": ["c", "a", "d", "e", "b"],
+      "explanation": "The technician lists the drives to find the right number and then selects it. The clean command wipes the old partitions, a new partition is created, and only then can it be formatted."
+    },
+    {
+      "id": "220-1202-1.5-005",
+      "objective": "1.5",
+      "type": "single-answer-choice",
+      "prompt": "Several built-in Windows tools fail with errors about damaged files. Which command scans the protected system files and replaces bad ones with good copies?",
+      "options": [
+        {"id": "a", "text": "chkdsk /f", "explanation": "This fixes errors in the file system. It does not check that Windows files are the right version."},
+        {"id": "b", "text": "format c:", "explanation": "This would erase a volume, not repair the files on it."},
+        {"id": "c", "text": "gpupdate /force", "explanation": "This applies Group Policy settings again and does not touch system files."},
+        {"id": "d", "text": "sfc /scannow"}
+      ],
+      "answer": "d",
+      "explanation": "System File Checker compares protected Windows files with known good copies and replaces any that are damaged."
+    },
+    {
+      "id": "220-1202-1.5-006",
+      "objective": "1.5",
+      "type": "single-answer-choice",
+      "prompt": "A policy hides Control Panel for most staff. One user in the group still sees it. Which command shows the technician which policies the PC and the user have actually received?",
+      "options": [
+        {"id": "a", "text": "whoami", "explanation": "This shows only the name of the signed-in user by default."},
+        {"id": "b", "text": "net user", "explanation": "This shows account details, such as group names, but not policies."},
+        {"id": "c", "text": "gpresult /r"},
+        {"id": "d", "text": "gpupdate /force", "explanation": "This applies the policies again but does not list which ones are in effect."}
+      ],
+      "answer": "c",
+      "explanation": "gpresult reports the Group Policy settings applied to the user and the PC. It also lists the policies that were filtered out."
+    },
+    {
+      "id": "220-1202-1.5-007",
+      "objective": "1.5",
+      "type": "single-answer-choice",
+      "prompt": "A technician must copy 400 GB of folders to a file server over an unreliable link. The copy must keep the permissions, retry after errors and skip files that were already copied. Which command fits best?",
+      "options": [
+        {"id": "a", "text": "net use", "explanation": "This connects to a shared folder but does not copy anything."},
+        {"id": "b", "text": "move", "explanation": "This removes the originals and has no options for retries or permissions."},
+        {"id": "c", "text": "copy", "explanation": "This is a basic command for files. It does not copy folder trees or retry after network errors."},
+        {"id": "d", "text": "robocopy"}
+      ],
+      "answer": "d",
+      "explanation": "robocopy copies whole folder trees, retries failed files and can keep NTFS permissions. If it runs again, it copies only what is new or changed."
+    },
+    {
+      "id": "220-1202-1.5-008",
+      "objective": "1.5",
+      "type": "matching",
+      "prompt": "Match each command to what it shows or does. One of the options is not needed.",
+      "options": [
+        {"id": "a", "text": "gpupdate"},
+        {"id": "b", "text": "hostname"},
+        {"id": "c", "text": "whoami"},
+        {"id": "d", "text": "winver"},
+        {"id": "e", "text": "nslookup"},
+        {"id": "f", "text": "net user"}
+      ],
+      "targets": [
+        {"id": "1", "text": "Shows the name of the computer"},
+        {"id": "2", "text": "Shows which account is signed in"},
+        {"id": "3", "text": "Opens a box with the Windows version and build"},
+        {"id": "4", "text": "Asks a DNS server for the address of a name"},
+        {"id": "5", "text": "Refreshes Group Policy settings on this PC"}
+      ],
+      "answer": [
+        {"target": "1", "option": "b"},
+        {"target": "2", "option": "c"},
+        {"target": "3", "option": "d"},
+        {"target": "4", "option": "e"},
+        {"target": "5", "option": "a"}
+      ],
+      "explanation": "hostname gives the computer name and whoami the account name. winver shows the Windows version, nslookup queries DNS, and gpupdate refreshes policy. net user is not needed: it lists and manages accounts."
+    },
+    {
+      "id": "220-1202-1.5-009",
+      "objective": "1.5",
+      "type": "multiple-answer-choice",
+      "prompt": "Which TWO tasks can a technician do with the net use command?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "List open TCP ports on the PC", "explanation": "netstat does this."},
+        {"id": "b", "text": "Share a local folder with other PCs", "explanation": "net share does this."},
+        {"id": "c", "text": "Disconnect a mapped network drive"},
+        {"id": "d", "text": "Reset a local user's password", "explanation": "net user does this."},
+        {"id": "e", "text": "Map a shared folder to a drive letter"}
+      ],
+      "answer": ["c", "e"],
+      "explanation": "net use manages connections to shared resources. For example, net use X: \\\\server\\files maps a drive, and net use X: /delete removes it."
+    },
+    {
+      "id": "220-1202-1.5-010",
+      "objective": "1.5",
+      "type": "single-answer-choice",
+      "prompt": "A mechanical data drive makes some files unreadable. A technician wants Windows to find bad sectors on drive D: and recover any readable data from them. Which command should they use?",
+      "options": [
+        {"id": "a", "text": "dir D: /s", "explanation": "This only lists the files in all folders."},
+        {"id": "b", "text": "chkdsk D:", "explanation": "Without a switch, this only reports problems and does not fix them."},
+        {"id": "c", "text": "sfc /scannow", "explanation": "This checks protected Windows files, not the sectors of a data drive."},
+        {"id": "d", "text": "chkdsk D: /r"}
+      ],
+      "answer": "d",
+      "explanation": "The /r switch makes chkdsk look for bad sectors and recover readable data. It also fixes file system errors, as /f does."
+    },
+    {
+      "id": "220-1202-1.5-011",
+      "objective": "1.5",
+      "type": "single-answer-choice",
+      "prompt": "In Command Prompt, a technician wants to delete the folder C:\\Old and everything inside it with one command. Which command works?",
+      "options": [
+        {"id": "a", "text": "cd C:\\Old", "explanation": "This only moves into the folder."},
+        {"id": "b", "text": "md C:\\Old", "explanation": "This creates a folder."},
+        {"id": "c", "text": "rmdir /s C:\\Old"},
+        {"id": "d", "text": "rmdir C:\\Old", "explanation": "Without a switch, this fails if the folder contains anything."}
+      ],
+      "answer": "c",
+      "explanation": "rmdir removes a folder, and the /s switch includes all of its files and subfolders. Without /s, the folder must be empty."
+    }
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "questions": [
+    {
+      "id": "220-1202-2.4-001",
+      "objective": "2.4",
+      "type": "matching",
+      "prompt": "Match each type of malware to its behaviour. One of the options is not needed.",
+      "options": [
+        {"id": "a", "text": "Ransomware"},
+        {"id": "b", "text": "Cryptominer"},
+        {"id": "c", "text": "Keylogger"},
+        {"id": "d", "text": "Stalkerware"},
+        {"id": "e", "text": "Rootkit"}
+      ],
+      "targets": [
+        {"id": "1", "text": "Records everything that a user types"},
+        {"id": "2", "text": "Encrypts files and demands money for the key"},
+        {"id": "3", "text": "Uses the CPU and GPU to earn digital money for the attacker"},
+        {"id": "4", "text": "Lets a partner or relative secretly follow a phone's location"}
+      ],
+      "answer": [
+        {"target": "1", "option": "c"},
+        {"target": "2", "option": "a"},
+        {"target": "3", "option": "b"},
+        {"target": "4", "option": "d"}
+      ],
+      "explanation": "A keylogger records typing, and ransomware locks files for money. A cryptominer steals computing power, and stalkerware spies on a person known to the attacker. A rootkit is not needed: it hides deep in the system."
+    },
+    {
+      "id": "220-1202-2.4-002",
+      "objective": "2.4",
+      "type": "single-answer-choice",
+      "prompt": "A user installs a free game from a website. The game works, but it also secretly opens a way in for an attacker. What type of malware is this?",
+      "options": [
+        {"id": "a", "text": "A ransomware attack", "explanation": "Nothing was locked and nobody asked for money."},
+        {"id": "b", "text": "A trojan"},
+        {"id": "c", "text": "A fileless attack", "explanation": "This runs in memory without an installed program, but here the user installed one."},
+        {"id": "d", "text": "A boot sector virus", "explanation": "This infects the start-up code of a drive, not a game."}
+      ],
+      "answer": "b",
+      "explanation": "A trojan looks like useful software but hides a harmful function. The user installs it because it seems safe."
+    },
+    {
+      "id": "220-1202-2.4-003",
+      "objective": "2.4",
+      "type": "single-answer-choice",
+      "prompt": "Security staff find that a trusted Windows tool on a PC runs harmful PowerShell commands in memory. Full scans of the drive find no infected file. What type of attack is this?",
+      "options": [
+        {"id": "a", "text": "Adware in a browser", "explanation": "Adware shows adverts and is installed as software."},
+        {"id": "b", "text": "A boot sector virus", "explanation": "This lives on the drive, in the code that starts the PC."},
+        {"id": "c", "text": "Fileless malware"},
+        {"id": "d", "text": "A macro virus in a document", "explanation": "A scan of the drive could find the infected document."}
+      ],
+      "answer": "c",
+      "explanation": "Fileless malware uses tools that are already on the PC and works in memory. A scan that looks only for bad files can miss it."
+    },
+    {
+      "id": "220-1202-2.4-004",
+      "objective": "2.4",
+      "type": "single-answer-choice",
+      "prompt": "Malware starts before Windows does, hides its own processes and survives removal by the antivirus running in Windows. Which type of malware is most likely?",
+      "options": [
+        {"id": "a", "text": "Spyware", "explanation": "This collects information but does not normally load before Windows."},
+        {"id": "b", "text": "A rootkit"},
+        {"id": "c", "text": "Adware", "explanation": "This shows adverts and does not need to hide so deeply."},
+        {"id": "d", "text": "A cryptominer", "explanation": "This uses a lot of processing power. Starting before Windows is not its typical sign."}
+      ],
+      "answer": "b",
+      "explanation": "A rootkit gets the highest rights and can load early in the start process. It hides from tools that run inside the infected system."
+    },
+    {
+      "id": "220-1202-2.4-005",
+      "objective": "2.4",
+      "type": "single-answer-choice",
+      "prompt": "A 300-person company has no security team. It wants an outside company to watch its computers day and night and to act on threats for it. What should it buy?",
+      "options": [
+        {"id": "a", "text": "XDR", "explanation": "This joins data from many sources, but someone must still run it."},
+        {"id": "b", "text": "EDR", "explanation": "This is software that the company's own staff must watch and act on."},
+        {"id": "c", "text": "PUP", "explanation": "This is a potentially unwanted program, not a security service."},
+        {"id": "d", "text": "MDR"}
+      ],
+      "answer": "d",
+      "explanation": "Managed detection and response (MDR) is a service. Outside experts monitor the systems and respond to threats."
+    },
+    {
+      "id": "220-1202-2.4-006",
+      "objective": "2.4",
+      "type": "multiple-answer-choice",
+      "prompt": "Which TWO things does EDR do that basic antivirus software normally does not?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "Cuts an infected PC off from the network"},
+        {"id": "b", "text": "Backs up user files to an offsite location", "explanation": "This is the job of backup software, not of EDR."},
+        {"id": "c", "text": "Compares files with a list of known malware", "explanation": "Basic antivirus software already does this."},
+        {"id": "d", "text": "Records activity on each PC for later investigation"},
+        {"id": "e", "text": "Runs a full scan of the drive once a week", "explanation": "Basic antivirus software can already do this."}
+      ],
+      "answer": ["a", "d"],
+      "explanation": "Endpoint detection and response watches behaviour on each device and keeps a record. It can also respond, for example by isolating a PC."
+    },
+    {
+      "id": "220-1202-2.4-007",
+      "objective": "2.4",
+      "type": "single-answer-choice",
+      "prompt": "Many phishing messages reach staff inboxes at a company. It wants to stop them before they arrive in any mailbox. Which control fits best?",
+      "options": [
+        {"id": "a", "text": "A recovery console on each PC", "explanation": "This repairs a PC that does not start."},
+        {"id": "b", "text": "A software firewall on each PC", "explanation": "This filters network connections, not the content of email messages."},
+        {"id": "c", "text": "An antivirus scan each night", "explanation": "This checks files after the message has already arrived."},
+        {"id": "d", "text": "An email security gateway"}
+      ],
+      "answer": "d",
+      "explanation": "An email security gateway checks messages for spam, harmful links and bad attachments before it passes them to the mail server."
+    },
+    {
+      "id": "220-1202-2.4-008",
+      "objective": "2.4",
+      "type": "single-answer-choice",
+      "prompt": "After a user installs a free PDF tool, a new toolbar and a \"PC speed booster\" also appear. The installer had asked about them in small print. The programs are annoying but steal no data. How should a technician classify them?",
+      "options": [
+        {"id": "a", "text": "PUPs"},
+        {"id": "b", "text": "Trojans", "explanation": "These hide a harmful function, but the installer mentioned these programs."},
+        {"id": "c", "text": "Spyware", "explanation": "This collects data secretly, but these programs steal no data."},
+        {"id": "d", "text": "Rootkits", "explanation": "These hide themselves, but these programs are easy to see."}
+      ],
+      "answer": "a",
+      "explanation": "Potentially unwanted programs (PUPs) often come bundled with free software. The user agrees to them without noticing, and they can slow the PC."
+    },
+    {
+      "id": "220-1202-2.4-009",
+      "objective": "2.4",
+      "type": "single-answer-choice",
+      "prompt": "A boot sector virus stops a PC from starting Windows. The data is backed up. Which tool should the technician use to repair the start-up code?",
+      "options": [
+        {"id": "a", "text": "System Configuration (msconfig)", "explanation": "This changes boot options, but it needs Windows to be running and does not rewrite the start-up code."},
+        {"id": "b", "text": "Disk Management (diskmgmt.msc)", "explanation": "This manages partitions, but it needs Windows to be running and does not rewrite the start-up code."},
+        {"id": "c", "text": "System File Checker in Windows", "explanation": "This repairs protected Windows files, not the start-up code in the boot sector, and Windows does not start here."},
+        {"id": "d", "text": "Windows Recovery Environment"}
+      ],
+      "answer": "d",
+      "explanation": "The recovery environment starts from media or a separate partition. Its command prompt can repair the boot records, for example with bootrec."
+    }
+  ]
+}

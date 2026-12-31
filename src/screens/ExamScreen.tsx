@@ -13,7 +13,7 @@ import { ProgressSummary } from './ProgressSummary'
 
 export function ExamScreen() {
   const { certification, exam } = useRouteContent()
-  const attempts = useAttempts()
+  const { value: attempts } = useAttempts()
   if (!certification || !exam) return <NotFoundScreen />
 
   return (
