@@ -6,9 +6,10 @@
  * Exam is made smaller, so that the weightings still hold. Which Questions each Domain gives, and their order, are random.
  */
 
-import type { Domain, Exam } from '@/content/library'
+import type { Certification, Domain, Exam, Library } from '@/content/library'
 import type { Question } from '@/content/questions'
 import { interactionTypeFor, practisableQuestions, scoreAnswer } from '@/interactions'
+import type { UnfinishedMockExam } from '@/storage/learnerStore'
 
 /** How big a Mock Exam the Question Bank allows. */
 export interface MockExamPlan {
@@ -36,7 +37,7 @@ export function planMockExam(exam: Exam): MockExamPlan {
 }
 
 /** A new Mock Exam's Questions, in the order the learner meets them. */
-export function drawMockExam(exam: Exam): Question[] {
+function drawMockExam(exam: Exam): Question[] {
   const { counts } = planMockExam(exam)
   return shuffled(exam.domains.flatMap((domain, index) => shuffled(questionsIn(domain)).slice(0, counts[index])))
 }
@@ -47,6 +48,54 @@ export interface MockExamAnswer {
   answer: unknown
   /** When the Question was answered, as an ISO 8601 time in UTC. */
   answeredAt: string
+}
+
+/** How far the learner is in a Mock Exam. */
+export interface MockExamProgress {
+  /** The index of the Question the learner is on. */
+  position: number
+  answers: MockExamAnswer[]
+  /** How long the Mock Exam has been open in the foreground, in milliseconds. */
+  timeUsed: number
+}
+
+/** A Mock Exam under way: its ID, its Questions, and how far the learner was when it was started or resumed. */
+export interface MockExamSession {
+  sessionId: string
+  questions: Question[]
+  progress: MockExamProgress
+}
+
+export function newMockExam(exam: Exam, sessionId: string): MockExamSession {
+  return { sessionId, questions: drawMockExam(exam), progress: { position: 0, answers: [], timeUsed: 0 } }
+}
+
+/** An unfinished Mock Exam, matched to the Library's content. */
+export interface ResumableMockExam extends MockExamSession {
+  certification: Certification
+  exam: Exam
+}
+
+/** Undefined if an app update removed the Exam or any of the Questions, as it is then no longer the same Mock Exam. */
+export function resumableMockExam(library: Library, saved: UnfinishedMockExam): ResumableMockExam | undefined {
+  const certification = library.certifications.find((c) => c.id === saved.certificationId)
+  const exam = certification?.exams.find((e) => e.code === saved.examCode)
+  if (!certification || !exam) return undefined
+
+  const byId = new Map(exam.domains.flatMap(questionsIn).map((question) => [question.id, question]))
+  if (!saved.questionIds.every((id) => byId.has(id))) return undefined
+
+  return {
+    certification,
+    exam,
+    sessionId: saved.sessionId,
+    questions: saved.questionIds.map((id) => byId.get(id)!),
+    progress: {
+      position: saved.position,
+      answers: saved.answers.map(({ questionId, ...given }) => ({ question: byId.get(questionId)!, ...given })),
+      timeUsed: saved.timeUsed,
+    },
+  }
 }
 
 export interface MockExamResult {

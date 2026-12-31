@@ -214,4 +214,170 @@ describe('the countdown', () => {
     // Each Attempt holds when its Question was answered, not when the Mock Exam was submitted.
     expect(attempts.map((attempt) => attempt.answeredAt)).toEqual(answeredAt)
   })
+
+  /** The offer to resume or discard an unfinished Mock Exam. */
+  const offer = () => screen.findByRole('region', { name: 'Unfinished Mock Exam' })
+
+  test('a Mock Exam cut short is resumed at the same Question, with its answers and the same time left', async () => {
+    const library = libraryWith(12, 8)
+    const first = renderApp({ library })
+    await startMockExam(first.user)
+    const prompts: string[] = []
+    for (let number = 1; number <= 3; number++) prompts.push(await answer(first.user, 'Right'))
+    const next = screen.getByText(/ question \d+$/).textContent!
+    pass(61)
+    expect(screen.getByRole('timer')).toHaveTextContent('88:59')
+    first.unmount()
+
+    // The time the app is closed does not count.
+    pass(3 * 60 * 60)
+    const second = renderApp({ library })
+    expect(await offer()).toHaveTextContent('Mock Subject. Question 4 of 10, with 88:59 left.')
+    await second.user.click(within(await offer()).getByRole('button', { name: 'Resume' }))
+
+    expect(await screen.findByRole('timer')).toHaveTextContent('88:59')
+    expect(screen.getByText('Question 4 of 10')).toBeInTheDocument()
+    expect(screen.getByText(next)).toBeInTheDocument()
+    expect(screen.queryByRole('region', { name: 'Unfinished Mock Exam' })).not.toBeInTheDocument()
+    pass(1)
+    expect(screen.getByRole('timer')).toHaveTextContent('88:58')
+
+    for (let number = 4; number <= 10; number++) prompts.push(await answer(second.user, 'Right'))
+    expect(await result()).toHaveTextContent('10 of 10 Points')
+    second.unmount()
+
+    const attempts = await openLearnerStore().attempts()
+    expect(attempts.map((attempt) => attempt.questionId.replace('-', ' question '))).toEqual(prompts)
+    expect(new Set(attempts.map((attempt) => attempt.sessionId)).size).toBe(1)
+    await expectNoOffer(library)
+  })
+
+  test('progress is saved after every answer, without waiting for the app to close', async () => {
+    const { user } = renderApp({ library: libraryWith(12, 8) })
+    await startMockExam(user)
+    pass(5)
+    await answer(user, 'Wrong')
+
+    expect(await openLearnerStore().unfinishedMockExam()).toMatchObject({
+      position: 1,
+      answers: [{ answer: 'wrong' }],
+      timeUsed: 5000,
+    })
+  })
+
+  test('the time used is saved while the learner thinks, in case the app is killed', async () => {
+    const { user } = renderApp({ library: libraryWith(12, 8) })
+    await startMockExam(user)
+    pass(25)
+    expect(await openLearnerStore().unfinishedMockExam()).toMatchObject({ position: 0, timeUsed: 20_000 })
+  })
+
+  test('the clock stops while the app is in the background', async () => {
+    const visibility = vi.spyOn(document, 'visibilityState', 'get')
+    const show = (state: DocumentVisibilityState) => {
+      visibility.mockReturnValue(state)
+      act(() => void document.dispatchEvent(new Event('visibilitychange')))
+    }
+    try {
+      const { user } = renderApp({ library: libraryWith(12, 8) })
+      await startMockExam(user)
+      pass(60)
+      show('hidden')
+      pass(2 * 60 * 60)
+      expect(screen.queryByRole('region', { name: 'Mock Exam result' })).not.toBeInTheDocument()
+      show('visible')
+      pass(1)
+      expect(screen.getByRole('timer')).toHaveTextContent('88:59')
+    } finally {
+      visibility.mockRestore()
+    }
+  })
+
+  test('a resumed Mock Exam still ends when its time runs out', async () => {
+    const library = libraryWith(12, 8)
+    const first = renderApp({ library })
+    await startMockExam(first.user)
+    await answer(first.user, 'Right')
+    pass(89 * 60)
+    first.unmount()
+
+    const second = renderApp({ library })
+    await second.user.click(within(await offer()).getByRole('button', { name: 'Resume' }))
+    await screen.findByRole('timer')
+    pass(60)
+    expect(await result()).toHaveTextContent('9 Questions were not answered')
+    second.unmount()
+    expect(await openLearnerStore().attempts()).toHaveLength(1)
+    await expectNoOffer(library)
+  })
+
+  test('a discarded Mock Exam is not offered again, and its answers are not Attempts', async () => {
+    const library = libraryWith(12, 8)
+    const first = renderApp({ library })
+    await startMockExam(first.user)
+    await answer(first.user, 'Right')
+    first.unmount()
+
+    const second = renderApp({ library })
+    await second.user.click(within(await offer()).getByRole('button', { name: 'Discard' }))
+    expect(screen.queryByRole('region', { name: 'Unfinished Mock Exam' })).not.toBeInTheDocument()
+    await openMockExam(second.user)
+    expect(await screen.findByRole('button', { name: 'Start Mock Exam' })).toBeInTheDocument()
+    second.unmount()
+
+    expect(await openLearnerStore().attempts()).toEqual([])
+    await expectNoOffer(library)
+  })
+
+  test('a new Mock Exam cannot silently replace an unfinished one, even from another Exam', async () => {
+    const { user } = renderApp({ library: libraryWith(12, 8) })
+    await startMockExam(user)
+    await answer(user, 'Right')
+    await user.click(screen.getByRole('link', { name: 'Mock Certification' }))
+    await user.click(await screen.findByRole('link', { name: /Other Subject/ }))
+    await user.click(await screen.findByRole('link', { name: 'Mock Exam' }))
+
+    expect(await offer()).toHaveTextContent('Mock Subject. Question 2 of 10')
+    expect(screen.queryByRole('button', { name: 'Start Mock Exam' })).not.toBeInTheDocument()
+    await user.click(within(await offer()).getByRole('button', { name: 'Resume' }))
+    expect(await screen.findByRole('heading', { name: 'Mock Exam: Mock Subject' })).toBeInTheDocument()
+    expect(await screen.findByText('Question 2 of 10')).toBeInTheDocument()
+  })
+
+  test('reloading a resumed Mock Exam offers it again from the latest Question', async () => {
+    const library = libraryWith(12, 8)
+    const first = renderApp({ library })
+    await startMockExam(first.user)
+    await answer(first.user, 'Right')
+    first.unmount()
+
+    const second = renderApp({ library })
+    await second.user.click(within(await offer()).getByRole('button', { name: 'Resume' }))
+    await screen.findByText('Question 2 of 10')
+    await answer(second.user, 'Right')
+    second.unmount()
+
+    const third = renderApp({ library, reload: true })
+    expect(await offer()).toHaveTextContent('Question 3 of 10')
+    expect(screen.getAllByRole('button', { name: 'Resume' })).toHaveLength(1)
+    await third.user.click(screen.getByRole('button', { name: 'Resume' }))
+    expect(await screen.findByText('Question 3 of 10')).toBeInTheDocument()
+  })
+
+  test('a Mock Exam is not offered once an app update has removed one of its Questions', async () => {
+    const first = renderApp({ library: libraryWith(7, 3) })
+    await startMockExam(first.user)
+    await answer(first.user, 'Right')
+    first.unmount()
+    await expectNoOffer(libraryWith(6, 3))
+  })
+
+  /** Opens the app again, and checks that it has no Mock Exam to resume. */
+  async function expectNoOffer(library: Library) {
+    const { unmount } = renderApp({ library })
+    await screen.findByRole('heading', { name: 'Certifications' })
+    await new Promise((resolve) => setTimeout(resolve, 50))
+    expect(screen.queryByRole('region', { name: 'Unfinished Mock Exam' })).not.toBeInTheDocument()
+    unmount()
+  }
 })
