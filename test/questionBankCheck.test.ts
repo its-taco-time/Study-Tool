@@ -82,6 +82,26 @@ function ordering(overrides: Record<string, unknown> = {}) {
   }
 }
 
+const WIDGET_IMAGE = 'content/example-certification/EXM-100/images/widget.svg'
+const WIDGET_SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 100"><circle cx="40" cy="40" r="20"/></svg>'
+
+function hotspot(overrides: Record<string, unknown> = {}) {
+  return {
+    id: 'exm-100-1.1-008',
+    objective: '1.1',
+    type: 'hotspot',
+    prompt: 'Click the sprocket and the flange.',
+    image: { src: 'images/widget.svg', alt: 'Diagram of a widget', width: 200, height: 100 },
+    regions: [region(), region({ id: 'flange', text: 'Flange', x: 160 })],
+    explanation: 'The sprocket is on the left and the flange is on the right.',
+    ...overrides,
+  }
+}
+
+function region(overrides: Record<string, unknown> = {}) {
+  return { id: 'sprocket', text: 'Sprocket', x: 0, y: 20, width: 40, height: 40, ...overrides }
+}
+
 /** A Question's own fields, without those a Task does not have. */
 function task(question: Record<string, unknown>) {
   const { objective: _objective, explanation: _explanation, ...fields } = question
@@ -99,6 +119,7 @@ function performanceBased(overrides: Record<string, unknown> = {}) {
       task(multipleAnswer({ id: 'parts' })),
       task(matching({ id: 'match' })),
       task(ordering({ id: 'fit' })),
+      task(hotspot({ id: 'find' })),
     ],
     explanation: 'The sprocket had worn out.',
     ...overrides,
@@ -110,6 +131,7 @@ function contentWith(questionFiles: Record<string, unknown>): Record<string, str
   const files: Record<string, string> = {
     'content/example-certification/certification.json': JSON.stringify(certification),
     'content/example-certification/EXM-100/exam.json': JSON.stringify(exam),
+    [WIDGET_IMAGE]: WIDGET_SVG,
   }
   for (const [path, content] of Object.entries(questionFiles)) {
     files[path] = typeof content === 'string' ? content : JSON.stringify(content)
@@ -123,7 +145,7 @@ function messages(files: Record<string, string>): string[] {
 
 test('accepts well-formed Questions of every supported Interaction Type', () => {
   const files = contentWith({
-    [QUESTIONS_1_1]: { questions: [singleAnswer(), multipleAnswer(), matching(), ordering()] },
+    [QUESTIONS_1_1]: { questions: [singleAnswer(), multipleAnswer(), matching(), ordering(), hotspot()] },
   })
   expect(checkQuestionBank(files)).toEqual([])
 })
@@ -396,4 +418,67 @@ test.each([
 ])('rejects a Performance-Based Question without %s', (_, question, expected) => {
   const files = contentWith({ [QUESTIONS_1_1]: { questions: [question] } })
   expect(messages(files)).toEqual(expected.map((rule) => `${QUESTIONS_1_1}: Question exm-100-1.1-007: ${rule}`))
+})
+
+const NEEDS_IMAGE = 'needs an image with a file, a description, and a width and height in whole numbers'
+const NEEDS_REGIONS = 'needs a list of regions, each with an ID, text, and a position and size in whole numbers'
+
+test.each([
+  ['an image', { image: undefined }, [NEEDS_IMAGE]],
+  ['a description of the image', { image: { ...hotspot().image, alt: ' ' } }, [NEEDS_IMAGE]],
+  ['a size for the image', { image: { ...hotspot().image, width: 0 } }, [NEEDS_IMAGE]],
+  ['any regions', { regions: [] }, [NEEDS_REGIONS]],
+  ['text on every region', { regions: [region({ text: '' })] }, [NEEDS_REGIONS]],
+  ['a size for every region', { regions: [region({ height: 0 })] }, [NEEDS_REGIONS]],
+  ['whole-number positions', { regions: [region({ x: 1.5 })] }, [NEEDS_REGIONS]],
+  ['unique region IDs', { regions: [region(), region({ x: 100 })] }, ['has more than one region with ID sprocket']],
+  [
+    'an image file that exists',
+    { image: { ...hotspot().image, src: 'images/gadget.svg' } },
+    ['refers to image images/gadget.svg, which does not exist'],
+  ],
+  [
+    'an SVG image',
+    { image: { ...hotspot().image, src: 'exam.json' } },
+    ['refers to image exam.json, which is not an SVG file'],
+  ],
+  [
+    "the image's real size",
+    { image: { ...hotspot().image, width: 300 } },
+    ['says image images/widget.svg is 300 by 100, but its viewBox is not "0 0 300 100"'],
+  ],
+  [
+    'every region inside the image',
+    {
+      regions: [
+        region({ id: 'left', x: -1 }),
+        region({ id: 'right', x: 161 }),
+        region({ id: 'above', x: 50, y: -1 }),
+        region({ id: 'below', x: 100, y: 61 }),
+      ],
+    },
+    ['left', 'right', 'above', 'below'].map((id) => `region ${id} is not inside the image`),
+  ],
+  [
+    'regions that are apart',
+    { regions: [region(), region({ id: 'flange', x: 39, y: 59 })] },
+    ['regions sprocket and flange overlap'],
+  ],
+])('rejects a hotspot Question without %s', (_, overrides, expected) => {
+  const files = contentWith({ [QUESTIONS_1_1]: { questions: [hotspot(overrides)] } })
+  expect(messages(files)).toEqual(expected.map((rule) => `${QUESTIONS_1_1}: Question exm-100-1.1-008: ${rule}`))
+})
+
+test('accepts regions that only touch', () => {
+  const files = contentWith({ [QUESTIONS_1_1]: { questions: [hotspot({ regions: [region(), region({ id: 'flange', x: 40 })] })] } })
+  expect(messages(files)).toEqual([])
+})
+
+test('checks the image and regions of a hotspot Task', () => {
+  const find = task(hotspot({ id: 'find', image: { ...hotspot().image, src: 'images/gadget.svg' }, regions: [region({ x: 190 })] }))
+  const files = contentWith({ [QUESTIONS_1_1]: { questions: [performanceBased({ tasks: [find] })] } })
+  expect(messages(files)).toEqual([
+    `${QUESTIONS_1_1}: Question exm-100-1.1-007: Task find: refers to image images/gadget.svg, which does not exist`,
+    `${QUESTIONS_1_1}: Question exm-100-1.1-007: Task find: region sprocket is not inside the image`,
+  ])
 })
