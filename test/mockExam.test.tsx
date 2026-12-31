@@ -64,6 +64,12 @@ async function answer(user: User, option: 'Right' | 'Wrong') {
   return prompt
 }
 
+const goTo = (user: User, number: number) =>
+  user.click(screen.getByRole('button', { name: new RegExp(`^Question ${number}(,|$)`) }))
+
+/** Ends the Mock Exam from the review screen, which comes after the last Question. */
+const submitMockExam = (user: User) => user.click(screen.getByRole('button', { name: 'Submit Mock Exam' }))
+
 const result = () => screen.findByRole('region', { name: 'Mock Exam result' })
 
 test('a Mock Exam has the Exam\'s Question limit, spread across Domains by weighting, from that Exam only', async () => {
@@ -78,6 +84,7 @@ test('a Mock Exam has the Exam\'s Question limit, spread across Domains by weigh
     expect(screen.getByText(`Question ${number} of 10`)).toBeInTheDocument()
     prompts.push(await answer(user, 'Right'))
   }
+  await submitMockExam(user)
   await result()
 
   expect(new Set(prompts).size).toBe(10)
@@ -101,6 +108,7 @@ test('a short Domain scales the whole Mock Exam down to what the weightings allo
     expect(screen.getByText(`Question ${number} of 8`)).toBeInTheDocument()
     prompts.push(await answer(user, 'Right'))
   }
+  await submitMockExam(user)
   await result()
   expect(prompts.filter((prompt) => prompt.startsWith('Widgets'))).toHaveLength(6)
   expect(prompts.filter((prompt) => prompt.startsWith('Gadgets'))).toHaveLength(2)
@@ -123,6 +131,8 @@ test('the result shows the percentage of Points, an estimated scaled score and a
     expect(screen.queryByText(/correct|The right one is right/i)).not.toBeInTheDocument()
   }
 
+  await submitMockExam(user)
+
   // 80% of the way from 100 to 900 is 740, above the pass mark of 675.
   const shown = await result()
   expect(shown).toHaveTextContent('80%')
@@ -139,6 +149,7 @@ test.each([
   const { user } = renderApp({ library: libraryWith(12, 8, { passMark }) })
   await startMockExam(user)
   for (let number = 1; number <= 10; number++) await answer(user, number <= right ? 'Right' : 'Wrong')
+  await submitMockExam(user)
 
   const shown = await result()
   expect(shown).toHaveTextContent('Estimated score: 580')
@@ -151,6 +162,7 @@ test('the percentage never reads higher than what was earned', async () => {
   await answer(user, 'Right')
   await answer(user, 'Right')
   await answer(user, 'Wrong')
+  await submitMockExam(user)
   expect(await result()).toHaveTextContent('66.6%')
 })
 
@@ -159,6 +171,7 @@ test('each answer is recorded as an Attempt when the Mock Exam is submitted', as
   await startMockExam(user)
   const prompts: string[] = []
   for (let number = 1; number <= 10; number++) prompts.push(await answer(user, number === 1 ? 'Wrong' : 'Right'))
+  await submitMockExam(user)
   await result()
   unmount()
 
@@ -167,6 +180,150 @@ test('each answer is recorded as an Attempt when the Mock Exam is submitted', as
   expect(attempts[0]).toMatchObject({ answer: 'wrong', pointsEarned: 0, pointsAvailable: 1 })
   expect(attempts[1]).toMatchObject({ answer: 'right', pointsEarned: 1, pointsAvailable: 1 })
   expect(new Set(attempts.map((attempt) => attempt.sessionId)).size).toBe(1)
+})
+
+test('the learner can jump to any Question and change an answer, and only the last answer counts', async () => {
+  const { user, unmount } = renderApp({ library: libraryWith(12, 8) })
+  await startMockExam(user)
+  await goTo(user, 7)
+  expect(screen.getByText('Question 7 of 10')).toBeInTheDocument()
+  await answer(user, 'Wrong')
+  expect(screen.getByText('Question 8 of 10')).toBeInTheDocument()
+
+  await user.click(screen.getByRole('button', { name: 'Previous' }))
+  expect(screen.getByText('Question 7 of 10')).toBeInTheDocument()
+  expect(screen.getByRole('radio', { name: 'Wrong' })).toBeChecked()
+  // Selecting is enough: moving on without "Submit answer" keeps the change.
+  await user.click(screen.getByRole('radio', { name: 'Right' }))
+  await user.click(screen.getByRole('button', { name: 'Next' }))
+  await goTo(user, 7)
+  expect(screen.getByRole('radio', { name: 'Right' })).toBeChecked()
+
+  await user.click(screen.getByRole('button', { name: 'Review answers' }))
+  await submitMockExam(user)
+  const shown = await result()
+  expect(shown).toHaveTextContent('1 of 10 Points')
+  expect(shown).toHaveTextContent('9 Questions were not answered')
+  unmount()
+  const attempts = await openLearnerStore().attempts()
+  expect(attempts.map((attempt) => attempt.answer)).toEqual(['right'])
+})
+
+test('the learner can Mark a Question for Review, and clear the mark', async () => {
+  const { user } = renderApp({ library: libraryWith(12, 8) })
+  await startMockExam(user)
+  await goTo(user, 3)
+  await user.click(screen.getByRole('button', { name: 'Mark for Review' }))
+  await goTo(user, 4)
+  expect(screen.getByRole('button', { name: 'Mark for Review' })).toHaveAttribute('aria-pressed', 'false')
+  expect(screen.getByRole('button', { name: 'Question 3, unanswered, Marked for Review' })).toBeInTheDocument()
+
+  await goTo(user, 3)
+  const mark = screen.getByRole('button', { name: 'Mark for Review' })
+  expect(mark).toHaveAttribute('aria-pressed', 'true')
+  await user.click(mark)
+  expect(mark).toHaveAttribute('aria-pressed', 'false')
+  expect(screen.getByRole('button', { name: 'Question 3, unanswered' })).toBeInTheDocument()
+})
+
+test('the review screen lists unanswered and Marked for Review Questions, and each one opens from it', async () => {
+  const { user } = renderApp({ library: libraryWith(12, 12, { questionLimit: 4 }) })
+  await startMockExam(user)
+  await answer(user, 'Right')
+  await user.click(screen.getByRole('button', { name: 'Mark for Review' }))
+  await answer(user, 'Right')
+  const third = screen.getByText(/ question \d+$/).textContent!
+  await user.click(screen.getByRole('button', { name: 'Next' }))
+  await answer(user, 'Right')
+
+  // The last Question leads to the review screen, not to the result.
+  const listed = (name: string) => within(screen.getByRole('region', { name })).queryAllByRole('listitem')
+  expect(screen.queryByRole('region', { name: 'Mock Exam result' })).not.toBeInTheDocument()
+  expect(listed('Unanswered')).toHaveLength(1)
+  expect(listed('Unanswered')[0]).toHaveTextContent(third)
+  expect(listed('Marked for Review')).toHaveLength(1)
+  expect(listed('Marked for Review')[0]).toHaveTextContent('2.')
+
+  await user.click(within(listed('Unanswered')[0]!).getByRole('button'))
+  expect(screen.getByText('Question 3 of 4')).toBeInTheDocument()
+  await answer(user, 'Right')
+  await goTo(user, 2)
+  await user.click(screen.getByRole('button', { name: 'Mark for Review' }))
+  await user.click(screen.getByRole('button', { name: 'Review answers' }))
+  expect(listed('Unanswered')).toHaveLength(0)
+  expect(listed('Marked for Review')).toHaveLength(0)
+  await submitMockExam(user)
+  expect(await result()).toHaveTextContent('4 of 4 Points')
+})
+
+describe('answers of every form are kept when the learner moves on without submitting them', () => {
+  /** A Mock Exam of two Questions: the given one, and a single-answer choice Question to move to. */
+  async function startWith(question: Question) {
+    const library = libraryWith(1, 1, { questionLimit: 2 })
+    const [widgets, gadgets] = library.certifications[0]!.exams[0]!.domains
+    widgets!.weighting = gadgets!.weighting = 50
+    widgets!.objectives[0]!.questions = [question]
+    const { user } = renderApp({ library })
+    await startMockExam(user)
+    if (!screen.queryByText(question.prompt)) await user.click(screen.getByRole('button', { name: 'Next' }))
+    const number = Number(/Question (\d)/.exec(screen.getByText(/^Question \d of 2$/).textContent!)![1])
+    const leaveAndReturn = async () => {
+      await goTo(user, 3 - number)
+      await goTo(user, number)
+      expect(screen.getByText(question.prompt)).toBeInTheDocument()
+    }
+    const status = () => screen.getByRole('button', { name: new RegExp(`^Question ${number},`) }).getAttribute('aria-label')
+    return { user, leaveAndReturn, status: () => status()!.split(', ')[1] }
+  }
+  const base = { id: 'mixed-1', objective: '1.1', explanation: 'Because.' }
+
+  test('multiple-answer choice counts as answered only with the full number chosen', async () => {
+    const options = ['Ant', 'Bee', 'Cat'].map((text) => ({ id: text, text, explanation: 'No.' }))
+    const { user, leaveAndReturn, status } = await startWith({
+      ...base, type: 'multiple-answer-choice', prompt: 'Which are insects?', choose: 2, options, answer: ['Ant', 'Bee'],
+    })
+    await user.click(screen.getByRole('checkbox', { name: 'Ant' }))
+    await leaveAndReturn()
+    expect(screen.getByRole('checkbox', { name: 'Ant' })).toBeChecked()
+    expect(status()).toBe('unanswered')
+    await user.click(screen.getByRole('checkbox', { name: 'Bee' }))
+    await leaveAndReturn()
+    expect(screen.getByRole('checkbox', { name: 'Bee' })).toBeChecked()
+    expect(status()).toBe('answered')
+  })
+
+  test('matching counts as answered only with every target filled', async () => {
+    const { user, leaveAndReturn, status } = await startWith({
+      ...base, type: 'matching', prompt: 'Match each animal to its sound.',
+      targets: [{ id: 'cat', text: 'Cat' }, { id: 'dog', text: 'Dog' }],
+      options: [{ id: 'purr', text: 'Purr' }, { id: 'bark', text: 'Bark' }],
+      answer: [{ target: 'cat', option: 'purr' }, { target: 'dog', option: 'bark' }],
+    })
+    await user.click(screen.getByRole('button', { name: 'Purr' }))
+    await user.click(screen.getByRole('button', { name: 'Place Purr on Cat' }))
+    await leaveAndReturn()
+    expect(screen.getByRole('button', { name: 'Remove Purr from Cat' })).toBeInTheDocument()
+    expect(status()).toBe('unanswered')
+    await user.click(screen.getByRole('button', { name: 'Bark' }))
+    await user.click(screen.getByRole('button', { name: 'Place Bark on Dog' }))
+    await leaveAndReturn()
+    expect(screen.getByRole('button', { name: 'Remove Bark from Dog' })).toBeInTheDocument()
+    expect(status()).toBe('answered')
+  })
+
+  test('ordering counts as answered once the learner moves an item or submits the order', async () => {
+    const { user, leaveAndReturn, status } = await startWith({
+      ...base, type: 'ordering', prompt: 'Put the numbers in order.',
+      items: [{ id: 'two', text: 'Two' }, { id: 'one', text: 'One' }], answer: ['one', 'two'],
+    })
+    await leaveAndReturn()
+    expect(status()).toBe('unanswered')
+    await user.click(screen.getByRole('button', { name: 'Move One up' }))
+    await leaveAndReturn()
+    const items = within(screen.getByRole('list', { name: 'Items' })).getAllByRole('listitem')
+    expect(items[0]).toHaveTextContent('One')
+    expect(status()).toBe('answered')
+  })
 })
 
 describe('the countdown', () => {
@@ -213,5 +370,16 @@ describe('the countdown', () => {
     const attempts = await openLearnerStore().attempts()
     // Each Attempt holds when its Question was answered, not when the Mock Exam was submitted.
     expect(attempts.map((attempt) => attempt.answeredAt)).toEqual(answeredAt)
+  })
+
+  test('runs on while the learner is on the review screen, and counts an answer that was selected but not submitted', async () => {
+    const { user } = renderApp({ library: libraryWith(12, 8) })
+    await startMockExam(user)
+    await user.click(screen.getByRole('radio', { name: 'Right' }))
+    await user.click(screen.getByRole('button', { name: 'Review answers' }))
+    pass(90 * 60)
+    const shown = await result()
+    expect(shown).toHaveTextContent('Time ran out')
+    expect(shown).toHaveTextContent('1 of 10 Points')
   })
 })

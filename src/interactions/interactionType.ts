@@ -1,6 +1,15 @@
 import type { ComponentType } from 'react'
 import type { Question } from '@/content/questions'
 
+export interface AnsweringProps<Q extends Question, Answer> {
+  question: Q
+  /** What the controls start with, such as an answer the learner gave earlier and may change. */
+  initialAnswer?: Answer
+  /** Called on every change. The answer is `complete` once it could be submitted. */
+  onChange?: (answer: Answer, complete: boolean) => void
+  onSubmit: (answer: Answer) => void
+}
+
 /**
  * One Interaction Type, self-contained: how it renders, how it captures an
  * answer, how it splits into Parts and how it scores.
@@ -9,7 +18,7 @@ import type { Question } from '@/content/questions'
  */
 export interface InteractionType<Q extends Question, Answer> {
   /** Shows the Question's answer controls and calls `onSubmit` with the learner's answer. */
-  Answering: ComponentType<{ question: Q; onSubmit: (answer: Answer) => void }>
+  Answering: ComponentType<AnsweringProps<Q, Answer>>
   /** Shows the given answer against the answer key, with why each wrong choice is wrong. */
   Feedback: ComponentType<{ question: Q; answer: Answer }>
   /** The number of Parts, which is also the Points available. */
