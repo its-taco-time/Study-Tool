@@ -13,10 +13,20 @@ import type {
   MultipleAnswerChoice,
   Ordering,
   Question,
+  SimulatedTerminal,
   SingleAnswerChoice,
+  TerminalCommand,
+  TerminalGoal,
 } from './questions'
+import { terminalShells } from './terminalScript.ts'
 
-const INTERACTION_TYPES: Interaction['type'][] = ['single-answer-choice', 'multiple-answer-choice', 'matching', 'ordering']
+const INTERACTION_TYPES: Interaction['type'][] = [
+  'single-answer-choice',
+  'multiple-answer-choice',
+  'matching',
+  'ordering',
+  'simulated-terminal',
+]
 
 export interface ContentProblem {
   /** The content file, as given to the check. */
@@ -153,6 +163,8 @@ function checkInteractionShape(question: Record<string, unknown>): string[] {
     return problems
   }
 
+  if (question.type === 'simulated-terminal') return checkTerminalShape(question)
+
   problems.push(...checkEntries(question.options, 'option'))
 
   if (question.type === 'single-answer-choice') {
@@ -201,6 +213,7 @@ function checkRules(question: Question, exam: ExamFile, fileObjective: string): 
 function checkAnswerKey(question: Interaction): string[] {
   if (question.type === 'matching') return checkPairs(question)
   if (question.type === 'ordering') return checkOrder(question)
+  if (question.type === 'simulated-terminal') return checkTerminalScript(question)
   return checkChoiceAnswerKey(question)
 }
 
@@ -278,6 +291,66 @@ function checkOrder(question: Ordering): string[] {
   return problems
 }
 
+/** Checks the fields a simulated terminal needs. */
+function checkTerminalShape(question: Record<string, unknown>): string[] {
+  const problems: string[] = []
+
+  if (!isText(question.shell) || !Object.hasOwn(terminalShells, question.shell)) {
+    const known = Object.keys(terminalShells).map((shell) => `"${shell}"`)
+    problems.push(`needs a shell, either ${known.join(' or ')}`)
+  }
+  if (!isText(question.shellPrompt)) problems.push('needs a shell prompt, such as "C:\\\\>"')
+
+  const { commands, answer } = question
+  if (!Array.isArray(commands) || commands.length === 0 || !commands.every(isCommand)) {
+    problems.push('needs a list of commands, each with an ID, one or more ways to type it, and its output')
+  } else {
+    problems.push(...repeatedIds(commands).map((id) => `has more than one command with ID ${id}`))
+  }
+  if (!Array.isArray(answer) || answer.length === 0 || !answer.every(isGoal)) {
+    problems.push('needs an answer key listing goals, each with an ID, text and one or more commands')
+  } else {
+    problems.push(...repeatedIds(answer).map((id) => `has more than one goal with ID ${id}`))
+  }
+
+  return problems
+}
+
+/** Each typed line must run one command, and each command must count towards one goal at most. */
+function checkTerminalScript(question: SimulatedTerminal): string[] {
+  const problems: string[] = []
+  const { normalise } = terminalShells[question.shell]
+
+  const commandTypedAs = new Map<string, string>()
+  for (const command of question.commands) {
+    for (const accepted of command.accepts) {
+      const typed = normalise(accepted)
+      const other = commandTypedAs.get(typed)
+      if (other !== undefined && other !== command.id) {
+        problems.push(`commands ${other} and ${command.id} can both be typed as "${accepted}"`)
+      }
+      commandTypedAs.set(typed, command.id)
+    }
+  }
+
+  const commandIds = new Set(question.commands.map((command) => command.id))
+  const commandsInGoals = new Set<string>()
+  for (const goal of question.answer) {
+    for (const id of new Set(goal.commands)) {
+      if (!commandIds.has(id)) problems.push(`goal ${goal.id} refers to command ${id}, which does not exist`)
+      else if (commandsInGoals.has(id)) problems.push(`command ${id} is in more than one goal`)
+      commandsInGoals.add(id)
+    }
+  }
+
+  return problems
+}
+
+function repeatedIds(entries: { id: string }[]): string[] {
+  const ids = entries.map((entry) => entry.id)
+  return [...new Set(ids.filter((id, index) => ids.indexOf(id) !== index))]
+}
+
 /** Checks a list of options, targets or items: each needs an ID and text, and IDs must not repeat. */
 function checkEntries(entries: unknown, kind: 'option' | 'target' | 'item'): string[] {
   const fewest = kind === 'target' ? 1 : 2
@@ -319,4 +392,17 @@ function isEntry(value: unknown): value is { id: string; text: string } {
 
 function isPair(value: unknown): value is MatchingPair {
   return isRecord(value) && isText(value.target) && isText(value.option)
+}
+
+/** The output may be empty, because some commands print nothing. */
+function isCommand(value: unknown): value is TerminalCommand {
+  return isRecord(value) && isText(value.id) && isTextList(value.accepts) && typeof value.output === 'string'
+}
+
+function isGoal(value: unknown): value is TerminalGoal {
+  return isRecord(value) && isText(value.id) && isText(value.text) && isTextList(value.commands)
+}
+
+function isTextList(value: unknown): value is string[] {
+  return Array.isArray(value) && value.length > 0 && value.every(isText)
 }
