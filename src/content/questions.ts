@@ -12,24 +12,32 @@ export interface ChoiceOption {
   explanation?: string
 }
 
+/** What every Question has, whatever its form. */
 interface QuestionBase {
   /** Stable and unique across the whole Question Bank. Attempts and Reports refer to it. */
   id: string
   /** The number of an Objective in the same Exam, such as "2.1". */
   objective: string
+  /** What the learner is asked. In a Performance-Based Question, the scenario. */
   prompt: string
   /** Why the correct answer is correct. */
   explanation: string
 }
 
-export interface SingleAnswerChoiceQuestion extends QuestionBase {
+/** What the learner answers through one Interaction Type: a whole Question, or one Task. */
+interface InteractionBase {
+  id: string
+  prompt: string
+}
+
+export interface SingleAnswerChoice extends InteractionBase {
   type: 'single-answer-choice'
   options: ChoiceOption[]
   /** The id of the one correct option. */
   answer: string
 }
 
-export interface MultipleAnswerChoiceQuestion extends QuestionBase {
+export interface MultipleAnswerChoice extends InteractionBase {
   type: 'multiple-answer-choice'
   /** The "Choose N": how many options the learner must select. */
   choose: number
@@ -53,7 +61,7 @@ export interface MatchingPair {
   option: string
 }
 
-export interface MatchingQuestion extends QuestionBase {
+export interface Matching extends InteractionBase {
   type: 'matching'
   /** What the learner places, such as port numbers. There may be more options than targets. */
   options: MatchingEntry[]
@@ -70,7 +78,7 @@ export interface OrderingItem {
   text: string
 }
 
-export interface OrderingQuestion extends QuestionBase {
+export interface Ordering extends InteractionBase {
   type: 'ordering'
   /** What the learner puts in order, listed in the order they first see it. */
   items: OrderingItem[]
@@ -78,4 +86,16 @@ export interface OrderingQuestion extends QuestionBase {
   answer: string[]
 }
 
-export type Question = SingleAnswerChoiceQuestion | MultipleAnswerChoiceQuestion | MatchingQuestion | OrderingQuestion
+/** Anything answered through one Interaction Type. */
+export type Interaction = SingleAnswerChoice | MultipleAnswerChoice | Matching | Ordering
+
+/** One step of a Performance-Based Question. Its id is unique within its Question; saved answers refer to it. */
+export type Task = Interaction
+
+export interface PerformanceBasedQuestion extends QuestionBase {
+  type: 'performance-based'
+  /** In the order the learner works through them. */
+  tasks: Task[]
+}
+
+export type Question = (QuestionBase & Interaction) | PerformanceBasedQuestion

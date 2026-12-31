@@ -35,10 +35,14 @@ export function planMockExam(exam: Exam): MockExamPlan {
   return { counts: spread(exam.domains, size), size, shortDomains, emptyDomains }
 }
 
-/** A new Mock Exam's Questions, in the order the learner meets them. */
+/** A new Mock Exam's Questions, in the order the learner meets them: Performance-Based Questions first, as in the real Exam. */
 export function drawMockExam(exam: Exam): Question[] {
   const { counts } = planMockExam(exam)
-  return shuffled(exam.domains.flatMap((domain, index) => shuffled(questionsIn(domain)).slice(0, counts[index])))
+  const drawn = shuffled(exam.domains.flatMap((domain, index) => shuffled(questionsIn(domain)).slice(0, counts[index])))
+  return [
+    ...drawn.filter((question) => question.type === 'performance-based'),
+    ...drawn.filter((question) => question.type !== 'performance-based'),
+  ]
 }
 
 /** The learner's answer to one Question of a Mock Exam. */

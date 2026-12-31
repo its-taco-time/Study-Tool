@@ -1,14 +1,14 @@
 import { useState } from 'react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import type { MultipleAnswerChoiceQuestion } from '@/content/questions'
+import type { MultipleAnswerChoice } from '@/content/questions'
 import type { InteractionType } from './interactionType'
 
 /** The ids of the options the learner chose. */
 type OptionIds = string[]
 
 /** Multiple-answer choice: "Choose N", with one Part per correct option. */
-export const multipleAnswerChoice: InteractionType<MultipleAnswerChoiceQuestion, OptionIds> = {
+export const multipleAnswerChoice: InteractionType<MultipleAnswerChoice, OptionIds> = {
   Answering,
   Feedback,
   parts: (question) => question.answer.length,
@@ -19,7 +19,7 @@ function Answering({
   question,
   onSubmit,
 }: {
-  question: MultipleAnswerChoiceQuestion
+  question: MultipleAnswerChoice
   onSubmit: (answer: OptionIds) => void
 }) {
   const [chosen, setChosen] = useState<OptionIds>([])
@@ -61,7 +61,7 @@ function Answering({
   )
 }
 
-function Feedback({ question, answer }: { question: MultipleAnswerChoiceQuestion; answer: OptionIds }) {
+function Feedback({ question, answer }: { question: MultipleAnswerChoice; answer: OptionIds }) {
   return (
     <ul className="flex flex-col gap-2" aria-label="Options">
       {question.options.map((option) => {

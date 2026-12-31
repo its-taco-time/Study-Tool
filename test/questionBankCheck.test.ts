@@ -82,6 +82,29 @@ function ordering(overrides: Record<string, unknown> = {}) {
   }
 }
 
+/** A Question's own fields, without those a Task does not have. */
+function task(question: Record<string, unknown>) {
+  const { objective: _objective, explanation: _explanation, ...fields } = question
+  return fields
+}
+
+function performanceBased(overrides: Record<string, unknown> = {}) {
+  return {
+    id: 'exm-100-1.1-007',
+    objective: '1.1',
+    type: 'performance-based',
+    prompt: 'A customer brings in a widget that has stopped turning.',
+    tasks: [
+      task(singleAnswer({ id: 'job' })),
+      task(multipleAnswer({ id: 'parts' })),
+      task(matching({ id: 'match' })),
+      task(ordering({ id: 'fit' })),
+    ],
+    explanation: 'The sprocket had worn out.',
+    ...overrides,
+  }
+}
+
 /** Content files as the build reads them: path → raw text. */
 function contentWith(questionFiles: Record<string, unknown>): Record<string, string> {
   const files: Record<string, string> = {
@@ -322,4 +345,55 @@ test('reports a duplicate ID even when the Question has other problems', () => {
     `${QUESTIONS_1_1}: Question exm-100-1.1-001: ID is already used in ${QUESTIONS_1_1}`,
     `${QUESTIONS_1_1}: Question exm-100-1.1-001: needs a prompt`,
   ])
+})
+
+test('accepts a well-formed Performance-Based Question, with Tasks of every Interaction Type', () => {
+  const files = contentWith({ [QUESTIONS_1_1]: { questions: [performanceBased()] } })
+  expect(messages(files)).toEqual([])
+})
+
+test.each([
+  ['a scenario', performanceBased({ prompt: '' }), ['needs a prompt']],
+  ['an explanation', performanceBased({ explanation: undefined }), ['needs an explanation']],
+  ['a list of Tasks', performanceBased({ tasks: undefined }), ['needs a list of one or more Tasks']],
+  ['any Tasks', performanceBased({ tasks: [] }), ['needs a list of one or more Tasks']],
+  ['Tasks that are objects', performanceBased({ tasks: ['job'] }), ['Task #1: must be an object']],
+  [
+    'an ID and a prompt on every Task',
+    performanceBased({ tasks: [task(singleAnswer({ id: undefined })), task(ordering({ id: 'fit', prompt: ' ' }))] }),
+    ['Task #1: needs an ID', 'Task fit: needs a prompt'],
+  ],
+  [
+    'unique Task IDs',
+    performanceBased({ tasks: [task(singleAnswer({ id: 'job' })), task(ordering({ id: 'job' }))] }),
+    ['has more than one Task with ID job'],
+  ],
+  [
+    'one Interaction Type for each Task',
+    performanceBased({ tasks: [{ ...performanceBased(), id: 'job' }] }),
+    ['Task job: has unknown Interaction Type "performance-based"'],
+  ],
+  [
+    'the fields each Task needs',
+    performanceBased({ tasks: [task(singleAnswer({ id: 'job', options: undefined }))] }),
+    ['Task job: needs a list of options, each with an ID and text'],
+  ],
+  [
+    'a valid answer key in every Task',
+    performanceBased({
+      tasks: [
+        task(singleAnswer({ id: 'job', answer: 'z' })),
+        task(multipleAnswer({ id: 'parts', choose: 3 })),
+        task(ordering({ id: 'fit', answer: ['tighten', 'unpack', 'test'] })),
+      ],
+    }),
+    [
+      'Task job: answer key refers to option z, which does not exist',
+      'Task parts: says "Choose 3" but has 2 correct options',
+      'Task fit: lists its items already in the correct order',
+    ],
+  ],
+])('rejects a Performance-Based Question without %s', (_, question, expected) => {
+  const files = contentWith({ [QUESTIONS_1_1]: { questions: [question] } })
+  expect(messages(files)).toEqual(expected.map((rule) => `${QUESTIONS_1_1}: Question exm-100-1.1-007: ${rule}`))
 })

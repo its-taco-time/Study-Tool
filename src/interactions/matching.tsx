@@ -11,7 +11,7 @@ import { XIcon } from 'lucide-react'
 import { cn } from 'cn'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import type { MatchingEntry, MatchingQuestion } from '@/content/questions'
+import type { Matching, MatchingEntry } from '@/content/questions'
 import type { InteractionType } from './interactionType'
 import { useDragSensors } from './useDragSensors'
 
@@ -19,7 +19,7 @@ import { useDragSensors } from './useDragSensors'
 type Placements = Record<string, string>
 
 /** Matching: options placed on targets, with one Part per pair in the answer key. */
-export const matching: InteractionType<MatchingQuestion, Placements> = {
+export const matching: InteractionType<Matching, Placements> = {
   Answering,
   Feedback,
   parts: (question) => question.answer.length,
@@ -30,7 +30,7 @@ export const matching: InteractionType<MatchingQuestion, Placements> = {
 const OPTIONS_ZONE = 'options'
 const targetZone = (targetId: string) => `target:${targetId}`
 
-function Answering({ question, onSubmit }: { question: MatchingQuestion; onSubmit: (answer: Placements) => void }) {
+function Answering({ question, onSubmit }: { question: Matching; onSubmit: (answer: Placements) => void }) {
   const [placements, setPlacements] = useState<Placements>({})
   /** The option picked to place by tap, click or keyboard. */
   const [picked, setPicked] = useState<string>()
@@ -229,7 +229,7 @@ function Chip({ className, ...props }: React.ComponentProps<'button'>) {
   )
 }
 
-function Feedback({ question, answer }: { question: MatchingQuestion; answer: Placements }) {
+function Feedback({ question, answer }: { question: Matching; answer: Placements }) {
   const optionText = (id: string | undefined) => question.options.find((option) => option.id === id)?.text ?? 'Nothing'
 
   return (

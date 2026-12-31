@@ -1,21 +1,21 @@
 import { useState } from 'react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import type { SingleAnswerChoiceQuestion } from '@/content/questions'
+import type { SingleAnswerChoice } from '@/content/questions'
 import type { InteractionType } from './interactionType'
 
 /** The id of the option the learner chose. */
 type OptionId = string
 
 /** Single-answer choice: one option is correct, and the Question is one Part. */
-export const singleAnswerChoice: InteractionType<SingleAnswerChoiceQuestion, OptionId> = {
+export const singleAnswerChoice: InteractionType<SingleAnswerChoice, OptionId> = {
   Answering,
   Feedback,
   parts: () => 1,
   score: (question, answer) => (answer === question.answer ? 1 : 0),
 }
 
-function Answering({ question, onSubmit }: { question: SingleAnswerChoiceQuestion; onSubmit: (answer: OptionId) => void }) {
+function Answering({ question, onSubmit }: { question: SingleAnswerChoice; onSubmit: (answer: OptionId) => void }) {
   const [chosen, setChosen] = useState<OptionId>()
 
   return (
@@ -52,7 +52,7 @@ function Answering({ question, onSubmit }: { question: SingleAnswerChoiceQuestio
   )
 }
 
-function Feedback({ question, answer }: { question: SingleAnswerChoiceQuestion; answer: OptionId }) {
+function Feedback({ question, answer }: { question: SingleAnswerChoice; answer: OptionId }) {
   return (
     <ul className="flex flex-col gap-2" aria-label="Options">
       {question.options.map((option) => {
