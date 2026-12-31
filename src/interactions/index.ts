@@ -3,6 +3,7 @@ import type { Question } from '@/content/questions'
 import type { InteractionType } from './interactionType'
 import { matching } from './matching'
 import { multipleAnswerChoice } from './multipleAnswerChoice'
+import { ordering } from './ordering'
 import { singleAnswerChoice } from './singleAnswerChoice'
 
 type QuestionOfType<T extends Question['type']> = Extract<Question, { type: T }>
@@ -15,6 +16,7 @@ const interactionTypes: { [T in Question['type']]?: InteractionType<QuestionOfTy
   'single-answer-choice': singleAnswerChoice,
   'multiple-answer-choice': multipleAnswerChoice,
   matching,
+  ordering,
 }
 
 /**

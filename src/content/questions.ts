@@ -63,4 +63,19 @@ export interface MatchingQuestion extends QuestionBase {
   answer: MatchingPair[]
 }
 
-export type Question = SingleAnswerChoiceQuestion | MultipleAnswerChoiceQuestion | MatchingQuestion
+/** Something the learner puts in its place in an ordering Question. */
+export interface OrderingItem {
+  /** Unique within its Question; the answer key refers to it. */
+  id: string
+  text: string
+}
+
+export interface OrderingQuestion extends QuestionBase {
+  type: 'ordering'
+  /** What the learner puts in order, listed in the order they first see it. */
+  items: OrderingItem[]
+  /** The ids of all the items, in the correct order. Each position is one Part. */
+  answer: string[]
+}
+
+export type Question = SingleAnswerChoiceQuestion | MultipleAnswerChoiceQuestion | MatchingQuestion | OrderingQuestion
