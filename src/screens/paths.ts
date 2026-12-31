@@ -12,4 +12,5 @@ export const paths = {
   /** Practice on the Exam, or only on the Domains and Objectives in `scope`. */
   practice: (certification: Certification, exam: Exam, scope: PracticeScope = { domains: [], objectives: [] }) =>
     `${paths.exam(certification, exam)}/practice${scopeSearch(scope)}`,
+  mockExam: (certification: Certification, exam: Exam) => `${paths.exam(certification, exam)}/mock-exam`,
 }
