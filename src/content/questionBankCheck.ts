@@ -10,11 +10,12 @@ import type {
   MatchingPair,
   MatchingQuestion,
   MultipleAnswerChoiceQuestion,
+  OrderingQuestion,
   Question,
   SingleAnswerChoiceQuestion,
 } from './questions'
 
-const INTERACTION_TYPES: Question['type'][] = ['single-answer-choice', 'multiple-answer-choice', 'matching']
+const INTERACTION_TYPES: Question['type'][] = ['single-answer-choice', 'multiple-answer-choice', 'matching', 'ordering']
 
 export interface ContentProblem {
   /** The content file, as given to the check. */
@@ -107,6 +108,15 @@ function checkShape(question: unknown): string[] {
     return problems
   }
 
+  if (question.type === 'ordering') {
+    problems.push(...checkEntries(question.items, 'item'))
+    const answer = question.answer
+    if (!Array.isArray(answer) || answer.length === 0 || !answer.every(isText)) {
+      problems.push('needs an answer key listing the items in the correct order')
+    }
+    return problems
+  }
+
   problems.push(...checkEntries(question.options, 'option'))
 
   if (question.type === 'single-answer-choice') {
@@ -143,6 +153,7 @@ function checkRules(question: Question, exam: ExamFile, fileObjective: string): 
   }
 
   if (question.type === 'matching') problems.push(...checkPairs(question))
+  else if (question.type === 'ordering') problems.push(...checkOrder(question))
   else problems.push(...checkChoiceAnswerKey(question))
 
   return problems
@@ -199,9 +210,32 @@ function checkPairs(question: MatchingQuestion): string[] {
   return problems
 }
 
-/** Checks a list of options or targets: each needs an ID and text, and IDs must not repeat. */
-function checkEntries(entries: unknown, kind: 'option' | 'target'): string[] {
-  const fewest = kind === 'option' ? 2 : 1
+/** The answer key needs every item exactly once, in an order the learner does not start with. */
+function checkOrder(question: OrderingQuestion): string[] {
+  const problems: string[] = []
+  const itemIds = question.items.map((item) => item.id)
+
+  for (const id of new Set(question.answer)) {
+    if (!itemIds.includes(id)) problems.push(`answer key refers to item ${id}, which does not exist`)
+    else if (question.answer.indexOf(id) !== question.answer.lastIndexOf(id)) {
+      problems.push(`item ${id} is in the answer key more than once`)
+    }
+  }
+  for (const id of itemIds) {
+    if (!question.answer.includes(id)) problems.push(`item ${id} is not in the answer key`)
+  }
+
+  // Shown in the correct order, the Question would answer itself.
+  if (problems.length === 0 && itemIds.every((id, position) => question.answer[position] === id)) {
+    problems.push('lists its items already in the correct order')
+  }
+
+  return problems
+}
+
+/** Checks a list of options, targets or items: each needs an ID and text, and IDs must not repeat. */
+function checkEntries(entries: unknown, kind: 'option' | 'target' | 'item'): string[] {
+  const fewest = kind === 'target' ? 1 : 2
   if (!Array.isArray(entries) || entries.length < fewest || !entries.every(isEntry)) {
     return [`needs a list of ${kind}s, each with an ID and text`]
   }

@@ -11,7 +11,8 @@
       "name": "Widget parts",
       "weighting": 100,
       "objectives": [
-        { "number": "1.1", "text": "Match widget parts to their jobs" }
+        { "number": "1.1", "text": "Match widget parts to their jobs" },
+        { "number": "1.2", "text": "Fit widgets in the right order" }
       ]
     }
   ]

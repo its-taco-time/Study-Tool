@@ -65,6 +65,23 @@ function matching(overrides: Record<string, unknown> = {}) {
   }
 }
 
+function ordering(overrides: Record<string, unknown> = {}) {
+  return {
+    id: 'exm-100-1.1-005',
+    objective: '1.1',
+    type: 'ordering',
+    prompt: 'Put the steps for fitting a widget in order.',
+    items: [
+      { id: 'tighten', text: 'Tighten the flange' },
+      { id: 'unpack', text: 'Unpack the widget' },
+      { id: 'test', text: 'Test the widget' },
+    ],
+    answer: ['unpack', 'tighten', 'test'],
+    explanation: 'Unpack the widget before you tighten it, and test it last.',
+    ...overrides,
+  }
+}
+
 /** Content files as the build reads them: path → raw text. */
 function contentWith(questionFiles: Record<string, unknown>): Record<string, string> {
   const files: Record<string, string> = {
@@ -81,8 +98,10 @@ function messages(files: Record<string, string>): string[] {
   return checkQuestionBank(files).map(formatProblem)
 }
 
-test('accepts well-formed single-answer choice, multiple-answer choice and matching Questions', () => {
-  const files = contentWith({ [QUESTIONS_1_1]: { questions: [singleAnswer(), multipleAnswer(), matching()] } })
+test('accepts well-formed Questions of every Interaction Type', () => {
+  const files = contentWith({
+    [QUESTIONS_1_1]: { questions: [singleAnswer(), multipleAnswer(), matching(), ordering()] },
+  })
   expect(checkQuestionBank(files)).toEqual([])
 })
 
@@ -169,6 +188,34 @@ test('rejects a matching answer key that does not pair every target with exactly
   ])
 })
 
+test('rejects an ordering Question with no explanation', () => {
+  const files = contentWith({ [QUESTIONS_1_1]: { questions: [ordering({ explanation: undefined })] } })
+  expect(messages(files)).toEqual([`${QUESTIONS_1_1}: Question exm-100-1.1-005: needs an explanation`])
+})
+
+test('rejects an ordering answer key that does not list every item exactly once', () => {
+  const files = contentWith({
+    [QUESTIONS_1_1]: {
+      questions: [
+        ordering({ answer: ['unpack', 'tighten', 'polish'] }),
+        ordering({ id: 'exm-100-1.1-006', answer: ['unpack', 'tighten', 'test', 'unpack'] }),
+      ],
+    },
+  })
+  expect(messages(files)).toEqual([
+    `${QUESTIONS_1_1}: Question exm-100-1.1-005: answer key refers to item polish, which does not exist`,
+    `${QUESTIONS_1_1}: Question exm-100-1.1-005: item test is not in the answer key`,
+    `${QUESTIONS_1_1}: Question exm-100-1.1-006: item unpack is in the answer key more than once`,
+  ])
+})
+
+test('rejects an ordering Question that shows its items already in the correct order', () => {
+  const files = contentWith({ [QUESTIONS_1_1]: { questions: [ordering({ answer: ['tighten', 'unpack', 'test'] })] } })
+  expect(messages(files)).toEqual([
+    `${QUESTIONS_1_1}: Question exm-100-1.1-005: lists its items already in the correct order`,
+  ])
+})
+
 test('rejects a multiple-answer choice Question whose "Choose N" is not its number of correct options', () => {
   const files = contentWith({ [QUESTIONS_1_1]: { questions: [multipleAnswer({ choose: 3 })] } })
   expect(messages(files)).toEqual([
@@ -237,6 +284,17 @@ test.each([
     'an answer key of pairs',
     matching({ answer: ['sprocket', 'flange'] }),
     'Question exm-100-1.1-003: needs an answer key listing pairs, each with a target and an option',
+  ],
+  ['items', ordering({ items: [{ id: 'unpack', text: 'Unpack' }] }), 'Question exm-100-1.1-005: needs a list of items, each with an ID and text'],
+  [
+    'unique item IDs',
+    ordering({ items: [{ id: 'unpack', text: 'Unpack' }, { id: 'unpack', text: 'Also unpack' }] }),
+    'Question exm-100-1.1-005: has more than one item with ID unpack',
+  ],
+  [
+    'an answer key of items',
+    ordering({ answer: 'unpack' }),
+    'Question exm-100-1.1-005: needs an answer key listing the items in the correct order',
   ],
 ])('rejects a Question without %s', (_, question, expected) => {
   const files = contentWith({ [QUESTIONS_1_1]: { questions: [question] } })

@@ -1,0 +1,18 @@
+{
+  "questions": [
+    {
+      "id": "exm-200-1.2-001",
+      "objective": "1.2",
+      "type": "ordering",
+      "prompt": "Put the steps for fitting a widget in order.",
+      "items": [
+        { "id": "tighten", "text": "Tighten the flange" },
+        { "id": "test", "text": "Test the widget" },
+        { "id": "unpack", "text": "Unpack the widget" },
+        { "id": "align", "text": "Align the sprocket" }
+      ],
+      "answer": ["unpack", "align", "tighten", "test"],
+      "explanation": "Unpack the widget first, align the sprocket before you tighten the flange, and test the widget last."
+    }
+  ]
+}
