@@ -331,6 +331,115 @@
         }
       ],
       "explanation": "The CPU fan has stopped, so the CPU overheats and the PC turns itself off to protect it. The spare fan works on the same header, so the header is good and the fan is bad. If the CPU still gets hot with a good fan and a firm, clean heat sink, the thermal paste is the likely cause. Bulging capacitors mean that the motherboard is failing."
+    },
+    {
+      "id": "220-1201-5.1-019",
+      "objective": "5.1",
+      "type": "single-answer-choice",
+      "prompt": "A spreadsheet program closes suddenly each time a user opens one particular file. All other files open normally. The same file also crashes the program on two other PCs, and it worked last week. What should the technician do?",
+      "options": [
+        {"id": "a", "text": "Reinstall the spreadsheet program on the PC", "explanation": "The program works with other files, and it crashes on other PCs with the same file."},
+        {"id": "b", "text": "Run a memory test on all three PCs", "explanation": "It is very unlikely that three PCs have faulty RAM that affects only one file."},
+        {"id": "c", "text": "Restore last week's version of the file"},
+        {"id": "d", "text": "Add more RAM to the user's PC", "explanation": "Other files open normally, and the same file fails on other PCs."}
+      ],
+      "answer": "c",
+      "explanation": "The fault follows the file, not the PC or the program. The file is probably damaged, so an earlier good version is the best fix."
+    },
+    {
+      "id": "220-1201-5.1-020",
+      "objective": "5.1",
+      "type": "single-answer-choice",
+      "prompt": "A technician moves a desktop PC to another desk. Now nothing happens when they press the power button, and there are no lights inside. A lamp works in the same wall socket, and the power cable works with another PC. What should the technician check first?",
+      "options": [
+        {"id": "a", "text": "The memory modules on the motherboard", "explanation": "Loose memory can stop a PC from starting, but the lights and fans would still come on."},
+        {"id": "b", "text": "The boot order in the firmware settings", "explanation": "The PC has no power, so it cannot reach the point where it uses the boot order."},
+        {"id": "c", "text": "The switch on the back of the power supply"},
+        {"id": "d", "text": "The video cable at the back of the monitor", "explanation": "A loose video cable gives a blank screen. It does not stop all the lights in the PC."}
+      ],
+      "answer": "c",
+      "explanation": "Many desktop power supplies have their own on/off switch at the back, and it is easy to knock during a move. It is the quickest check before any part is replaced."
+    },
+    {
+      "id": "220-1201-5.1-021",
+      "objective": "5.1",
+      "type": "single-answer-choice",
+      "prompt": "A PC restarts without warning several times a day in winter. Each restart happens at the moment when a large electric heater on the same extension lead switches on. The PC's temperatures are normal, and it passes every hardware test. What should the technician do?",
+      "options": [
+        {"id": "a", "text": "Reinstall the PC's operating system", "explanation": "A software fault would not happen each time a heater switches on."},
+        {"id": "b", "text": "Replace the PC's memory modules", "explanation": "The PC passes every hardware test, and the restarts match the heater."},
+        {"id": "c", "text": "Fit a larger cooler to the processor", "explanation": "The temperatures are normal, so the PC is not overheating."},
+        {"id": "d", "text": "Put the heater on a different circuit"}
+      ],
+      "answer": "d",
+      "explanation": "A heater takes a lot of current when it switches on, and this makes the voltage drop for a moment on the shared lead. The PC restarts because its power dips, so the heater must not share the supply."
+    },
+    {
+      "id": "220-1201-5.1-022",
+      "objective": "5.1",
+      "type": "multiple-answer-choice",
+      "prompt": "A laptop is slow when it runs on its battery, but fast as soon as the charger is connected. The battery is healthy and temperatures are normal. Which TWO settings could cause this?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "The power mode on battery saves energy"},
+        {"id": "b", "text": "The screen resolution is set to its native value", "explanation": "This is the normal setting, and it does not change with the charger."},
+        {"id": "c", "text": "Battery saver turns on when the charger is out"},
+        {"id": "d", "text": "The laptop's page file is set to a small size", "explanation": "This would have the same effect with and without the charger."},
+        {"id": "e", "text": "Many programs are set to start at sign-in", "explanation": "These would slow the laptop with the charger connected too."}
+      ],
+      "answer": ["a", "c"],
+      "explanation": "Laptops can reduce the speed of the processor to make the battery last longer. The power mode and battery saver both do this, and they can apply only while the laptop uses its battery."
+    },
+    {
+      "id": "220-1201-5.1-023",
+      "objective": "5.1",
+      "type": "matching",
+      "prompt": "Match each part or setting to the symptom that points to it.",
+      "options": [
+        {"id": "a", "text": "CPU fan"},
+        {"id": "b", "text": "RAM module"},
+        {"id": "c", "text": "Graphics card"},
+        {"id": "d", "text": "Front USB header cable"},
+        {"id": "e", "text": "Time zone setting"}
+      ],
+      "targets": [
+        {"id": "1", "text": "Coloured blocks cover the picture during games, on any monitor or cable"},
+        {"id": "2", "text": "The two USB ports on the front are dead, but the rear ports work"},
+        {"id": "3", "text": "Different programs crash at random, and a memory test reports errors"},
+        {"id": "4", "text": "After each correction, the clock goes back to exactly three hours wrong"},
+        {"id": "5", "text": "Firmware warns at each start that a fan has stopped, and the CPU is hot"}
+      ],
+      "answer": [
+        {"target": "1", "option": "c"},
+        {"target": "2", "option": "d"},
+        {"target": "3", "option": "b"},
+        {"target": "4", "option": "e"},
+        {"target": "5", "option": "a"}
+      ],
+      "explanation": "Coloured blocks on every monitor point to the graphics card, and dead front ports point to the cable from the case. Random crashes with memory errors point to RAM. An error of exact hours points to the time zone, and a stopped fan with a hot CPU points to the CPU fan."
+    },
+    {
+      "id": "220-1201-5.1-024",
+      "objective": "5.1",
+      "type": "hotspot",
+      "prompt": "A six-year-old desktop PC shows the wrong date and time each time it has been unplugged from the mains. It also forgets the changes that the user makes in the UEFI settings. Mark the part that the technician should replace.",
+      "image": {"src": "images/motherboard.svg", "alt": "The top of a desktop motherboard, with its sockets, slots, connectors and headers. Some headers have printed names.", "width": 800, "height": 900},
+      "regions": [
+        {"id": "a", "text": "CMOS battery", "x": 565, "y": 685, "width": 110, "height": 110}
+      ],
+      "explanation": "The round CMOS battery keeps the clock running while the PC has no power, and on many boards it also keeps the firmware settings. When it is flat, both are lost each time the PC is unplugged."
+    },
+    {
+      "id": "220-1201-5.1-025",
+      "objective": "5.1",
+      "type": "hotspot",
+      "prompt": "A PC restarts at random. The power supply and the memory pass their tests. The technician looks at a row of capacitors on the motherboard from the side. Mark the TWO capacitors that have failed.",
+      "image": {"src": "images/capacitors.svg", "alt": "A side view of a row of six capacitors on a motherboard.", "width": 1000, "height": 500},
+      "regions": [
+        {"id": "a", "text": "Swollen capacitor", "x": 178, "y": 120, "width": 155, "height": 325},
+        {"id": "b", "text": "Swollen and leaking capacitor", "x": 667, "y": 120, "width": 155, "height": 335}
+      ],
+      "explanation": "A healthy capacitor has a flat top. A domed or split top, or brown fluid at the base, shows that it has failed. The usual fix is to replace the motherboard."
     }
   ]
 }

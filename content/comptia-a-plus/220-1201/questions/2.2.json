@@ -152,6 +152,110 @@
       ],
       "answer": "c",
       "explanation": "802.11g works only in the 2.4 GHz band, so the printer has no radio signal to join."
+    },
+    {
+      "id": "220-1201-2.2-011",
+      "objective": "2.2",
+      "type": "single-answer-choice",
+      "prompt": "An office in the USA has two access points on the 2.4 GHz band. They use channels 1 and 11, with 20 MHz channel widths. A third access point goes between them, in range of both. Which channel should it use?",
+      "options": [
+        {"id": "a", "text": "Channel 8", "explanation": "This overlaps with channel 11, so the two access points would interfere."},
+        {"id": "b", "text": "Channel 3", "explanation": "This overlaps with channel 1, so the two access points would interfere."},
+        {"id": "c", "text": "Channel 9", "explanation": "This is only two channels from channel 11, so it overlaps with it."},
+        {"id": "d", "text": "Channel 6"}
+      ],
+      "answer": "d",
+      "explanation": "On the 2.4 GHz band, 20 MHz channels must be five numbers apart to avoid overlap. Channel 6 is five away from both 1 and 11."
+    },
+    {
+      "id": "220-1201-2.2-012",
+      "objective": "2.2",
+      "type": "single-answer-choice",
+      "prompt": "A company adds a wireless network that uses only the 6 GHz band. A user's laptop has a Wi-Fi 6 (802.11ax) card. It joins the company's 5 GHz network but never sees the new one. New laptops with Wi-Fi 6E cards see it. What is the most likely cause?",
+      "options": [
+        {"id": "a", "text": "The new network's channels are too narrow", "explanation": "A narrow channel does not hide a network, and the newer laptops can see it."},
+        {"id": "b", "text": "The laptop needs a wired link to start with", "explanation": "A laptop does not need a wired connection before it can see a wireless network."},
+        {"id": "c", "text": "The laptop's card has no 6 GHz support"},
+        {"id": "d", "text": "The laptop's saved Wi-Fi password is wrong", "explanation": "A wrong password stops a device from joining. It does not hide the network."}
+      ],
+      "answer": "c",
+      "explanation": "Wi-Fi 6 cards use the 2.4 GHz and 5 GHz bands. A device needs Wi-Fi 6E or Wi-Fi 7 hardware to use the 6 GHz band."
+    },
+    {
+      "id": "220-1201-2.2-013",
+      "objective": "2.2",
+      "type": "multiple-answer-choice",
+      "prompt": "Which TWO statements about Bluetooth are true?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "It uses the 2.4 GHz band"},
+        {"id": "b", "text": "It needs a clear line of sight", "explanation": "Bluetooth uses radio waves. Infrared is the type of link that needs a clear view."},
+        {"id": "c", "text": "It needs a wireless access point", "explanation": "Bluetooth devices connect straight to each other."},
+        {"id": "d", "text": "It works only within a few centimetres", "explanation": "That describes NFC. Bluetooth usually works over several metres."},
+        {"id": "e", "text": "It changes channel many times a second"}
+      ],
+      "answer": ["a", "e"],
+      "explanation": "Bluetooth shares the 2.4 GHz band with Wi-Fi and other devices. It hops quickly between channels, which reduces the effect of interference."
+    },
+    {
+      "id": "220-1201-2.2-014",
+      "objective": "2.2",
+      "type": "ordering",
+      "prompt": "Put these Wi-Fi standards in order of the widest channel that each one supports, from narrowest to widest.",
+      "items": [
+        {"id": "a", "text": "802.11ac (Wi-Fi 5)"},
+        {"id": "b", "text": "802.11g"},
+        {"id": "c", "text": "802.11n (Wi-Fi 4)"},
+        {"id": "d", "text": "802.11be (Wi-Fi 7)"}
+      ],
+      "answer": ["b", "c", "a", "d"],
+      "explanation": "802.11g uses 20 MHz channels, and 802.11n can use up to 40 MHz. 802.11ac can use up to 160 MHz, and 802.11be can use up to 320 MHz."
+    },
+    {
+      "id": "220-1201-2.2-015",
+      "objective": "2.2",
+      "type": "performance-based",
+      "prompt": "An office has one access point in each of its four rooms. They all use the 2.4 GHz band. Each one can be heard only in its own room and the rooms next to it. The plan shows the channel of each access point.",
+      "explanation": "In the 2.4 GHz band, only channels 1, 6 and 11 do not overlap at a width of 20 MHz. Channel 4 overlaps with both 1 and 6, so AP 3 must move to channel 11, the one that its neighbours do not use. Access points that share one network name let devices move between them. The 5 GHz band has more channels, so moving the laptops there leaves room for the sensors.",
+      "tasks": [
+        {
+          "id": "task-1",
+          "type": "hotspot",
+          "prompt": "Mark the access point that must change its channel, because its signal overlaps with the channels of the access points on both sides of it.",
+          "image": {"src": "images/floor-plan.svg", "alt": "A floor plan with four rooms in a row: Reception with AP 1 on channel 1, Sales with AP 2 on channel 6, Design with AP 3 on channel 4, and Accounts with AP 4 on channel 1.", "width": 1200, "height": 500},
+          "regions": [
+            {"id": "a", "text": "AP 3, on channel 4", "x": 620, "y": 95, "width": 255, "height": 250}
+          ]
+        },
+        {
+          "id": "task-2",
+          "type": "simulated-config-form",
+          "prompt": "Change the access point from the last step so that it no longer overlaps with the access points on either side. The channel must be one of the three that never overlap with each other. All the other access points use a channel width of 20 MHz and the network name Mill-Staff. Staff must be able to walk between rooms without choosing a new network.",
+          "title": "Access point: 2.4 GHz radio",
+          "fields": [
+            {"id": "ssid", "label": "Network name (SSID)", "type": "text", "initial": "Mill-Staff-2"},
+            {"id": "ch", "label": "Channel", "type": "dropdown", "options": [{"id": "a", "text": "1"}, {"id": "b", "text": "4"}, {"id": "c", "text": "6"}, {"id": "d", "text": "9"}, {"id": "e", "text": "11"}], "initial": "b"},
+            {"id": "w", "label": "Channel width", "type": "dropdown", "options": [{"id": "a", "text": "20 MHz"}, {"id": "b", "text": "40 MHz"}], "initial": "b"}
+          ],
+          "answer": [
+            {"field": "ssid", "value": "Mill-Staff"},
+            {"field": "ch", "value": "e"},
+            {"field": "w", "value": "a"}
+          ]
+        },
+        {
+          "id": "task-3",
+          "type": "single-answer-choice",
+          "prompt": "Weeks later, all the channels are set correctly, but the 2.4 GHz band is still crowded and slow. The staff laptops and the access points also support 5 GHz. Some door sensors support only 2.4 GHz. What is the best change?",
+          "options": [
+            {"id": "a", "text": "Raise the 2.4 GHz power on all access points", "explanation": "More power makes the access points interfere with each other more. It does not add any capacity."},
+            {"id": "b", "text": "Turn off 2.4 GHz on all access points", "explanation": "The door sensors would lose their connection, because they cannot use 5 GHz."},
+            {"id": "c", "text": "Move the laptops to 5 GHz and leave 2.4 GHz on"},
+            {"id": "d", "text": "Add more 2.4 GHz access points on channel 3", "explanation": "Channel 3 overlaps with channels 1 and 6, so the band would become even more crowded."}
+          ],
+          "answer": "c"
+        }
+      ]
     }
   ]
 }

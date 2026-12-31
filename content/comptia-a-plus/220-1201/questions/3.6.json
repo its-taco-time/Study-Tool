@@ -128,6 +128,104 @@
       ],
       "answer": ["e", "a", "b", "d", "c"],
       "explanation": "The ratings rise from Bronze through Silver, Gold and Platinum to Titanium. A higher rating means the unit wastes less energy as heat."
+    },
+    {
+      "id": "220-1201-3.6-009",
+      "objective": "3.6",
+      "type": "single-answer-choice",
+      "prompt": "A technician swaps a modular power supply for one from a different maker. The old SATA power cables fit the new unit's sockets, so the technician wants to leave them in place. Why is this a bad idea?",
+      "options": [
+        {"id": "a", "text": "The wiring may differ and damage the drives"},
+        {"id": "b", "text": "The old cables will lower the unit's efficiency rating", "explanation": "The efficiency rating belongs to the power supply. The cables do not change it."},
+        {"id": "c", "text": "The new unit can detect other makers' cables and lock itself", "explanation": "A power supply does not check who made its cables, and this is why the mistake is dangerous."},
+        {"id": "d", "text": "The old cables will make the drives run more slowly", "explanation": "Power cables do not affect a drive's data speed."}
+      ],
+      "answer": "a",
+      "explanation": "There is no standard for the power supply end of modular cables. The plug may fit but put 12 V where a drive expects 5 V, so technicians must use only the cables made for that power supply."
+    },
+    {
+      "id": "220-1201-3.6-010",
+      "objective": "3.6",
+      "type": "single-answer-choice",
+      "prompt": "A technician measures the outputs of a desktop power supply under load. ATX power supplies should stay within 5% of these voltages. Which reading shows a fault?",
+      "options": [
+        {"id": "a", "text": "3.25 V on the 3.3 V output", "explanation": "This is about 1.5% below 3.3 V, which is inside the limit."},
+        {"id": "b", "text": "12.3 V on the 12 V output", "explanation": "This is 2.5% above 12 V, which is inside the limit."},
+        {"id": "c", "text": "5.1 V on the 5 V output", "explanation": "This is 2% above 5 V, which is inside the limit."},
+        {"id": "d", "text": "10.9 V on the 12 V output"}
+      ],
+      "answer": "d",
+      "explanation": "5% of 12 V is 0.6 V, so the 12 V output should stay between 11.4 V and 12.6 V. A reading of 10.9 V is too low."
+    },
+    {
+      "id": "220-1201-3.6-011",
+      "objective": "3.6",
+      "type": "single-answer-choice",
+      "prompt": "A graphics card uses up to 300 W. The PCIe slot supplies up to 75 W, and each 8-pin PCIe power cable supplies up to 150 W. What is the smallest number of 8-pin cables that the card needs?",
+      "options": [
+        {"id": "a", "text": "3", "explanation": "Three cables would work, but two already give enough power."},
+        {"id": "b", "text": "1", "explanation": "One cable and the slot give 225 W, which is less than 300 W."},
+        {"id": "c", "text": "4", "explanation": "Four cables would give far more power than the card needs."},
+        {"id": "d", "text": "2"}
+      ],
+      "answer": "d",
+      "explanation": "The slot gives 75 W, so the cables must supply the other 225 W. One cable gives only 150 W, so the card needs two."
+    },
+    {
+      "id": "220-1201-3.6-012",
+      "objective": "3.6",
+      "type": "multiple-answer-choice",
+      "prompt": "In a UK office, a desktop power supply starts to buzz and smells of burning. It is out of warranty. Which TWO actions should the technician take?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "Set the voltage switch on the unit to 115 V", "explanation": "UK sockets supply about 230 V, so this setting would destroy the power supply."},
+        {"id": "b", "text": "Blow the dust out and use the PC again", "explanation": "A burning smell means that a part has overheated. Cleaning does not repair it, so the unit is still a fire risk."},
+        {"id": "c", "text": "Replace the whole power supply unit"},
+        {"id": "d", "text": "Open the power supply and change its capacitors", "explanation": "The parts inside can hold a dangerous charge, even when it is unplugged. Technicians do not open the unit."},
+        {"id": "e", "text": "Unplug the PC from the wall socket"}
+      ],
+      "answer": ["c", "e"],
+      "explanation": "A burning smell means a risk of fire, so the power must be cut at the wall. Power supplies are not safe to repair, so the technician replaces the whole unit."
+    },
+    {
+      "id": "220-1201-3.6-013",
+      "objective": "3.6",
+      "type": "matching",
+      "prompt": "Match each power connector to its description.",
+      "options": [
+        {"id": "a", "text": "Molex"},
+        {"id": "b", "text": "8-pin PCIe"},
+        {"id": "c", "text": "SATA power"},
+        {"id": "d", "text": "16-pin 12V-2x6"},
+        {"id": "e", "text": "6-pin PCIe"}
+      ],
+      "targets": [
+        {"id": "1", "text": "Has 15 contacts in a flat plug and powers 2.5-inch SSDs"},
+        {"id": "2", "text": "Has four round pins that supply 5 V and 12 V"},
+        {"id": "3", "text": "Supplies a graphics card with up to 75 W"},
+        {"id": "4", "text": "Supplies a graphics card with up to 150 W"},
+        {"id": "5", "text": "Supplies a graphics card with up to 600 W from one plug"}
+      ],
+      "answer": [
+        {"target": "1", "option": "c"},
+        {"target": "2", "option": "a"},
+        {"target": "3", "option": "e"},
+        {"target": "4", "option": "b"},
+        {"target": "5", "option": "d"}
+      ],
+      "explanation": "SATA power plugs are flat with 15 contacts, and Molex plugs have four round pins. For graphics cards, a 6-pin plug is rated for 75 W, an 8-pin plug for 150 W and the newer 16-pin plug for up to 600 W."
+    },
+    {
+      "id": "220-1201-3.6-014",
+      "objective": "3.6",
+      "type": "hotspot",
+      "prompt": "A technician adds two parts to a PC: a graphics card with one 8-pin PCIe power socket, and a 2.5-inch SATA SSD. The picture shows the cables of the power supply. Mark the TWO connectors that the new parts need.",
+      "image": {"src": "images/power-connectors.svg", "alt": "Six connectors on the cables of a desktop power supply, each in its own box.", "width": 1000, "height": 610},
+      "regions": [
+        {"id": "a", "text": "6+2-pin PCIe connector", "x": 670, "y": 10, "width": 320, "height": 290},
+        {"id": "b", "text": "SATA power connector", "x": 10, "y": 310, "width": 320, "height": 290}
+      ],
+      "explanation": "A PCIe power connector is often split into 6 pins and 2 pins, so that it fits both 6-pin and 8-pin cards. The connector that splits into 4 and 4 looks similar, but it is for the CPU. A SATA drive uses the flat, wide SATA power connector. The four-pin Molex connector is for older drives and fans."
     }
   ]
 }

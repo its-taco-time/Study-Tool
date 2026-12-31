@@ -126,6 +126,64 @@
       ],
       "answer": "c",
       "explanation": "Fibre services can offer the same speed in both directions, at 1 Gbps and above."
+    },
+    {
+      "id": "220-1201-2.7-009",
+      "objective": "2.7",
+      "type": "single-answer-choice",
+      "prompt": "A home has cable internet. Speed tests on a PC wired straight to the modem are fast in the morning but slow every evening, even when nothing else at home is online. The provider finds no fault on the line. What is the most likely cause?",
+      "options": [
+        {"id": "a", "text": "The modem's coaxial connector has come loose at the wall", "explanation": "A loose connector would cause faults at any time, and the provider finds no fault."},
+        {"id": "b", "text": "The home is too far from the telephone exchange", "explanation": "Distance limits DSL, not cable, and it would slow the line all day."},
+        {"id": "c", "text": "The home's Wi-Fi channel is crowded in the evening", "explanation": "The PC is wired straight to the modem, so Wi-Fi is not part of the test."},
+        {"id": "d", "text": "Many neighbours are using the same shared line"}
+      ],
+      "answer": "d",
+      "explanation": "Homes in an area share the capacity of a cable provider's local line. When many people are online in the evening, each home can get less speed."
+    },
+    {
+      "id": "220-1201-2.7-010",
+      "objective": "2.7",
+      "type": "single-answer-choice",
+      "prompt": "A house in the countryside uses satellite internet. The service is good on most days, but it drops for a few minutes during very heavy rain. The dish has not moved, and all cables are dry and secure. What is the most likely cause?",
+      "options": [
+        {"id": "a", "text": "Heavy rain adds noise to the copper telephone line", "explanation": "Satellite internet does not use the telephone line."},
+        {"id": "b", "text": "Heavy rain weakens the signal to the satellite"},
+        {"id": "c", "text": "Heavy rain makes neighbours use the same coaxial cable", "explanation": "Sharing a coaxial cable affects cable internet, not satellite."},
+        {"id": "d", "text": "Heavy rain slows the light inside the fibre cable", "explanation": "Satellite internet does not use a fibre cable to reach the house."}
+      ],
+      "answer": "b",
+      "explanation": "Satellite signals must pass through the weather. Heavy rain absorbs part of the signal, so the link can drop until the storm passes."
+    },
+    {
+      "id": "220-1201-2.7-011",
+      "objective": "2.7",
+      "type": "single-answer-choice",
+      "prompt": "A builder opens a site office that will be used for only two months. It needs internet tomorrow. The site has no phone or cable lines, and phones there show a strong 5G signal. Which solution is best?",
+      "options": [
+        {"id": "a", "text": "A new fibre line", "explanation": "Digging and fitting a new line takes much longer than one day and is not worth it for two months."},
+        {"id": "b", "text": "A cellular router"},
+        {"id": "c", "text": "A DSL modem", "explanation": "This needs a telephone line to the site, and there is none."},
+        {"id": "d", "text": "A cable modem", "explanation": "This needs a coaxial line to the site, and there is none."}
+      ],
+      "answer": "b",
+      "explanation": "A cellular router uses a SIM card and the mobile network, so it works at once with no line. The strong 5G signal means that it should be fast enough for an office."
+    },
+    {
+      "id": "220-1201-2.7-012",
+      "objective": "2.7",
+      "type": "multiple-answer-choice",
+      "prompt": "A wireless internet service provider (WISP) will connect a farmhouse to a tower 5 km away. Which TWO things does the farmhouse need?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "A clear path with no hills or trees in the way"},
+        {"id": "b", "text": "A dish that points at a satellite in orbit", "explanation": "Satellite internet needs this. A WISP uses a tower on the ground."},
+        {"id": "c", "text": "A coaxial socket that also supplies television", "explanation": "Cable internet needs this. A WISP uses radio."},
+        {"id": "d", "text": "A fixed antenna that points at the tower"},
+        {"id": "e", "text": "A working telephone line into the house", "explanation": "DSL needs a telephone line. A WISP uses radio."}
+      ],
+      "answer": ["a", "d"],
+      "explanation": "A WISP sends the connection by radio from a tower. The link works best with a clear line of sight, and the antenna must stay pointed at the tower."
     }
   ]
 }

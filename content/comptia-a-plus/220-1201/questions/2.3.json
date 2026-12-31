@@ -141,6 +141,65 @@
       ],
       "answer": ["a", "b"],
       "explanation": "Attackers know the default passwords of common IoT devices, so change them. A separate network stops a hacked device from reaching the office PCs."
+    },
+    {
+      "id": "220-1201-2.3-010",
+      "objective": "2.3",
+      "type": "single-answer-choice",
+      "prompt": "A company's mail server is slow because it receives thousands of junk and phishing emails each hour. The company wants to remove them before they reach the mail server. Email to staff must still arrive. What should it add?",
+      "options": [
+        {"id": "a", "text": "A syslog server", "explanation": "This collects log messages. It does not filter email."},
+        {"id": "b", "text": "A spam gateway"},
+        {"id": "c", "text": "An AAA server", "explanation": "This checks who users are and what they may do. It does not filter incoming email."},
+        {"id": "d", "text": "A load balancer", "explanation": "This would share the junk email between servers. It would not remove it."}
+      ],
+      "answer": "b",
+      "explanation": "A spam gateway sits in front of the mail server. It checks each incoming email, blocks junk and dangerous messages, and passes on the rest."
+    },
+    {
+      "id": "220-1201-2.3-011",
+      "objective": "2.3",
+      "type": "single-answer-choice",
+      "prompt": "Two users sign in to a company network through an AAA server, and both enter the correct password. The server then lets one user open the finance system and refuses the other, because of their job roles. Which part of AAA makes this decision?",
+      "options": [
+        {"id": "a", "text": "Accounting", "explanation": "This records what users do and when. It does not decide what they can open."},
+        {"id": "b", "text": "Authentication", "explanation": "This proves who a user is. Both users have already passed this step."},
+        {"id": "c", "text": "Availability", "explanation": "This is not one of the three parts of AAA. It means that a service is ready to use."},
+        {"id": "d", "text": "Authorization"}
+      ],
+      "answer": "d",
+      "explanation": "Authentication proves who the user is. Authorization then decides what that user is allowed to do, for example by their job role."
+    },
+    {
+      "id": "220-1201-2.3-012",
+      "objective": "2.3",
+      "type": "multiple-answer-choice",
+      "prompt": "An embedded system is a small computer built into a device to do one fixed job. Which TWO of these are embedded systems?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "The controller inside a lift"},
+        {"id": "b", "text": "The control board in a dishwasher"},
+        {"id": "c", "text": "A laptop that staff use for email", "explanation": "A laptop is a general computer that can run many kinds of program."},
+        {"id": "d", "text": "A tablet that runs apps from a store", "explanation": "The user can add apps for many jobs, so it is a general computer."},
+        {"id": "e", "text": "A PC that runs a database server", "explanation": "A PC is a general computer, even when it has one main job today."}
+      ],
+      "answer": ["a", "b"],
+      "explanation": "A lift controller and a dishwasher board each run fixed software for one job inside a larger device. The user cannot normally install other programs on them."
+    },
+    {
+      "id": "220-1201-2.3-013",
+      "objective": "2.3",
+      "type": "ordering",
+      "prompt": "A company's Wi-Fi checks each user with an AAA server. Put the stages of a successful sign-in in order, from first to last.",
+      "items": [
+        {"id": "a", "text": "The access point passes the sign-in to the AAA server"},
+        {"id": "b", "text": "The access point lets the laptop use the network"},
+        {"id": "c", "text": "The user enters a name and password on a laptop"},
+        {"id": "d", "text": "The AAA server tells the access point to accept the user"},
+        {"id": "e", "text": "The AAA server checks the sign-in against its accounts"}
+      ],
+      "answer": ["c", "a", "e", "d", "b"],
+      "explanation": "The access point does not check the password itself. It passes the sign-in to the AAA server, waits for the answer and only then opens the network to the laptop."
     }
   ]
 }

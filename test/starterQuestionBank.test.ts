@@ -34,6 +34,17 @@ test.each(examCodes)('the A+ %s Question Bank uses every choice and drag-and-dro
   expect([...types]).toEqual(expect.arrayContaining(['matching', 'multiple-answer-choice', 'ordering', 'single-answer-choice']))
 })
 
-test('the A+ Core 1 Question Bank has Performance-Based Questions', () => {
-  expect(questionsIn('220-1201').some((question) => question.type === 'performance-based')).toBe(true)
+test('the A+ Core 1 Question Bank uses every Interaction Type', () => {
+  const types = new Set(questionsIn('220-1201').map((question) => question.type))
+
+  expect([...types].sort()).toEqual([
+    'hotspot',
+    'matching',
+    'multiple-answer-choice',
+    'ordering',
+    'performance-based',
+    'simulated-config-form',
+    'simulated-terminal',
+    'single-answer-choice',
+  ])
 })

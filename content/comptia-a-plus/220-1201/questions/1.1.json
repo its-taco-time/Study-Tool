@@ -287,6 +287,124 @@
         }
       ],
       "explanation": "A swollen lithium battery can catch fire, so nobody should charge, press or pierce it. The user should stop using the laptop, and the battery needs proper recycling. An NVMe SSD is the fastest drive that this laptop can take. Cloning needs both drives connected, and the old drive should be erased only after the new one is proved to work."
+    },
+    {
+      "id": "220-1201-1.1-016",
+      "objective": "1.1",
+      "type": "single-answer-choice",
+      "prompt": "A technician is replacing a laptop's M.2 SSD. The old drive is 22 mm wide and 42 mm long, and one fixed screw post holds its end. Which size code should the new drive have?",
+      "options": [
+        {"id": "a", "text": "2280", "explanation": "This drive is 80 mm long, so it would go past the fixed screw post."},
+        {"id": "b", "text": "2230", "explanation": "This drive is 30 mm long, so it would not reach the fixed screw post."},
+        {"id": "c", "text": "22110", "explanation": "This drive is 110 mm long, which is far too long for this space."},
+        {"id": "d", "text": "2242"}
+      ],
+      "answer": "d",
+      "explanation": "The first two digits of an M.2 size code are the width in millimetres, and the other digits are the length. A drive that is 22 mm by 42 mm has the code 2242."
+    },
+    {
+      "id": "220-1201-1.1-017",
+      "objective": "1.1",
+      "type": "single-answer-choice",
+      "prompt": "A technician replaces a laptop's wireless card. Wi-Fi now works well in every room, but the laptop can no longer connect to a Bluetooth mouse. Device Manager shows no Bluetooth device and no unknown devices. What is the most likely cause?",
+      "options": [
+        {"id": "a", "text": "The new card's antenna leads are loose", "explanation": "Loose leads would make Wi-Fi weak too, and Wi-Fi works well in every room."},
+        {"id": "b", "text": "The laptop's Wi-Fi driver is out of date", "explanation": "Wi-Fi works well, so its driver is not the problem."},
+        {"id": "c", "text": "The new card has no Bluetooth radio"},
+        {"id": "d", "text": "The Bluetooth mouse has a flat battery", "explanation": "A flat battery would not remove the Bluetooth device from the laptop's Device Manager."}
+      ],
+      "answer": "c",
+      "explanation": "One card usually provides both Wi-Fi and Bluetooth in a laptop. If the new card is a Wi-Fi only model, the laptop loses Bluetooth, and no Bluetooth device appears in Device Manager."
+    },
+    {
+      "id": "220-1201-1.1-018",
+      "objective": "1.1",
+      "type": "single-answer-choice",
+      "prompt": "A technician in the UK replaces a laptop's keyboard. The only part in stock has the US layout. All the keys work, but some symbols on the screen do not match the symbols printed on the keys. What should the technician do?",
+      "options": [
+        {"id": "a", "text": "Update the firmware of the laptop to the newest version", "explanation": "Firmware does not choose which symbol each key types in the operating system."},
+        {"id": "b", "text": "Turn off the Num Lock key on the new keyboard", "explanation": "Num Lock changes number pad keys. It does not swap symbols between the UK and US layouts."},
+        {"id": "c", "text": "Reseat the ribbon cable that joins the keyboard to the motherboard", "explanation": "A loose cable makes keys fail. Here, all the keys work."},
+        {"id": "d", "text": "Change the keyboard layout in the operating system"}
+      ],
+      "answer": "d",
+      "explanation": "The operating system decides which symbol each key types. It still uses the UK layout, so it must be set to the US layout to match the new keyboard."
+    },
+    {
+      "id": "220-1201-1.1-019",
+      "objective": "1.1",
+      "type": "multiple-answer-choice",
+      "prompt": "A technician must disconnect a flat ribbon cable from a laptop's motherboard. The connector has a small hinged latch. Which TWO actions help to prevent damage?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "Press the latch down before pulling the cable", "explanation": "Pressed down, the latch grips the cable. Pulling it then can tear the contacts."},
+        {"id": "b", "text": "Leave the laptop on to see when it fails", "explanation": "Removing a cable from a live board can cause a short circuit."},
+        {"id": "c", "text": "Disconnect the laptop's battery first"},
+        {"id": "d", "text": "Hold the cable by its middle to slide it out", "explanation": "This can crease the thin conductors. Hold the cable by its end, close to the connector."},
+        {"id": "e", "text": "Lift the latch before moving the cable"}
+      ],
+      "answer": ["c", "e"],
+      "explanation": "With the battery disconnected, a slip cannot short a live circuit. The latch grips the cable, so it must be open before the cable slides out."
+    },
+    {
+      "id": "220-1201-1.1-020",
+      "objective": "1.1",
+      "type": "ordering",
+      "prompt": "A laptop has one drive bay, which holds a slow hard drive. The user wants a clean installation of Windows on a new SSD, and then their documents back. Put the steps in order, from first to last.",
+      "items": [
+        {"id": "a", "text": "Take out the hard drive and fit the SSD"},
+        {"id": "b", "text": "Copy the documents to an external drive"},
+        {"id": "c", "text": "Install Windows on the SSD"},
+        {"id": "d", "text": "Sign in and copy the documents to the SSD"},
+        {"id": "e", "text": "Start the laptop from a Windows USB installer"}
+      ],
+      "answer": ["b", "a", "e", "c", "d"],
+      "explanation": "The documents must be saved before the only drive is removed. The SSD must be fitted before Windows can be installed on it, and Windows must be installed before the documents can go back."
+    },
+    {
+      "id": "220-1201-1.1-021",
+      "objective": "1.1",
+      "type": "performance-based",
+      "prompt": "A technician has taken the bottom cover off a laptop to do several repairs. The picture shows the inside.",
+      "explanation": "The battery still powers the board when the charger is unplugged, so it comes off first. The second memory module goes in the empty slot beside the module that is fitted. Wi-Fi and Bluetooth normally share one small card, which has thin antenna leads attached. Dust in the fan and its vent blocks the airflow, so the laptop gets hot and the fan runs faster.",
+      "tasks": [
+        {
+          "id": "task-1",
+          "type": "hotspot",
+          "prompt": "The laptop is off and its charger is unplugged. Mark the part that the technician must disconnect before they touch anything else inside.",
+          "image": {"src": "images/laptop-inside.svg", "alt": "The inside of a laptop with its bottom cover off, showing its parts, cables and slots.", "width": 1000, "height": 700},
+          "regions": [
+            {"id": "a", "text": "Battery and its cable", "x": 165, "y": 378, "width": 670, "height": 275}
+          ]
+        },
+        {
+          "id": "task-2",
+          "type": "hotspot",
+          "prompt": "The user wants more memory. Mark the place where a second memory module goes.",
+          "image": {"src": "images/laptop-inside.svg", "alt": "The inside of a laptop with its bottom cover off, showing its parts, cables and slots.", "width": 1000, "height": 700},
+          "regions": [
+            {"id": "a", "text": "Empty SODIMM slot", "x": 550, "y": 205, "width": 220, "height": 130}
+          ]
+        },
+        {
+          "id": "task-3",
+          "type": "hotspot",
+          "prompt": "The laptop has lost both Wi-Fi and Bluetooth, and tests show that the hardware has failed. Mark the part to replace.",
+          "image": {"src": "images/laptop-inside.svg", "alt": "The inside of a laptop with its bottom cover off, showing its parts, cables and slots.", "width": 1000, "height": 700},
+          "regions": [
+            {"id": "a", "text": "Wireless card", "x": 70, "y": 262, "width": 170, "height": 115}
+          ]
+        },
+        {
+          "id": "task-4",
+          "type": "hotspot",
+          "prompt": "The laptop is hot and loud, and hardly any air comes out of its vent. Mark the part where the technician should look for dust first.",
+          "image": {"src": "images/laptop-inside.svg", "alt": "The inside of a laptop with its bottom cover off, showing its parts, cables and slots.", "width": 1000, "height": 700},
+          "regions": [
+            {"id": "a", "text": "Cooling fan", "x": 60, "y": 60, "width": 180, "height": 180}
+          ]
+        }
+      ]
     }
   ]
 }

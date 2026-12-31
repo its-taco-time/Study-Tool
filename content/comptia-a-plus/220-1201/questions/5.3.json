@@ -243,6 +243,151 @@
       ],
       "answer": "b",
       "explanation": "Overscan enlarges the picture so that its edges fall outside the screen. Turning it off in the television's settings shows the whole desktop."
+    },
+    {
+      "id": "220-1201-5.3-016",
+      "objective": "5.3",
+      "type": "single-answer-choice",
+      "prompt": "A user connects a laptop to a television through an old HDMI splitter. The desktop and home videos look normal, but films in a paid streaming app show a black picture. The same films play when the laptop is connected straight to the television. What is the most likely cause?",
+      "options": [
+        {"id": "a", "text": "The television has the wrong input selected", "explanation": "The desktop and home videos appear, so the input is correct."},
+        {"id": "b", "text": "The laptop has an old graphics driver", "explanation": "The films play from the same laptop when the splitter is not used."},
+        {"id": "c", "text": "The HDMI cable has a broken wire inside", "explanation": "A broken wire would affect every picture, not only paid films."},
+        {"id": "d", "text": "The splitter does not support HDCP"}
+      ],
+      "answer": "d",
+      "explanation": "Many paid films use HDCP copy protection. Every device between the laptop and the screen must support it, or the film's picture is blocked."
+    },
+    {
+      "id": "220-1201-5.3-017",
+      "objective": "5.3",
+      "type": "single-answer-choice",
+      "prompt": "A laptop's screen gets darker each time the user unplugs the charger, and bright again when they plug it in. The picture is clear at all times, and the user can turn the brightness up by hand. What is the most likely cause?",
+      "options": [
+        {"id": "a", "text": "A display driver that sets the wrong resolution", "explanation": "A wrong resolution makes the picture less sharp. It does not make it darker."},
+        {"id": "b", "text": "A failing backlight behind the laptop's display panel", "explanation": "A failing backlight would not follow the charger, and the user could not make the screen bright again."},
+        {"id": "c", "text": "A loose video cable inside the laptop's hinge", "explanation": "A loose cable causes flickering when the lid moves. It does not follow the charger."},
+        {"id": "d", "text": "A power setting that dims the screen on battery"}
+      ],
+      "answer": "d",
+      "explanation": "Many laptops lower the screen brightness on battery power to save energy. This is a setting, not a fault, and the user can change it."
+    },
+    {
+      "id": "220-1201-5.3-018",
+      "objective": "5.3",
+      "type": "single-answer-choice",
+      "prompt": "A projector stands on a table at the left of a room and is turned towards the screen. The picture is sharp on one side but fuzzy on the other, and it is taller on one side. Turning the focus ring only moves the fuzzy area. What should the technician do?",
+      "options": [
+        {"id": "a", "text": "Set the laptop to a lower screen resolution than now", "explanation": "This would make the whole picture less sharp, and one side would still be worse."},
+        {"id": "b", "text": "Place the projector straight in front of the screen"},
+        {"id": "c", "text": "Replace the HDMI cable between laptop and projector", "explanation": "A digital cable fault gives missing or broken pictures, not one fuzzy side."},
+        {"id": "d", "text": "Fit a brighter lamp of the correct type in the projector", "explanation": "A brighter lamp makes a brighter picture. It does not make both sides sharp."}
+      ],
+      "answer": "b",
+      "explanation": "One side of the screen is farther from the lens than the other, so both sides cannot be in focus together. When the projector faces the screen straight on, the distances and the shape are correct."
+    },
+    {
+      "id": "220-1201-5.3-019",
+      "objective": "5.3",
+      "type": "single-answer-choice",
+      "prompt": "A user connects an LCD monitor to a PC with a VGA cable. The colours are good, but the whole picture sits too far to the right, so its right edge is cut off. There is an empty black strip on the left. The resolution is correct. What should the technician try first?",
+      "options": [
+        {"id": "a", "text": "The PC's display scaling setting", "explanation": "This changes the size of text and icons. It does not move the whole picture."},
+        {"id": "b", "text": "The monitor's sharpness setting", "explanation": "This changes how crisp the edges of text look. It does not move the picture."},
+        {"id": "c", "text": "The monitor's contrast setting", "explanation": "This changes the difference between light and dark. It does not move the picture."},
+        {"id": "d", "text": "The monitor's auto-adjust button"}
+      ],
+      "answer": "d",
+      "explanation": "With an analogue VGA signal, the monitor must work out where the picture starts. The auto-adjust function measures the signal again and moves the picture to the right position."
+    },
+    {
+      "id": "220-1201-5.3-020",
+      "objective": "5.3",
+      "type": "multiple-answer-choice",
+      "prompt": "A laptop's screen flickers and sometimes goes black, but only when the user moves the lid. An external monitor connected to the laptop stays steady all the time. Which TWO causes are most likely?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "An outdated graphics driver", "explanation": "A driver fault does not start when the lid moves."},
+        {"id": "b", "text": "A wrong refresh rate setting", "explanation": "This would cause trouble all the time, not only when the lid moves."},
+        {"id": "c", "text": "A worn cable in the hinge"},
+        {"id": "d", "text": "A failing graphics processor", "explanation": "This would also affect the external monitor, and it would not depend on the lid."},
+        {"id": "e", "text": "A loose display connector"}
+      ],
+      "answer": ["c", "e"],
+      "explanation": "The display cable runs through the hinge from the motherboard to the screen. If the cable is worn or its connector is loose, moving the lid breaks the contact for a moment."
+    },
+    {
+      "id": "220-1201-5.3-021",
+      "objective": "5.3",
+      "type": "matching",
+      "prompt": "Match each cause to the sound problem it explains.",
+      "options": [
+        {"id": "a", "text": "Worn headphone socket"},
+        {"id": "b", "text": "Microphone picking up speakers"},
+        {"id": "c", "text": "Bluetooth audio delay"},
+        {"id": "d", "text": "Wrong left/right balance setting"},
+        {"id": "e", "text": "App muted in the volume mixer"}
+      ],
+      "targets": [
+        {"id": "1", "text": "One program is silent, but all the other programs play sound"},
+        {"id": "2", "text": "Sound is only on the left, with every headset, app and socket"},
+        {"id": "3", "text": "Any headset crackles when the user turns its plug in the socket"},
+        {"id": "4", "text": "Speech comes slightly after lip movement, but not on wired headphones"},
+        {"id": "5", "text": "In calls, other people hear their own voices come back"}
+      ],
+      "answer": [
+        {"target": "1", "option": "e"},
+        {"target": "2", "option": "d"},
+        {"target": "3", "option": "a"},
+        {"target": "4", "option": "c"},
+        {"target": "5", "option": "b"}
+      ],
+      "explanation": "The volume mixer can mute one program, and the balance setting affects every device on that PC. Crackling when any plug turns points to the socket. Bluetooth adds a small delay, and a microphone near loud speakers sends the other people's voices back to them."
+    },
+    {
+      "id": "220-1201-5.3-022",
+      "objective": "5.3",
+      "type": "performance-based",
+      "prompt": "A technician gets six monitors to check. The picture shows what each screen looks like.",
+      "explanation": "When a backlight fails, the picture is still there, but it is very dark. A 'No signal' message shows that the monitor works but looks at the wrong input, here HDMI. OLED screens can keep a faint copy of a picture that they show for a long time, which is called burn-in. A VGA cable carries red, green and blue on separate pins, so one bad pin changes all the colours. Screen 1 has a dead pixel, and screen 6 has the wrong resolution or scaling.",
+      "tasks": [
+        {
+          "id": "task-1",
+          "type": "hotspot",
+          "prompt": "One screen works normally except that its backlight has failed. Mark this screen.",
+          "image": {"src": "images/faulty-screens.svg", "alt": "Six numbered monitors, each showing a different picture.", "width": 980, "height": 640},
+          "regions": [
+            {"id": "a", "text": "Screen 5: very dark picture", "x": 342, "y": 336, "width": 296, "height": 292}
+          ]
+        },
+        {
+          "id": "task-2",
+          "type": "hotspot",
+          "prompt": "One monitor has no fault, and its PC is on. Its cable is in the DisplayPort socket. Nothing from the PC appears, because someone changed a setting in the monitor's menu. Mark this screen.",
+          "image": {"src": "images/faulty-screens.svg", "alt": "Six numbered monitors, each showing a different picture.", "width": 980, "height": 640},
+          "regions": [
+            {"id": "a", "text": "Screen 2: wrong input source", "x": 342, "y": 16, "width": 296, "height": 292}
+          ]
+        },
+        {
+          "id": "task-3",
+          "type": "hotspot",
+          "prompt": "One screen is an OLED panel that showed the same picture all day for two years. Mark this screen.",
+          "image": {"src": "images/faulty-screens.svg", "alt": "Six numbered monitors, each showing a different picture.", "width": 980, "height": 640},
+          "regions": [
+            {"id": "a", "text": "Screen 3: burn-in", "x": 672, "y": 16, "width": 296, "height": 292}
+          ]
+        },
+        {
+          "id": "task-4",
+          "type": "hotspot",
+          "prompt": "One screen has a VGA cable with a bent pin, so one of the three basic colours is missing. Mark this screen.",
+          "image": {"src": "images/faulty-screens.svg", "alt": "Six numbered monitors, each showing a different picture.", "width": 980, "height": 640},
+          "regions": [
+            {"id": "a", "text": "Screen 4: wrong colours", "x": 12, "y": 336, "width": 296, "height": 292}
+          ]
+        }
+      ]
     }
   ]
 }

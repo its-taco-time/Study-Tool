@@ -308,6 +308,162 @@
         }
       ],
       "explanation": "Two modules run in dual channel when each is on its own channel, and the manual names the slots to use. Each power lead has its own shape and job. The memory light points to the memory, so reseating the modules is the quickest first step. UEFI holds the settings for CPU virtualisation and the TPM."
+    },
+    {
+      "id": "220-1201-3.5-016",
+      "objective": "3.5",
+      "type": "single-answer-choice",
+      "prompt": "A technician fits a new CPU cooler. At each start, the PC stops with the message 'CPU fan not detected', although the cooler's fan is spinning. The fan is plugged into a motherboard header marked SYS_FAN2. What should the technician do?",
+      "options": [
+        {"id": "a", "text": "Move the plug to the CPU_FAN header"},
+        {"id": "b", "text": "Replace the fan on the CPU cooler", "explanation": "The fan is spinning, so it works."},
+        {"id": "c", "text": "Put more thermal paste under the cooler", "explanation": "Thermal paste helps to move heat. The firmware does not use it to detect a fan."},
+        {"id": "d", "text": "Connect the fan straight to the power supply", "explanation": "The fan would spin, but the motherboard would still not detect it."}
+      ],
+      "answer": "a",
+      "explanation": "The firmware looks for a speed signal on the header marked for the CPU fan. The fan works, but it is on a system fan header, so the check fails."
+    },
+    {
+      "id": "220-1201-3.5-017",
+      "objective": "3.5",
+      "type": "multiple-answer-choice",
+      "prompt": "Which TWO statements about motherboards with two CPU sockets are true?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "They need a separate operating system for each CPU", "explanation": "One operating system uses both CPUs."},
+        {"id": "b", "text": "They are used mostly in servers and workstations"},
+        {"id": "c", "text": "They use CPUs that are made to work in pairs"},
+        {"id": "d", "text": "They let a user pair an Intel CPU with an AMD CPU", "explanation": "The sockets are the same type, and the two CPUs must be of a matching model."},
+        {"id": "e", "text": "They make every program run at twice the speed", "explanation": "Only software that can share its work between many cores gains from a second CPU."}
+      ],
+      "answer": ["b", "c"],
+      "explanation": "Multisocket boards are made for heavy work in servers and workstations. They need CPUs with multisocket support, such as some Intel Xeon and AMD EPYC models."
+    },
+    {
+      "id": "220-1201-3.5-018",
+      "objective": "3.5",
+      "type": "ordering",
+      "prompt": "Put these PCI Express links in order of maximum bandwidth, from lowest to highest.",
+      "items": [
+        {"id": "a", "text": "PCIe 4.0 x16"},
+        {"id": "b", "text": "PCIe 3.0 x4"},
+        {"id": "c", "text": "PCIe 3.0 x1"},
+        {"id": "d", "text": "PCIe 4.0 x4"},
+        {"id": "e", "text": "PCIe 3.0 x16"}
+      ],
+      "answer": ["c", "b", "d", "e", "a"],
+      "explanation": "PCIe 3.0 gives about 1 GB/s for each lane, and PCIe 4.0 gives about 2 GB/s. The links therefore give about 1, 4, 8, 16 and 32 GB/s."
+    },
+    {
+      "id": "220-1201-3.5-019",
+      "objective": "3.5",
+      "type": "performance-based",
+      "prompt": "A technician builds a desktop PC. The picture shows the motherboard before any parts are fitted.",
+      "explanation": "The four small ports with an L-shaped key are for SATA data cables. The wide 24-pin connector powers the board, and the 8-pin connector near the CPU socket powers the CPU. An SSD of 22 by 80 mm is an M.2 2280 drive. The cooler uses the CPU_FAN header so that the board can control and check its fan. Virtual machines need the virtualisation feature of the CPU, and Windows 11 requires TPM 2.0 and support for Secure Boot.",
+      "tasks": [
+        {
+          "id": "task-1",
+          "type": "hotspot",
+          "prompt": "The PC gets a 2.5-inch SATA SSD for extra storage. Mark a place on the motherboard where its data cable can plug in.",
+          "image": {"src": "images/motherboard.svg", "alt": "The top of a desktop motherboard, with its sockets, slots, connectors and headers. Some headers have printed names.", "width": 800, "height": 900},
+          "regions": [
+            {"id": "a", "text": "SATA data ports", "x": 706, "y": 650, "width": 82, "height": 156}
+          ]
+        },
+        {
+          "id": "task-2",
+          "type": "hotspot",
+          "prompt": "The motherboard needs TWO cables from the power supply: one for the board itself and one for the CPU. Mark the TWO connectors where they go.",
+          "image": {"src": "images/motherboard.svg", "alt": "The top of a desktop motherboard, with its sockets, slots, connectors and headers. Some headers have printed names.", "width": 800, "height": 900},
+          "regions": [
+            {"id": "a", "text": "24-pin main power connector", "x": 705, "y": 180, "width": 80, "height": 230},
+            {"id": "b", "text": "8-pin CPU power connector", "x": 128, "y": 18, "width": 115, "height": 72}
+          ]
+        },
+        {
+          "id": "task-3",
+          "type": "hotspot",
+          "prompt": "The main SSD is a thin card, 22 mm wide and 80 mm long, with a contact edge at one end. Mark the place where it goes.",
+          "image": {"src": "images/motherboard.svg", "alt": "The top of a desktop motherboard, with its sockets, slots, connectors and headers. Some headers have printed names.", "width": 800, "height": 900},
+          "regions": [
+            {"id": "a", "text": "M.2 slot", "x": 155, "y": 428, "width": 290, "height": 82}
+          ]
+        },
+        {
+          "id": "task-4",
+          "type": "hotspot",
+          "prompt": "The technician has fitted the CPU cooler. Mark the place where the cable of its fan plugs in.",
+          "image": {"src": "images/motherboard.svg", "alt": "The top of a desktop motherboard, with its sockets, slots, connectors and headers. Some headers have printed names.", "width": 800, "height": 900},
+          "regions": [
+            {"id": "a", "text": "CPU fan header", "x": 272, "y": 58, "width": 116, "height": 70}
+          ]
+        },
+        {
+          "id": "task-5",
+          "type": "simulated-config-form",
+          "prompt": "The PC now turns on. The user will run virtual machines, and Windows 11 needs its security features. The PC must start from the NVMe SSD, and must never start from a USB drive.",
+          "title": "UEFI settings",
+          "fields": [
+            {"id": "virt", "label": "CPU virtualisation (VT-x / AMD-V)", "type": "toggle", "initial": false},
+            {"id": "sb", "label": "Secure Boot", "type": "toggle", "initial": false},
+            {"id": "tpm", "label": "TPM 2.0", "type": "toggle", "initial": false},
+            {"id": "boot", "label": "First boot device", "type": "dropdown", "options": [{"id": "a", "text": "USB drive"}, {"id": "b", "text": "Network"}, {"id": "c", "text": "NVMe SSD"}], "initial": "a"},
+            {"id": "usb", "label": "Boot from USB", "type": "toggle", "initial": true}
+          ],
+          "answer": [
+            {"field": "virt", "value": true},
+            {"field": "sb", "value": true},
+            {"field": "tpm", "value": true},
+            {"field": "boot", "value": "c"},
+            {"field": "usb", "value": false}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "220-1201-3.5-020",
+      "objective": "3.5",
+      "type": "performance-based",
+      "prompt": "A technician has added a graphics card to a desktop PC. The user now wants to connect their devices. The picture shows the back of the PC.",
+      "explanation": "The graphics card has its own video ports, below the motherboard's panel. A monitor on the motherboard's ports uses the graphics built into the CPU instead. The USB-C port is marked 20 Gbps, but the blue USB ports give only 5 Gbps. Green is the usual colour for the headphone and speaker output, pink is for a microphone and blue is for line in. The two gold threaded connectors are for Wi-Fi antennas.",
+      "tasks": [
+        {
+          "id": "task-1",
+          "type": "hotspot",
+          "prompt": "The user has one monitor with a DisplayPort cable. They want the new graphics card to draw the picture. Mark a port where the cable can go.",
+          "image": {"src": "images/pc-rear-panel.svg", "alt": "The back of a desktop PC. At the top is the motherboard's panel of ports. Below it are one expansion card with four video ports and three empty slots.", "width": 1000, "height": 700},
+          "regions": [
+            {"id": "a", "text": "DisplayPort outputs on the graphics card", "x": 315, "y": 340, "width": 440, "height": 68}
+          ]
+        },
+        {
+          "id": "task-2",
+          "type": "hotspot",
+          "prompt": "The user copies large videos to a portable SSD that supports 20 Gbps. Mark the port that gives the highest speed.",
+          "image": {"src": "images/pc-rear-panel.svg", "alt": "The back of a desktop PC. At the top is the motherboard's panel of ports. Below it are one expansion card with four video ports and three empty slots.", "width": 1000, "height": 700},
+          "regions": [
+            {"id": "a", "text": "USB-C port, 20 Gbps", "x": 425, "y": 75, "width": 112, "height": 100}
+          ]
+        },
+        {
+          "id": "task-3",
+          "type": "hotspot",
+          "prompt": "The user has stereo headphones with one 3.5 mm plug and no microphone. Mark the place where they plug in.",
+          "image": {"src": "images/pc-rear-panel.svg", "alt": "The back of a desktop PC. At the top is the motherboard's panel of ports. Below it are one expansion card with four video ports and three empty slots.", "width": 1000, "height": 700},
+          "regions": [
+            {"id": "a", "text": "Green line-out socket", "x": 835, "y": 122, "width": 90, "height": 76}
+          ]
+        },
+        {
+          "id": "task-4",
+          "type": "hotspot",
+          "prompt": "The motherboard has built-in Wi-Fi, but its signal is very weak. The technician finds two small antennas in the motherboard's box. Mark the place where they screw on.",
+          "image": {"src": "images/pc-rear-panel.svg", "alt": "The back of a desktop PC. At the top is the motherboard's panel of ports. Below it are one expansion card with four video ports and three empty slots.", "width": 1000, "height": 700},
+          "regions": [
+            {"id": "a", "text": "Wi-Fi antenna connectors", "x": 693, "y": 90, "width": 90, "height": 125}
+          ]
+        }
+      ]
     }
   ]
 }

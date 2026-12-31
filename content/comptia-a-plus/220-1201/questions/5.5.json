@@ -305,6 +305,236 @@
         }
       ],
       "explanation": "An address that starts with 169.254 means that DHCP gave no answer. Another PC got an address and works, so the DHCP server and the internet line are good. The fault is in the path that only the sales PCs share. The same cable and small switch work on port 9, so port 8 is the fault. A slow link on just one PC points to that PC's own cable or settings."
+    },
+    {
+      "id": "220-1201-5.5-017",
+      "objective": "5.5",
+      "type": "single-answer-choice",
+      "prompt": "In a factory, a wired PC loses its connection for a few seconds each time a large electric motor starts. The PC's unshielded network cable lies beside the motor's power cables. The cable passes a full test when the motor is off. What is the best fix?",
+      "options": [
+        {"id": "a", "text": "Move the PC's cable to a different port on the switch", "explanation": "The cable would still lie beside the motor's power cables."},
+        {"id": "b", "text": "Give the PC a static IP address outside the DHCP scope", "explanation": "The connection fails when the motor starts. The PC's address does not change this."},
+        {"id": "c", "text": "Replace the cable with a new unshielded one of the same length", "explanation": "A new cable of the same type in the same place would pick up the same interference."},
+        {"id": "d", "text": "Move the network cable away from the motor's cables"}
+      ],
+      "answer": "d",
+      "explanation": "The motor and its power cables create electrical noise when it starts, and the unshielded cable picks it up. Distance from the power cables removes the cause. Shielded cable or fibre would also help."
+    },
+    {
+      "id": "220-1201-5.5-018",
+      "objective": "5.5",
+      "type": "single-answer-choice",
+      "prompt": "A laptop cannot join the company Wi-Fi, which checks the laptop's certificate. On a phone hotspot, the laptop shows security warnings for every website. Other laptops work. The clock on this laptop shows a date five years ago. What should the technician do first?",
+      "options": [
+        {"id": "a", "text": "Change the laptop's DNS server", "explanation": "The websites are found but give security warnings. A DNS fault would stop them from being found."},
+        {"id": "b", "text": "Replace the wireless card in the laptop", "explanation": "The laptop connects to the hotspot, so its wireless card works."},
+        {"id": "c", "text": "Set the correct date and time"},
+        {"id": "d", "text": "Restart the company's access points", "explanation": "Other laptops work, so the access points are working."}
+      ],
+      "answer": "c",
+      "explanation": "Certificates are valid only between two dates. With a clock that is five years slow, the laptop treats valid certificates as not yet valid, so the Wi-Fi sign-in and secure websites fail."
+    },
+    {
+      "id": "220-1201-5.5-019",
+      "objective": "5.5",
+      "type": "multiple-answer-choice",
+      "prompt": "A user's laptop loses the internet for a minute several times a day at home. A technician wants to know whether the Wi-Fi or the provider's line is at fault. Which TWO tests help most during the next failure?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "Try a website on a PC wired to the router"},
+        {"id": "b", "text": "Change the name of the home's Wi-Fi network", "explanation": "A new name does not test the Wi-Fi or the provider's line."},
+        {"id": "c", "text": "Ping the router's own address from the laptop"},
+        {"id": "d", "text": "Reinstall the web browser on the laptop", "explanation": "This changes one program. It does not show where the connection fails."},
+        {"id": "e", "text": "Check how much free space the laptop's drive has", "explanation": "Free drive space has no link to short losses of the internet."}
+      ],
+      "answer": ["a", "c"],
+      "explanation": "If the wired PC still works, the provider's line is good and the Wi-Fi is the likely fault. If the laptop can still reach the router, the Wi-Fi link is good and the line is the likely fault."
+    },
+    {
+      "id": "220-1201-5.5-020",
+      "objective": "5.5",
+      "type": "matching",
+      "prompt": "Match each cause to the network problem it explains.",
+      "options": [
+        {"id": "a", "text": "Wireless extender"},
+        {"id": "b", "text": "Poor roaming"},
+        {"id": "c", "text": "Firewall blocks one audio stream"},
+        {"id": "d", "text": "No PoE on the switch"},
+        {"id": "e", "text": "Switching loop"}
+      ],
+      "targets": [
+        {"id": "1", "text": "Desk phones that take power from the network are dead on a new switch"},
+        {"id": "2", "text": "The whole LAN stops just after someone links two wall ports with one cable"},
+        {"id": "3", "text": "Wi-Fi is slow only in rooms served by a box that repeats the signal by radio"},
+        {"id": "4", "text": "A phone keeps a weak link to a far access point and ignores a nearer one"},
+        {"id": "5", "text": "Internet calls connect, but one person can never hear the other"}
+      ],
+      "answer": [
+        {"target": "1", "option": "d"},
+        {"target": "2", "option": "e"},
+        {"target": "3", "option": "a"},
+        {"target": "4", "option": "b"},
+        {"target": "5", "option": "c"}
+      ],
+      "explanation": "Phones without their own power supply need PoE, and a loop floods a network with repeated traffic. An extender uses part of its airtime to repeat the signal. Poor roaming keeps a device on a far access point, and a blocked audio stream gives sound in only one direction."
+    },
+    {
+      "id": "220-1201-5.5-021",
+      "objective": "5.5",
+      "type": "ordering",
+      "prompt": "A laptop shows a Wi-Fi network but cannot open a website. The technician checks each stage of the connection. Put the stages in order, from first to last.",
+      "items": [
+        {"id": "a", "text": "The laptop opens a connection to the web server"},
+        {"id": "b", "text": "The laptop gets an IP address from DHCP"},
+        {"id": "c", "text": "The laptop proves that it knows the passphrase"},
+        {"id": "d", "text": "The laptop asks DNS for the website's address"},
+        {"id": "e", "text": "The laptop finds the network's name"}
+      ],
+      "answer": ["e", "c", "b", "d", "a"],
+      "explanation": "A laptop must find a protected network and pass its security check before it can send normal traffic. It then needs an IP address before it can ask DNS, and it needs the answer from DNS before it can contact the web server."
+    },
+    {
+      "id": "220-1201-5.5-022",
+      "objective": "5.5",
+      "type": "performance-based",
+      "prompt": "The diagram shows a small office network. During one week, users report three different faults.",
+      "explanation": "PC 3 can still print, so Switch B works, and the cable from Switch B to the main switch is the only part that PC 3 needs and the others do not. ping tests one device, and tracert lists each router on the path. When the traffic stops straight after the router, the office network is fine and the fault is further out. The router's internet port connects to the modem, so a dark light with a good cable and port points to the modem.",
+      "tasks": [
+        {
+          "id": "task-1",
+          "type": "hotspot",
+          "prompt": "On Monday, PC 3 cannot open files on the server or reach the internet, but it can still print. PC 1 and PC 2 have no trouble. The technician replaces one cable, and everything works again. Mark the cable that was faulty.",
+          "image": {"src": "images/office-network.svg", "alt": "A network diagram. The internet connects to a modem, then a router, then the main switch. The main switch connects to a server, Switch A and Switch B. PC 1 and PC 2 are on Switch A. PC 3 and a printer are on Switch B.", "width": 920, "height": 640},
+          "regions": [
+            {"id": "a", "text": "Cable from the main switch to Switch B", "x": 640, "y": 272, "width": 165, "height": 86}
+          ]
+        },
+        {
+          "id": "task-2",
+          "type": "simulated-terminal",
+          "prompt": "On Tuesday, PC 1 cannot open any website. The technician sits at PC 1. First, test whether PC 1 gets replies from the router, 192.168.1.1. Then show each router on the path to a web server on the internet, 203.0.113.80, to see how far the traffic gets.",
+          "shell": "windows",
+          "shellPrompt": "C:\\>",
+          "commands": [
+            {"id": "pr", "accepts": ["ping 192.168.1.1"], "output": "\nPinging 192.168.1.1 with 32 bytes of data:\nReply from 192.168.1.1: bytes=32 time<1ms TTL=64\nReply from 192.168.1.1: bytes=32 time<1ms TTL=64\nReply from 192.168.1.1: bytes=32 time<1ms TTL=64\nReply from 192.168.1.1: bytes=32 time<1ms TTL=64\n\nPing statistics for 192.168.1.1:\n    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),\nApproximate round trip times in milli-seconds:\n    Minimum = 0ms, Maximum = 0ms, Average = 0ms"},
+            {"id": "tr", "accepts": ["tracert 203.0.113.80", "tracert -d 203.0.113.80"], "output": "\nTracing route to 203.0.113.80 over a maximum of 30 hops\n\n  1    <1 ms    <1 ms    <1 ms  192.168.1.1\n  2  192.168.1.1  reports: Destination net unreachable.\n\nTrace complete."},
+            {"id": "pp", "accepts": ["pathping 203.0.113.80", "pathping -n 203.0.113.80"], "output": "\nTracing route to 203.0.113.80 over a maximum of 30 hops\n\n  0  192.168.1.21\n  1  192.168.1.1\n  2  192.168.1.1  reports: Destination net unreachable.\n\nComputing statistics for 25 seconds...\n            Source to Here   This Node/Link\nHop  RTT    Lost/Sent = Pct  Lost/Sent = Pct  Address\n  0                                           192.168.1.21\n                                0/ 100 =  0%   |\n  1    0ms     0/ 100 =  0%     0/ 100 =  0%  192.168.1.1\n\nTrace complete."},
+            {"id": "nsh", "accepts": ["netsh interface ip show config", "netsh interface ipv4 show config", "netsh int ip show config"], "output": "\nConfiguration for interface \"Ethernet\"\n    DHCP enabled:                         No\n    IP Address:                           192.168.1.21\n    Subnet Prefix:                        192.168.1.0/24 (mask 255.255.255.0)\n    Default Gateway:                      192.168.1.1\n    Statically Configured DNS Servers:    192.168.1.1"},
+            {"id": "arp", "accepts": ["arp -a"], "output": "\nInterface: 192.168.1.21 --- 0x4\n  Internet Address      Physical Address      Type\n  192.168.1.1           00-00-5e-00-53-01     dynamic"},
+            {"id": "hn", "accepts": ["hostname"], "output": "OFFICE-PC"},
+            {"id": "trr", "accepts": ["tracert 192.168.1.1", "tracert -d 192.168.1.1"], "output": "\nTracing route to 192.168.1.1 over a maximum of 30 hops\n\n  1    <1 ms    <1 ms    <1 ms  192.168.1.1\n\nTrace complete."},
+            {"id": "ps", "accepts": ["ping 192.168.1.10"], "output": "\nPinging 192.168.1.10 with 32 bytes of data:\nReply from 192.168.1.10: bytes=32 time<1ms TTL=128\nReply from 192.168.1.10: bytes=32 time<1ms TTL=128\nReply from 192.168.1.10: bytes=32 time<1ms TTL=128\nReply from 192.168.1.10: bytes=32 time<1ms TTL=128\n\nPing statistics for 192.168.1.10:\n    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),\nApproximate round trip times in milli-seconds:\n    Minimum = 0ms, Maximum = 0ms, Average = 0ms"},
+            {"id": "pw", "accepts": ["ping 203.0.113.80"], "output": "\nPinging 203.0.113.80 with 32 bytes of data:\nReply from 192.168.1.1: Destination net unreachable.\nReply from 192.168.1.1: Destination net unreachable.\nReply from 192.168.1.1: Destination net unreachable.\nReply from 192.168.1.1: Destination net unreachable.\n\nPing statistics for 203.0.113.80:\n    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),"},
+            {"id": "ip", "accepts": ["ipconfig"], "output": "\nWindows IP Configuration\n\nEthernet adapter Ethernet:\n\n   Connection-specific DNS Suffix  . :\n   IPv4 Address. . . . . . . . . . . : 192.168.1.21\n   Subnet Mask . . . . . . . . . . . : 255.255.255.0\n   Default Gateway . . . . . . . . . : 192.168.1.1"},
+            {"id": "ipa", "accepts": ["ipconfig /all"], "output": "\nWindows IP Configuration\n\n   Host Name . . . . . . . . . . . . : OFFICE-PC\n   Node Type . . . . . . . . . . . . : Hybrid\n   IP Routing Enabled. . . . . . . . : No\n   WINS Proxy Enabled. . . . . . . . : No\n\nEthernet adapter Ethernet:\n\n   Connection-specific DNS Suffix  . :\n   Description . . . . . . . . . . . : Gigabit Network Connection\n   Physical Address. . . . . . . . . : 00-00-5E-00-53-1A\n   DHCP Enabled. . . . . . . . . . . : No\n   IPv4 Address. . . . . . . . . . . : 192.168.1.21(Preferred)\n   Subnet Mask . . . . . . . . . . . : 255.255.255.0\n   Default Gateway . . . . . . . . . : 192.168.1.1\n   DNS Servers . . . . . . . . . . . : 192.168.1.1"},
+            {"id": "ns", "accepts": ["nslookup www.example.com"], "output": "DNS request timed out.\n    timeout was 2 seconds.\nServer:  UnKnown\nAddress:  192.168.1.1\n\nDNS request timed out.\n    timeout was 2 seconds.\nDNS request timed out.\n    timeout was 2 seconds.\n*** Request to UnKnown timed-out"}
+          ],
+          "answer": [
+            {"id": "g1", "text": "Test whether PC 1 gets replies from the router", "commands": ["pr", "trr"]},
+            {"id": "g2", "text": "Show each router on the path to 203.0.113.80", "commands": ["tr", "pp"]}
+          ]
+        },
+        {
+          "id": "task-3",
+          "type": "hotspot",
+          "prompt": "On Friday, the internet stops for everyone, but all the PCs can still open files on the server and the router's settings page. On the router, every light is normal except the one for its internet port, which is off. A new cable in that port makes no difference, and the port works when it is tested with a laptop. Mark the device that the technician should check next.",
+          "image": {"src": "images/office-network.svg", "alt": "A network diagram. The internet connects to a modem, then a router, then the main switch. The main switch connects to a server, Switch A and Switch B. PC 1 and PC 2 are on Switch A. PC 3 and a printer are on Switch B.", "width": 920, "height": 640},
+          "regions": [
+            {"id": "a", "text": "Modem", "x": 290, "y": 40, "width": 170, "height": 90}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "220-1201-5.5-023",
+      "objective": "5.5",
+      "type": "performance-based",
+      "prompt": "One PC in an office cannot open a company's website.",
+      "explanation": "The PC can reach the web server by its address but not by its name, so the fault is in name lookup. ipconfig /all shows that the PC has manual settings with an old DNS server. With both settings on automatic, the PC gets a correct address and DNS server from DHCP. A second DNS server lets PCs look up names when the first one fails.",
+      "tasks": [
+        {
+          "id": "task-1",
+          "type": "simulated-terminal",
+          "prompt": "Windows says that the PC is connected, but the browser cannot find www.example.com. Other PCs open the site normally. Its web server has the address 203.0.113.80 and answers pings. Run commands that show three things: the PC's full network settings, with its DNS server and whether it uses DHCP; whether the PC can reach 203.0.113.80; and whether the PC can look up the address of www.example.com.",
+          "shell": "windows",
+          "shellPrompt": "C:\\>",
+          "commands": [
+            {"id": "all", "accepts": ["ipconfig /all"], "output": "\nWindows IP Configuration\n\n   Host Name . . . . . . . . . . . . : OFFICE-PC\n   Node Type . . . . . . . . . . . . : Hybrid\n   IP Routing Enabled. . . . . . . . : No\n   WINS Proxy Enabled. . . . . . . . : No\n\nEthernet adapter Ethernet:\n\n   Connection-specific DNS Suffix  . :\n   Description . . . . . . . . . . . : Gigabit Network Connection\n   Physical Address. . . . . . . . . : 00-00-5E-00-53-1A\n   DHCP Enabled. . . . . . . . . . . : No\n   IPv4 Address. . . . . . . . . . . : 192.168.4.30(Preferred)\n   Subnet Mask . . . . . . . . . . . : 255.255.255.0\n   Default Gateway . . . . . . . . . : 192.168.4.1\n   DNS Servers . . . . . . . . . . . : 192.168.4.5"},
+            {"id": "ip", "accepts": ["ipconfig"], "output": "\nWindows IP Configuration\n\nEthernet adapter Ethernet:\n\n   Connection-specific DNS Suffix  . :\n   IPv4 Address. . . . . . . . . . . : 192.168.4.30\n   Subnet Mask . . . . . . . . . . . : 255.255.255.0\n   Default Gateway . . . . . . . . . : 192.168.4.1"},
+            {"id": "pw", "accepts": ["ping 203.0.113.80"], "output": "\nPinging 203.0.113.80 with 32 bytes of data:\nReply from 203.0.113.80: bytes=32 time=12ms TTL=54\nReply from 203.0.113.80: bytes=32 time=12ms TTL=54\nReply from 203.0.113.80: bytes=32 time=12ms TTL=54\nReply from 203.0.113.80: bytes=32 time=12ms TTL=54\n\nPing statistics for 203.0.113.80:\n    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),\nApproximate round trip times in milli-seconds:\n    Minimum = 12ms, Maximum = 12ms, Average = 12ms"},
+            {"id": "tr", "accepts": ["tracert 203.0.113.80", "tracert -d 203.0.113.80"], "output": "\nTracing route to 203.0.113.80 over a maximum of 30 hops\n\n  1    <1 ms    <1 ms    <1 ms  192.168.4.1\n  2     8 ms     8 ms     9 ms  198.51.100.1\n  3    12 ms    12 ms    12 ms  203.0.113.80\n\nTrace complete."},
+            {"id": "ns", "accepts": ["nslookup www.example.com", "nslookup www.example.com 192.168.4.5"], "output": "DNS request timed out.\n    timeout was 2 seconds.\nServer:  UnKnown\nAddress:  192.168.4.5\n\nDNS request timed out.\n    timeout was 2 seconds.\nDNS request timed out.\n    timeout was 2 seconds.\n*** Request to UnKnown timed-out"},
+            {"id": "pn", "accepts": ["ping www.example.com"], "output": "Ping request could not find host www.example.com. Please check the name and try again."},
+            {"id": "pp", "accepts": ["pathping 203.0.113.80", "pathping -n 203.0.113.80"], "output": "\nTracing route to 203.0.113.80 over a maximum of 30 hops\n\n  0  192.168.4.30\n  1  192.168.4.1\n  2  198.51.100.1\n  3  203.0.113.80\n\nComputing statistics for 75 seconds...\n            Source to Here   This Node/Link\nHop  RTT    Lost/Sent = Pct  Lost/Sent = Pct  Address\n  0                                           192.168.4.30\n                                0/ 100 =  0%   |\n  1    0ms     0/ 100 =  0%     0/ 100 =  0%  192.168.4.1\n                                0/ 100 =  0%   |\n  2    8ms     0/ 100 =  0%     0/ 100 =  0%  198.51.100.1\n                                0/ 100 =  0%   |\n  3   12ms     0/ 100 =  0%     0/ 100 =  0%  203.0.113.80\n\nTrace complete."},
+            {"id": "nsh", "accepts": ["netsh interface ip show config", "netsh interface ipv4 show config", "netsh int ip show config"], "output": "\nConfiguration for interface \"Ethernet\"\n    DHCP enabled:                         No\n    IP Address:                           192.168.4.30\n    Subnet Prefix:                        192.168.4.0/24 (mask 255.255.255.0)\n    Default Gateway:                      192.168.4.1\n    Statically Configured DNS Servers:    192.168.4.5"},
+            {"id": "arp", "accepts": ["arp -a"], "output": "\nInterface: 192.168.4.30 --- 0x4\n  Internet Address      Physical Address      Type\n  192.168.4.1           00-00-5e-00-53-01     dynamic"},
+            {"id": "hn", "accepts": ["hostname"], "output": "OFFICE-PC"},
+            {"id": "pg", "accepts": ["ping 192.168.4.1"], "output": "\nPinging 192.168.4.1 with 32 bytes of data:\nReply from 192.168.4.1: bytes=32 time<1ms TTL=64\nReply from 192.168.4.1: bytes=32 time<1ms TTL=64\nReply from 192.168.4.1: bytes=32 time<1ms TTL=64\nReply from 192.168.4.1: bytes=32 time<1ms TTL=64\n\nPing statistics for 192.168.4.1:\n    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),\nApproximate round trip times in milli-seconds:\n    Minimum = 0ms, Maximum = 0ms, Average = 0ms"},
+            {"id": "pd", "accepts": ["ping 192.168.4.5"], "output": "\nPinging 192.168.4.5 with 32 bytes of data:\nReply from 192.168.4.30: Destination host unreachable.\nReply from 192.168.4.30: Destination host unreachable.\nReply from 192.168.4.30: Destination host unreachable.\nReply from 192.168.4.30: Destination host unreachable.\n\nPing statistics for 192.168.4.5:\n    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),"}
+          ],
+          "answer": [
+            {"id": "g1", "text": "Show the full network settings of the PC", "commands": ["all", "nsh"]},
+            {"id": "g2", "text": "Test whether the PC can reach 203.0.113.80", "commands": ["pw", "tr", "pp"]},
+            {"id": "g3", "text": "Test whether the PC can look up www.example.com", "commands": ["ns", "pn"]}
+          ]
+        },
+        {
+          "id": "task-2",
+          "type": "simulated-config-form",
+          "prompt": "The technician learns that the DNS server at 192.168.4.5 was removed last week. The DHCP server gives every other PC an address and the address of the new DNS server. This PC must get all its settings in the same way as the others.",
+          "title": "Network settings of the PC",
+          "fields": [
+            {"id": "ip", "label": "IP address", "type": "dropdown", "options": [{"id": "a", "text": "Automatic (DHCP)"}, {"id": "b", "text": "Manual"}], "initial": "b"},
+            {"id": "addr", "label": "Manual IP address", "type": "text", "initial": "192.168.4.30"},
+            {"id": "dns", "label": "DNS server", "type": "dropdown", "options": [{"id": "a", "text": "Automatic (DHCP)"}, {"id": "b", "text": "Manual"}], "initial": "b"},
+            {"id": "dnsaddr", "label": "Manual DNS server address", "type": "text", "initial": "192.168.4.5"}
+          ],
+          "answer": [
+            {"field": "ip", "value": "a"},
+            {"field": "dns", "value": "a"}
+          ]
+        },
+        {
+          "id": "task-3",
+          "type": "single-answer-choice",
+          "prompt": "The PC works again. The company now has only one DNS server, and it wants users to open websites as normal if this server fails. What should the administrator do?",
+          "options": [
+            {"id": "a", "text": "Give every PC a static IP address", "explanation": "A static address does not help the PCs to look up names when the DNS server is off."},
+            {"id": "b", "text": "Add the DNS server as a second default gateway", "explanation": "A gateway sends traffic to other networks. It does not look up names."},
+            {"id": "c", "text": "Make the DHCP leases longer on every PC", "explanation": "Longer leases keep the same settings for longer, but those settings still name only one DNS server."},
+            {"id": "d", "text": "Add a second DNS server and give both addresses to the PCs"}
+          ],
+          "answer": "d"
+        }
+      ]
+    },
+    {
+      "id": "220-1201-5.5-024",
+      "objective": "5.5",
+      "type": "simulated-terminal",
+      "prompt": "The website www.example.com moved to a new server an hour ago. One PC still opens the old server, but other PCs open the new one. The PC's hosts file is empty, and a restart is not possible now. Run the command that shows which address the DNS server gives now for www.example.com. Then run the command that makes the PC forget all the addresses that it has stored.",
+      "shell": "windows",
+      "shellPrompt": "C:\\>",
+      "commands": [
+        {"id": "ns", "accepts": ["nslookup www.example.com", "nslookup www.example.com 192.168.1.10", "nslookup -type=a www.example.com"], "output": "Server:  dns.example.net\nAddress:  192.168.1.10\n\nNon-authoritative answer:\nName:    www.example.com\nAddress:  203.0.113.80"},
+        {"id": "tr", "accepts": ["tracert 203.0.113.80", "tracert -d 203.0.113.80"], "output": "\nTracing route to 203.0.113.80 over a maximum of 30 hops\n\n  1    <1 ms    <1 ms    <1 ms  192.168.1.1\n  2     8 ms     8 ms     8 ms  198.51.100.1\n  3    12 ms    12 ms    12 ms  203.0.113.80\n\nTrace complete."},
+        {"id": "nsh", "accepts": ["netsh interface ip show config", "netsh interface ipv4 show config", "netsh int ip show config"], "output": "\nConfiguration for interface \"Ethernet\"\n    DHCP enabled:                         Yes\n    IP Address:                           192.168.1.21\n    Subnet Prefix:                        192.168.1.0/24 (mask 255.255.255.0)\n    Default Gateway:                      192.168.1.1\n    DNS servers configured through DHCP:  192.168.1.10"},
+        {"id": "arp", "accepts": ["arp -a"], "output": "\nInterface: 192.168.1.21 --- 0x4\n  Internet Address      Physical Address      Type\n  192.168.1.1           00-00-5e-00-53-01     dynamic"},
+        {"id": "hn", "accepts": ["hostname"], "output": "OFFICE-PC"},
+        {"id": "fl", "accepts": ["ipconfig /flushdns"], "output": "\nWindows IP Configuration\n\nSuccessfully flushed the DNS Resolver Cache."},
+        {"id": "rn", "accepts": ["ipconfig /renew"], "output": "\nWindows IP Configuration\n\nEthernet adapter Ethernet:\n\n   Connection-specific DNS Suffix  . :\n   IPv4 Address. . . . . . . . . . . : 192.168.1.21\n   Subnet Mask . . . . . . . . . . . : 255.255.255.0\n   Default Gateway . . . . . . . . . : 192.168.1.1"},
+        {"id": "rl", "accepts": ["ipconfig /release"], "output": "\nWindows IP Configuration\n\nEthernet adapter Ethernet:\n\n   Connection-specific DNS Suffix  . :\n   Default Gateway . . . . . . . . . :"},
+        {"id": "rg", "accepts": ["ipconfig /registerdns"], "output": "\nWindows IP Configuration\n\nRegistration of the DNS resource records for all adapters of this computer has been initiated. Any errors will be reported in the Event Viewer in 15 minutes."},
+        {"id": "ip", "accepts": ["ipconfig"], "output": "\nWindows IP Configuration\n\nEthernet adapter Ethernet:\n\n   Connection-specific DNS Suffix  . :\n   IPv4 Address. . . . . . . . . . . : 192.168.1.21\n   Subnet Mask . . . . . . . . . . . : 255.255.255.0\n   Default Gateway . . . . . . . . . : 192.168.1.1"},
+        {"id": "al", "accepts": ["ipconfig /all"], "output": "\nWindows IP Configuration\n\n   Host Name . . . . . . . . . . . . : OFFICE-PC\n   Node Type . . . . . . . . . . . . : Hybrid\n   IP Routing Enabled. . . . . . . . : No\n   WINS Proxy Enabled. . . . . . . . : No\n\nEthernet adapter Ethernet:\n\n   Connection-specific DNS Suffix  . :\n   Description . . . . . . . . . . . : Gigabit Network Connection\n   Physical Address. . . . . . . . . : 00-00-5E-00-53-1A\n   DHCP Enabled. . . . . . . . . . . : Yes\n   IPv4 Address. . . . . . . . . . . : 192.168.1.21(Preferred)\n   Subnet Mask . . . . . . . . . . . : 255.255.255.0\n   Default Gateway . . . . . . . . . : 192.168.1.1\n   DHCP Server . . . . . . . . . . . : 192.168.1.1\n   DNS Servers . . . . . . . . . . . : 192.168.1.10"},
+        {"id": "pi", "accepts": ["ping 203.0.113.80"], "output": "\nPinging 203.0.113.80 with 32 bytes of data:\nReply from 203.0.113.80: bytes=32 time=12ms TTL=54\nReply from 203.0.113.80: bytes=32 time=12ms TTL=54\nReply from 203.0.113.80: bytes=32 time=12ms TTL=54\nReply from 203.0.113.80: bytes=32 time=12ms TTL=54\n\nPing statistics for 203.0.113.80:\n    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),\nApproximate round trip times in milli-seconds:\n    Minimum = 12ms, Maximum = 12ms, Average = 12ms"},
+        {"id": "pg", "accepts": ["ping 192.168.1.1"], "output": "\nPinging 192.168.1.1 with 32 bytes of data:\nReply from 192.168.1.1: bytes=32 time<1ms TTL=64\nReply from 192.168.1.1: bytes=32 time<1ms TTL=64\nReply from 192.168.1.1: bytes=32 time<1ms TTL=64\nReply from 192.168.1.1: bytes=32 time<1ms TTL=64\n\nPing statistics for 192.168.1.1:\n    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),\nApproximate round trip times in milli-seconds:\n    Minimum = 0ms, Maximum = 0ms, Average = 0ms"}
+      ],
+      "answer": [
+        {"id": "g1", "text": "Show the address that the DNS server gives now", "commands": ["ns"]},
+        {"id": "g2", "text": "Clear the DNS addresses that the PC has stored", "commands": ["fl"]}
+      ],
+      "explanation": "nslookup asks the DNS server directly, so it shows the new address. The PC still uses the old address from its own store, which is called the DNS cache. ipconfig /flushdns empties the cache, and the PC then asks the DNS server again. /release and /renew change the IP address of the PC, not its stored names."
     }
   ]
 }

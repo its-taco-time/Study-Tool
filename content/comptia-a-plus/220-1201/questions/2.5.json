@@ -141,6 +141,50 @@
       ],
       "answer": "a",
       "explanation": "Five cameras at 12 W use the full 60 W, which is the switch's PoE budget. The sixth gets power only when another camera frees some."
+    },
+    {
+      "id": "220-1201-2.5-010",
+      "objective": "2.5",
+      "type": "single-answer-choice",
+      "prompt": "A switch supports only the 802.3af PoE standard, which supplies up to 15.4 W at each port. Which device can it power without any extra equipment?",
+      "options": [
+        {"id": "a", "text": "A display that needs 50 W", "explanation": "This needs far more than 15.4 W. It needs 802.3bt."},
+        {"id": "b", "text": "A camera that needs 24 W", "explanation": "This needs more than an 802.3af port can supply. It needs 802.3at."},
+        {"id": "c", "text": "An access point that needs 22 W", "explanation": "This needs more than an 802.3af port can supply. It needs 802.3at."},
+        {"id": "d", "text": "A phone that needs 6 W"}
+      ],
+      "answer": "d",
+      "explanation": "An 802.3af port supplies up to 15.4 W, and a little is lost in the cable. A 6 W device is well inside this limit."
+    },
+    {
+      "id": "220-1201-2.5-011",
+      "objective": "2.5",
+      "type": "single-answer-choice",
+      "prompt": "A user replaces the cable modem from their provider with a new one that they bought. The provider supports this model. The modem has power and locks on to the coaxial signal, but there is no internet service. What should the user do next?",
+      "options": [
+        {"id": "a", "text": "Connect the new modem to the telephone line instead", "explanation": "A DSL modem uses a telephone line. A cable modem uses the coaxial line."},
+        {"id": "b", "text": "Set a static private IP address on the new modem", "explanation": "The provider sets up the modem. A private address would not turn on the service."},
+        {"id": "c", "text": "Give the provider the new modem's MAC address"},
+        {"id": "d", "text": "Replace the coaxial cable from the wall to the modem", "explanation": "The modem locks on to the signal, so the coaxial cable works."}
+      ],
+      "answer": "c",
+      "explanation": "Cable providers usually allow only modems that they know. They identify each modem by its MAC address, so the new one must be registered before service starts."
+    },
+    {
+      "id": "220-1201-2.5-012",
+      "objective": "2.5",
+      "type": "multiple-answer-choice",
+      "prompt": "A technician adds an unmanaged switch to a small office. Which TWO statements about this switch are true?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "It gives an IP address to each connected PC", "explanation": "A DHCP server does this. In a small office, it is often in the router."},
+        {"id": "b", "text": "It learns which MAC addresses are on each port"},
+        {"id": "c", "text": "It can put each port in a separate VLAN", "explanation": "VLAN settings need a managed switch."},
+        {"id": "d", "text": "It has a web page where ports can be turned off", "explanation": "An unmanaged switch has no settings page. This is a feature of managed switches."},
+        {"id": "e", "text": "It works as soon as it has power and cables"}
+      ],
+      "answer": ["b", "e"],
+      "explanation": "An unmanaged switch needs no set-up. Like other switches, it learns the MAC addresses on each port, so it can send frames only where they need to go."
     }
   ]
 }

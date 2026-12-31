@@ -139,6 +139,89 @@
         {"target": "4", "option": "b"}
       ],
       "explanation": "The standard voltage falls with each generation, from 1.8 V for DDR2 to 1.1 V for DDR5. DDR2 and DDR3 DIMMs have 240 pins, and DDR4 and DDR5 DIMMs have 288."
+    },
+    {
+      "id": "220-1201-3.3-010",
+      "objective": "3.3",
+      "type": "single-answer-choice",
+      "prompt": "A user builds a PC with DDR5 memory that is sold as 6000 MT/s. The motherboard and CPU support this speed, but the firmware shows that the memory runs at 4800 MT/s. What should the user do?",
+      "options": [
+        {"id": "a", "text": "Move the modules so that they are both on one channel", "explanation": "This would halve the number of channels in use. It would not raise the memory speed to 6000 MT/s."},
+        {"id": "b", "text": "Replace the modules with ones that are sold as 4800 MT/s", "explanation": "These would run at the same slow speed as now."},
+        {"id": "c", "text": "Install a newer memory driver in the operating system", "explanation": "Memory speed is set by the firmware. The operating system has no driver that raises it."},
+        {"id": "d", "text": "Turn on the memory's XMP or EXPO profile"}
+      ],
+      "answer": "d",
+      "explanation": "Memory starts at a standard speed, which is often 4800 MT/s for DDR5. The higher speed is stored in an XMP or EXPO profile, which the user must turn on in the firmware settings."
+    },
+    {
+      "id": "220-1201-3.3-011",
+      "objective": "3.3",
+      "type": "single-answer-choice",
+      "prompt": "A technician finds a loose memory module with no label. It is the short size for laptops, has 260 pins, and a tester shows that it needs 1.2 V. Which type is it?",
+      "options": [
+        {"id": "a", "text": "DDR5 SODIMM", "explanation": "This has 262 pins and needs 1.1 V."},
+        {"id": "b", "text": "DDR4 SODIMM"},
+        {"id": "c", "text": "DDR3 SODIMM", "explanation": "This has 204 pins and normally needs 1.5 V or 1.35 V."},
+        {"id": "d", "text": "DDR4 DIMM", "explanation": "This needs 1.2 V, but it is the long desktop size with 288 pins."}
+      ],
+      "answer": "b",
+      "explanation": "The short laptop size is SODIMM. A DDR4 SODIMM has 260 pins and uses 1.2 V."
+    },
+    {
+      "id": "220-1201-3.3-012",
+      "objective": "3.3",
+      "type": "single-answer-choice",
+      "prompt": "A PC has no separate graphics card. Windows shows 'Installed RAM: 16.0 GB (15.4 GB usable)'. Memory tests find no errors. What is the most likely reason for the difference?",
+      "options": [
+        {"id": "a", "text": "One of the memory modules is starting to fail", "explanation": "The memory tests found no errors, and a failed module would remove far more than 0.6 GB."},
+        {"id": "b", "text": "The memory modules are running at a lower speed", "explanation": "Speed changes how fast the memory works, not how much is usable."},
+        {"id": "c", "text": "The page file on the SSD has replaced some RAM", "explanation": "The page file adds virtual memory on the drive. It does not make RAM unusable."},
+        {"id": "d", "text": "Built-in graphics has reserved some of the RAM"}
+      ],
+      "answer": "d",
+      "explanation": "Built-in graphics has no memory of its own, so the system reserves a part of the RAM for it. Windows then shows a slightly lower usable amount, which is normal."
+    },
+    {
+      "id": "220-1201-3.3-013",
+      "objective": "3.3",
+      "type": "multiple-answer-choice",
+      "prompt": "A technician thinks about ECC memory for a new workstation. Which TWO statements about ECC memory are true?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "It runs much faster than the same non-ECC type", "explanation": "Checking for errors does not make memory faster. ECC can be slightly slower."},
+        {"id": "b", "text": "It usually costs more than non-ECC memory"},
+        {"id": "c", "text": "It keeps its data after the power is turned off", "explanation": "ECC memory is still RAM, so it loses its data without power."},
+        {"id": "d", "text": "It makes backups of files on the drive unnecessary", "explanation": "It corrects small errors in RAM. It does not protect files on a drive."},
+        {"id": "e", "text": "It needs a motherboard and CPU that support ECC"}
+      ],
+      "answer": ["b", "e"],
+      "explanation": "ECC modules need extra memory chips, so they usually cost more. The memory controller must do the checking, so the CPU and motherboard must support ECC."
+    },
+    {
+      "id": "220-1201-3.3-014",
+      "objective": "3.3",
+      "type": "matching",
+      "prompt": "Memory labels often show a module name that is based on its bandwidth. Match each module name to its memory speed.",
+      "options": [
+        {"id": "a", "text": "PC4-25600"},
+        {"id": "b", "text": "PC3-12800"},
+        {"id": "c", "text": "PC5-38400"},
+        {"id": "d", "text": "PC4-21300"}
+      ],
+      "targets": [
+        {"id": "1", "text": "DDR3-1600"},
+        {"id": "2", "text": "DDR4-2666"},
+        {"id": "3", "text": "DDR4-3200"},
+        {"id": "4", "text": "DDR5-4800"}
+      ],
+      "answer": [
+        {"target": "1", "option": "b"},
+        {"target": "2", "option": "d"},
+        {"target": "3", "option": "a"},
+        {"target": "4", "option": "c"}
+      ],
+      "explanation": "A module moves 8 bytes in each transfer, so the module name shows about 8 times the transfer rate. For example, 3200 x 8 is 25,600, so DDR4-3200 is PC4-25600. The name for DDR4-2666 is rounded."
     }
   ]
 }

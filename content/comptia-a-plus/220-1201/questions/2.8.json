@@ -189,6 +189,45 @@
         }
       ],
       "explanation": "Each step in the job needs the one before it, and a run is tested before it goes live. A missing pin shows a wire with no contact. Pins 1 and 2 swapped with 3 and 6 show T568A at one end and T568B at the other. Short untwisted ends and gentle bends keep interference between the pairs low."
+    },
+    {
+      "id": "220-1201-2.8-011",
+      "objective": "2.8",
+      "type": "single-answer-choice",
+      "prompt": "A technician uses a Wi-Fi analyser. The office network shows a signal of -45 dBm at desk A and -82 dBm at desk B. What does this show?",
+      "options": [
+        {"id": "a", "text": "Desk B uses a higher channel number than desk A does", "explanation": "A dBm value shows signal strength, not the channel number."},
+        {"id": "b", "text": "Desk B has a much weaker signal than desk A"},
+        {"id": "c", "text": "Desk B has nearly twice the download speed of desk A", "explanation": "These numbers show signal strength. They do not measure speed."},
+        {"id": "d", "text": "Desk B has a much stronger signal than desk A", "explanation": "A number closer to zero means a stronger signal, and -45 is closer to zero than -82."}
+      ],
+      "answer": "b",
+      "explanation": "Wi-Fi signal strength is shown as a negative number in dBm. The closer the number is to zero, the stronger the signal, so -82 dBm is weak."
+    },
+    {
+      "id": "220-1201-2.8-012",
+      "objective": "2.8",
+      "type": "matching",
+      "prompt": "A technician tests Ethernet cable runs. Match each cable tester result to its meaning.",
+      "options": [
+        {"id": "a", "text": "Reversed pair"},
+        {"id": "b", "text": "Crossed pairs"},
+        {"id": "c", "text": "Short"},
+        {"id": "d", "text": "Open"}
+      ],
+      "targets": [
+        {"id": "1", "text": "One wire has no connection from end to end"},
+        {"id": "2", "text": "Two wires touch each other inside the cable"},
+        {"id": "3", "text": "The two wires of one pair are swapped with each other at one end"},
+        {"id": "4", "text": "One whole pair is swapped with another whole pair at one end"}
+      ],
+      "answer": [
+        {"target": "1", "option": "d"},
+        {"target": "2", "option": "c"},
+        {"target": "3", "option": "a"},
+        {"target": "4", "option": "b"}
+      ],
+      "explanation": "An open is a break in a wire, and a short is an unwanted contact between wires. In a reversed pair, the two wires of the same pair change places. In crossed pairs, two different pairs change places."
     }
   ]
 }

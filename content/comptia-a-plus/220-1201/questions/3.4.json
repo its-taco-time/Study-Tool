@@ -258,6 +258,48 @@
         }
       ],
       "explanation": "RAID 5 uses the space of one drive for parity, so four 6 TB drives give 18 TB and the array can lose any one drive. RAID 6 and RAID 10 give only 12 TB here, and RAID 0 gives no protection. RAID protects against a failed drive. It does not protect against deleted or encrypted files, so the studio still needs backups."
+    },
+    {
+      "id": "220-1201-3.4-013",
+      "objective": "3.4",
+      "type": "single-answer-choice",
+      "prompt": "A technician wants to build a RAID array on a server. Which of these RAID levels needs at least four drives?",
+      "options": [
+        {"id": "a", "text": "RAID 5", "explanation": "This needs at least three drives."},
+        {"id": "b", "text": "RAID 1", "explanation": "This needs at least two drives."},
+        {"id": "c", "text": "RAID 6"},
+        {"id": "d", "text": "RAID 0", "explanation": "This needs at least two drives."}
+      ],
+      "answer": "c",
+      "explanation": "RAID 6 stores two sets of parity as well as the data, so it needs at least four drives."
+    },
+    {
+      "id": "220-1201-3.4-014",
+      "objective": "3.4",
+      "type": "single-answer-choice",
+      "prompt": "A photographer puts a full-size SD card in a laptop. All the photos open, but the laptop cannot delete them or save new files. The same happens in a second laptop. The card is half empty. What should the photographer check first?",
+      "options": [
+        {"id": "a", "text": "The amount of free space on the laptop", "explanation": "The laptop's own space does not stop it from deleting files on the card."},
+        {"id": "b", "text": "The driver for the laptop's card reader", "explanation": "The card can be read, and a second laptop has the same problem."},
+        {"id": "c", "text": "The speed class that is printed on the card", "explanation": "The speed class affects how fast the card can write, not whether it can."},
+        {"id": "d", "text": "The lock switch on the side of the card"}
+      ],
+      "answer": "d",
+      "explanation": "Full-size SD cards have a small switch that asks the device not to write. In the lock position, files can be read but not changed."
+    },
+    {
+      "id": "220-1201-3.4-015",
+      "objective": "3.4",
+      "type": "ordering",
+      "prompt": "A technician has six 2 TB drives and can use all of them in one array. Put the RAID levels in order of the space they give for files, from least to most.",
+      "items": [
+        {"id": "a", "text": "RAID 6"},
+        {"id": "b", "text": "RAID 5"},
+        {"id": "c", "text": "RAID 0"},
+        {"id": "d", "text": "RAID 10"}
+      ],
+      "answer": ["d", "a", "b", "c"],
+      "explanation": "RAID 10 mirrors every drive, so it gives 6 TB. RAID 6 uses the space of two drives for parity and gives 8 TB. RAID 5 uses one drive's space and gives 10 TB. RAID 0 has no protection and gives all 12 TB."
     }
   ]
 }

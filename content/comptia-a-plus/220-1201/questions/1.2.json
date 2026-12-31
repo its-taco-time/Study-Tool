@@ -227,6 +227,92 @@
         {"target": "4", "option": "a"}
       ],
       "explanation": "Micro-USB replaced the thicker Mini-USB on small devices. USB-A is the common rectangular plug at the computer end of a cable, and the 3.5 mm plug carries analogue sound. Lightning is a small reversible plug found on older Apple devices."
+    },
+    {
+      "id": "220-1201-1.2-015",
+      "objective": "1.2",
+      "type": "single-answer-choice",
+      "prompt": "A user connects a laptop to a docking station with one USB-C cable. The screens and the mouse work, but the battery level falls slowly during heavy work. The label on the dock says '45 W power delivery'. The laptop's own charger is 100 W. What is the most likely cause?",
+      "options": [
+        {"id": "a", "text": "The dock supplies less power than the laptop uses"},
+        {"id": "b", "text": "The laptop's USB-C port can send data but not take in power", "explanation": "The label shows that the dock charges over USB-C, and a port with no charging would make the level fall fast, not slowly."},
+        {"id": "c", "text": "The laptop's battery is worn out and needs to be replaced", "explanation": "A worn battery runs out quickly without a charger. It does not explain a slow fall while the dock gives power."},
+        {"id": "d", "text": "The dock needs a newer driver for the connected screens", "explanation": "The screens work, and a screen driver does not control how much power the dock gives."}
+      ],
+      "answer": "a",
+      "explanation": "The dock can give up to 45 W, but this laptop can use more during heavy work. The battery supplies the rest, so its level falls slowly."
+    },
+    {
+      "id": "220-1201-1.2-016",
+      "objective": "1.2",
+      "type": "single-answer-choice",
+      "prompt": "A user's earbuds can connect to only one device at a time. They are paired with a laptop and a phone. At the user's desk, the phone lists the earbuds as paired but plays through its own speaker. Away from the desk, the earbuds work with the phone. What is the most likely cause?",
+      "options": [
+        {"id": "a", "text": "The phone's Bluetooth radio has been turned off", "explanation": "The earbuds work with the phone away from the desk, so its Bluetooth is on."},
+        {"id": "b", "text": "The laptop has connected to the earbuds first"},
+        {"id": "c", "text": "The earbuds have lost their pairing with the phone", "explanation": "The phone still lists them as paired, and they work with it away from the desk."},
+        {"id": "d", "text": "The earbuds' batteries are too low to connect", "explanation": "The earbuds work with the phone in other places, so they have enough charge."}
+      ],
+      "answer": "b",
+      "explanation": "These earbuds hold one connection at a time. When the user is near the laptop, it connects first, so the phone cannot use the earbuds until the laptop disconnects."
+    },
+    {
+      "id": "220-1201-1.2-017",
+      "objective": "1.2",
+      "type": "single-answer-choice",
+      "prompt": "A user's phone fails to make contactless payments at every shop. The problem started when they stuck a metal card holder to the back of the phone. The payment app opens normally and NFC is on. What should they do first?",
+      "options": [
+        {"id": "a", "text": "Pair the phone with the shop's reader", "explanation": "Contactless payment does not use pairing. The phone only needs to be close to the reader."},
+        {"id": "b", "text": "Reset the phone to its factory state", "explanation": "This erases the user's data, and nothing points to a software fault."},
+        {"id": "c", "text": "Take the metal holder off the phone"},
+        {"id": "d", "text": "Turn on mobile data before each payment", "explanation": "The fault began with the metal holder. A phone does not usually need mobile data to pay by NFC."}
+      ],
+      "answer": "c",
+      "explanation": "Metal blocks the short-range NFC signal. The fault started when the metal holder was added, so removing it is the best first step."
+    },
+    {
+      "id": "220-1201-1.2-018",
+      "objective": "1.2",
+      "type": "multiple-answer-choice",
+      "prompt": "A user shares a phone's mobile data with one laptop. Which TWO are advantages of USB tethering over a Wi-Fi hotspot?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "The laptop can charge the phone as they work"},
+        {"id": "b", "text": "The laptop uses less of the monthly data limit", "explanation": "The laptop downloads the same data by either method."},
+        {"id": "c", "text": "The phone does not need a mobile signal", "explanation": "The internet connection still comes from the mobile network."},
+        {"id": "d", "text": "Nearby people cannot try to join it"},
+        {"id": "e", "text": "Many laptops can join through the one cable", "explanation": "A USB cable links the phone to one laptop. A hotspot is better for several devices."}
+      ],
+      "answer": ["a", "d"],
+      "explanation": "The USB cable carries power as well as data. It also sends no wireless network name that other people could see and try to join."
+    },
+    {
+      "id": "220-1201-1.2-019",
+      "objective": "1.2",
+      "type": "matching",
+      "prompt": "Match each accessory to the need it meets.",
+      "options": [
+        {"id": "a", "text": "Conference speakerphone"},
+        {"id": "b", "text": "Noise-cancelling headset"},
+        {"id": "c", "text": "Portable hotspot device"},
+        {"id": "d", "text": "USB-C to Ethernet adapter"},
+        {"id": "e", "text": "Wireless charging pad"}
+      ],
+      "targets": [
+        {"id": "1", "text": "A thin laptop has only USB-C ports but needs a wired network connection"},
+        {"id": "2", "text": "Several laptops need mobile internet on site, without using a phone's battery"},
+        {"id": "3", "text": "A user must hear and speak clearly on calls in a noisy office"},
+        {"id": "4", "text": "Six people around a table want to join one call together"},
+        {"id": "5", "text": "A user wants to charge a phone without plugging anything into it"}
+      ],
+      "answer": [
+        {"target": "1", "option": "d"},
+        {"target": "2", "option": "c"},
+        {"target": "3", "option": "b"},
+        {"target": "4", "option": "a"},
+        {"target": "5", "option": "e"}
+      ],
+      "explanation": "The adapter adds a network port through USB-C, and the portable hotspot has its own SIM and battery. The headset reduces background noise for one person, the speakerphone picks up a whole table, and the pad charges a phone that rests on it."
     }
   ]
 }

@@ -201,6 +201,131 @@
         }
       ],
       "explanation": "A static address must be in the same subnet as the router, outside the DHCP scope and not already in use. The other parts of a PC's settings then show the fault: 169.254.x.x means no DHCP, and 192.168.20.x means the guest network. New routers also need a new password, current firmware and separate guest access."
+    },
+    {
+      "id": "220-1201-2.6-011",
+      "objective": "2.6",
+      "type": "single-answer-choice",
+      "prompt": "A PC has the IPv4 address 10.0.5.20 and the subnet mask 255.255.0.0. Which address can it reach directly, without using its default gateway?",
+      "options": [
+        {"id": "a", "text": "10.1.5.20", "explanation": "The second number is different, so this address is on another network."},
+        {"id": "b", "text": "10.20.5.200", "explanation": "The second number is 20, not 0, so this address is on another network."},
+        {"id": "c", "text": "10.5.0.20", "explanation": "The second number is 5, not 0, so this address is on another network."},
+        {"id": "d", "text": "10.0.200.7"}
+      ],
+      "answer": "d",
+      "explanation": "The mask 255.255.0.0 means that the first two numbers name the network. Only addresses that start with 10.0 are on the PC's own network."
+    },
+    {
+      "id": "220-1201-2.6-012",
+      "objective": "2.6",
+      "type": "matching",
+      "prompt": "An office network is 192.168.5.0 with the subnet mask 255.255.255.0. Match each address to its description.",
+      "options": [
+        {"id": "a", "text": "192.168.5.0"},
+        {"id": "b", "text": "192.168.5.280"},
+        {"id": "c", "text": "192.168.6.77"},
+        {"id": "d", "text": "192.168.5.77"},
+        {"id": "e", "text": "192.168.5.255"}
+      ],
+      "targets": [
+        {"id": "1", "text": "Names the whole office network, so no device can use it"},
+        {"id": "2", "text": "Sends to every device on the office network at once"},
+        {"id": "3", "text": "Can be given to a PC on the office network"},
+        {"id": "4", "text": "Is a valid private address, but on a different network"},
+        {"id": "5", "text": "Is not a valid IPv4 address"}
+      ],
+      "answer": [
+        {"target": "1", "option": "a"},
+        {"target": "2", "option": "e"},
+        {"target": "3", "option": "d"},
+        {"target": "4", "option": "c"},
+        {"target": "5", "option": "b"}
+      ],
+      "explanation": "With this mask, the first address names the network and the last one (255) is the broadcast address. Devices use the addresses between them. An address that starts with 192.168.6 is on another network, and no part of an IPv4 address can be higher than 255."
+    },
+    {
+      "id": "220-1201-2.6-013",
+      "objective": "2.6",
+      "type": "performance-based",
+      "prompt": "A technician sets up a new router in a small shop. The router still has its factory settings.",
+      "explanation": "The mixed WPA2/WPA3 mode lets the laptops use WPA3 while the card reader uses WPA2. WPS is the feature that lets a device join with a button or a PIN. A pool from .100 to .199 holds 100 addresses, because both ends count. The port forwarding rule opens only the one port and protocol that the recorder needs. Client isolation keeps guest devices apart from each other.",
+      "tasks": [
+        {
+          "id": "task-1",
+          "type": "simulated-config-form",
+          "prompt": "Set up the staff Wi-Fi. Use the password Harbour-Lamp-62 and the name Mill-Office for it. The staff laptops support WPA3 and should use it. The card reader is older and supports nothing newer than WPA2. Nobody may join by pressing a button on the router or by entering a PIN.",
+          "title": "Wireless settings",
+          "fields": [
+            {"id": "ssid", "label": "Network name (SSID)", "type": "text", "initial": "NETGATE-5521"},
+            {"id": "sec", "label": "Security", "type": "dropdown", "options": [{"id": "a", "text": "None"}, {"id": "b", "text": "WEP"}, {"id": "c", "text": "WPA2-Personal"}, {"id": "d", "text": "WPA2/WPA3-Personal"}, {"id": "e", "text": "WPA3-Personal"}], "initial": "c"},
+            {"id": "pw", "label": "Password", "type": "text"},
+            {"id": "wps", "label": "Wi-Fi Protected Setup (WPS)", "type": "toggle", "initial": true}
+          ],
+          "answer": [
+            {"field": "ssid", "value": "Mill-Office"},
+            {"field": "sec", "value": "d"},
+            {"field": "pw", "value": "Harbour-Lamp-62"},
+            {"field": "wps", "value": false}
+          ]
+        },
+        {
+          "id": "task-2",
+          "type": "simulated-config-form",
+          "prompt": "The router has the address 192.168.1.1 and the subnet mask 255.255.255.0. It must give addresses to the office devices. The pool must start at 192.168.1.100 and hold exactly 100 addresses.",
+          "title": "Local network settings",
+          "fields": [
+            {"id": "dhcp", "label": "DHCP server", "type": "toggle", "initial": false},
+            {"id": "start", "label": "First address", "type": "text"},
+            {"id": "end", "label": "Last address", "type": "text"},
+            {"id": "gw", "label": "Default gateway for devices", "type": "text"}
+          ],
+          "answer": [
+            {"field": "dhcp", "value": true},
+            {"field": "start", "value": "192.168.1.100"},
+            {"field": "end", "value": "192.168.1.199"},
+            {"field": "gw", "value": "192.168.1.1"}
+          ]
+        },
+        {
+          "id": "task-3",
+          "type": "simulated-config-form",
+          "prompt": "The owner wants to view the shop's cameras from home. The camera recorder has the static address 192.168.1.40, and it listens on TCP port 8443. Its app also connects to port 8443 from the internet. Set up the router.",
+          "title": "Port forwarding rule",
+          "fields": [
+            {"id": "on", "label": "Rule enabled", "type": "toggle", "initial": false},
+            {"id": "proto", "label": "Protocol", "type": "dropdown", "options": [{"id": "a", "text": "TCP"}, {"id": "b", "text": "UDP"}, {"id": "c", "text": "TCP and UDP"}], "initial": "c"},
+            {"id": "ext", "label": "External port", "type": "text"},
+            {"id": "ip", "label": "Internal IP address", "type": "text"},
+            {"id": "int", "label": "Internal port", "type": "text"}
+          ],
+          "answer": [
+            {"field": "on", "value": true},
+            {"field": "proto", "value": "a"},
+            {"field": "ext", "value": "8443"},
+            {"field": "ip", "value": "192.168.1.40"},
+            {"field": "int", "value": "8443"}
+          ]
+        },
+        {
+          "id": "task-4",
+          "type": "simulated-config-form",
+          "prompt": "Customers need their own Wi-Fi. They must be able to find it by name on their phones. They must not be able to reach the office devices, or the devices of other customers.",
+          "title": "Guest Wi-Fi settings",
+          "fields": [
+            {"id": "on", "label": "Guest network", "type": "toggle", "initial": false},
+            {"id": "ssid", "label": "Broadcast network name", "type": "toggle", "initial": false},
+            {"id": "lan", "label": "Allow access to local network", "type": "toggle", "initial": true},
+            {"id": "iso", "label": "Client isolation", "type": "toggle", "initial": false}
+          ],
+          "answer": [
+            {"field": "on", "value": true},
+            {"field": "ssid", "value": true},
+            {"field": "lan", "value": false},
+            {"field": "iso", "value": true}
+          ]
+        }
+      ]
     }
   ]
 }
