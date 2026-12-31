@@ -1,0 +1,175 @@
+{
+  "questions": [
+    {
+      "id": "220-1202-1.4-001",
+      "objective": "1.4",
+      "type": "matching",
+      "prompt": "Match each file name to the task it is used for. One of the options is not needed.",
+      "options": [
+        {"id": "a", "text": "devmgmt.msc"},
+        {"id": "b", "text": "eventvwr.msc"},
+        {"id": "c", "text": "lusrmgr.msc"},
+        {"id": "d", "text": "diskmgmt.msc"},
+        {"id": "e", "text": "certmgr.msc"},
+        {"id": "f", "text": "perfmon.msc"}
+      ],
+      "targets": [
+        {"id": "1", "text": "Read the logs to find when a service crashed last night"},
+        {"id": "2", "text": "Shrink a partition and create a new one"},
+        {"id": "3", "text": "Add a local account to a local group"},
+        {"id": "4", "text": "Check the certificates stored for the current user"},
+        {"id": "5", "text": "Roll back a network card's driver"}
+      ],
+      "answer": [
+        {"target": "1", "option": "b"},
+        {"target": "2", "option": "d"},
+        {"target": "3", "option": "c"},
+        {"target": "4", "option": "e"},
+        {"target": "5", "option": "a"}
+      ],
+      "explanation": "These files open Event Viewer, Disk Management, Local Users and Groups, the certificate manager and Device Manager. perfmon.msc is not needed: it opens Performance Monitor, which charts and records performance."
+    },
+    {
+      "id": "220-1202-1.4-002",
+      "objective": "1.4",
+      "type": "single-answer-choice",
+      "prompt": "A PC reaches the sign-in screen quickly. After sign-in it stays very slow for five minutes while chat, game and update programs open by themselves. Where in Task Manager can the technician stop these programs from opening?",
+      "options": [
+        {"id": "a", "text": "The Users tab", "explanation": "This tab shows signed-in users and the resources they use."},
+        {"id": "b", "text": "The Startup tab"},
+        {"id": "c", "text": "The Performance tab", "explanation": "This tab shows graphs of CPU, memory, disk and network use. It changes nothing."},
+        {"id": "d", "text": "The Services tab", "explanation": "This tab controls background services, not the programs that open after sign-in."}
+      ],
+      "answer": "b",
+      "explanation": "The Startup tab (Startup apps in Windows 11) lists programs that open at sign-in and their impact. Disabling the ones that are not needed makes sign-in faster."
+    },
+    {
+      "id": "220-1202-1.4-003",
+      "objective": "1.4",
+      "type": "single-answer-choice",
+      "prompt": "A PC's disk is busy all the time. A technician wants to see live which files each process is reading and writing. Which command opens the best tool?",
+      "options": [
+        {"id": "a", "text": "resmon"},
+        {"id": "b", "text": "msinfo32", "explanation": "This opens System Information, a report about hardware and software."},
+        {"id": "c", "text": "dfrgui", "explanation": "This opens the tool that optimises drives. It does not show disk use by each process."},
+        {"id": "d", "text": "cleanmgr", "explanation": "This opens Disk Cleanup, which deletes files that are not needed."}
+      ],
+      "answer": "a",
+      "explanation": "Resource Monitor shows live CPU, memory, disk and network use for each process. Its Disk tab names the files in use."
+    },
+    {
+      "id": "220-1202-1.4-004",
+      "objective": "1.4",
+      "type": "single-answer-choice",
+      "prompt": "A technician wants a clean-up script to run on a PC at 18:00 every Friday, even if nobody opens it. Which snap-in should they use?",
+      "options": [
+        {"id": "a", "text": "taskschd.msc"},
+        {"id": "b", "text": "gpedit.msc", "explanation": "This edits local policies. Its scripts run at events such as start-up, not at a set time."},
+        {"id": "c", "text": "services.msc", "explanation": "This manages background services. It does not run a script at a set time."},
+        {"id": "d", "text": "perfmon.msc", "explanation": "This records performance data. It is not a tool to run scripts weekly."}
+      ],
+      "answer": "a",
+      "explanation": "Task Scheduler runs programs and scripts at set times or when an event happens."
+    },
+    {
+      "id": "220-1202-1.4-005",
+      "objective": "1.4",
+      "type": "single-answer-choice",
+      "prompt": "A server-like PC slows down at random times over several days. A technician wants to record CPU, memory and disk counters to a log all week and study them later. Which tool fits best?",
+      "options": [
+        {"id": "a", "text": "Task Manager", "explanation": "Task Manager shows only live data and about a minute of graphs. It does not write a log."},
+        {"id": "b", "text": "Event Viewer", "explanation": "This shows logged events and errors, not a record of performance counters."},
+        {"id": "c", "text": "Performance Monitor"},
+        {"id": "d", "text": "System Information", "explanation": "This lists the hardware and software. It does not measure use over time."}
+      ],
+      "answer": "c",
+      "explanation": "Performance Monitor (perfmon.msc) can use data collector sets to log chosen counters over a long time. The log can then be opened and compared."
+    },
+    {
+      "id": "220-1202-1.4-006",
+      "objective": "1.4",
+      "type": "single-answer-choice",
+      "prompt": "After a repair, a PC starts in Safe Mode every time, even after a normal restart. Which tool should the technician use to correct this?",
+      "options": [
+        {"id": "a", "text": "Disk Management (diskmgmt.msc)", "explanation": "This manages partitions and volumes, not the Safe Mode option."},
+        {"id": "b", "text": "System Information (msinfo32)", "explanation": "This only reports details about the PC. It cannot change how it boots."},
+        {"id": "c", "text": "Device Manager (devmgmt.msc)", "explanation": "This manages hardware and drivers, not the boot options."},
+        {"id": "d", "text": "System Configuration (msconfig)"}
+      ],
+      "answer": "d",
+      "explanation": "The Safe boot box on the Boot tab of msconfig stays on until someone clears it. Clearing it lets the PC start normally again."
+    },
+    {
+      "id": "220-1202-1.4-007",
+      "objective": "1.4",
+      "type": "single-answer-choice",
+      "prompt": "Vendor support asks for one saved report that lists a PC's model, UEFI version, installed memory and hardware conflicts. Which command should the user run?",
+      "options": [
+        {"id": "a", "text": "regedit", "explanation": "This opens the registry editor, which is not a hardware report."},
+        {"id": "b", "text": "msconfig", "explanation": "This changes boot and start-up options. It does not make a hardware report."},
+        {"id": "c", "text": "msinfo32"},
+        {"id": "d", "text": "resmon", "explanation": "This shows live resource use, not the UEFI version or the PC's model."}
+      ],
+      "answer": "c",
+      "explanation": "System Information gathers hardware, firmware and software details in one place. The user can export the report as a file and send it."
+    },
+    {
+      "id": "220-1202-1.4-008",
+      "objective": "1.4",
+      "type": "multiple-answer-choice",
+      "prompt": "Which TWO tasks can an administrator do in Task Manager?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "Sign out another user of the PC"},
+        {"id": "b", "text": "Extend a volume into free space", "explanation": "Disk Management does this."},
+        {"id": "c", "text": "Read yesterday's system error logs", "explanation": "Event Viewer holds the logs."},
+        {"id": "d", "text": "End a program that has frozen"},
+        {"id": "e", "text": "Replace a faulty printer driver", "explanation": "Drivers are managed in Device Manager or in the printer's properties."}
+      ],
+      "answer": ["a", "d"],
+      "explanation": "The Processes tab can end a frozen program, and the Users tab can disconnect or sign out other users."
+    },
+    {
+      "id": "220-1202-1.4-009",
+      "objective": "1.4",
+      "type": "single-answer-choice",
+      "prompt": "A support article tells a technician to change one value in the Windows registry. What should the technician do in regedit before they change it?",
+      "options": [
+        {"id": "a", "text": "Rename the key's parent folder", "explanation": "Programs that need the key would no longer find it."},
+        {"id": "b", "text": "Load a hive from another PC", "explanation": "Another PC's settings do not match this one and can cause faults."},
+        {"id": "c", "text": "Export the key to a .reg file"},
+        {"id": "d", "text": "Delete the other values in the key", "explanation": "This can break Windows or the program that uses the key."}
+      ],
+      "answer": "c",
+      "explanation": "Registry Editor has no undo. If the change causes trouble, the technician can import the exported file to put the old value back."
+    },
+    {
+      "id": "220-1202-1.4-010",
+      "objective": "1.4",
+      "type": "single-answer-choice",
+      "prompt": "A laptop's SSD is almost full after a big Windows update. The technician wants a built-in tool that lists temporary files and old update files and lets them choose what to delete. Which command opens it?",
+      "options": [
+        {"id": "a", "text": "cleanmgr"},
+        {"id": "b", "text": "resmon", "explanation": "This shows live resource use and does not delete files."},
+        {"id": "c", "text": "diskmgmt.msc", "explanation": "This manages partitions. It does not look for unneeded files."},
+        {"id": "d", "text": "dfrgui", "explanation": "This optimises drives. It does not free up space."}
+      ],
+      "answer": "a",
+      "explanation": "Disk Cleanup lists groups of files that are safe to remove, such as temporary files and old update files."
+    },
+    {
+      "id": "220-1202-1.4-011",
+      "objective": "1.4",
+      "type": "single-answer-choice",
+      "prompt": "An old PC has a mechanical hard drive with plenty of free space. Large files have become slow to open because their parts are spread across the disk. The drive's health report is good. Which tool should the technician run?",
+      "options": [
+        {"id": "a", "text": "eventvwr.msc", "explanation": "This shows logs. It does not change how files are stored."},
+        {"id": "b", "text": "regedit", "explanation": "This edits Windows settings in the registry. It does not move data on the disk."},
+        {"id": "c", "text": "cleanmgr", "explanation": "This frees up space, and the drive already has plenty."},
+        {"id": "d", "text": "dfrgui"}
+      ],
+      "answer": "d",
+      "explanation": "The parts of the files are fragmented. The Defragment and Optimise Drives tool puts them back together, so a mechanical drive reads them faster."
+    }
+  ]
+}

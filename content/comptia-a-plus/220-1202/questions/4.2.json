@@ -1,0 +1,131 @@
+{
+  "questions": [
+    {
+      "id": "220-1202-4.2-001",
+      "objective": "4.2",
+      "type": "single-answer-choice",
+      "prompt": "A technician updates a database server, and the main business application stops working. The team has no idea how to return to the old version. What was missing from the change plan?",
+      "options": [
+        {"id": "a", "text": "An end-user acceptance", "explanation": "This confirms that the users are happy with the result."},
+        {"id": "b", "text": "A purpose statement", "explanation": "This says why the change is needed. It does not say how to undo it."},
+        {"id": "c", "text": "A rollback plan"},
+        {"id": "d", "text": "A change type", "explanation": "This says whether the change is standard, normal or emergency."}
+      ],
+      "answer": "c",
+      "explanation": "A rollback plan gives the steps to undo a change if it fails. The team can then restore the service quickly."
+    },
+    {
+      "id": "220-1202-4.2-002",
+      "objective": "4.2",
+      "type": "single-answer-choice",
+      "prompt": "A team wants to see how a new update affects an application, without any risk to the live system. What should they do before they ask for approval?",
+      "options": [
+        {"id": "a", "text": "Install it at the weekend", "explanation": "This still changes the live system."},
+        {"id": "b", "text": "Test it in a sandbox"},
+        {"id": "c", "text": "Ask users to accept it", "explanation": "Users cannot judge an update that nobody has tested."},
+        {"id": "d", "text": "Announce a change freeze", "explanation": "A freeze stops changes for a time. It does not test anything."}
+      ],
+      "answer": "b",
+      "explanation": "A sandbox is a separate copy or test environment. Problems there do not reach the live system."
+    },
+    {
+      "id": "220-1202-4.2-003",
+      "objective": "4.2",
+      "type": "matching",
+      "prompt": "Match each change management term to its description. One of the options is not needed.",
+      "options": [
+        {"id": "a", "text": "Maintenance window"},
+        {"id": "b", "text": "Scope"},
+        {"id": "c", "text": "Peer review"},
+        {"id": "d", "text": "Risk analysis"},
+        {"id": "e", "text": "Change freeze"}
+      ],
+      "targets": [
+        {"id": "1", "text": "Says what the change includes and what it does not"},
+        {"id": "2", "text": "A period in which no normal changes are allowed"},
+        {"id": "3", "text": "The agreed time slot when the work is done"},
+        {"id": "4", "text": "Judges what could go wrong and how serious it would be"}
+      ],
+      "answer": [
+        {"target": "1", "option": "b"},
+        {"target": "2", "option": "e"},
+        {"target": "3", "option": "a"},
+        {"target": "4", "option": "d"}
+      ],
+      "explanation": "The scope sets the limits of the change, and the maintenance window sets its time. A freeze protects busy periods, and the risk analysis helps the board decide. Peer review is not needed: a colleague checks the plan for mistakes."
+    },
+    {
+      "id": "220-1202-4.2-004",
+      "objective": "4.2",
+      "type": "single-answer-choice",
+      "prompt": "A company replaces a faulty keyboard, mouse or monitor many times each month. The steps are low risk, well known and approved in advance. Which change type is this?",
+      "options": [
+        {"id": "a", "text": "Normal", "explanation": "This goes through a full review and approval each time."},
+        {"id": "b", "text": "Standard"},
+        {"id": "c", "text": "Unauthorised", "explanation": "These changes are approved in advance."},
+        {"id": "d", "text": "Emergency", "explanation": "This is for urgent changes, such as a fix for a service that is down."}
+      ],
+      "answer": "b",
+      "explanation": "A standard change is routine, low risk and already approved. The technician follows the usual steps without a new board decision."
+    },
+    {
+      "id": "220-1202-4.2-005",
+      "objective": "4.2",
+      "type": "single-answer-choice",
+      "prompt": "Attackers are using a new flaw in a company's web server at this moment. The next change board meeting is in five days. What is the right process?",
+      "options": [
+        {"id": "a", "text": "Patch the server and tell nobody", "explanation": "Changes must be recorded and approved, even in an emergency."},
+        {"id": "b", "text": "Wait for the next board meeting", "explanation": "The attackers could do serious damage in five days."},
+        {"id": "c", "text": "Record it as a standard change", "explanation": "Standard changes are routine and approved in advance. This one is not."},
+        {"id": "d", "text": "Use the emergency change process"}
+      ],
+      "answer": "d",
+      "explanation": "An emergency change has a faster approval, often from a small group. It is still documented, and the full review follows afterwards."
+    },
+    {
+      "id": "220-1202-4.2-006",
+      "objective": "4.2",
+      "type": "ordering",
+      "prompt": "Put the steps of a normal change in order, from first to last.",
+      "items": [
+        {"id": "a", "text": "Make the change in the maintenance window"},
+        {"id": "b", "text": "Submit the change request form"},
+        {"id": "c", "text": "Get approval from the change board"},
+        {"id": "d", "text": "Close the change request"},
+        {"id": "e", "text": "Ask users to test and accept the result"}
+      ],
+      "answer": ["b", "c", "a", "e", "d"],
+      "explanation": "The board can only decide on a submitted request, and nobody makes the change without approval. Users can test it only after it is made, and their acceptance allows the request to be closed."
+    },
+    {
+      "id": "220-1202-4.2-007",
+      "objective": "4.2",
+      "type": "single-answer-choice",
+      "prompt": "A shop's IT team wants to replace the network switches. The change is not urgent. The shop earns most of its money in the last two weeks of December. When should the team do the work?",
+      "options": [
+        {"id": "a", "text": "In January, outside opening hours"},
+        {"id": "b", "text": "In January, during the lunch rush", "explanation": "The network would be down while customers want to pay."},
+        {"id": "c", "text": "In late December, while the shop is open", "explanation": "This is the worst time, with the most sales at risk."},
+        {"id": "d", "text": "In late December, on a quiet morning", "explanation": "A fault would hurt sales in the busiest weeks."}
+      ],
+      "answer": "a",
+      "explanation": "A change should happen when a fault does the least harm. Many shops have a change freeze in busy weeks and use maintenance windows at night."
+    },
+    {
+      "id": "220-1202-4.2-008",
+      "objective": "4.2",
+      "type": "multiple-answer-choice",
+      "prompt": "A change board must decide on a request to move the email system. Which TWO details in the request help the board judge the danger?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "The name of the person who sent the request", "explanation": "This shows who asked for the change, not what could go wrong."},
+        {"id": "b", "text": "The list of systems and users affected"},
+        {"id": "c", "text": "The business reason for the change", "explanation": "This shows the benefit of the change, not its danger."},
+        {"id": "d", "text": "The date on which the form was sent", "explanation": "This helps to track the request. It does not show what could go wrong."},
+        {"id": "e", "text": "The risk level and possible problems"}
+      ],
+      "answer": ["b", "e"],
+      "explanation": "The affected systems show how far a fault could spread, and the risk analysis shows how likely and serious it is. The board weighs these against the benefits."
+    }
+  ]
+}

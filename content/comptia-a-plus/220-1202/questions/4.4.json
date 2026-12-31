@@ -1,0 +1,101 @@
+{
+  "questions": [
+    {
+      "id": "220-1202-4.4-001",
+      "objective": "4.4",
+      "type": "single-answer-choice",
+      "prompt": "A technician adds RAM to a desktop PC. The room has a carpet and very dry air. What should they wear to protect the parts?",
+      "options": [
+        {"id": "a", "text": "An air filter mask", "explanation": "This protects the technician from dust, not the parts from static."},
+        {"id": "b", "text": "A pair of safety goggles", "explanation": "These protect the technician's eyes, not the parts."},
+        {"id": "c", "text": "An antistatic wrist strap"},
+        {"id": "d", "text": "A pair of rubber gloves", "explanation": "Rubber gloves do not drain static safely and can build up a charge."}
+      ],
+      "answer": "c",
+      "explanation": "A wrist strap connected to the metal case keeps the technician and the PC at the same electrical charge. Static cannot then jump to the parts."
+    },
+    {
+      "id": "220-1202-4.4-002",
+      "objective": "4.4",
+      "type": "single-answer-choice",
+      "prompt": "A technician removes a working graphics card and must store it for a month. How should they store it?",
+      "options": [
+        {"id": "a", "text": "Loose in a cardboard box", "explanation": "The card has no protection from static or knocks."},
+        {"id": "b", "text": "In an antistatic bag"},
+        {"id": "c", "text": "In a clear plastic food bag", "explanation": "Normal plastic can build up static and damage the card."},
+        {"id": "d", "text": "On top of an antistatic bag", "explanation": "The bag protects parts that are inside it."}
+      ],
+      "answer": "b",
+      "explanation": "An antistatic bag shields a component from static electricity. It protects only what is inside the bag."
+    },
+    {
+      "id": "220-1202-4.4-003",
+      "objective": "4.4",
+      "type": "single-answer-choice",
+      "prompt": "A technician must replace a power cable inside a desktop PC. What should they do before they open the case?",
+      "options": [
+        {"id": "a", "text": "Shut down the PC and unplug it"},
+        {"id": "b", "text": "Turn off only the monitor", "explanation": "The PC still has power."},
+        {"id": "c", "text": "Put the PC in sleep mode", "explanation": "Parts of the PC still have power in sleep mode."},
+        {"id": "d", "text": "Shut down Windows but leave it plugged in", "explanation": "The power supply still has mains power, and parts of the PC can still be live."}
+      ],
+      "answer": "a",
+      "explanation": "Power must be disconnected before any repair. This protects the technician from shock and the parts from damage."
+    },
+    {
+      "id": "220-1202-4.4-004",
+      "objective": "4.4",
+      "type": "single-answer-choice",
+      "prompt": "A technician must move a server from the floor to a table. It weighs 45 kg. What is the safest way?",
+      "options": [
+        {"id": "a", "text": "Lift it alone but wear a back belt", "explanation": "A belt does not make this weight safe for one person."},
+        {"id": "b", "text": "Bend at the waist and lift it quickly", "explanation": "This puts a heavy load on the back."},
+        {"id": "c", "text": "Ask for help or use a lifting device"},
+        {"id": "d", "text": "Lift with straight legs and arms", "explanation": "The legs should bend so that they do the work, not the back."}
+      ],
+      "answer": "c",
+      "explanation": "A load this heavy is too much for one person. For lighter loads, the technician should bend the knees and keep the back straight."
+    },
+    {
+      "id": "220-1202-4.4-005",
+      "objective": "4.4",
+      "type": "multiple-answer-choice",
+      "prompt": "A technician cleans years of dust and old toner out of a printer in a small room. Which TWO items protect the TECHNICIAN?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "A cable tie", "explanation": "This keeps cables tidy. It does not protect against dust."},
+        {"id": "b", "text": "An antistatic mat", "explanation": "This protects components from static, not the technician from dust."},
+        {"id": "c", "text": "An air filter mask"},
+        {"id": "d", "text": "Safety goggles"},
+        {"id": "e", "text": "An antistatic bag", "explanation": "This protects a stored component."}
+      ],
+      "answer": ["c", "d"],
+      "explanation": "A mask stops the technician from breathing in dust and toner, and goggles keep it out of the eyes."
+    },
+    {
+      "id": "220-1202-4.4-006",
+      "objective": "4.4",
+      "type": "matching",
+      "prompt": "Match each safety measure to the danger it controls best.",
+      "options": [
+        {"id": "a", "text": "Safety goggles"},
+        {"id": "b", "text": "Antistatic mat"},
+        {"id": "c", "text": "CO2 fire extinguisher"},
+        {"id": "d", "text": "Cable management"}
+      ],
+      "targets": [
+        {"id": "1", "text": "People trip over leads that lie across the floor"},
+        {"id": "2", "text": "A piece of live electrical equipment is burning"},
+        {"id": "3", "text": "Static builds up on a workbench where boards are repaired"},
+        {"id": "4", "text": "Small pieces may fly up when a plastic case is cut"}
+      ],
+      "answer": [
+        {"target": "1", "option": "d"},
+        {"target": "2", "option": "c"},
+        {"target": "3", "option": "b"},
+        {"target": "4", "option": "a"}
+      ],
+      "explanation": "Tidy cables remove a trip danger, and CO2 does not conduct electricity. An antistatic mat drains static from the workbench, and goggles protect the eyes from flying pieces."
+    }
+  ]
+}

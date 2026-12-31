@@ -1,0 +1,88 @@
+{
+  "questions": [
+    {
+      "id": "220-1202-4.10-001",
+      "objective": "4.10",
+      "type": "single-answer-choice",
+      "prompt": "A technician asks a public AI chatbot for a command to fix a server. The reply sounds sure, but the command's switch does not exist. What is this called?",
+      "options": [
+        {"id": "a", "text": "A hallucination"},
+        {"id": "b", "text": "A bias", "explanation": "This is an unfair lean in the results, often from one-sided training data."},
+        {"id": "c", "text": "A data leak", "explanation": "This means that private data reached people who should not have it."},
+        {"id": "d", "text": "Plagiarism", "explanation": "This means the use of someone's work as if it were your own."}
+      ],
+      "answer": "a",
+      "explanation": "An AI tool can produce false information that sounds correct. The technician must check each answer against trusted sources before use."
+    },
+    {
+      "id": "220-1202-4.10-002",
+      "objective": "4.10",
+      "type": "single-answer-choice",
+      "prompt": "An employee pastes a list of customers and their addresses into a free public AI tool to make a summary. What is the main problem?",
+      "options": [
+        {"id": "a", "text": "The AI tool cannot work with long lists", "explanation": "Many tools can do this. The risk is privacy."},
+        {"id": "b", "text": "The summary will take too long to make", "explanation": "Speed is not the main problem here."},
+        {"id": "c", "text": "The customers' names may be spelled wrongly", "explanation": "This is a small error compared with the loss of control over the data."},
+        {"id": "d", "text": "Private data has left the company's control"}
+      ],
+      "answer": "d",
+      "explanation": "A public AI service may store or learn from the text that it gets. Company policy and privacy laws often forbid this."
+    },
+    {
+      "id": "220-1202-4.10-003",
+      "objective": "4.10",
+      "type": "matching",
+      "prompt": "Match each AI term to its description. One of the options is not needed.",
+      "options": [
+        {"id": "a", "text": "Bias"},
+        {"id": "b", "text": "Plagiarism"},
+        {"id": "c", "text": "Application integration"},
+        {"id": "d", "text": "Private AI"},
+        {"id": "e", "text": "Appropriate use policy"}
+      ],
+      "targets": [
+        {"id": "1", "text": "The tool favours one group because its training data did"},
+        {"id": "2", "text": "The company controls the system and where the data goes"},
+        {"id": "3", "text": "Rules that say which AI tools staff may use and for what"},
+        {"id": "4", "text": "AI features built into the programs that staff already use"}
+      ],
+      "answer": [
+        {"target": "1", "option": "a"},
+        {"target": "2", "option": "d"},
+        {"target": "3", "option": "e"},
+        {"target": "4", "option": "c"}
+      ],
+      "explanation": "Bias comes from one-sided training data, and private AI keeps data inside the company's control. The policy sets the rules, and integration puts AI inside existing programs. Plagiarism is not needed: it means passing off others' work as your own."
+    },
+    {
+      "id": "220-1202-4.10-004",
+      "objective": "4.10",
+      "type": "multiple-answer-choice",
+      "prompt": "An employee uses an AI tool to write a report for a client. Which TWO steps should they take before they send it?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "Add the client's passwords to the prompt", "explanation": "Secrets should never go into an AI prompt."},
+        {"id": "b", "text": "Check the facts against reliable sources"},
+        {"id": "c", "text": "Ask the same tool if its text is correct", "explanation": "The tool can repeat the same mistake with confidence."},
+        {"id": "d", "text": "Follow the company's rules on stating AI use"},
+        {"id": "e", "text": "Remove all sources so that the text looks new", "explanation": "This hides where the ideas came from and can be plagiarism."}
+      ],
+      "answer": ["b", "d"],
+      "explanation": "The employee is responsible for the content, so they must check it. Honest statements about AI use avoid plagiarism and keep the client's trust."
+    },
+    {
+      "id": "220-1202-4.10-005",
+      "objective": "4.10",
+      "type": "single-answer-choice",
+      "prompt": "A hospital wants AI help to summarise patient notes. The notes must not leave its own systems or train anyone else's model. Which choice fits best?",
+      "options": [
+        {"id": "a", "text": "A public AI tool used only in a private browser window", "explanation": "A private window hides local history, but the notes still leave the hospital."},
+        {"id": "b", "text": "A public AI tool with a longer and stronger password", "explanation": "The notes would still go to the provider's systems."},
+        {"id": "c", "text": "A free AI extension for each of the staff's web browsers", "explanation": "The extension would send the notes to an outside company."},
+        {"id": "d", "text": "A private AI system that the hospital controls"}
+      ],
+      "answer": "d",
+      "explanation": "With a private system, the hospital decides where the data is stored and who can use it. This helps it to meet healthcare privacy rules."
+    }
+  ]
+}

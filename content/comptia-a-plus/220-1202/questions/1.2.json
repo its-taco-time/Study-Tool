@@ -1,0 +1,147 @@
+{
+  "questions": [
+    {
+      "id": "220-1202-1.2-001",
+      "objective": "1.2",
+      "type": "single-answer-choice",
+      "prompt": "A company orders 200 laptops and wants the supplier to send them straight to staff at home. Each laptop must set itself up with company apps and policies when the user first connects to the internet and signs in. Which method fits?",
+      "options": [
+        {"id": "a", "text": "In-place upgrade install", "explanation": "An upgrade moves to a newer system version. It does not enrol new laptops."},
+        {"id": "b", "text": "Recovery partition reset", "explanation": "A recovery partition only returns the laptop to its factory state, without company apps."},
+        {"id": "c", "text": "Network boot installation", "explanation": "Network boot needs a deployment server on the local network, and these users are at home."},
+        {"id": "d", "text": "Zero-touch deployment"}
+      ],
+      "answer": "d",
+      "explanation": "With zero-touch deployment, the company registers the devices in advance. The laptop then gets its apps and settings from the cloud at the first sign-in."
+    },
+    {
+      "id": "220-1202-1.2-002",
+      "objective": "1.2",
+      "type": "single-answer-choice",
+      "prompt": "A technician must install Windows on 40 desktops in one room. The desktops have empty drives, USB ports are blocked by policy, and a deployment server is ready on the same wired network. How should the desktops boot?",
+      "options": [
+        {"id": "a", "text": "From an internal partition", "explanation": "The drives are empty, so there is no partition to boot from."},
+        {"id": "b", "text": "From the network, with PXE"},
+        {"id": "c", "text": "From an external hard drive", "explanation": "An external drive uses a USB port, and policy blocks those."},
+        {"id": "d", "text": "From a USB flash drive", "explanation": "Policy blocks the USB ports, and one drive at a time would be slow."}
+      ],
+      "answer": "b",
+      "explanation": "PXE lets a computer boot from its network card and load an installer from a server. It needs no local media, so it suits many computers at once."
+    },
+    {
+      "id": "220-1202-1.2-003",
+      "objective": "1.2",
+      "type": "single-answer-choice",
+      "prompt": "A technician adds an empty 6 TB data drive to a Windows 11 PC. Windows sees the full drive but lets the technician use only about 2 TB of it for partitions. What should the technician do?",
+      "options": [
+        {"id": "a", "text": "Convert the drive to GPT"},
+        {"id": "b", "text": "Replace the drive's SATA cable", "explanation": "Windows already sees the full drive, so the cable is fine."},
+        {"id": "c", "text": "Set the partition as active", "explanation": "The active flag marks a partition to boot from. It does not raise the size limit."},
+        {"id": "d", "text": "Format the drive as FAT32", "explanation": "The limit comes from the partition table, not from the file system."}
+      ],
+      "answer": "a",
+      "explanation": "An MBR partition table can only address about 2 TB. GPT supports far larger drives, and an empty drive can be converted without losing data."
+    },
+    {
+      "id": "220-1202-1.2-004",
+      "objective": "1.2",
+      "type": "single-answer-choice",
+      "prompt": "During a clean Windows install, the page that asks where to install Windows shows no drives. The UEFI setup screen lists the SSD, which is connected to a RAID controller. What should the technician do next?",
+      "options": [
+        {"id": "a", "text": "Load the storage controller's driver"},
+        {"id": "b", "text": "Restart Setup in Safe Mode", "explanation": "Windows Setup has no Safe Mode, and that would not add a driver."},
+        {"id": "c", "text": "Enter the Windows product key again", "explanation": "A product key affects activation and edition. It does not make drives appear."},
+        {"id": "d", "text": "Replace the SSD with a larger model", "explanation": "The UEFI setup screen detects the SSD, so it works. Its size is not the problem."}
+      ],
+      "answer": "a",
+      "explanation": "Windows Setup does not include a driver for every storage controller. The Load driver option lets the technician add one from a USB stick, and the drive then appears."
+    },
+    {
+      "id": "220-1202-1.2-005",
+      "objective": "1.2",
+      "type": "multiple-answer-choice",
+      "prompt": "A technician plans an in-place upgrade of an accountant's PC from Windows 10 to Windows 11. Which TWO tasks should they do BEFORE they start?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "Check that the accounting app supports Windows 11"},
+        {"id": "b", "text": "Change the drive from GPT to MBR", "explanation": "Windows 11 is meant to boot in UEFI mode from a GPT drive, so this would cause a problem."},
+        {"id": "c", "text": "Delete the recovery partition", "explanation": "This is not needed and removes a way to recover if something goes wrong."},
+        {"id": "d", "text": "Format the system drive", "explanation": "Formatting erases the files and apps that an in-place upgrade should keep."},
+        {"id": "e", "text": "Back up the accountant's files"}
+      ],
+      "answer": ["a", "e"],
+      "explanation": "An upgrade can fail, so a backup protects the data. A check of apps and hardware shows problems before they stop the accountant from working."
+    },
+    {
+      "id": "220-1202-1.2-006",
+      "objective": "1.2",
+      "type": "single-answer-choice",
+      "prompt": "Several built-in Windows features crash on a PC, and system file scans cannot fix the damage. The user must keep their files, settings and installed programs. What should the technician do?",
+      "options": [
+        {"id": "a", "text": "Run a clean install from Windows media", "explanation": "A clean install removes the installed programs and settings."},
+        {"id": "b", "text": "Deploy the company's standard image", "explanation": "An image replaces everything on the drive, including the user's files."},
+        {"id": "c", "text": "Run a repair install from Windows media"},
+        {"id": "d", "text": "Restore the PC from its recovery partition", "explanation": "A factory recovery removes programs that the user installed later."}
+      ],
+      "answer": "c",
+      "explanation": "A repair install runs Windows Setup from inside Windows and replaces the system files. It can keep personal files, settings and apps."
+    },
+    {
+      "id": "220-1202-1.2-007",
+      "objective": "1.2",
+      "type": "ordering",
+      "prompt": "Put the steps of a clean Windows installation from a USB drive in order, from first to last.",
+      "items": [
+        {"id": "a", "text": "Create the first user account"},
+        {"id": "b", "text": "Choose the drive where Windows will go"},
+        {"id": "c", "text": "Create the bootable USB drive on a working PC"},
+        {"id": "d", "text": "Wait while Setup copies the files and restarts"},
+        {"id": "e", "text": "Start the target PC from the USB drive"}
+      ],
+      "answer": ["c", "e", "b", "d", "a"],
+      "explanation": "The media must exist before the PC can boot from it. Setup then asks for a target drive, copies files to it and restarts, and the account is created in the final setup screens."
+    },
+    {
+      "id": "220-1202-1.2-008",
+      "objective": "1.2",
+      "type": "matching",
+      "prompt": "Match each installation term to its description.",
+      "options": [
+        {"id": "a", "text": "Clean install"},
+        {"id": "b", "text": "Multiboot"},
+        {"id": "c", "text": "Upgrade install"},
+        {"id": "d", "text": "Image deployment"},
+        {"id": "e", "text": "Recovery partition"}
+      ],
+      "targets": [
+        {"id": "1", "text": "Copies a prepared system with apps to many PCs"},
+        {"id": "2", "text": "Hidden area of the drive that can reset a PC to factory state"},
+        {"id": "3", "text": "Starts from an empty drive and keeps no old apps"},
+        {"id": "4", "text": "Offers a choice of operating systems when the PC starts"},
+        {"id": "5", "text": "Moves to a newer version and keeps files and apps"}
+      ],
+      "answer": [
+        {"target": "1", "option": "d"},
+        {"target": "2", "option": "e"},
+        {"target": "3", "option": "a"},
+        {"target": "4", "option": "b"},
+        {"target": "5", "option": "c"}
+      ],
+      "explanation": "Image deployment copies one prepared setup to many PCs, and a recovery partition holds the maker's reset files. A clean install keeps nothing, while an upgrade keeps files and apps. Multiboot puts two or more systems on one PC."
+    },
+    {
+      "id": "220-1202-1.2-009",
+      "objective": "1.2",
+      "type": "single-answer-choice",
+      "prompt": "A PC runs an early version of Windows 11. Settings warns that this version has reached the end of its servicing, so it no longer gets security updates. The PC meets all current requirements. What should the technician install?",
+      "options": [
+        {"id": "a", "text": "The latest firmware update", "explanation": "Firmware updates change the UEFI, not the Windows version."},
+        {"id": "b", "text": "The latest driver update", "explanation": "Driver updates improve hardware support. They do not renew the servicing period."},
+        {"id": "c", "text": "The latest antivirus update", "explanation": "Antivirus definitions do not patch flaws in Windows itself."},
+        {"id": "d", "text": "The latest feature update"}
+      ],
+      "answer": "d",
+      "explanation": "Each Windows 11 version is serviced for a limited time. A feature update moves the PC to a newer version, which gets monthly security updates again."
+    }
+  ]
+}

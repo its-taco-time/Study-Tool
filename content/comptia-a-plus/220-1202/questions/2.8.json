@@ -1,0 +1,116 @@
+{
+  "questions": [
+    {
+      "id": "220-1202-2.8-001",
+      "objective": "2.8",
+      "type": "single-answer-choice",
+      "prompt": "A user leaves a company phone in a taxi. The phone holds customer data, is online and is managed by the company's MDM. The driver does not answer calls, and the phone's location keeps moving. What should the administrator do to protect the data?",
+      "options": [
+        {"id": "a", "text": "Send a remote wipe command"},
+        {"id": "b", "text": "Update the phone's antivirus app", "explanation": "An antivirus does not stop a person from reading the data."},
+        {"id": "c", "text": "Order a new SIM for the user", "explanation": "A new SIM keeps the phone number but leaves the data on the lost phone."},
+        {"id": "d", "text": "Change the user's screen lock pattern", "explanation": "A lock helps, but the customer data would stay on the phone."}
+      ],
+      "answer": "a",
+      "explanation": "A remote wipe erases the data while the phone is still online. The user can restore their own data to a new phone from a backup."
+    },
+    {
+      "id": "220-1202-2.8-002",
+      "objective": "2.8",
+      "type": "single-answer-choice",
+      "prompt": "Staff use their own phones for work email. The company must be able to remove its data when someone leaves, but must not touch private photos. What should it use?",
+      "options": [
+        {"id": "a", "text": "A locator app on each phone", "explanation": "This shows where a phone is. It does not separate work data."},
+        {"id": "b", "text": "A shared screen lock PIN", "explanation": "This would let staff open each other's phones."},
+        {"id": "c", "text": "A full device wipe", "explanation": "This would also erase the private photos."},
+        {"id": "d", "text": "A managed work profile"}
+      ],
+      "answer": "d",
+      "explanation": "A work profile keeps company apps and data apart from personal ones. The company can delete only its own part of the phone."
+    },
+    {
+      "id": "220-1202-2.8-003",
+      "objective": "2.8",
+      "type": "matching",
+      "prompt": "Match each mobile security feature to the situation where it helps. One of the options is not needed.",
+      "options": [
+        {"id": "a", "text": "Failed log-in restriction"},
+        {"id": "b", "text": "Fingerprint unlock"},
+        {"id": "c", "text": "Content filtering"},
+        {"id": "d", "text": "Locator app"},
+        {"id": "e", "text": "Remote backup"}
+      ],
+      "targets": [
+        {"id": "1", "text": "A user thinks that their tablet is somewhere in the building"},
+        {"id": "2", "text": "A broken phone must be replaced without the loss of photos"},
+        {"id": "3", "text": "A thief tries PIN after PIN on a stolen phone"},
+        {"id": "4", "text": "A school tablet must not open gambling sites"}
+      ],
+      "answer": [
+        {"target": "1", "option": "d"},
+        {"target": "2", "option": "e"},
+        {"target": "3", "option": "a"},
+        {"target": "4", "option": "c"}
+      ],
+      "explanation": "A locator app shows the device on a map, and a remote backup restores data to a new phone. Failed log-in limits lock or erase the phone after wrong guesses, and a content filter blocks types of website. Fingerprint unlock is not needed: it is a way to open the phone."
+    },
+    {
+      "id": "220-1202-2.8-004",
+      "objective": "2.8",
+      "type": "single-answer-choice",
+      "prompt": "An administrator must give 300 company phones the same Wi-Fi settings, VPN settings and PIN rules. What is the most efficient way?",
+      "options": [
+        {"id": "a", "text": "Restore every phone from one user's backup", "explanation": "This would copy that user's private data to all of the phones."},
+        {"id": "b", "text": "Install a security app from the app store", "explanation": "An app does not set up Wi-Fi, VPN and PIN rules on all phones."},
+        {"id": "c", "text": "Send a configuration profile through MDM"},
+        {"id": "d", "text": "Email the staff a list of settings to type in", "explanation": "This is slow, and users make mistakes or skip steps."}
+      ],
+      "answer": "c",
+      "explanation": "A configuration profile holds the settings in one file. MDM software sends it to every enrolled phone and can check that it is still in place."
+    },
+    {
+      "id": "220-1202-2.8-005",
+      "objective": "2.8",
+      "type": "single-answer-choice",
+      "prompt": "Which screen lock method gives a phone the LEAST protection?",
+      "options": [
+        {"id": "a", "text": "Swipe to unlock"},
+        {"id": "b", "text": "Fingerprint", "explanation": "This checks a body feature that is hard to copy."},
+        {"id": "c", "text": "Six-digit PIN", "explanation": "This has a million combinations, and the phone limits wrong guesses."},
+        {"id": "d", "text": "Facial recognition", "explanation": "This checks the user's face before it unlocks."}
+      ],
+      "answer": "a",
+      "explanation": "A swipe only prevents accidental touches. It does not check who holds the phone."
+    },
+    {
+      "id": "220-1202-2.8-006",
+      "objective": "2.8",
+      "type": "multiple-answer-choice",
+      "prompt": "A company writes the rules for personal phones that connect to its email. Which TWO rules improve the security of the company's data?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "The phone's storage must be encrypted"},
+        {"id": "b", "text": "The phone must be the same model for all staff", "explanation": "The model does not make the data safer, and staff own their phones."},
+        {"id": "c", "text": "The phone must have an unlimited data plan", "explanation": "This affects cost, not security."},
+        {"id": "d", "text": "The phone must keep Bluetooth on at all times", "explanation": "An open radio that is not needed adds risk."},
+        {"id": "e", "text": "The phone must run a supported system version"}
+      ],
+      "answer": ["a", "e"],
+      "explanation": "Encryption protects data on a lost phone. A supported version still gets security patches, so known flaws are fixed."
+    },
+    {
+      "id": "220-1202-2.8-007",
+      "objective": "2.8",
+      "type": "single-answer-choice",
+      "prompt": "A news report describes a serious flaw in a phone's operating system. The maker has released a fix. The company's phones are managed and healthy. What should the administrator do?",
+      "options": [
+        {"id": "a", "text": "Block all calls until the next version", "explanation": "This stops people from working and does not fix the flaw."},
+        {"id": "b", "text": "Reset all phones to factory settings", "explanation": "This erases data and brings back the same old version with the flaw."},
+        {"id": "c", "text": "Turn on the locator app on each phone", "explanation": "This shows where the phones are. It does not fix the flaw."},
+        {"id": "d", "text": "Push the system update to all phones"}
+      ],
+      "answer": "d",
+      "explanation": "A patch closes the known flaw. An MDM system can force the update and show which phones still need it."
+    }
+  ]
+}

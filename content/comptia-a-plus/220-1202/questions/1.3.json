@@ -1,0 +1,130 @@
+{
+  "questions": [
+    {
+      "id": "220-1202-1.3-001",
+      "objective": "1.3",
+      "type": "single-answer-choice",
+      "prompt": "A small firm buys a laptop with Windows 11 Home. The laptop must join the firm's Active Directory domain. What is the simplest fix?",
+      "options": [
+        {"id": "a", "text": "Add the laptop to the firm's workgroup", "explanation": "A workgroup is not a domain, so the laptop would still not be managed centrally."},
+        {"id": "b", "text": "Turn on Remote Desktop on the laptop", "explanation": "Remote Desktop gives remote access. It has nothing to do with joining a domain."},
+        {"id": "c", "text": "Upgrade the laptop to the Pro edition"},
+        {"id": "d", "text": "Sign in with a Microsoft account", "explanation": "A Microsoft account does not add domain support to the Home edition."}
+      ],
+      "answer": "c",
+      "explanation": "Windows Home cannot join a domain. A licence change upgrades Home to Pro in place, with no need to reinstall."
+    },
+    {
+      "id": "220-1202-1.3-002",
+      "objective": "1.3",
+      "type": "single-answer-choice",
+      "prompt": "A user wants to control their home desktop from a laptop with Remote Desktop. The desktop runs Windows 11 Home, and the laptop runs Windows 11 Pro. The connection never works. Why?",
+      "options": [
+        {"id": "a", "text": "Both PCs must have BitLocker turned on", "explanation": "BitLocker encrypts drives. Remote Desktop does not need it."},
+        {"id": "b", "text": "Both PCs must belong to the same domain", "explanation": "Remote Desktop works between PCs that are not in a domain."},
+        {"id": "c", "text": "Pro cannot start Remote Desktop sessions", "explanation": "Every edition, including Pro, can connect out with Remote Desktop."},
+        {"id": "d", "text": "Home cannot accept Remote Desktop sessions"}
+      ],
+      "answer": "d",
+      "explanation": "Windows Home includes the client that connects to other PCs, but it cannot act as the host. The desktop needs Pro or higher."
+    },
+    {
+      "id": "220-1202-1.3-003",
+      "objective": "1.3",
+      "type": "single-answer-choice",
+      "prompt": "A technician fits 192 GB of RAM in a workstation. The UEFI screen shows all 192 GB, but Windows 11 can use only 128 GB. What is the most likely cause?",
+      "options": [
+        {"id": "a", "text": "The PC runs the Home edition"},
+        {"id": "b", "text": "The PC runs an N edition", "explanation": "N editions leave out media features. They do not lower the RAM limit."},
+        {"id": "c", "text": "The PC runs the Enterprise edition", "explanation": "Enterprise supports 6 TB of RAM, so it would use all 192 GB."},
+        {"id": "d", "text": "The PC runs a 32-bit edition", "explanation": "Windows 11 has no 32-bit edition, and a 32-bit system would show far less."}
+      ],
+      "answer": "a",
+      "explanation": "Windows 11 Home supports up to 128 GB of RAM. Pro supports up to 2 TB, so an upgrade to Pro fixes the problem."
+    },
+    {
+      "id": "220-1202-1.3-004",
+      "objective": "1.3",
+      "type": "single-answer-choice",
+      "prompt": "A user in Europe has a new PC with Windows 11 Pro N. Windows works well, but it has no built-in media player and some video features are missing. What should a technician do?",
+      "options": [
+        {"id": "a", "text": "Install the display driver again", "explanation": "The missing features are left out of this edition. The driver is not at fault."},
+        {"id": "b", "text": "Install the Media Feature Pack"},
+        {"id": "c", "text": "Extend the system partition", "explanation": "Free space does not add features that the edition leaves out."},
+        {"id": "d", "text": "Turn off Secure Boot in UEFI", "explanation": "Secure Boot checks the boot files and does not affect media features."}
+      ],
+      "answer": "b",
+      "explanation": "N editions are sold in Europe without Microsoft's media features. The free Media Feature Pack adds them."
+    },
+    {
+      "id": "220-1202-1.3-005",
+      "objective": "1.3",
+      "type": "multiple-answer-choice",
+      "prompt": "A PC with 16 GB of RAM and a 512 GB SSD fails the Windows 11 compatibility check. Which TWO of these are minimum requirements that it may lack?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "TPM version 2.0"},
+        {"id": "b", "text": "A fingerprint reader", "explanation": "Windows Hello can use one, but it is optional."},
+        {"id": "c", "text": "UEFI firmware with Secure Boot"},
+        {"id": "d", "text": "A dedicated graphics card", "explanation": "Windows 11 runs on integrated graphics."},
+        {"id": "e", "text": "A wired network adapter", "explanation": "Windows 11 works with Wi-Fi and does not need a wired port."}
+      ],
+      "answer": ["a", "c"],
+      "explanation": "Windows 11 needs a TPM 2.0 chip and UEFI firmware that supports Secure Boot. Many older PCs have enough memory and storage but fail on these."
+    },
+    {
+      "id": "220-1202-1.3-006",
+      "objective": "1.3",
+      "type": "matching",
+      "prompt": "Match each Windows edition to its best description. One of the options is not needed.",
+      "options": [
+        {"id": "a", "text": "Pro for Workstations"},
+        {"id": "b", "text": "Enterprise"},
+        {"id": "c", "text": "Home"},
+        {"id": "d", "text": "Pro N"},
+        {"id": "e", "text": "Pro"}
+      ],
+      "targets": [
+        {"id": "1", "text": "Basic edition for personal PCs that cannot join a domain"},
+        {"id": "2", "text": "Domain join, BitLocker and built-in media apps, for up to two CPUs"},
+        {"id": "3", "text": "Sold through volume licensing, with the most security controls"},
+        {"id": "4", "text": "Bought singly for high-end PCs with up to four CPUs"}
+      ],
+      "answer": [
+        {"target": "1", "option": "c"},
+        {"target": "2", "option": "e"},
+        {"target": "3", "option": "b"},
+        {"target": "4", "option": "a"}
+      ],
+      "explanation": "Home is for personal use, and Pro adds business features. Pro for Workstations supports more CPUs and RAM, while large organisations get Enterprise through volume licensing. Pro N is not needed: it is Pro without media features."
+    },
+    {
+      "id": "220-1202-1.3-007",
+      "objective": "1.3",
+      "type": "single-answer-choice",
+      "prompt": "A technician runs gpedit.msc on a user's own Windows 11 laptop. Windows says that it cannot find the file. The same command works on the office PCs. What is the most likely reason?",
+      "options": [
+        {"id": "a", "text": "The laptop has the Home edition"},
+        {"id": "b", "text": "The laptop is not in a domain", "explanation": "The Local Group Policy Editor also works on PCs outside a domain."},
+        {"id": "c", "text": "The laptop is not activated", "explanation": "A missing licence limits some settings, but it does not remove this tool."},
+        {"id": "d", "text": "The laptop has no TPM chip", "explanation": "The editor does not use the TPM."}
+      ],
+      "answer": "a",
+      "explanation": "Windows Home does not include the Local Group Policy Editor. Pro, Enterprise and Education do."
+    },
+    {
+      "id": "220-1202-1.3-008",
+      "objective": "1.3",
+      "type": "single-answer-choice",
+      "prompt": "An old PC runs a 32-bit edition of Windows 10 on a 64-bit CPU. The PC meets every Windows 11 hardware requirement. How can it move to Windows 11?",
+      "options": [
+        {"id": "a", "text": "With a clean install from Windows 11 media"},
+        {"id": "b", "text": "With a new 32-bit Windows 11 installation", "explanation": "Windows 11 has no 32-bit edition."},
+        {"id": "c", "text": "With a Pro licence key entered in Settings", "explanation": "A licence key changes the edition, not the system from 32-bit to 64-bit."},
+        {"id": "d", "text": "With an in-place upgrade in Windows Update", "explanation": "Setup cannot upgrade a 32-bit system to a 64-bit one in place."}
+      ],
+      "answer": "a",
+      "explanation": "Windows 11 is 64-bit only, and there is no upgrade path from a 32-bit system. The technician must back up the data and do a clean install."
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "questions": [
+    {
+      "id": "220-1202-4.3-001",
+      "objective": "4.3",
+      "type": "ordering",
+      "prompt": "A server fails on Wednesday morning. Its backups are a full backup on Sunday night and an incremental backup each of the other nights. Put the restore steps in order, from first to last.",
+      "items": [
+        {"id": "a", "text": "Restore Tuesday's incremental backup"},
+        {"id": "b", "text": "Restore Monday's incremental backup"},
+        {"id": "c", "text": "Restore Sunday's full backup"},
+        {"id": "d", "text": "Prepare the repaired server"}
+      ],
+      "answer": ["d", "c", "b", "a"],
+      "explanation": "The full backup is the base. Each incremental backup holds only the changes since the backup before it, so they must be restored in date order."
+    },
+    {
+      "id": "220-1202-4.3-002",
+      "objective": "4.3",
+      "type": "single-answer-choice",
+      "prompt": "A company makes a full backup every Sunday and a differential backup each of the other nights. The server fails on Friday morning. Which backups does the technician need?",
+      "options": [
+        {"id": "a", "text": "Thursday's differential on its own", "explanation": "It holds only the changes, not the files that stayed the same."},
+        {"id": "b", "text": "Sunday's full and Thursday's differential"},
+        {"id": "c", "text": "Sunday's full backup on its own", "explanation": "All changes since Sunday would be lost."},
+        {"id": "d", "text": "Sunday's full and all of the differentials", "explanation": "The latest differential already holds all of the changes since Sunday."}
+      ],
+      "answer": "b",
+      "explanation": "A differential backup holds everything that changed since the last full backup. Only the latest one is needed with the full backup."
+    },
+    {
+      "id": "220-1202-4.3-003",
+      "objective": "4.3",
+      "type": "single-answer-choice",
+      "prompt": "A file server is busy day and night, so a new full backup every week takes too long. The backup server already holds an older full backup and all later incrementals. What lets it build a new full backup without a full read of the file server?",
+      "options": [
+        {"id": "a", "text": "An in-place restore", "explanation": "This writes data back to a server. It does not make a backup."},
+        {"id": "b", "text": "A synthetic full backup"},
+        {"id": "c", "text": "A standard full backup", "explanation": "This reads all of the files from the file server again."},
+        {"id": "d", "text": "A differential backup", "explanation": "This copies changes since the last full backup. It does not make a new full one."}
+      ],
+      "answer": "b",
+      "explanation": "A synthetic full backup joins the last full backup with the later incrementals. The work happens on the backup system, so the file server stays free."
+    },
+    {
+      "id": "220-1202-4.3-004",
+      "objective": "4.3",
+      "type": "single-answer-choice",
+      "prompt": "A user needs last week's version of a report to compare with today's version. The backup holds the old one. Today's version must not be lost. How should the technician restore the file?",
+      "options": [
+        {"id": "a", "text": "With a full restore of the server", "explanation": "This is far too big and could overwrite newer files of other users."},
+        {"id": "b", "text": "In place, over the current file", "explanation": "This would overwrite today's version."},
+        {"id": "c", "text": "With a new full backup first", "explanation": "A new backup does not bring back the old file."},
+        {"id": "d", "text": "To an alternative location"}
+      ],
+      "answer": "d",
+      "explanation": "A restore to another folder keeps both versions. The user can then compare them."
+    },
+    {
+      "id": "220-1202-4.3-005",
+      "objective": "4.3",
+      "type": "single-answer-choice",
+      "prompt": "A company has made backups every night for two years without an error message. A server fails, and the technician finds that none of the backups can be restored. What should the company have done?",
+      "options": [
+        {"id": "a", "text": "Longer storage of backups", "explanation": "Older backups had the same fault."},
+        {"id": "b", "text": "Faster backup storage", "explanation": "Speed does not show whether a backup works."},
+        {"id": "c", "text": "Regular test restores"},
+        {"id": "d", "text": "More frequent backups", "explanation": "More bad backups would not help."}
+      ],
+      "answer": "c",
+      "explanation": "Only a test restore proves that a backup works. A success message shows only that the job finished."
+    },
+    {
+      "id": "220-1202-4.3-006",
+      "objective": "4.3",
+      "type": "single-answer-choice",
+      "prompt": "A company has its live files on a server. One backup copy is on a storage unit in the same room, and a second is on tapes in the same building. Which part of the 3-2-1 rule does it still NOT meet?",
+      "options": [
+        {"id": "a", "text": "Three copies of the data", "explanation": "The live files and two backups make three copies."},
+        {"id": "b", "text": "Two types of storage media", "explanation": "The backups use disks and tapes, so this is met."},
+        {"id": "c", "text": "One backup made every day", "explanation": "The 3-2-1 rule does not set how often backups are made."},
+        {"id": "d", "text": "One copy kept offsite"}
+      ],
+      "answer": "d",
+      "explanation": "The rule asks for three copies on two types of media, with one copy in another place. A fire in this building would destroy all three copies."
+    },
+    {
+      "id": "220-1202-4.3-007",
+      "objective": "4.3",
+      "type": "matching",
+      "prompt": "Match each backup term to its description. One of the options is not needed.",
+      "options": [
+        {"id": "a", "text": "Differential"},
+        {"id": "b", "text": "Grandfather"},
+        {"id": "c", "text": "Father"},
+        {"id": "d", "text": "Son"},
+        {"id": "e", "text": "Incremental"}
+      ],
+      "targets": [
+        {"id": "1", "text": "The daily backup set in a three-level rotation"},
+        {"id": "2", "text": "The weekly backup set in a three-level rotation"},
+        {"id": "3", "text": "The monthly backup set, kept the longest"},
+        {"id": "4", "text": "Copies only what changed since the last backup of any type"}
+      ],
+      "answer": [
+        {"target": "1", "option": "d"},
+        {"target": "2", "option": "c"},
+        {"target": "3", "option": "b"},
+        {"target": "4", "option": "e"}
+      ],
+      "explanation": "Grandfather-father-son keeps daily, weekly and monthly sets. An incremental backup copies the changes since the last backup of any type. A differential is not needed: it copies the changes since the last full backup."
+    },
+    {
+      "id": "220-1202-4.3-008",
+      "objective": "4.3",
+      "type": "multiple-answer-choice",
+      "prompt": "A company keeps its only backups on a drive that is always connected to the main server. Which TWO events could destroy the live data and the backups together?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "A fire in the server room"},
+        {"id": "b", "text": "A forgotten password of one user account", "explanation": "An administrator can reset it, and the data is not lost."},
+        {"id": "c", "text": "A ransomware attack on the server"},
+        {"id": "d", "text": "A slow internet connection at the office", "explanation": "This does not damage any data."},
+        {"id": "e", "text": "A user who deletes one old email", "explanation": "The backup would still hold the email."}
+      ],
+      "answer": ["a", "c"],
+      "explanation": "Ransomware can reach a connected drive, and a fire destroys everything in the room. An offline or offsite copy protects against both."
+    }
+  ]
+}

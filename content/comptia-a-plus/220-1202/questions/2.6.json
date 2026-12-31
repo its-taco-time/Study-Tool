@@ -1,0 +1,120 @@
+{
+  "questions": [
+    {
+      "id": "220-1202-2.6-001",
+      "objective": "2.6",
+      "type": "ordering",
+      "prompt": "Put these stages of the official malware removal process in order, from first to last.",
+      "items": [
+        {"id": "a", "text": "Disable System Restore"},
+        {"id": "b", "text": "Investigate and verify the symptoms"},
+        {"id": "c", "text": "Turn System Restore on and create a restore point"},
+        {"id": "d", "text": "Scan and remove the malware"},
+        {"id": "e", "text": "Update the anti-malware software"},
+        {"id": "f", "text": "Quarantine the infected system"}
+      ],
+      "answer": ["b", "f", "a", "e", "d", "c"],
+      "explanation": "The technician confirms the malware and isolates the PC before any other work. System Restore goes off before the clean-up, the tools are updated before the scan, and a new restore point is made only when the PC is clean."
+    },
+    {
+      "id": "220-1202-2.6-002",
+      "objective": "2.6",
+      "type": "single-answer-choice",
+      "prompt": "A home user's PC opens strange windows and sends emails by itself. A technician has confirmed that it has malware. What should they do next?",
+      "options": [
+        {"id": "a", "text": "Run a full scan with the current tools", "explanation": "The PC could spread the malware while the scan runs, so quarantine comes first."},
+        {"id": "b", "text": "Teach the user about safe email habits", "explanation": "This is the last step, after the PC is clean."},
+        {"id": "c", "text": "Create a new restore point in Windows", "explanation": "This would save the infected state. It comes near the end, when the PC is clean."},
+        {"id": "d", "text": "Disconnect the PC from the network"}
+      ],
+      "answer": "d",
+      "explanation": "After the symptoms are verified, the next step is to quarantine the system. This stops the malware from reaching other devices or contacting the attacker."
+    },
+    {
+      "id": "220-1202-2.6-003",
+      "objective": "2.6",
+      "type": "single-answer-choice",
+      "prompt": "A technician is cleaning malware from a Windows Home PC. Why should they disable System Restore before they remove the malware?",
+      "options": [
+        {"id": "a", "text": "Restore points hold the user's documents", "explanation": "Restore points mainly hold system files and settings, not documents."},
+        {"id": "b", "text": "System Restore blocks all antivirus scans", "explanation": "System Restore does not stop an antivirus from scanning."},
+        {"id": "c", "text": "System Restore needs an internet connection", "explanation": "It works offline, and this is not the reason for the step."},
+        {"id": "d", "text": "Restore points may contain the malware"}
+      ],
+      "answer": "d",
+      "explanation": "A restore point made after the infection may contain infected files. If the user restored it later, the malware could come back."
+    },
+    {
+      "id": "220-1202-2.6-004",
+      "objective": "2.6",
+      "type": "single-answer-choice",
+      "prompt": "A quarantined PC has malware that blocks the antivirus each time Windows starts normally. System Restore is off, and the definitions are up to date. What should the technician try next?",
+      "options": [
+        {"id": "a", "text": "Scan the PC in Safe Mode"},
+        {"id": "b", "text": "Turn System Restore back on", "explanation": "This comes after the PC is clean."},
+        {"id": "c", "text": "Schedule a scan for each night", "explanation": "The malware would block the scheduled scan as well."},
+        {"id": "d", "text": "Reconnect the PC to the network", "explanation": "This could spread the malware to other devices."}
+      ],
+      "answer": "a",
+      "explanation": "Safe Mode loads only basic drivers and services, so most malware does not start. A scan from a preinstallation environment is another option if this fails."
+    },
+    {
+      "id": "220-1202-2.6-005",
+      "objective": "2.6",
+      "type": "single-answer-choice",
+      "prompt": "Malware still returns after several full scans, one in Safe Mode and one from a preinstallation environment. The user's files are backed up and clean. What is the best next step?",
+      "options": [
+        {"id": "a", "text": "Return the PC to the user", "explanation": "The PC is not clean and could spread the malware."},
+        {"id": "b", "text": "Reinstall Windows on the PC"},
+        {"id": "c", "text": "Create a new restore point", "explanation": "The PC is still infected, so the restore point would be infected too."},
+        {"id": "d", "text": "Install a second antivirus program", "explanation": "Two antivirus programs can conflict, and several scans have already failed."}
+      ],
+      "answer": "b",
+      "explanation": "If the malware cannot be removed, a reimage or a clean install is the sure way to a clean system. The backup keeps the user's files safe."
+    },
+    {
+      "id": "220-1202-2.6-006",
+      "objective": "2.6",
+      "type": "multiple-answer-choice",
+      "prompt": "A technician has removed all malware from a PC, and the last scan found nothing. Which TWO tasks still remain in the official process?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "Verify the symptoms of the malware", "explanation": "This is the first step."},
+        {"id": "b", "text": "Quarantine the PC from the network", "explanation": "This happened near the start of the process."},
+        {"id": "c", "text": "Disable System Restore on the PC", "explanation": "This comes before the clean-up. Now it should be turned on again."},
+        {"id": "d", "text": "Schedule regular scans and run updates"},
+        {"id": "e", "text": "Explain safe habits to the user"}
+      ],
+      "answer": ["d", "e"],
+      "explanation": "After removal, the technician schedules scans, runs updates, turns System Restore back on, creates a restore point and educates the user."
+    },
+    {
+      "id": "220-1202-2.6-007",
+      "objective": "2.6",
+      "type": "single-answer-choice",
+      "prompt": "A technician cleaned a PC, updated it, scheduled scans and turned on System Restore again. A restore point now exists. The user had opened a fake invoice from an email. What should the technician do last?",
+      "options": [
+        {"id": "a", "text": "Turn off System Restore to save space", "explanation": "This removes the restore points that the technician has just prepared."},
+        {"id": "b", "text": "Delete the user's email account and mailbox", "explanation": "This stops the user from working and does not teach them anything."},
+        {"id": "c", "text": "Show the user how to spot such emails"},
+        {"id": "d", "text": "Remove the PC from quarantine and scan it", "explanation": "The PC has already been scanned and cleaned."}
+      ],
+      "answer": "c",
+      "explanation": "Education of the user is the final step. Without it, the user may open the next fake invoice and infect the PC again."
+    },
+    {
+      "id": "220-1202-2.6-008",
+      "objective": "2.6",
+      "type": "single-answer-choice",
+      "prompt": "A technician has quarantined a PC and disabled System Restore. The antivirus definitions are three months old. What should the technician do before the main scan?",
+      "options": [
+        {"id": "a", "text": "Create a restore point", "explanation": "The PC is still infected, so this would save the malware."},
+        {"id": "b", "text": "Update the anti-malware software"},
+        {"id": "c", "text": "Run a scan and update it afterwards", "explanation": "Old definitions can miss new malware, so the update comes first."},
+        {"id": "d", "text": "Reimage the system drive", "explanation": "This is for malware that scans cannot remove. No scan has run yet."}
+      ],
+      "answer": "b",
+      "explanation": "New definitions let the software recognise recent malware. The technician can bring the update on clean media, so that the PC stays off the network."
+    }
+  ]
+}

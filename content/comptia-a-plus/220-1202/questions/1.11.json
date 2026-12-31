@@ -1,0 +1,88 @@
+{
+  "questions": [
+    {
+      "id": "220-1202-1.11-001",
+      "objective": "1.11",
+      "type": "single-answer-choice",
+      "prompt": "A user's laptop has a 256 GB SSD, but their cloud storage holds 900 GB. They need to see all files in File Explorer and download only the ones they open. What should the technician set up in the sync app?",
+      "options": [
+        {"id": "a", "text": "A sync of every folder to the SSD", "explanation": "The files do not fit on the SSD."},
+        {"id": "b", "text": "Files that download on demand"},
+        {"id": "c", "text": "A pause of the sync app", "explanation": "This stops new changes from arriving and does not show all files."},
+        {"id": "d", "text": "A second account for the sync app", "explanation": "Another account would not show the same files."}
+      ],
+      "answer": "b",
+      "explanation": "On-demand files appear in File Explorer but stay in the cloud until the user opens them. This saves space on the SSD."
+    },
+    {
+      "id": "220-1202-1.11-002",
+      "objective": "1.11",
+      "type": "single-answer-choice",
+      "prompt": "A new employee can sign in to Microsoft 365 in a browser and read email. The desktop word processor opens but says that the account has no right to edit documents. Colleagues have no such problem. What should the administrator check?",
+      "options": [
+        {"id": "a", "text": "The user's file sync settings", "explanation": "Sync settings affect files, not the right to use the app."},
+        {"id": "b", "text": "The user's password expiry date", "explanation": "The sign-in works, so the password is valid."},
+        {"id": "c", "text": "The user's mailbox storage limit", "explanation": "Email works, and the mailbox size does not affect the desktop apps."},
+        {"id": "d", "text": "The licence assigned to the user"}
+      ],
+      "answer": "d",
+      "explanation": "Administrators assign licences to each user in a cloud suite. The new employee's plan may be missing or may not include the desktop apps."
+    },
+    {
+      "id": "220-1202-1.11-003",
+      "objective": "1.11",
+      "type": "single-answer-choice",
+      "prompt": "A company has an on-site Active Directory and a cloud productivity suite. Staff now have two passwords, and leavers sometimes keep their cloud access. What should the administrator set up?",
+      "options": [
+        {"id": "a", "text": "Video conferencing", "explanation": "This is a meeting tool. It does not manage accounts."},
+        {"id": "b", "text": "Folder redirection", "explanation": "This moves user folders to a server and does not affect cloud accounts."},
+        {"id": "c", "text": "Shared mailboxes", "explanation": "A shared mailbox lets several people read the same email. It does not link accounts."},
+        {"id": "d", "text": "Identity synchronisation"}
+      ],
+      "answer": "d",
+      "explanation": "Identity synchronisation copies accounts from the local directory to the cloud. Staff use one set of sign-in details, and a disabled account is disabled in both places."
+    },
+    {
+      "id": "220-1202-1.11-004",
+      "objective": "1.11",
+      "type": "matching",
+      "prompt": "Match each cloud tool to the need it fits best. One of the options is not needed.",
+      "options": [
+        {"id": "a", "text": "Word processor"},
+        {"id": "b", "text": "Instant messaging"},
+        {"id": "c", "text": "Spreadsheet"},
+        {"id": "d", "text": "Video conferencing"},
+        {"id": "e", "text": "Presentation software"}
+      ],
+      "targets": [
+        {"id": "1", "text": "A team tracks costs and needs totals and charts"},
+        {"id": "2", "text": "Staff in three countries want to talk face to face"},
+        {"id": "3", "text": "A worker needs a quick written answer from a colleague"},
+        {"id": "4", "text": "Two authors write a long report together"}
+      ],
+      "answer": [
+        {"target": "1", "option": "c"},
+        {"target": "2", "option": "d"},
+        {"target": "3", "option": "b"},
+        {"target": "4", "option": "a"}
+      ],
+      "explanation": "Spreadsheets calculate and chart numbers, and video conferencing gives live meetings. Instant messaging suits short questions, and a word processor suits long text. Presentation software is not needed: it makes slides."
+    },
+    {
+      "id": "220-1202-1.11-005",
+      "objective": "1.11",
+      "type": "multiple-answer-choice",
+      "prompt": "A user edits a shared document on a laptop, but colleagues do not see the changes. The laptop is online, and the colleagues' own changes appear for each other. Which TWO causes are likely?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "Sync is paused on one colleague's laptop", "explanation": "The colleagues all see each other's changes, so their sync works."},
+        {"id": "b", "text": "The user saved a copy outside the synced folder"},
+        {"id": "c", "text": "The cloud storage service is down for the whole company", "explanation": "The colleagues' changes still sync, so the service works."},
+        {"id": "d", "text": "Sync is paused on the user's laptop"},
+        {"id": "e", "text": "The colleagues have no access to the shared folder", "explanation": "They see each other's changes, so they do have access."}
+      ],
+      "answer": ["b", "d"],
+      "explanation": "The change must leave the user's laptop first. A paused sync app or a file saved outside the synced folder keeps it on the laptop only."
+    }
+  ]
+}

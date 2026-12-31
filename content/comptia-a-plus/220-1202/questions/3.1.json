@@ -1,0 +1,329 @@
+{
+  "questions": [
+    {
+      "id": "220-1202-3.1-001",
+      "objective": "3.1",
+      "type": "single-answer-choice",
+      "prompt": "A PC shows a blue screen each time Windows starts normally. The problem began right after a graphics driver update. The PC starts without errors in Safe Mode. What should the technician do?",
+      "options": [
+        {"id": "a", "text": "Roll back the graphics driver"},
+        {"id": "b", "text": "Rebuild the user's profile", "explanation": "The crash happens before anyone signs in, so the profile is not the cause."},
+        {"id": "c", "text": "Replace the power supply", "explanation": "The PC runs well in Safe Mode, and the timing points to the driver."},
+        {"id": "d", "text": "Reinstall Windows from media", "explanation": "This may work, but it takes far longer and is not needed for one bad driver."}
+      ],
+      "answer": "a",
+      "explanation": "Safe Mode uses a basic display driver, so the new graphics driver is the likely cause. Device Manager can return to the previous version."
+    },
+    {
+      "id": "220-1202-3.1-002",
+      "objective": "3.1",
+      "type": "single-answer-choice",
+      "prompt": "A PC shows \"No operating system found\" at start. The user plugged in a USB stick with photos last night and left it there. UEFI lists the internal SSD as healthy. What should the technician try first?",
+      "options": [
+        {"id": "a", "text": "Reinstall Windows on the SSD", "explanation": "The SSD is healthy, and a quick check should come before a reinstall."},
+        {"id": "b", "text": "Remove the USB stick and restart"},
+        {"id": "c", "text": "Update the PC's UEFI firmware to the latest version", "explanation": "The PC worked with this firmware until the stick was added."},
+        {"id": "d", "text": "Replace the internal SSD", "explanation": "UEFI reports that the SSD is healthy."}
+      ],
+      "answer": "b",
+      "explanation": "The PC may be trying to start from the USB stick, which has no operating system. If it now starts, the technician can put the internal drive first in the boot order."
+    },
+    {
+      "id": "220-1202-3.1-003",
+      "objective": "3.1",
+      "type": "single-answer-choice",
+      "prompt": "A PC loses its time each night when its power strip is switched off. In the morning, the UEFI screen shows a date from years ago. What is the most likely cause?",
+      "options": [
+        {"id": "a", "text": "A stopped Windows Time service", "explanation": "This service does not change the UEFI clock to a date from years ago."},
+        {"id": "b", "text": "A failed system drive", "explanation": "A bad drive causes start and file errors, not a reset clock."},
+        {"id": "c", "text": "A wrong time zone in Windows", "explanation": "This gives an error of whole hours, not a date from years ago in UEFI."},
+        {"id": "d", "text": "A flat CMOS battery"}
+      ],
+      "answer": "d",
+      "explanation": "The small battery on the motherboard keeps the clock running without mains power. When it is flat, the clock resets each time the PC loses power."
+    },
+    {
+      "id": "220-1202-3.1-004",
+      "objective": "3.1",
+      "type": "single-answer-choice",
+      "prompt": "A domain user cannot sign in to one PC. The message says that there is a time difference between the PC and the server. The PC's clock is 20 minutes slow, but it keeps time when it is turned off. What should the technician do?",
+      "options": [
+        {"id": "a", "text": "Reset the user's domain password", "explanation": "The message is about time, not about the password."},
+        {"id": "b", "text": "Rebuild the user's Windows profile", "explanation": "The sign-in fails before Windows loads the profile."},
+        {"id": "c", "text": "Sync the clock with the domain's time"},
+        {"id": "d", "text": "Replace the motherboard's CMOS battery", "explanation": "The clock keeps running without power, so the battery is good."}
+      ],
+      "answer": "c",
+      "explanation": "Kerberos sign-ins fail if the clocks differ too much, by default by more than five minutes. The Windows Time service can bring the PC back in line with the domain."
+    },
+    {
+      "id": "220-1202-3.1-005",
+      "objective": "3.1",
+      "type": "single-answer-choice",
+      "prompt": "One user waits eight minutes for the desktop to appear after sign-in on any domain PC. Other users on the same PCs wait a few seconds. The user has a roaming profile and keeps 30 GB of videos on the desktop. What should the technician do?",
+      "options": [
+        {"id": "a", "text": "Add more memory to the user's own PC", "explanation": "The delay follows the user to every PC, so one PC's RAM is not the cause."},
+        {"id": "b", "text": "Replace the network switch", "explanation": "Other users on the same network sign in quickly."},
+        {"id": "c", "text": "Run sfc /scannow on each PC", "explanation": "Other users have no problem on these PCs, so the system files are fine."},
+        {"id": "d", "text": "Move the videos off the desktop"}
+      ],
+      "answer": "d",
+      "explanation": "A roaming profile is copied from the server at each sign-in. The 30 GB of videos are part of it, so every sign-in is slow."
+    },
+    {
+      "id": "220-1202-3.1-006",
+      "objective": "3.1",
+      "type": "single-answer-choice",
+      "prompt": "A user signs in to their own PC and finds an empty desktop. Windows says that it signed them in with a temporary profile. A restart does not help. Other accounts on the PC work well. What should the technician do?",
+      "options": [
+        {"id": "a", "text": "Rebuild the user's profile"},
+        {"id": "b", "text": "Extend the system partition", "explanation": "Other accounts load their profiles, so space is not the likely cause."},
+        {"id": "c", "text": "Reset the user's password", "explanation": "The user can sign in, so the password is correct."},
+        {"id": "d", "text": "Reinstall Windows on the PC", "explanation": "Other accounts work, so this is too big a step."}
+      ],
+      "answer": "a",
+      "explanation": "Windows uses a temporary profile when it cannot load the real one. The technician backs up the user's files, creates a new profile and copies the files into it."
+    },
+    {
+      "id": "220-1202-3.1-007",
+      "objective": "3.1",
+      "type": "single-answer-choice",
+      "prompt": "A backup service has not started since Monday. Its log says \"logon failure\". The service runs under a special account, and the administrator changed that account's password on Monday. What should the technician do?",
+      "options": [
+        {"id": "a", "text": "Enter the new password for the service"},
+        {"id": "b", "text": "Reinstall the backup program on the server", "explanation": "The program worked until the password change."},
+        {"id": "c", "text": "Set the service to start automatically", "explanation": "It would still try to use the old password."},
+        {"id": "d", "text": "Add more memory to the server", "explanation": "The log shows a sign-in problem, not a lack of memory."}
+      ],
+      "answer": "a",
+      "explanation": "A service that runs under an account stores that account's password. After a change, the new password must be entered on the Log On tab of the service."
+    },
+    {
+      "id": "220-1202-3.1-008",
+      "objective": "3.1",
+      "type": "single-answer-choice",
+      "prompt": "A service does not start, and the error says that a dependency service failed to start. What should the technician do first?",
+      "options": [
+        {"id": "a", "text": "Find and start the service it depends on"},
+        {"id": "b", "text": "Set the service's start-up type to Manual", "explanation": "It would still need the other service."},
+        {"id": "c", "text": "End the service's process in Task Manager", "explanation": "The service is not running, so there is no process to end."},
+        {"id": "d", "text": "Reinstall the program that owns the service", "explanation": "The message points to another service, so check that one first."}
+      ],
+      "answer": "a",
+      "explanation": "Some services need others to run first. The Dependencies tab in the Services console shows which ones to check."
+    },
+    {
+      "id": "220-1202-3.1-009",
+      "objective": "3.1",
+      "type": "single-answer-choice",
+      "prompt": "A drawing program closes with an error many times a day since its update yesterday. Other programs work well. The vendor confirms a fault in the new version and has no fix yet. The user needs the program today. What should the technician do?",
+      "options": [
+        {"id": "a", "text": "Run the program from a new user profile", "explanation": "The fault is in the program, so it would also crash there."},
+        {"id": "b", "text": "Add more RAM to the user's PC", "explanation": "The vendor has confirmed a fault in the program itself."},
+        {"id": "c", "text": "Restore Windows from the recovery partition", "explanation": "Windows is not at fault, and this would remove the user's programs."},
+        {"id": "d", "text": "Reinstall the program's previous version"}
+      ],
+      "answer": "d",
+      "explanation": "The old version worked until the update. Going back to it lets the user work until the vendor releases a fix."
+    },
+    {
+      "id": "220-1202-3.1-010",
+      "objective": "3.1",
+      "type": "single-answer-choice",
+      "prompt": "Only one program on a PC fails to start. The message says that a .dll file in the program's own folder is missing. The PC scans clean for malware. What is the best fix?",
+      "options": [
+        {"id": "a", "text": "Copy a .dll file from a random website", "explanation": "The file could be the wrong version or contain malware."},
+        {"id": "b", "text": "Run sfc /scannow in Command Prompt", "explanation": "This checks Windows' own files, not files in another program's folder."},
+        {"id": "c", "text": "Roll back the display driver", "explanation": "A driver does not put files in this program's folder."},
+        {"id": "d", "text": "Repair or reinstall the program"}
+      ],
+      "answer": "d",
+      "explanation": "A repair or reinstall puts back all of the program's files in the right versions."
+    },
+    {
+      "id": "220-1202-3.1-011",
+      "objective": "3.1",
+      "type": "single-answer-choice",
+      "prompt": "A PC with 8 GB of RAM shows low memory warnings every afternoon. Task Manager shows that the five programs the user needs for work use normal amounts, but together they fill the RAM. What is the best lasting fix?",
+      "options": [
+        {"id": "a", "text": "Reinstall the five programs", "explanation": "Each program uses a normal amount of memory."},
+        {"id": "b", "text": "Defragment the system drive", "explanation": "This does not add memory."},
+        {"id": "c", "text": "Restart the PC every afternoon", "explanation": "The same programs would fill the RAM again."},
+        {"id": "d", "text": "Install more RAM"}
+      ],
+      "answer": "d",
+      "explanation": "The user really needs more memory than the PC has. More RAM lets all five programs run without warnings."
+    },
+    {
+      "id": "220-1202-3.1-012",
+      "objective": "3.1",
+      "type": "single-answer-choice",
+      "prompt": "A PC with 32 GB of RAM runs well in the morning but warns about low memory by 16:00. Task Manager shows that one small notes program grows from 200 MB to 24 GB during the day. What should the technician do?",
+      "options": [
+        {"id": "a", "text": "Install another 32 GB of RAM", "explanation": "The program would fill the extra memory too, just later."},
+        {"id": "b", "text": "Run Disk Cleanup on the system drive", "explanation": "This frees up drive space, not memory."},
+        {"id": "c", "text": "Update or replace the notes program"},
+        {"id": "d", "text": "Turn off the paging file", "explanation": "This leaves Windows with less memory in total."}
+      ],
+      "answer": "c",
+      "explanation": "The program has a memory leak: it takes memory and never gives it back. An update may fix the fault, and a restart of the program helps for a short time."
+    },
+    {
+      "id": "220-1202-3.1-013",
+      "objective": "3.1",
+      "type": "single-answer-choice",
+      "prompt": "A user connects a new webcam to a hub that already holds eight USB devices. Windows says \"Not enough USB controller resources\". The webcam works on another PC. What should the technician do first?",
+      "options": [
+        {"id": "a", "text": "Add a second hub to the end of the first hub", "explanation": "The new hub would still use the same controller."},
+        {"id": "b", "text": "Move some devices to another controller's ports"},
+        {"id": "c", "text": "Install more RAM so the hub can support the webcam", "explanation": "The message is about the USB controller, not system memory."},
+        {"id": "d", "text": "Replace the webcam with a new one of the same model", "explanation": "The webcam works on another PC, so it is not faulty."}
+      ],
+      "answer": "b",
+      "explanation": "Each USB controller can support only a limited amount of devices and traffic. Ports on another controller, often on the other side of the PC, share out the load."
+    },
+    {
+      "id": "220-1202-3.1-014",
+      "objective": "3.1",
+      "type": "single-answer-choice",
+      "prompt": "Twenty PCs lost their connection to one printer model the morning after a monthly Windows update. The vendor and Microsoft confirm that this update is the cause. The PCs are otherwise healthy. What should the technician do for now?",
+      "options": [
+        {"id": "a", "text": "Uninstall the update on the PCs"},
+        {"id": "b", "text": "Reset the PCs to factory settings", "explanation": "This removes programs and takes far more time than needed."},
+        {"id": "c", "text": "Rebuild the profiles of all users", "explanation": "The fault comes from the update, not from the profiles."},
+        {"id": "d", "text": "Replace the printers in the office", "explanation": "The printers worked before the update."}
+      ],
+      "answer": "a",
+      "explanation": "Windows can remove a recent update from its update history. The technician should also pause the update until a corrected version is ready."
+    },
+    {
+      "id": "220-1202-3.1-015",
+      "objective": "3.1",
+      "type": "single-answer-choice",
+      "prompt": "A PC turns itself off after about ten minutes of video editing. It runs all day with light office work. A monitoring tool shows the CPU at 100 °C just before each shutdown, and the vents are full of dust. What should the technician do first?",
+      "options": [
+        {"id": "a", "text": "Clean the vents and the fans"},
+        {"id": "b", "text": "Replace the system drive", "explanation": "A drive fault does not explain the high CPU temperature."},
+        {"id": "c", "text": "Restore Windows to last week", "explanation": "Dust is a physical problem that software cannot fix."},
+        {"id": "d", "text": "Reinstall the video editor", "explanation": "The editor makes the CPU work hard, but the heat causes the shutdowns."}
+      ],
+      "answer": "a",
+      "explanation": "The PC shuts down to protect the CPU from heat. Dust blocks the airflow, so heavy work makes the CPU too hot."
+    },
+    {
+      "id": "220-1202-3.1-016",
+      "objective": "3.1",
+      "type": "single-answer-choice",
+      "prompt": "A PC starts to a black screen with an error that boot configuration data is missing. UEFI lists the drive as healthy, and no drives were added or changed. The user has important files on it. What should the technician try first?",
+      "options": [
+        {"id": "a", "text": "Startup Repair from Windows recovery"},
+        {"id": "b", "text": "Disk Cleanup from Safe Mode", "explanation": "Windows does not start, and this tool does not repair boot files."},
+        {"id": "c", "text": "A clean install of Windows", "explanation": "This erases the files and is not a first step."},
+        {"id": "d", "text": "A new drive and a restored image", "explanation": "The drive is healthy."}
+      ],
+      "answer": "a",
+      "explanation": "The files that start Windows are damaged. Startup Repair can rebuild them and leaves the user's data in place."
+    },
+    {
+      "id": "220-1202-3.1-017",
+      "objective": "3.1",
+      "type": "single-answer-choice",
+      "prompt": "A PC in a public library has become unstable. It uses the library's standard image and holds no user data. A replacement must be ready in 30 minutes. What is the best fix?",
+      "options": [
+        {"id": "a", "text": "Order a PC with a faster CPU", "explanation": "A new PC cannot arrive in 30 minutes, and speed is not the problem."},
+        {"id": "b", "text": "Rebuild each user's profile", "explanation": "The whole system is unstable, and no user data is kept."},
+        {"id": "c", "text": "Deploy the standard image"},
+        {"id": "d", "text": "Test each program for faults", "explanation": "This could take hours and is not needed."}
+      ],
+      "answer": "c",
+      "explanation": "A new image returns the PC to a known good state quickly. Nothing is lost, because the PC holds no local data."
+    },
+    {
+      "id": "220-1202-3.1-018",
+      "objective": "3.1",
+      "type": "multiple-answer-choice",
+      "prompt": "Windows has been unstable since a power cut, and several of its own tools report corrupted files. Which TWO commands can repair Windows system files?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "format C: /q", "explanation": "This erases a volume instead of repairing files."},
+        {"id": "b", "text": "sfc /scannow"},
+        {"id": "c", "text": "DISM /Online /Cleanup-Image /RestoreHealth"},
+        {"id": "d", "text": "gpupdate /force", "explanation": "This refreshes policy settings and does not repair files."},
+        {"id": "e", "text": "ipconfig /renew", "explanation": "This asks for a new IP address."}
+      ],
+      "answer": ["b", "c"],
+      "explanation": "System File Checker replaces damaged system files from a local store. DISM repairs that store if it is damaged too."
+    },
+    {
+      "id": "220-1202-3.1-019",
+      "objective": "3.1",
+      "type": "multiple-answer-choice",
+      "prompt": "A new design program crashes when a user opens large projects. The vendor lists 16 GB of RAM and a graphics card with DirectX 12. Which TWO tools can show whether the PC meets these requirements?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "The DirectX Diagnostic Tool"},
+        {"id": "b", "text": "The Services console", "explanation": "This lists background services, not hardware."},
+        {"id": "c", "text": "Task Scheduler's library", "explanation": "This lists tasks that run at set times."},
+        {"id": "d", "text": "Task Manager's Performance tab"},
+        {"id": "e", "text": "Disk Cleanup's list of files", "explanation": "This shows files that can be deleted."}
+      ],
+      "answer": ["a", "d"],
+      "explanation": "The Performance tab shows the installed RAM and the graphics card. The dxdiag tool shows the memory and the supported DirectX version."
+    },
+    {
+      "id": "220-1202-3.1-020",
+      "objective": "3.1",
+      "type": "ordering",
+      "prompt": "A bad network driver causes a blue screen at each normal start. Put the steps to fix it in order, from first to last.",
+      "items": [
+        {"id": "a", "text": "Sign in and open Device Manager"},
+        {"id": "b", "text": "Restart Windows normally to test"},
+        {"id": "c", "text": "Open the Windows recovery menu"},
+        {"id": "d", "text": "Roll back the network driver"},
+        {"id": "e", "text": "Choose Safe Mode in Startup Settings"}
+      ],
+      "answer": ["c", "e", "a", "d", "b"],
+      "explanation": "The recovery menu leads to Startup Settings, which offers Safe Mode. Only after Windows runs can the technician open Device Manager, roll back the driver and test a normal start."
+    },
+    {
+      "id": "220-1202-3.1-021",
+      "objective": "3.1",
+      "type": "matching",
+      "prompt": "Match each symptom to the most likely fix. One of the options is not needed.",
+      "options": [
+        {"id": "a", "text": "Replace the CMOS battery"},
+        {"id": "b", "text": "Restart the Print Spooler service"},
+        {"id": "c", "text": "Remove the new RAM module"},
+        {"id": "d", "text": "Free up drive space"},
+        {"id": "e", "text": "Disable start-up apps"}
+      ],
+      "targets": [
+        {"id": "1", "text": "The PC is slow, and its system drive has 400 MB left"},
+        {"id": "2", "text": "All print jobs stay in the queue of one PC"},
+        {"id": "3", "text": "The PC is slow only in the first minutes after sign-in"},
+        {"id": "4", "text": "Random blue screens began when the memory was upgraded"}
+      ],
+      "answer": [
+        {"target": "1", "option": "d"},
+        {"target": "2", "option": "b"},
+        {"target": "3", "option": "e"},
+        {"target": "4", "option": "c"}
+      ],
+      "explanation": "Windows needs free space to work, and a stuck queue often clears when the spooler restarts. Fewer start-up apps make sign-in faster, and crashes after a RAM upgrade point to the new module. A CMOS battery is not needed: it fixes a clock that resets."
+    },
+    {
+      "id": "220-1202-3.1-022",
+      "objective": "3.1",
+      "type": "ordering",
+      "prompt": "Put these fixes for a faulty Windows PC in order, from the one that changes the least on the PC to the one that changes the most.",
+      "items": [
+        {"id": "a", "text": "Format the drive and install Windows again"},
+        {"id": "b", "text": "Restart the PC"},
+        {"id": "c", "text": "Reset the PC and keep personal files"},
+        {"id": "d", "text": "Use System Restore to go back one day"}
+      ],
+      "answer": ["b", "d", "c", "a"],
+      "explanation": "A restart changes nothing that is stored. System Restore undoes recent system changes, a reset removes the installed programs, and a format also erases all personal files."
+    }
+  ]
+}

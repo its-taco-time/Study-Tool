@@ -1,0 +1,102 @@
+{
+  "questions": [
+    {
+      "id": "220-1202-4.9-001",
+      "objective": "4.9",
+      "type": "single-answer-choice",
+      "prompt": "An administrator must manage a Linux server from home through a command line. The connection must be encrypted. Which method fits best?",
+      "options": [
+        {"id": "a", "text": "RDP", "explanation": "This is mainly for a graphical Windows desktop."},
+        {"id": "b", "text": "SSH"},
+        {"id": "c", "text": "WinRM", "explanation": "This manages Windows computers, not Linux servers."},
+        {"id": "d", "text": "VNC", "explanation": "This shows a graphical desktop, and basic versions do not encrypt well."}
+      ],
+      "answer": "b",
+      "explanation": "Secure Shell (SSH) gives an encrypted command line on a remote system. It is the normal way to manage Linux servers."
+    },
+    {
+      "id": "220-1202-4.9-002",
+      "objective": "4.9",
+      "type": "matching",
+      "prompt": "Match each remote access technology to its description. One of the options is not needed.",
+      "options": [
+        {"id": "a", "text": "RDP"},
+        {"id": "b", "text": "WinRM"},
+        {"id": "c", "text": "RMM"},
+        {"id": "d", "text": "VPN"},
+        {"id": "e", "text": "SPICE"}
+      ],
+      "targets": [
+        {"id": "1", "text": "Microsoft's protocol for a full Windows desktop session"},
+        {"id": "2", "text": "Shows the desktop of a virtual machine"},
+        {"id": "3", "text": "Runs PowerShell commands on remote Windows computers"},
+        {"id": "4", "text": "Lets a service provider monitor and update many clients' PCs"}
+      ],
+      "answer": [
+        {"target": "1", "option": "a"},
+        {"target": "2", "option": "e"},
+        {"target": "3", "option": "b"},
+        {"target": "4", "option": "c"}
+      ],
+      "explanation": "RDP shows a Windows desktop, and SPICE was made for virtual machines. WinRM carries PowerShell remote commands, and remote monitoring and management (RMM) tools look after many PCs. A VPN is not needed: it connects a device to a private network."
+    },
+    {
+      "id": "220-1202-4.9-003",
+      "objective": "4.9",
+      "type": "single-answer-choice",
+      "prompt": "A user at home needs live help with a program on their own PC. The technician must see the same screen as the user, who has no VPN and no technical skills. Which method is best?",
+      "options": [
+        {"id": "a", "text": "A screen-sharing session that the user accepts"},
+        {"id": "b", "text": "An SSH session to the user's PC", "explanation": "This gives only a command line, and the user would have to set it up."},
+        {"id": "c", "text": "A WinRM session to the user's PC", "explanation": "This runs commands but does not show the screen."},
+        {"id": "d", "text": "An RDP port that is open to the internet", "explanation": "This is a serious security risk, and RDP hides the screen from the user."}
+      ],
+      "answer": "a",
+      "explanation": "Screen-sharing tools work through the internet, and the user starts and accepts the session. Both people see the same screen."
+    },
+    {
+      "id": "220-1202-4.9-004",
+      "objective": "4.9",
+      "type": "single-answer-choice",
+      "prompt": "A company opened TCP port 3389 on its firewall so that staff can use Remote Desktop from home. The logs now show thousands of failed sign-ins from abroad. What is the best fix?",
+      "options": [
+        {"id": "a", "text": "Close the port and require a VPN with MFA"},
+        {"id": "b", "text": "Ask staff to use Remote Desktop less often", "explanation": "The port would still be open to attackers."},
+        {"id": "c", "text": "Move Remote Desktop to another open port", "explanation": "Attackers scan for open ports, so they would soon find the new one."},
+        {"id": "d", "text": "Turn off the logs for failed sign-ins", "explanation": "This hides the attacks but does not stop them."}
+      ],
+      "answer": "a",
+      "explanation": "Remote Desktop should not face the internet directly. With a VPN and multifactor authentication, only approved staff can reach it."
+    },
+    {
+      "id": "220-1202-4.9-005",
+      "objective": "4.9",
+      "type": "multiple-answer-choice",
+      "prompt": "A company uses an RMM tool to control 500 client PCs. An attacker who signs in to it could control all of them. Which TWO measures protect the tool best?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "Install the vendor's security updates quickly"},
+        {"id": "b", "text": "Send the tool's password by email each month", "explanation": "Attackers often read stolen mailboxes."},
+        {"id": "c", "text": "Require multifactor authentication"},
+        {"id": "d", "text": "Let all staff sign in to the tool from anywhere", "explanation": "This gives attackers more accounts and places to try."},
+        {"id": "e", "text": "Share one administrator account among the team", "explanation": "Nobody could see who did what, and a leak affects everyone."}
+      ],
+      "answer": ["a", "c"],
+      "explanation": "Multifactor authentication stops a stolen password from being enough. Quick updates close flaws that attackers look for in these tools."
+    },
+    {
+      "id": "220-1202-4.9-006",
+      "objective": "4.9",
+      "type": "single-answer-choice",
+      "prompt": "A technician chooses a tool to view and control the screens of Windows, macOS and Linux PCs on the office network. It should use an open standard that sends the screen picture. Which one fits?",
+      "options": [
+        {"id": "a", "text": "VNC"},
+        {"id": "b", "text": "RDP", "explanation": "This is Microsoft's own protocol, made mainly for Windows hosts."},
+        {"id": "c", "text": "SSH", "explanation": "This gives a command line, not a screen."},
+        {"id": "d", "text": "WinRM", "explanation": "This runs commands on Windows computers only."}
+      ],
+      "answer": "a",
+      "explanation": "Virtual Network Computing (VNC) sends the screen picture and works on all three systems. Sessions should go through a VPN or SSH, because some versions encrypt poorly."
+    }
+  ]
+}

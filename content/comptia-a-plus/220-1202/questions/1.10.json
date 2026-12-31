@@ -1,0 +1,90 @@
+{
+  "questions": [
+    {
+      "id": "220-1202-1.10-001",
+      "objective": "1.10",
+      "type": "single-answer-choice",
+      "prompt": "A user has a PC with a 32-bit edition of Windows 10. They download the 64-bit version of an app, and Windows says that the app cannot run on this PC. The app also comes in a 32-bit version. What is the quickest fix?",
+      "options": [
+        {"id": "a", "text": "Run the 64-bit app in compatibility mode", "explanation": "This mode imitates older Windows versions. It cannot run 64-bit code on a 32-bit system."},
+        {"id": "b", "text": "Add more RAM and run the 64-bit app again", "explanation": "More memory does not change the type of the system."},
+        {"id": "c", "text": "Run the 64-bit app as an administrator", "explanation": "More rights do not let a 32-bit system run 64-bit code."},
+        {"id": "d", "text": "Install the 32-bit version of the app"}
+      ],
+      "answer": "d",
+      "explanation": "A 32-bit operating system can run only 32-bit apps. A 64-bit Windows system can run both."
+    },
+    {
+      "id": "220-1202-1.10-002",
+      "objective": "1.10",
+      "type": "single-answer-choice",
+      "prompt": "A designer's 3D app needs a graphics card with at least 8 GB of its own memory. Their PC has a fast CPU, 64 GB of RAM and only integrated graphics. What should the technician recommend?",
+      "options": [
+        {"id": "a", "text": "Add more system RAM for the integrated graphics", "explanation": "Integrated graphics borrow system RAM. The app needs a card with its own memory."},
+        {"id": "b", "text": "Add a dedicated graphics card with 8 GB VRAM"},
+        {"id": "c", "text": "Move the app to a faster and larger NVMe SSD", "explanation": "Faster storage shortens loading times but does not meet the graphics requirement."},
+        {"id": "d", "text": "Replace the CPU with one that has more cores", "explanation": "The CPU is already fast and does not add graphics memory."}
+      ],
+      "answer": "b",
+      "explanation": "A dedicated graphics card has its own processor and memory (VRAM). Integrated graphics have neither the memory nor the speed that this app needs."
+    },
+    {
+      "id": "220-1202-1.10-003",
+      "objective": "1.10",
+      "type": "single-answer-choice",
+      "prompt": "A technician downloads an app as an .iso file on a Windows 11 PC with no optical drive. How can they start the installer?",
+      "options": [
+        {"id": "a", "text": "Burn the .iso file to a disc and insert it", "explanation": "The PC has no optical drive to read a disc."},
+        {"id": "b", "text": "Open the .iso file in the registry editor", "explanation": "The registry editor changes Windows settings. It does not open disc images."},
+        {"id": "c", "text": "Rename the .iso file so that it ends in .exe", "explanation": "A new name does not turn a disc image into a program."},
+        {"id": "d", "text": "Mount the .iso file and run setup from it"}
+      ],
+      "answer": "d",
+      "explanation": "An .iso file is an image of a disc. Windows can mount it as a virtual drive, and the technician then runs the installer from there."
+    },
+    {
+      "id": "220-1202-1.10-004",
+      "objective": "1.10",
+      "type": "multiple-answer-choice",
+      "prompt": "A company plans to install new video editing software on 60 PCs in one office. Which TWO are effects on the NETWORK that it should consider?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "The cost of training staff to use the software", "explanation": "This is an effect on the business, not on the network."},
+        {"id": "b", "text": "The bandwidth used to send the installer to all PCs"},
+        {"id": "c", "text": "The free space needed on each PC's own drive", "explanation": "This is an effect on the device."},
+        {"id": "d", "text": "The licence terms for use of the software", "explanation": "This is a business and legal matter."},
+        {"id": "e", "text": "The traffic from large projects saved to the file server"}
+      ],
+      "answer": ["b", "e"],
+      "explanation": "Copying a large installer to 60 PCs and moving big project files both use a lot of bandwidth. The other points matter too, but they do not affect the network."
+    },
+    {
+      "id": "220-1202-1.10-005",
+      "objective": "1.10",
+      "type": "single-answer-choice",
+      "prompt": "An engineer installs a costly design program. It installs without errors but closes with \"licence device not found\". The engineer's old PC ran the same version without trouble. What is most likely missing?",
+      "options": [
+        {"id": "a", "text": "The dedicated graphics card", "explanation": "A missing card gives a graphics error or slow drawing, not this message."},
+        {"id": "b", "text": "The USB hardware token"},
+        {"id": "c", "text": "The 64-bit operating system", "explanation": "The program would not install or start at all on the wrong type of system."},
+        {"id": "d", "text": "The latest program update", "explanation": "The same version worked on the old PC."}
+      ],
+      "answer": "b",
+      "explanation": "Some expensive programs check for a hardware token, or dongle, that proves the licence. It is probably still plugged into the old PC."
+    },
+    {
+      "id": "220-1202-1.10-006",
+      "objective": "1.10",
+      "type": "single-answer-choice",
+      "prompt": "A company must give 80 new, identical PCs the same Windows setup with the same ten apps before Monday. Which method is the most efficient?",
+      "options": [
+        {"id": "a", "text": "Installation from a mounted ISO", "explanation": "This installs one app on one PC at a time."},
+        {"id": "b", "text": "Image deployment from a server"},
+        {"id": "c", "text": "Downloads from each vendor's website", "explanation": "Someone would have to install ten apps on every PC by hand."},
+        {"id": "d", "text": "Installation from DVDs on each PC", "explanation": "This repeats the same work 80 times."}
+      ],
+      "answer": "b",
+      "explanation": "A technician builds one PC with Windows and the apps, then captures it as an image. The server can copy that image to many PCs at the same time."
+    }
+  ]
+}

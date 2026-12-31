@@ -1,0 +1,102 @@
+{
+  "questions": [
+    {
+      "id": "220-1202-2.9-001",
+      "objective": "2.9",
+      "type": "single-answer-choice",
+      "prompt": "A company wants to destroy the data on old mechanical hard drives. It does not plan to use the drives again. Which device wipes them with a strong magnetic field?",
+      "options": [
+        {"id": "a", "text": "A degausser"},
+        {"id": "b", "text": "A shredder", "explanation": "This cuts the drive into small pieces. It does not use a magnetic field."},
+        {"id": "c", "text": "An incinerator", "explanation": "This burns the drive."},
+        {"id": "d", "text": "A drill press", "explanation": "This makes holes through the platters."}
+      ],
+      "answer": "a",
+      "explanation": "A degausser destroys the magnetic pattern on the platters. The drive cannot be used again afterwards."
+    },
+    {
+      "id": "220-1202-2.9-002",
+      "objective": "2.9",
+      "type": "single-answer-choice",
+      "prompt": "A technician must dispose of 50 faulty SSDs that held medical records. The drives no longer respond to any PC. Which method makes sure that nobody can read the data?",
+      "options": [
+        {"id": "a", "text": "Shredding into very small pieces"},
+        {"id": "b", "text": "Standard formatting in Windows", "explanation": "The drives do not respond, and a quick format leaves the data in place."},
+        {"id": "c", "text": "Degaussing with a strong magnet", "explanation": "SSDs store data in flash chips, not magnetically, so this does not work."},
+        {"id": "d", "text": "Overwriting with a wiping program", "explanation": "The faulty drives do not respond, so no program can write to them."}
+      ],
+      "answer": "a",
+      "explanation": "Physical destruction works on dead drives and on flash storage. The pieces must be small enough to break up every memory chip."
+    },
+    {
+      "id": "220-1202-2.9-003",
+      "objective": "2.9",
+      "type": "single-answer-choice",
+      "prompt": "A company pays an outside firm to destroy its old drives. An auditor later asks for proof that each drive was destroyed. Which document should the company show?",
+      "options": [
+        {"id": "a", "text": "The certificate of destruction"},
+        {"id": "b", "text": "The safety data sheet", "explanation": "This describes the dangers of a chemical product."},
+        {"id": "c", "text": "The service level agreement", "explanation": "This sets the level of service, but it does not prove that work was done."},
+        {"id": "d", "text": "The purchase order for the drives", "explanation": "This proves that the drives were bought, not destroyed."}
+      ],
+      "answer": "a",
+      "explanation": "The disposal firm issues a certificate of destruction. It normally lists the serial numbers, the date and the method."
+    },
+    {
+      "id": "220-1202-2.9-004",
+      "objective": "2.9",
+      "type": "single-answer-choice",
+      "prompt": "A company wants to give 30 working PCs with mechanical drives to a school. The company's data must not be recoverable, but the school must be able to use the drives. What should a technician do?",
+      "options": [
+        {"id": "a", "text": "Drill holes through each of the drives", "explanation": "The drives would no longer work for the school."},
+        {"id": "b", "text": "Run a quick format on the drives", "explanation": "This mostly clears the file index. Recovery tools can still find the data."},
+        {"id": "c", "text": "Overwrite every sector of the drives"},
+        {"id": "d", "text": "Degauss the drives with a strong magnet", "explanation": "The drives would no longer work for the school."}
+      ],
+      "answer": "c",
+      "explanation": "Wiping software writes over the whole drive, so the old data is gone but the drive still works. The school can then install its own system."
+    },
+    {
+      "id": "220-1202-2.9-005",
+      "objective": "2.9",
+      "type": "matching",
+      "prompt": "Match each term about drive disposal to its description. One of the options is not needed.",
+      "options": [
+        {"id": "a", "text": "Low-level format"},
+        {"id": "b", "text": "Degaussing"},
+        {"id": "c", "text": "Incineration"},
+        {"id": "d", "text": "Quick format"},
+        {"id": "e", "text": "Drilling"}
+      ],
+      "targets": [
+        {"id": "1", "text": "Makes holes through the platters by hand"},
+        {"id": "2", "text": "Destroys drives with very high heat"},
+        {"id": "3", "text": "Erases the whole surface, normally done at the factory"},
+        {"id": "4", "text": "Makes a new file system but leaves old data on the drive"}
+      ],
+      "answer": [
+        {"target": "1", "option": "e"},
+        {"target": "2", "option": "c"},
+        {"target": "3", "option": "a"},
+        {"target": "4", "option": "d"}
+      ],
+      "explanation": "Drilling and incineration destroy the drive itself. A low-level format works on the whole surface, while a quick format only prepares a new file system. Degaussing is not needed: it uses a magnetic field."
+    },
+    {
+      "id": "220-1202-2.9-006",
+      "objective": "2.9",
+      "type": "multiple-answer-choice",
+      "prompt": "Before a company throws away old drives, which TWO things should it check in the rules that apply to it?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "How long the maker's warranty on the drives lasts", "explanation": "A warranty covers repair or replacement. It is not a disposal rule."},
+        {"id": "b", "text": "How electronic waste must be recycled"},
+        {"id": "c", "text": "How long the law says that records must be kept"},
+        {"id": "d", "text": "How the drives were connected to the PCs", "explanation": "The interface does not change the disposal rules."},
+        {"id": "e", "text": "How much the company first paid for the drives", "explanation": "The price matters for accounts, not for the disposal rules."}
+      ],
+      "answer": ["b", "c"],
+      "explanation": "Data protection and retention rules say which records must be kept and when they must be destroyed. Environmental rules control how electronic waste is handled."
+    }
+  ]
+}
