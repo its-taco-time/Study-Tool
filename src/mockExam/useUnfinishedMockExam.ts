@@ -38,7 +38,7 @@ export function useUnfinishedMockExam(): {
       if (!saved) return
       setSaved(undefined)
       store
-        .endMockExam(saved.sessionId)
+        .discardMockExam(saved.sessionId)
         .catch((error: unknown) => console.error('Could not discard the Mock Exam', error))
     },
   }

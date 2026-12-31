@@ -223,9 +223,12 @@ describe('the countdown', () => {
     const first = renderApp({ library })
     await startMockExam(first.user)
     const prompts: string[] = []
-    for (let number = 1; number <= 3; number++) prompts.push(await answer(first.user, 'Right'))
+    for (let number = 1; number <= 3; number++) {
+      pass(1)
+      prompts.push(await answer(first.user, 'Right'))
+    }
     const next = screen.getByText(/ question \d+$/).textContent!
-    pass(61)
+    pass(58)
     expect(screen.getByRole('timer')).toHaveTextContent('88:59')
     first.unmount()
 
@@ -242,7 +245,10 @@ describe('the countdown', () => {
     pass(1)
     expect(screen.getByRole('timer')).toHaveTextContent('88:58')
 
-    for (let number = 4; number <= 10; number++) prompts.push(await answer(second.user, 'Right'))
+    for (let number = 4; number <= 10; number++) {
+      pass(1)
+      prompts.push(await answer(second.user, 'Right'))
+    }
     expect(await result()).toHaveTextContent('10 of 10 Points')
     second.unmount()
 
@@ -291,6 +297,62 @@ describe('the countdown', () => {
     } finally {
       visibility.mockRestore()
     }
+  })
+
+  test('the clock does not count time the device was asleep', async () => {
+    const { user } = renderApp({ library: libraryWith(12, 8) })
+    await startMockExam(user)
+    pass(60)
+    // Asleep, no ticks come and the browser may not say that the app was hidden.
+    vi.setSystemTime(Date.now() + 2 * 60 * 60 * 1000)
+    pass(1)
+    expect(screen.queryByRole('region', { name: 'Mock Exam result' })).not.toBeInTheDocument()
+    expect(screen.getByRole('timer')).toHaveTextContent(/^88:5\d$/)
+  })
+
+  test('an offer taken at launch does not come back with the Back button', async () => {
+    const library = libraryWith(12, 8)
+    const first = renderApp({ library })
+    await startMockExam(first.user)
+    await answer(first.user, 'Right')
+    first.unmount()
+
+    const second = renderApp({ library })
+    await second.user.click(within(await offer()).getByRole('button', { name: 'Resume' }))
+    await screen.findByText('Question 2 of 10')
+    act(() => window.history.back())
+    await screen.findByRole('heading', { name: 'Certifications' })
+    expect(screen.queryByRole('region', { name: 'Unfinished Mock Exam' })).not.toBeInTheDocument()
+  })
+
+  test('answers keep their own times when the learner practises before finishing the Mock Exam', async () => {
+    const { user, unmount } = renderApp({ library: libraryWith(12, 12, { questionLimit: 2, domains: libraryWith(1, 1).certifications[0]!.exams[0]!.domains }) })
+    const answeredAt: string[] = []
+    await startMockExam(user)
+    pass(1)
+    answeredAt.push(new Date().toISOString())
+    await answer(user, 'Right')
+
+    await user.click(screen.getByRole('link', { name: 'Mock Subject' }))
+    await user.click(await screen.findByRole('link', { name: /Widgets/ }))
+    await user.click(await screen.findByRole('link', { name: 'Practise 1.1' }))
+    await screen.findByText('Question 1 of 1')
+    pass(60)
+    answeredAt.push(new Date().toISOString())
+    await answer(user, 'Right')
+
+    await user.click(screen.getByRole('link', { name: 'Mock Subject' }))
+    await user.click(await screen.findByRole('link', { name: 'Mock Exam' }))
+    await user.click(within(await offer()).getByRole('button', { name: 'Resume' }))
+    await screen.findByText('Question 2 of 2')
+    pass(60)
+    answeredAt.push(new Date().toISOString())
+    await answer(user, 'Right')
+    await result()
+    unmount()
+
+    const attempts = await openLearnerStore().attempts()
+    expect(attempts.map((attempt) => attempt.answeredAt)).toEqual(answeredAt)
   })
 
   test('a resumed Mock Exam still ends when its time runs out', async () => {

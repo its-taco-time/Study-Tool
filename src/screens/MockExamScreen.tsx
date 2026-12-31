@@ -18,7 +18,7 @@ import {
 } from '@/mockExam/mockExam'
 import { clock, newStopwatch } from '@/mockExam/stopwatch'
 import { useUnfinishedMockExam } from '@/mockExam/useUnfinishedMockExam'
-import { type LearnerStore, newId } from '@/storage/learnerStore'
+import { newId } from '@/storage/learnerStore'
 import { useLearnerStore } from '@/storage/useLearnerStore'
 import { NotFoundScreen } from './NotFoundScreen'
 import { PageHeader } from './PageHeader'
@@ -60,7 +60,7 @@ function MockExam({ certification, exam }: { certification: Certification; exam:
   const [finished, setFinished] = useState<FinishedMockExam>()
   const [saveFailed, setSaveFailed] = useState(false)
 
-  // The learner already chose to resume, on the offer that led here.
+  // The learner chose to resume, on the offer here or the one that led here.
   const resumeAtOnce = (location.state as MockExamLinkState | null)?.resume
   const resumed = unfinished && unfinished.exam === exam && unfinished.sessionId === resumeAtOnce ? unfinished : undefined
   const session = started ?? resumed
@@ -78,19 +78,7 @@ function MockExam({ certification, exam }: { certification: Certification; exam:
   }
   if (!session) {
     if (loading) return <p className="text-muted-foreground">Loading…</p>
-    if (unfinished) {
-      return (
-        <UnfinishedMockExamCard
-          unfinished={unfinished}
-          onResume={() => {
-            if (unfinished.exam === exam) return setStarted(unfinished)
-            const state: MockExamLinkState = { resume: unfinished.sessionId }
-            void navigate(paths.mockExam(unfinished.certification, unfinished.exam), { state })
-          }}
-          onDiscard={discard}
-        />
-      )
-    }
+    if (unfinished) return <UnfinishedMockExamCard unfinished={unfinished} onDiscard={discard} />
     return <MockExamIntroduction exam={exam} onStart={() => setStarted(newMockExam(exam, newId()))} />
   }
 
@@ -111,13 +99,24 @@ function MockExam({ certification, exam }: { certification: Certification; exam:
       .catch((error: unknown) => console.error('Could not save the Mock Exam', error))
   }
 
+  /** Records an Attempt for each answered Question. An unanswered one is not an Attempt, so it does not affect progress. */
   function finish(answers: MockExamAnswer[], timedOut: boolean) {
     setFinished({ result: mockExamResult(exam, questions, answers), timedOut })
-    recordAttempts(store, sessionId, answers).catch((error: unknown) => {
-      console.error('Could not record the Attempts', error)
-      setSaveFailed(true)
-    })
-    store.endMockExam(sessionId).catch((error: unknown) => console.error('Could not end the Mock Exam', error))
+    store
+      .submitMockExam(
+        sessionId,
+        answers.map(({ question, answer, answeredAt }) => ({
+          questionId: question.id,
+          answer,
+          answeredAt,
+          ...scoreAnswer(question, answer),
+          sessionId,
+        })),
+      )
+      .catch((error: unknown) => {
+        console.error('Could not record the Attempts', error)
+        setSaveFailed(true)
+      })
   }
 
   return (
@@ -128,15 +127,6 @@ function MockExam({ certification, exam }: { certification: Certification; exam:
       onProgress={save}
       onFinish={finish}
     />
-  )
-}
-
-/** Records an Attempt for each answered Question. An unanswered one is not an Attempt, so it does not affect progress. */
-async function recordAttempts(store: LearnerStore, sessionId: string, answers: MockExamAnswer[]) {
-  await Promise.all(
-    answers.map(({ question, answer, answeredAt }) =>
-      store.recordAttempt({ questionId: question.id, answer, answeredAt, ...scoreAnswer(question, answer), sessionId }),
-    ),
   )
 }
 
@@ -177,7 +167,7 @@ function names(domains: Domain[]) {
   return domains.map((domain) => domain.name).join(', ')
 }
 
-/** How often the time used is saved, in case the app is killed without warning. */
+/** How often the time used is saved, in milliseconds, in case the app is killed without warning. */
 const SAVE_EVERY = 10_000
 
 /** The Questions in turn, with no feedback, against the clock. */
@@ -201,13 +191,13 @@ function MockExamQuestions({
   const [timeUsed, setTimeUsed] = useState(progressAtStart.timeUsed)
   const [stopwatch] = useState(() => newStopwatch(progressAtStart.timeUsed))
   const over = useRef(false)
-  const savedAt = useRef(progressAtStart.timeUsed)
+  const timeUsedAtLastSave = useRef(progressAtStart.timeUsed)
 
   function save(progress: Omit<MockExamProgress, 'timeUsed'>) {
     // Closing this screen saves too, which must not bring back a Mock Exam that is over.
     if (over.current) return
-    savedAt.current = stopwatch.used()
-    onProgress({ ...progress, timeUsed: savedAt.current })
+    timeUsedAtLastSave.current = stopwatch.used()
+    onProgress({ ...progress, timeUsed: timeUsedAtLastSave.current })
   }
 
   function finish(finalAnswers: MockExamAnswer[], timedOut: boolean) {
@@ -220,7 +210,7 @@ function MockExamQuestions({
     const used = stopwatch.used()
     if (used >= timeLimit) return finish(answers, true)
     setTimeUsed(used)
-    if (used - savedAt.current >= SAVE_EVERY) save({ position, answers })
+    if (used - timeUsedAtLastSave.current >= SAVE_EVERY) save({ position, answers })
   })
 
   // The clock runs only while the app is in the foreground and this screen is open.
@@ -328,7 +318,7 @@ function MockExamSummary({
           )}
           {saveFailed && (
             <p role="alert" className="text-sm text-destructive">
-              Some of your answers could not be saved on this device, so they do not count towards your progress.
+              Your answers could not be saved on this device, so they do not count towards your progress.
             </p>
           )}
           <Button asChild size="lg" className="self-start">

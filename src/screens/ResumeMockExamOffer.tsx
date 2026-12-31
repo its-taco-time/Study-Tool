@@ -1,8 +1,7 @@
-import { useState } from 'react'
-import { useLocation, useMatch, useNavigate } from 'react-router'
+import { useEffect, useState } from 'react'
+import { useLocation, useMatch } from 'react-router'
 import { useUnfinishedMockExam } from '@/mockExam/useUnfinishedMockExam'
-import { type MockExamLinkState, UnfinishedMockExamCard } from './UnfinishedMockExamCard'
-import { paths } from './paths'
+import { UnfinishedMockExamCard } from './UnfinishedMockExamCard'
 
 /**
  * When the app opens, offers to resume or discard a Mock Exam the learner did not
@@ -10,22 +9,19 @@ import { paths } from './paths'
  * The Mock Exam screen makes the same offer itself, so there is none here.
  */
 export function ResumeMockExamOffer() {
-  const navigate = useNavigate()
   const location = useLocation()
   const [launchLocation] = useState(location.key)
+  const [movedOn, setMovedOn] = useState(false)
   const onMockExamScreen = useMatch('/:certificationId/:examCode/mock-exam')
   const { unfinished, discard } = useUnfinishedMockExam()
 
-  if (!unfinished || location.key !== launchLocation || onMockExamScreen) return null
+  // Back can return to the launch location, but by then the offer may be out of date.
+  const elsewhere = location.key !== launchLocation
+  useEffect(() => {
+    if (elsewhere) setMovedOn(true)
+  }, [elsewhere])
 
-  return (
-    <UnfinishedMockExamCard
-      unfinished={unfinished}
-      onResume={() => {
-        const state: MockExamLinkState = { resume: unfinished.sessionId }
-        void navigate(paths.mockExam(unfinished.certification, unfinished.exam), { state })
-      }}
-      onDiscard={discard}
-    />
-  )
+  if (!unfinished || elsewhere || movedOn || onMockExamScreen) return null
+
+  return <UnfinishedMockExamCard unfinished={unfinished} onDiscard={discard} />
 }

@@ -100,8 +100,13 @@ export interface LearnerStore {
   saveMockExam(mockExam: UnfinishedMockExam): Promise<void>
   /** The Mock Exam the learner has not submitted or discarded, if any. */
   unfinishedMockExam(): Promise<UnfinishedMockExam | undefined>
-  /** Ends a Mock Exam, so it is no longer offered for resume. */
-  endMockExam(sessionId: string): Promise<void>
+  /**
+   * Records a finished Mock Exam's Attempts and removes its unfinished copy. Both
+   * happen or neither does, so answers are never lost or recorded twice.
+   */
+  submitMockExam(sessionId: string, attempts: NewAttempt[]): Promise<void>
+  /** Throws a Mock Exam away, with its answers. */
+  discardMockExam(sessionId: string): Promise<void>
 }
 
 const DATABASE_VERSION = 4
@@ -136,25 +141,28 @@ export function openLearnerStore(name = 'study-tool'): LearnerStore {
   let lastReportedAt = 0
   let askedForPersistence = false
 
+  function attemptFrom(newAttempt: NewAttempt, deviceId: string): Attempt {
+    // A time that is given is kept, even if later Attempts are already recorded.
+    const answeredAt = newAttempt.answeredAt ? Date.parse(newAttempt.answeredAt) : Math.max(Date.now(), lastAnsweredAt + 1)
+    lastAnsweredAt = Math.max(answeredAt, lastAnsweredAt)
+    return { ...newAttempt, id: newId(), answeredAt: new Date(answeredAt).toISOString(), deviceId }
+  }
+
+  /** Asked once there is learner data worth keeping, straight after the learner acted. */
+  function askForPersistenceOnce() {
+    if (askedForPersistence) return
+    askedForPersistence = true
+    void askForPersistentStorage()
+  }
+
   return {
     async recordAttempt(newAttempt) {
       const { db, deviceId } = await ready
-      lastAnsweredAt = Math.max(newAttempt.answeredAt ? Date.parse(newAttempt.answeredAt) : Date.now(), lastAnsweredAt + 1)
-      const attempt: Attempt = {
-        ...newAttempt,
-        id: newId(),
-        answeredAt: new Date(lastAnsweredAt).toISOString(),
-        deviceId,
-      }
+      const attempt = attemptFrom(newAttempt, deviceId)
       const transaction = db.transaction(ATTEMPTS, 'readwrite')
       transaction.objectStore(ATTEMPTS).add(attempt)
       await completion(transaction)
-
-      // Asked once there is learner data worth keeping, straight after the learner acted.
-      if (!askedForPersistence) {
-        askedForPersistence = true
-        void askForPersistentStorage()
-      }
+      askForPersistenceOnce()
       return attempt
     },
 
@@ -200,7 +208,16 @@ export function openLearnerStore(name = 'study-tool'): LearnerStore {
       return unfinished<UnfinishedMockExam>((await ready).db, MOCK_EXAM)
     },
 
-    async endMockExam(sessionId) {
+    async submitMockExam(sessionId, newAttempts) {
+      const { db, deviceId } = await ready
+      const transaction = db.transaction([ATTEMPTS, MOCK_EXAM], 'readwrite')
+      const attempts = transaction.objectStore(ATTEMPTS)
+      for (const newAttempt of newAttempts) attempts.add(attemptFrom(newAttempt, deviceId))
+      await deleteUnfinished(transaction, MOCK_EXAM, sessionId)
+      askForPersistenceOnce()
+    },
+
+    async discardMockExam(sessionId) {
       await endUnfinished((await ready).db, MOCK_EXAM, sessionId)
     },
   }
@@ -220,7 +237,11 @@ function unfinished<T>(db: IDBDatabase, store: UnfinishedStore) {
 }
 
 async function endUnfinished(db: IDBDatabase, store: UnfinishedStore, sessionId: string) {
-  const transaction = db.transaction(store, 'readwrite')
+  await deleteUnfinished(db.transaction(store, 'readwrite'), store, sessionId)
+}
+
+/** Deletes the session as the last step of `transaction`, and waits for it to complete. */
+async function deleteUnfinished(transaction: IDBTransaction, store: UnfinishedStore, sessionId: string) {
   const sessions = transaction.objectStore(store)
   // A later session may already have replaced this one; that one stays.
   const saved = await request<{ sessionId: string } | undefined>(sessions.get(UNFINISHED))

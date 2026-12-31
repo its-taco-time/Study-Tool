@@ -1,23 +1,37 @@
-/** Measures time used, in milliseconds, across any number of starts and stops. */
+/**
+ * Measures time used, in milliseconds, across any number of starts and stops. While it
+ * runs, `used` must be read about every second: a longer gap means the device was
+ * asleep, so most of that gap is not counted.
+ */
 export interface Stopwatch {
   start(): void
   stop(): void
   used(): number
 }
 
+/** The most time counted between two readings, in milliseconds. */
+const LONGEST_GAP = 5000
+
 /** A stopped stopwatch that already shows `usedBefore`. */
 export function newStopwatch(usedBefore: number): Stopwatch {
-  let banked = usedBefore
-  let startedAt: number | undefined
-  const used = () => (startedAt === undefined ? banked : banked + Date.now() - startedAt)
+  let total = usedBefore
+  let lastRead: number | undefined
+
+  function used() {
+    if (lastRead === undefined) return total
+    const now = Date.now()
+    total += Math.min(Math.max(0, now - lastRead), LONGEST_GAP)
+    lastRead = now
+    return total
+  }
 
   return {
     start() {
-      startedAt ??= Date.now()
+      lastRead ??= Date.now()
     },
     stop() {
-      banked = used()
-      startedAt = undefined
+      used()
+      lastRead = undefined
     },
     used,
   }
