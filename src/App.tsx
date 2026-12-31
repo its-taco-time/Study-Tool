@@ -13,6 +13,7 @@ import { PracticeScreen } from '@/screens/PracticeScreen'
 import type { AppUpdate } from '@/pwa/appUpdate'
 import { UpdatePrompt } from '@/pwa/UpdatePrompt'
 import { ReportsScreen } from '@/screens/ReportsScreen'
+import { ResumeMockExamOffer } from '@/screens/ResumeMockExamOffer'
 import { ResumePracticeOffer } from '@/screens/ResumePracticeOffer'
 
 // Hash routing works on GitHub Pages and offline without server rewrites.
@@ -24,6 +25,7 @@ export function App({ library, store, update }: { library: Library; store: Learn
           <div className="min-h-svh bg-background text-foreground">
             <main className="mx-auto flex max-w-3xl flex-col gap-6 p-4 sm:p-6">
               <ResumePracticeOffer />
+              <ResumeMockExamOffer />
               <Routes>
                 <Route index element={<CertificationsScreen />} />
                 <Route path="reports" element={<ReportsScreen />} />

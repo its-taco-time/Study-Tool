@@ -1,25 +1,30 @@
 import { Fragment, useEffect, useEffectEvent, useRef, useState } from 'react'
 import { FlagIcon } from 'lucide-react'
-import { Link } from 'react-router'
+import { Link, useLocation, useNavigate } from 'react-router'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
-import type { Domain, Exam } from '@/content/library'
+import type { Certification, Domain, Exam } from '@/content/library'
 import type { Question } from '@/content/questions'
 import { useRouteContent } from '@/content/useLibrary'
 import { interactionTypeFor, scoreAnswer } from '@/interactions'
 import {
   type MockExamAnswer,
+  type MockExamProgress,
   type MockExamResult,
-  drawMockExam,
+  type MockExamSession,
   mockExamResult,
+  newMockExam,
   planMockExam,
 } from '@/mockExam/mockExam'
-import { type LearnerStore, newId } from '@/storage/learnerStore'
+import { clock, newStopwatch } from '@/mockExam/stopwatch'
+import { useUnfinishedMockExam } from '@/mockExam/useUnfinishedMockExam'
+import { newId } from '@/storage/learnerStore'
 import { useLearnerStore } from '@/storage/useLearnerStore'
 import { NotFoundScreen } from './NotFoundScreen'
 import { PageHeader } from './PageHeader'
 import { paths } from './paths'
+import { type MockExamLinkState, UnfinishedMockExamCard } from './UnfinishedMockExamCard'
 
 /** A Mock Exam for one Exam: what to expect, then its Questions with no feedback, then the result. */
 export function MockExamScreen() {
@@ -36,7 +41,7 @@ export function MockExamScreen() {
         ]}
         title={`Mock Exam: ${exam.name}`}
       />
-      <MockExam key={exam.code} exam={exam} examPath={paths.exam(certification, exam)} />
+      <MockExam key={exam.code} certification={certification} exam={exam} />
     </>
   )
 }
@@ -47,41 +52,83 @@ interface FinishedMockExam {
   timedOut: boolean
 }
 
-function MockExam({ exam, examPath }: { exam: Exam; examPath: string }) {
+function MockExam({ certification, exam }: { certification: Certification; exam: Exam }) {
   const store = useLearnerStore()
-  const [questions, setQuestions] = useState<Question[]>()
+  const navigate = useNavigate()
+  const location = useLocation()
+  const { loading, unfinished, discard } = useUnfinishedMockExam()
+  const [started, setStarted] = useState<MockExamSession>()
   const [finished, setFinished] = useState<FinishedMockExam>()
   const [saveFailed, setSaveFailed] = useState(false)
 
-  if (!questions) {
-    return <MockExamIntroduction exam={exam} onStart={() => setQuestions(drawMockExam(exam))} />
-  }
-  if (finished) return <MockExamSummary exam={exam} examPath={examPath} {...finished} saveFailed={saveFailed} />
+  // The learner chose to resume, on the offer here or the one that led here.
+  const resumeAtOnce = (location.state as MockExamLinkState | null)?.resume
+  const resumed = unfinished && unfinished.exam === exam && unfinished.sessionId === resumeAtOnce ? unfinished : undefined
+  const session = started ?? resumed
 
-  function finish(asked: Question[], answers: MockExamAnswer[], timedOut: boolean) {
-    setFinished({ result: mockExamResult(exam, asked, answers), timedOut })
-    recordAttempts(store, answers).catch((error: unknown) => {
-      console.error('Could not record the Attempts', error)
-      setSaveFailed(true)
-    })
+  // The browser keeps a link's state across a reload, so it is cleared once used: a
+  // reload then offers the Mock Exam again, instead of starting the clock unasked.
+  useEffect(() => {
+    if (!resumed || started) return
+    setStarted(resumed)
+    void navigate(location.pathname, { replace: true, state: null })
+  }, [resumed, started, navigate, location.pathname])
+
+  if (finished) {
+    return <MockExamSummary exam={exam} examPath={paths.exam(certification, exam)} {...finished} saveFailed={saveFailed} />
+  }
+  if (!session) {
+    if (loading) return <p className="text-muted-foreground">Loading…</p>
+    if (unfinished) return <UnfinishedMockExamCard unfinished={unfinished} onDiscard={discard} />
+    return <MockExamIntroduction exam={exam} onStart={() => setStarted(newMockExam(exam, newId()))} />
+  }
+
+  const { sessionId, questions } = session
+
+  /** Saves how far the learner is, so the Mock Exam can be resumed if the app is closed. */
+  function save({ position, answers, marked, timeUsed }: MockExamProgress) {
+    store
+      .saveMockExam({
+        sessionId,
+        certificationId: certification.id,
+        examCode: exam.code,
+        questionIds: questions.map((question) => question.id),
+        marked,
+        answers: answers.map(({ question, ...given }) => ({ questionId: question.id, ...given })),
+        position,
+        timeUsed,
+      })
+      .catch((error: unknown) => console.error('Could not save the Mock Exam', error))
+  }
+
+  /** Records an Attempt for each answered Question. An unanswered one is not an Attempt, so it does not affect progress. */
+  function finish(answers: MockExamAnswer[], timedOut: boolean) {
+    setFinished({ result: mockExamResult(exam, questions, answers), timedOut })
+    store
+      .submitMockExam(
+        sessionId,
+        answers.map(({ question, answer, answeredAt }) => ({
+          questionId: question.id,
+          answer,
+          answeredAt,
+          ...scoreAnswer(question, answer),
+          sessionId,
+        })),
+      )
+      .catch((error: unknown) => {
+        console.error('Could not record the Attempts', error)
+        setSaveFailed(true)
+      })
   }
 
   return (
     <MockExamQuestions
       questions={questions}
-      timeLimitMinutes={exam.timeLimitMinutes}
-      onFinish={(answers, timedOut) => finish(questions, answers, timedOut)}
+      progressAtStart={session.progress}
+      timeLimit={exam.timeLimitMinutes * 60_000}
+      onProgress={save}
+      onFinish={finish}
     />
-  )
-}
-
-/** Records an Attempt for each answered Question. An unanswered one is not an Attempt, so it does not affect progress. */
-async function recordAttempts(store: LearnerStore, answers: MockExamAnswer[]) {
-  const sessionId = newId()
-  await Promise.all(
-    answers.map(({ question, answer, answeredAt }) =>
-      store.recordAttempt({ questionId: question.id, answer, answeredAt, ...scoreAnswer(question, answer), sessionId }),
-    ),
   )
 }
 
@@ -122,77 +169,119 @@ function names(domains: Domain[]) {
   return domains.map((domain) => domain.name).join(', ')
 }
 
-/** What the learner has given so far for one Question. */
-interface AnswerSoFar extends MockExamAnswer {
-  /** False while the answer is only part-way, such as one of "Choose 2". It then counts as unanswered. */
-  complete: boolean
-}
+/** How often the time used is saved, in milliseconds, in case the app is killed without warning. */
+const SAVE_EVERY = 10_000
 
 /** The Questions in any order, with no feedback, against the clock. A review screen comes before submitting. */
 function MockExamQuestions({
   questions,
-  timeLimitMinutes,
+  progressAtStart,
+  timeLimit,
+  onProgress,
   onFinish,
 }: {
   questions: Question[]
-  timeLimitMinutes: number
+  progressAtStart: MockExamProgress
+  /** In milliseconds. */
+  timeLimit: number
+  /** Called whenever there is progress to save, until the Mock Exam finishes. */
+  onProgress: (progress: MockExamProgress) => void
   onFinish: (answers: MockExamAnswer[], timedOut: boolean) => void
 }) {
-  const [position, setPosition] = useState(0)
+  const [progress, setProgress] = useState<Omit<MockExamProgress, 'timeUsed'>>(progressAtStart)
+  const { position, answers, marked } = progress
   const [reviewing, setReviewing] = useState(false)
-  /** By Question id. */
-  const [answers, setAnswers] = useState<Record<string, AnswerSoFar>>({})
-  /** The ids of the Questions Marked for Review. */
-  const [marked, setMarked] = useState<ReadonlySet<string>>(new Set())
-  const [deadline] = useState(() => Date.now() + timeLimitMinutes * 60_000)
-  const [now, setNow] = useState(() => Date.now())
+  const [timeUsed, setTimeUsed] = useState(progressAtStart.timeUsed)
+  const [stopwatch] = useState(() => newStopwatch(progressAtStart.timeUsed))
+  const over = useRef(false)
+  const timeUsedAtLastSave = useRef(progressAtStart.timeUsed)
 
-  const isAnswered = (question: Question) => answers[question.id]?.complete ?? false
+  const answerTo = (question: Question) => answers.find((given) => given.question.id === question.id)
+  const isAnswered = (question: Question) => answerTo(question)?.complete ?? false
+  const isMarked = (question: Question) => marked.includes(question.id)
+
+  function save(latest: Omit<MockExamProgress, 'timeUsed'>) {
+    // Closing this screen saves too, which must not bring back a Mock Exam that is over.
+    if (over.current) return
+    timeUsedAtLastSave.current = stopwatch.used()
+    onProgress({ ...latest, timeUsed: timeUsedAtLastSave.current })
+  }
+
+  /** Every change is saved at once, so that it survives the app being closed. */
+  function change(changes: Partial<Omit<MockExamProgress, 'timeUsed'>>) {
+    const latest = { ...progress, ...changes }
+    setProgress(latest)
+    save(latest)
+  }
 
   function finish(timedOut: boolean) {
+    over.current = true
     onFinish(
-      questions.filter(isAnswered).map((question) => answers[question.id]!),
+      answers.filter((given) => given.complete),
       timedOut,
     )
   }
 
+  const saveNow = useEffectEvent(() => save(progress))
   const tick = useEffectEvent(() => {
-    if (Date.now() >= deadline) finish(true)
-    else setNow(Date.now())
+    const used = stopwatch.used()
+    if (used >= timeLimit) return finish(true)
+    setTimeUsed(used)
+    if (used - timeUsedAtLastSave.current >= SAVE_EVERY) save(progress)
   })
-  useEffect(() => {
-    const ticking = setInterval(() => tick(), 1000)
-    return () => clearInterval(ticking)
-  }, [])
 
-  /** Ticks can come late, such as when the phone was asleep, so the learner can act after time ran out. */
+  // The clock runs only while the app is in the foreground and this screen is open.
+  useEffect(() => {
+    const pause = () => {
+      stopwatch.stop()
+      saveNow()
+    }
+    const followVisibility = () => (document.visibilityState === 'visible' ? stopwatch.start() : pause())
+    followVisibility()
+    saveNow()
+    document.addEventListener('visibilitychange', followVisibility)
+    const ticking = setInterval(() => tick(), 1000)
+    return () => {
+      document.removeEventListener('visibilitychange', followVisibility)
+      clearInterval(ticking)
+      pause()
+    }
+  }, [stopwatch])
+
+  /** Ticks can come late, so the learner can act after time ran out. */
   function finishIfTimeRanOut() {
-    const ranOut = Date.now() >= deadline
+    const ranOut = stopwatch.used() >= timeLimit
     if (ranOut) finish(true)
     return ranOut
   }
 
+  /** The answers with this one in place of any earlier one to the same Question. The latest change comes last. */
+  function answersWith(question: Question, answer: unknown, complete: boolean) {
+    const others = answers.filter((given) => given.question.id !== question.id)
+    return [...others, { question, answer, complete, answeredAt: new Date().toISOString() }]
+  }
+
   function keep(question: Question, answer: unknown, complete: boolean) {
-    if (finishIfTimeRanOut()) return
-    setAnswers({ ...answers, [question.id]: { question, answer, complete, answeredAt: new Date().toISOString() } })
+    if (!finishIfTimeRanOut()) change({ answers: answersWith(question, answer, complete) })
   }
 
   function submitAnswer(question: Question, answer: unknown) {
     if (finishIfTimeRanOut()) return
-    // Every change is kept as it is made. Only an answer the learner never changed, such as an order that was right from the start, is new here.
-    if (!isAnswered(question)) keep(question, answer, true)
-    if (position + 1 === questions.length) setReviewing(true)
-    else setPosition(position + 1)
+    const isLast = position + 1 === questions.length
+    change({
+      // Every change is kept as it is made. Only an answer the learner never changed, such as an order that was right from the start, is new here.
+      answers: isAnswered(question) ? answers : answersWith(question, answer, true),
+      position: isLast ? position : position + 1,
+    })
+    if (isLast) setReviewing(true)
   }
 
   function submitMockExam() {
     if (!finishIfTimeRanOut()) finish(false)
   }
 
-  function toggleMark({ id }: Question) {
-    const next = new Set(marked)
-    if (!next.delete(id)) next.add(id)
-    setMarked(next)
+  function toggleMark(question: Question) {
+    change({ marked: isMarked(question) ? marked.filter((id) => id !== question.id) : [...marked, question.id] })
   }
 
   // The control that changed the view is often gone or far down the page, so focus and scroll go back to the top.
@@ -200,7 +289,7 @@ function MockExamQuestions({
   useEffect(() => heading.current?.focus(), [position, reviewing])
 
   function goTo(next: number) {
-    setPosition(next)
+    change({ position: next })
     setReviewing(false)
   }
 
@@ -215,7 +304,7 @@ function MockExamQuestions({
             {reviewing ? 'Review' : `Question ${position + 1} of ${questions.length}`}
           </h2>
           <p role="timer" aria-label="Time left" className="font-medium tabular-nums text-foreground">
-            {clock(deadline - now)}
+            {clock(timeLimit - timeUsed)}
           </p>
         </div>
         {reviewing ? (
@@ -232,7 +321,7 @@ function MockExamQuestions({
               title="Marked for Review"
               none="No Questions are Marked for Review."
               questions={questions}
-              includes={(each) => marked.has(each.id)}
+              includes={isMarked}
               onOpen={goTo}
             />
             <div className="flex flex-wrap gap-2 border-t pt-4">
@@ -251,7 +340,7 @@ function MockExamQuestions({
               // Each Question has its own answer form, which starts with what the learner gave before.
               key={question.id}
               question={question}
-              initialAnswer={answers[question.id]?.answer}
+              initialAnswer={answerTo(question)?.answer}
               onChange={(answer, complete) => keep(question, answer, complete)}
               onSubmit={(answer) => submitAnswer(question, answer)}
             />
@@ -271,10 +360,10 @@ function MockExamQuestions({
                 variant="outline"
                 size="lg"
                 className="aria-pressed:border-primary aria-pressed:bg-muted"
-                aria-pressed={marked.has(question.id)}
+                aria-pressed={isMarked(question)}
                 onClick={() => toggleMark(question)}
               >
-                <FlagIcon className={marked.has(question.id) ? 'fill-current' : ''} />
+                <FlagIcon className={isMarked(question) ? 'fill-current' : ''} />
                 Mark for Review
               </Button>
               <Button variant="outline" size="lg" onClick={() => setReviewing(true)}>
@@ -287,7 +376,7 @@ function MockExamQuestions({
           questions={questions}
           current={reviewing ? undefined : position}
           isAnswered={isAnswered}
-          isMarked={(each) => marked.has(each.id)}
+          isMarked={isMarked}
           onOpen={goTo}
         />
       </CardContent>
@@ -375,12 +464,6 @@ function ReviewList({
   )
 }
 
-/** Time left as minutes and seconds, such as "89:05". */
-function clock(milliseconds: number) {
-  const seconds = Math.max(0, Math.ceil(milliseconds / 1000))
-  return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`
-}
-
 /** The percentage of Points earned, to one decimal place and rounded down, so only a perfect result reads 100%. */
 function percentage(pointsEarned: number, pointsAvailable: number) {
   return `${Math.floor((pointsEarned * 1000) / pointsAvailable) / 10}%`
@@ -432,7 +515,7 @@ function MockExamSummary({
           )}
           {saveFailed && (
             <p role="alert" className="text-sm text-destructive">
-              Some of your answers could not be saved on this device, so they do not count towards your progress.
+              Your answers could not be saved on this device, so they do not count towards your progress.
             </p>
           )}
           <Button asChild size="lg" className="self-start">
