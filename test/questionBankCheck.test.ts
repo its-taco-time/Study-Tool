@@ -98,7 +98,7 @@ function messages(files: Record<string, string>): string[] {
   return checkQuestionBank(files).map(formatProblem)
 }
 
-test('accepts well-formed Questions of every Interaction Type', () => {
+test('accepts well-formed Questions of every supported Interaction Type', () => {
   const files = contentWith({
     [QUESTIONS_1_1]: { questions: [singleAnswer(), multipleAnswer(), matching(), ordering()] },
   })

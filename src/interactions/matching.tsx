@@ -2,13 +2,9 @@ import { useState } from 'react'
 import {
   DndContext,
   DragOverlay,
-  MouseSensor,
-  TouchSensor,
   pointerWithin,
   useDraggable,
   useDroppable,
-  useSensor,
-  useSensors,
   type Announcements,
 } from '@dnd-kit/core'
 import { XIcon } from 'lucide-react'
@@ -17,6 +13,7 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import type { MatchingEntry, MatchingQuestion } from '@/content/questions'
 import type { InteractionType } from './interactionType'
+import { useDragSensors } from './useDragSensors'
 
 /** Where the learner placed options: target id → option id. */
 type Placements = Record<string, string>
@@ -40,12 +37,7 @@ function Answering({ question, onSubmit }: { question: MatchingQuestion; onSubmi
   /** The option being dragged. */
   const [dragging, setDragging] = useState<string>()
 
-  const sensors = useSensors(
-    // A short move starts a drag, so a click still picks the option.
-    useSensor(MouseSensor, { activationConstraint: { distance: 5 } }),
-    // A press and hold starts a drag, so a swipe still scrolls the page.
-    useSensor(TouchSensor, { activationConstraint: { delay: 200, tolerance: 8 } }),
-  )
+  const sensors = useDragSensors()
 
   const optionText = (id: string) => question.options.find((option) => option.id === id)?.text ?? id
   const targetText = (id: string) => question.targets.find((target) => target.id === id)?.text ?? id

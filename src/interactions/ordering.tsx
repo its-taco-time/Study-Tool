@@ -1,11 +1,7 @@
 import { useState } from 'react'
 import {
   DndContext,
-  MouseSensor,
-  TouchSensor,
   closestCenter,
-  useSensor,
-  useSensors,
   type Announcements,
 } from '@dnd-kit/core'
 import { SortableContext, useSortable, verticalListSortingStrategy } from '@dnd-kit/sortable'
@@ -15,6 +11,7 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import type { OrderingQuestion } from '@/content/questions'
 import type { InteractionType } from './interactionType'
+import { useDragSensors } from './useDragSensors'
 
 /** The ids of all the items, in the order the learner put them. */
 type ItemIds = string[]
@@ -33,12 +30,7 @@ function Answering({ question, onSubmit }: { question: OrderingQuestion; onSubmi
   /** What a screen reader says after a button moves an item. */
   const [moved, setMoved] = useState('')
 
-  const sensors = useSensors(
-    // A short move starts a drag, so a click on a move button still works.
-    useSensor(MouseSensor, { activationConstraint: { distance: 5 } }),
-    // A press and hold starts a drag, so a swipe still scrolls the page.
-    useSensor(TouchSensor, { activationConstraint: { delay: 200, tolerance: 8 } }),
-  )
+  const sensors = useDragSensors()
 
   const itemText = (id: string) => question.items.find((item) => item.id === id)?.text ?? id
   const movedText = (id: string, to: number) => `${itemText(id)} moved to position ${to + 1} of ${order.length}.`
