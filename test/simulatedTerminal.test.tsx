@@ -128,7 +128,7 @@ test('a known program with options the script does not cover is not called unkno
   const { user } = await startPractice()
   await run(user, 'ipconfig /everything')
 
-  expect(log()).toHaveTextContent('ipconfig: this simulation has no output for those options.')
+  expect(log()).toHaveTextContent('ipconfig: this simulated terminal has no output for those options.')
   expect(log()).not.toHaveTextContent('is not recognized')
 })
 
@@ -138,6 +138,26 @@ test('a Windows command works in any case, with any spacing', async () => {
   await run(user, 'Ping   192.168.1.1')
   await submit(user)
 
+  expect(feedback().getByText('2 of 2 Points')).toBeInTheDocument()
+})
+
+test('Windows switches can follow each other with no space', async () => {
+  const commands = [{ id: 'full-config', accepts: ['dir /s /b'], output: 'report.txt' }]
+  const { user } = await startPractice({ ...standalone, commands, answer: [terminal.answer[0]!] })
+  await run(user, 'dir/s/b')
+  await run(user, 'dir /s/b')
+  expect(within(log()).getAllByText(/report\.txt/)).toHaveLength(2)
+})
+
+test('a command that is typed but not run is not lost by submitting', async () => {
+  const { user } = await startPractice()
+  await run(user, 'ipconfig /all')
+  await user.type(screen.getByRole('textbox', { name: 'Command' }), 'ping 192.168.1.1')
+  expect(screen.getByRole('button', { name: 'Submit answer' })).toBeDisabled()
+  expect(screen.getByText('Run or delete the command you typed before you submit.')).toBeInTheDocument()
+
+  await user.keyboard('{Enter}')
+  await submit(user)
   expect(feedback().getByText('2 of 2 Points')).toBeInTheDocument()
 })
 

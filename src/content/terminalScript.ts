@@ -8,8 +8,8 @@ import type { SimulatedTerminal, TerminalCommand, TerminalShell } from './questi
 /** Each shell the terminal can imitate. */
 export const terminalShells: Record<TerminalShell, { normalise: (line: string) => string; unknown: (program: string) => string }> = {
   windows: {
-    // The Windows command prompt ignores case, and lets a switch follow the program with no space: "ipconfig/all".
-    normalise: (line) => collapseSpaces(line).replace(/^([^\s/]+)\//, '$1 /').toLowerCase(),
+    // The Windows command prompt ignores case, and needs no space before a switch: "ipconfig/all".
+    normalise: (line) => collapseSpaces(line.replaceAll('/', ' /')).toLowerCase(),
     unknown: (program) =>
       `'${program}' is not recognized as an internal or external command,\noperable program or batch file.`,
   },
@@ -38,7 +38,7 @@ export function outputFor(script: Script, line: string): string {
   const program = programOf(line)
   const isKnown = script.commands.some(({ accepts }) => accepts.some((accepted) => programOf(accepted) === program))
   // Calling a real program unknown would teach the learner something false.
-  if (isKnown) return `${program}: this simulation has no output for those options.`
+  if (isKnown) return `${program}: this simulated terminal has no output for those options.`
   // The program as the learner typed it, which is as long as its normalised form.
   return unknown(line.trim().slice(0, program.length))
 }

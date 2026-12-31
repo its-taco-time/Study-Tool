@@ -114,7 +114,10 @@ export interface SimulatedTerminal extends InteractionBase {
   shell: TerminalShell
   /** What the terminal shows before each command, such as "C:\\>". */
   shellPrompt: string
-  /** The script. Wrong commands that a learner may well try belong here too. */
+  /**
+   * The script. Real commands that a learner may well try belong here too, even if they reach no
+   * goal: the terminal says that a program missing from the script does not exist.
+   */
   commands: TerminalCommand[]
   /** What the learner has to do, in any order. Each goal is one Part. */
   answer: TerminalGoal[]

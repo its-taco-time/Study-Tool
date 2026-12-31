@@ -36,7 +36,9 @@ const SCREEN = 'rounded-lg border bg-neutral-950 font-mono text-xs text-neutral-
 function Answering({ question, initialAnswer, onChange, onSubmit }: AnsweringProps<SimulatedTerminal, CommandLines>) {
   const [lines, setLines] = useState<CommandLines>(initialAnswer ?? [])
   const [typed, setTyped] = useState('')
-  const canSubmit = isComplete(question, lines)
+  /** A command typed but not run would be lost by submitting. */
+  const isTyping = typed.trim() !== ''
+  const canSubmit = isComplete(question, lines) && !isTyping
 
   const log = useRef<HTMLDivElement>(null)
   const input = useRef<HTMLInputElement>(null)
@@ -49,7 +51,7 @@ function Answering({ question, initialAnswer, onChange, onSubmit }: AnsweringPro
   function run() {
     // The Run button takes focus, which would close a phone's keyboard between commands.
     input.current?.focus()
-    if (typed.trim() === '') return
+    if (!isTyping) return
     const next = [...lines, typed]
     setLines(next)
     setTyped('')
@@ -100,6 +102,9 @@ function Answering({ question, initialAnswer, onChange, onSubmit }: AnsweringPro
           </Button>
         </form>
       </div>
+      {isTyping && lines.length > 0 && (
+        <p className="text-sm text-muted-foreground">Run or delete the command you typed before you submit.</p>
+      )}
       <Button size="lg" className="self-start" disabled={!canSubmit} onClick={() => onSubmit(lines)}>
         Submit answer
       </Button>

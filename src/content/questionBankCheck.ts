@@ -357,13 +357,7 @@ function checkEntries(entries: unknown, kind: 'option' | 'target' | 'item'): str
   if (!Array.isArray(entries) || entries.length < fewest || !entries.every(isEntry)) {
     return [`needs a list of ${kind}s, each with an ID and text`]
   }
-  const problems: string[] = []
-  const ids = new Set<string>()
-  for (const entry of entries) {
-    if (ids.has(entry.id)) problems.push(`has more than one ${kind} with ID ${entry.id}`)
-    ids.add(entry.id)
-  }
-  return problems
+  return repeatedIds(entries).map((id) => `has more than one ${kind} with ID ${id}`)
 }
 
 function readExam(files: Record<string, string>, path: string): ExamFile | undefined {
