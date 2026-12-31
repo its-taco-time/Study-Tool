@@ -6,11 +6,11 @@ import { Card, CardContent } from '@/components/ui/card'
 import type { Domain, Exam } from '@/content/library'
 import type { Question } from '@/content/questions'
 import { useRouteContent } from '@/content/useLibrary'
-import { interactionTypeFor } from '@/interactions'
+import { interactionTypeFor, scoreAnswer } from '@/interactions'
 import {
-  type MockExamAnswers,
+  type MockExamAnswer,
   type MockExamResult,
-  mockExamQuestions,
+  drawMockExam,
   mockExamResult,
   planMockExam,
 } from '@/mockExam/mockExam'
@@ -53,13 +53,13 @@ function MockExam({ exam, examPath }: { exam: Exam; examPath: string }) {
   const [saveFailed, setSaveFailed] = useState(false)
 
   if (!questions) {
-    return <MockExamIntroduction exam={exam} onStart={() => setQuestions(mockExamQuestions(exam))} />
+    return <MockExamIntroduction exam={exam} onStart={() => setQuestions(drawMockExam(exam))} />
   }
   if (finished) return <MockExamSummary exam={exam} examPath={examPath} {...finished} saveFailed={saveFailed} />
 
-  function finish(asked: Question[], answers: MockExamAnswers, timedOut: boolean) {
+  function finish(asked: Question[], answers: MockExamAnswer[], timedOut: boolean) {
     setFinished({ result: mockExamResult(exam, asked, answers), timedOut })
-    recordAttempts(store, asked, answers).catch((error: unknown) => {
+    recordAttempts(store, answers).catch((error: unknown) => {
       console.error('Could not record the Attempts', error)
       setSaveFailed(true)
     })
@@ -75,21 +75,12 @@ function MockExam({ exam, examPath }: { exam: Exam; examPath: string }) {
 }
 
 /** Records an Attempt for each answered Question. An unanswered one is not an Attempt, so it does not affect progress. */
-async function recordAttempts(store: LearnerStore, questions: Question[], answers: MockExamAnswers) {
+async function recordAttempts(store: LearnerStore, answers: MockExamAnswer[]) {
   const sessionId = newId()
-  const byId = new Map(questions.map((question) => [question.id, question]))
   await Promise.all(
-    [...answers].map(([questionId, answer]) => {
-      const question = byId.get(questionId)!
-      const interaction = interactionTypeFor(question)!
-      return store.recordAttempt({
-        questionId,
-        answer,
-        pointsEarned: interaction.score(question, answer),
-        pointsAvailable: interaction.parts(question),
-        sessionId,
-      })
-    }),
+    answers.map(({ question, answer, answeredAt }) =>
+      store.recordAttempt({ questionId: question.id, answer, answeredAt, ...scoreAnswer(question, answer), sessionId }),
+    ),
   )
 }
 
@@ -138,10 +129,10 @@ function MockExamQuestions({
 }: {
   questions: Question[]
   timeLimitMinutes: number
-  onFinish: (answers: MockExamAnswers, timedOut: boolean) => void
+  onFinish: (answers: MockExamAnswer[], timedOut: boolean) => void
 }) {
   const [position, setPosition] = useState(0)
-  const [answers, setAnswers] = useState<MockExamAnswers>(new Map())
+  const [answers, setAnswers] = useState<MockExamAnswer[]>([])
   const [deadline] = useState(() => Date.now() + timeLimitMinutes * 60_000)
   const [now, setNow] = useState(() => Date.now())
 
@@ -157,7 +148,7 @@ function MockExamQuestions({
   function submit(question: Question, answer: unknown) {
     // Ticks can come late, such as when the phone was asleep, so an answer can arrive after time ran out.
     if (Date.now() >= deadline) return onFinish(answers, true)
-    const updated = new Map(answers).set(question.id, answer)
+    const updated = [...answers, { question, answer, answeredAt: new Date().toISOString() }]
     if (position + 1 === questions.length) return onFinish(updated, false)
     setAnswers(updated)
     setPosition(position + 1)
@@ -195,6 +186,11 @@ function clock(milliseconds: number) {
   return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`
 }
 
+/** The percentage of Points earned, to one decimal place and rounded down, so only a perfect result reads 100%. */
+function percentage(pointsEarned: number, pointsAvailable: number) {
+  return `${Math.floor((pointsEarned * 1000) / pointsAvailable) / 10}%`
+}
+
 /** The result: the percentage of Points, the estimated scaled score and pass or fail. */
 function MockExamSummary({
   exam,
@@ -221,7 +217,7 @@ function MockExamSummary({
             <Badge variant={passed ? 'default' : 'destructive'} className="h-6 px-3 text-sm">
               {passed ? 'Pass' : 'Fail'}
             </Badge>
-            <span className="text-2xl font-medium tabular-nums">{Math.round((pointsEarned / pointsAvailable) * 100)}%</span>
+            <span className="text-2xl font-medium tabular-nums">{percentage(pointsEarned, pointsAvailable)}</span>
             <span className="text-sm text-muted-foreground tabular-nums">
               {pointsEarned} of {pointsAvailable} Points
             </span>

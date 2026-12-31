@@ -145,6 +145,15 @@ test.each([
   expect(within(shown).getByText(verdict)).toBeInTheDocument()
 })
 
+test('the percentage never reads higher than what was earned', async () => {
+  const { user } = renderApp({ library: libraryWith(12, 12, { questionLimit: 3 }) })
+  await startMockExam(user)
+  await answer(user, 'Right')
+  await answer(user, 'Right')
+  await answer(user, 'Wrong')
+  expect(await result()).toHaveTextContent('66.6%')
+})
+
 test('each answer is recorded as an Attempt when the Mock Exam is submitted', async () => {
   const { user, unmount } = renderApp({ library: libraryWith(12, 8) })
   await startMockExam(user)
@@ -182,8 +191,13 @@ describe('the countdown', () => {
   test('submits the Mock Exam when time runs out: unanswered Questions score zero and are not Attempts', async () => {
     const { user, unmount } = renderApp({ library: libraryWith(12, 8) })
     await startMockExam(user)
-    for (let number = 1; number <= 4; number++) await answer(user, 'Right')
-    pass(90 * 60 - 1)
+    const answeredAt: string[] = []
+    for (let number = 1; number <= 4; number++) {
+      pass(60)
+      answeredAt.push(new Date().toISOString())
+      await answer(user, 'Right')
+    }
+    pass(86 * 60 - 1)
     expect(screen.getByText('Question 5 of 10')).toBeInTheDocument()
     pass(1)
 
@@ -196,6 +210,8 @@ describe('the countdown', () => {
     pass(60)
     unmount()
 
-    expect(await openLearnerStore().attempts()).toHaveLength(4)
+    const attempts = await openLearnerStore().attempts()
+    // Each Attempt holds when its Question was answered, not when the Mock Exam was submitted.
+    expect(attempts.map((attempt) => attempt.answeredAt)).toEqual(answeredAt)
   })
 })

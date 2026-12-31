@@ -22,8 +22,12 @@ export interface Attempt {
   deviceId: string
 }
 
-/** What the app supplies to record an Attempt; the store adds the ID, time and device. */
-export type NewAttempt = Pick<Attempt, 'questionId' | 'answer' | 'pointsEarned' | 'pointsAvailable' | 'sessionId'>
+/**
+ * What the app supplies to record an Attempt; the store adds the ID and device. The time
+ * is now, unless the Question was answered earlier than the Attempt is recorded.
+ */
+export type NewAttempt = Pick<Attempt, 'questionId' | 'answer' | 'pointsEarned' | 'pointsAvailable' | 'sessionId'> &
+  Partial<Pick<Attempt, 'answeredAt'>>
 
 /** A note the learner attaches to a Question that seems wrong or unclear, so it can be fixed in the Question Bank. */
 export interface Report {
@@ -108,7 +112,7 @@ export function openLearnerStore(name = 'study-tool'): LearnerStore {
   return {
     async recordAttempt(newAttempt) {
       const { db, deviceId } = await ready
-      lastAnsweredAt = Math.max(Date.now(), lastAnsweredAt + 1)
+      lastAnsweredAt = Math.max(newAttempt.answeredAt ? Date.parse(newAttempt.answeredAt) : Date.now(), lastAnsweredAt + 1)
       const attempt: Attempt = {
         ...newAttempt,
         id: newId(),
