@@ -89,7 +89,7 @@ export interface Ordering extends InteractionBase {
 /** Anything answered through one Interaction Type. */
 export type Interaction = SingleAnswerChoice | MultipleAnswerChoice | Matching | Ordering
 
-/** One step of a Performance-Based Question. Its id is unique within its Question; saved answers refer to it. */
+/** One step of a Performance-Based Question. Its id is unique within its Question; Attempts refer to it. */
 export type Task = Interaction
 
 export interface PerformanceBasedQuestion extends QuestionBase {

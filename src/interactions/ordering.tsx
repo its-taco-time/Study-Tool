@@ -20,6 +20,8 @@ type ItemIds = string[]
 export const ordering: InteractionType<Ordering, ItemIds> = {
   Answering,
   Feedback,
+  // The items are in some order from the start.
+  isComplete: () => true,
   parts: (question) => question.answer.length,
   score: (question, answer) => question.answer.filter((id, position) => answer[position] === id).length,
 }

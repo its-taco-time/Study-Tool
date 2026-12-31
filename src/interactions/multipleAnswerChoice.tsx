@@ -11,18 +11,22 @@ type OptionIds = string[]
 export const multipleAnswerChoice: InteractionType<MultipleAnswerChoice, OptionIds> = {
   Answering,
   Feedback,
+  isComplete,
   parts: (question) => question.answer.length,
   score: (question, answer) => answer.filter((id) => question.answer.includes(id)).length,
 }
 
+function isComplete(question: MultipleAnswerChoice, answer: OptionIds) {
+  return answer.length === question.choose
+}
+
 function Answering({ question, initialAnswer, onChange, onSubmit }: AnsweringProps<MultipleAnswerChoice, OptionIds>) {
   const [chosen, setChosen] = useState<OptionIds>(initialAnswer ?? [])
-  const isComplete = (answer: OptionIds) => answer.length === question.choose
-  const canSubmit = isComplete(chosen)
+  const canSubmit = isComplete(question, chosen)
 
   function choose(next: OptionIds) {
     setChosen(next)
-    onChange?.(next, isComplete(next))
+    onChange?.(next, isComplete(question, next))
   }
 
   return (

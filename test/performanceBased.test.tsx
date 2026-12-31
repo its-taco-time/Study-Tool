@@ -190,6 +190,79 @@ test('Performance-Based Questions come first in a Mock Exam', async () => {
     await submit(user)
   }
 
+  await user.click(screen.getByRole('button', { name: 'Submit Mock Exam' }))
+
   // 3 of 6 Points for each Performance-Based Question, and 8 of 8 for the rest.
   expect(await screen.findByRole('region', { name: 'Mock Exam result' })).toHaveTextContent('14 of 20 Points')
+})
+
+test('the learner can go back to an earlier Task and change its answer before submitting', async () => {
+  const { user } = await startPractice()
+  expect(screen.queryByRole('button', { name: 'Previous Task' })).not.toBeInTheDocument()
+  await user.click(screen.getByRole('radio', { name: 'The flange' }))
+  await submit(user)
+  await user.click(screen.getByRole('checkbox', { name: 'A wrench' }))
+  await user.click(screen.getByRole('button', { name: 'Previous Task' }))
+
+  expect(screen.getByText('Task 1 of 3')).toBeInTheDocument()
+  expect(screen.getByRole('radio', { name: 'The flange' })).toBeChecked()
+  await user.click(screen.getByRole('radio', { name: 'The sprocket' }))
+  await submit(user)
+
+  // What the learner had already given for the second Task is still there.
+  expect(screen.getByRole('checkbox', { name: 'A wrench' })).toBeChecked()
+  await user.click(screen.getByRole('checkbox', { name: 'A clamp' }))
+  await submit(user)
+  await submit(user)
+
+  expect(within(screen.getByRole('region', { name: 'Feedback' })).getByText('4 of 6 Points')).toBeInTheDocument()
+})
+
+test('a part-way answer is kept when the learner moves around a Mock Exam, and counts as unanswered', async () => {
+  const { user } = renderApp({ library: libraryWith([brokenWidget, choice(1)]) })
+  await openExam(user)
+  await user.click(await screen.findByRole('link', { name: 'Mock Exam' }))
+  await user.click(await screen.findByRole('button', { name: 'Start Mock Exam' }))
+
+  await user.click(screen.getByRole('radio', { name: 'The sprocket' }))
+  await submit(user)
+  await user.click(screen.getByRole('checkbox', { name: 'A wrench' }))
+  await user.click(screen.getByRole('button', { name: 'Question 2, unanswered' }))
+  await user.click(screen.getByRole('button', { name: 'Question 1, unanswered' }))
+
+  // The learner comes back to the first Task that still needs an answer.
+  expect(screen.getByText('Task 2 of 3')).toBeInTheDocument()
+  expect(screen.getByRole('checkbox', { name: 'A wrench' })).toBeChecked()
+  await user.click(screen.getByRole('checkbox', { name: 'A clamp' }))
+  await submit(user)
+  await user.click(screen.getByRole('button', { name: 'Move Remove the old sprocket up' }))
+  await submit(user)
+  await user.click(screen.getByRole('radio', { name: 'Right' }))
+  expect(screen.getByRole('button', { name: 'Question 1, answered' })).toBeInTheDocument()
+
+  // Once every Task is answered, it opens at the first one.
+  await user.click(screen.getByRole('button', { name: 'Question 1, answered' }))
+  expect(screen.getByText('Task 1 of 3')).toBeInTheDocument()
+  expect(screen.getByRole('radio', { name: 'The sprocket' })).toBeChecked()
+  await user.click(screen.getByRole('button', { name: 'Review answers' }))
+  await user.click(screen.getByRole('button', { name: 'Submit Mock Exam' }))
+
+  expect(await screen.findByRole('region', { name: 'Mock Exam result' })).toHaveTextContent('7 of 7 Points')
+})
+
+test('feedback still opens when an update has added a Task since the learner answered', async () => {
+  const { user, unmount } = await startPractice()
+  await answerTasks(user)
+  unmount()
+
+  const updated: PerformanceBasedQuestion = {
+    ...brokenWidget,
+    tasks: [...brokenWidget.tasks, { ...brokenWidget.tasks[2]!, id: 'retest', prompt: 'Put the test steps in order.' }],
+  }
+  const reopened = renderApp({ library: libraryWith([updated]) })
+  await reopened.user.click(await screen.findByRole('button', { name: /Resume/ }))
+
+  const added = await screen.findByRole('region', { name: 'Task 4: Put the test steps in order.' })
+  expect(within(added).getByText('0 of 3 Points')).toBeInTheDocument()
+  expect(within(added).getByText('You did not answer this Task.')).toBeInTheDocument()
 })

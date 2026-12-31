@@ -3,7 +3,8 @@
  *
  * Questions are spread across the Exam's Domains by official weighting, up to the
  * Exam's Question limit. If a Domain has too few Questions for its share, the whole Mock
- * Exam is made smaller, so that the weightings still hold. Which Questions each Domain gives, and their order, are random.
+ * Exam is made smaller, so that the weightings still hold. Which Questions each Domain gives, and their order, are random,
+ * except that Performance-Based Questions come first.
  */
 
 import type { Domain, Exam } from '@/content/library'

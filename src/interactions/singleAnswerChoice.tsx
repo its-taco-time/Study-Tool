@@ -11,6 +11,8 @@ type OptionId = string
 export const singleAnswerChoice: InteractionType<SingleAnswerChoice, OptionId> = {
   Answering,
   Feedback,
+  // Any option the learner chose is a whole answer.
+  isComplete: () => true,
   parts: () => 1,
   score: (question, answer) => (answer === question.answer ? 1 : 0),
 }
