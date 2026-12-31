@@ -187,6 +187,94 @@
       ],
       "answer": ["c", "e", "d", "b", "a"],
       "explanation": "USB 2.0 runs at 480 Mbps and USB 3.0 at 5 Gbps. USB 3.2 Gen 2 runs at 10 Gbps, and Gen 2x2 uses two lanes to reach 20 Gbps. Thunderbolt 4 runs at 40 Gbps."
+    },
+    {
+      "id": "220-1201-3.2-013",
+      "objective": "3.2",
+      "type": "single-answer-choice",
+      "prompt": "A user has one free video port on their PC and two matching monitors. They want to run a cable from the PC to the first monitor, and a second cable from the first monitor to the second. Each monitor must show a different picture. Which connection was designed to support this?",
+      "options": [
+        {"id": "a", "text": "HDMI", "explanation": "The HDMI standard does not let one port drive a chain of separate monitors."},
+        {"id": "b", "text": "DVI", "explanation": "A DVI port is for one monitor and does not support a chain."},
+        {"id": "c", "text": "VGA", "explanation": "A VGA port carries one picture. It cannot send different pictures along a chain."},
+        {"id": "d", "text": "DisplayPort"}
+      ],
+      "answer": "d",
+      "explanation": "DisplayPort has a feature called Multi-Stream Transport (MST). It lets one port send separate pictures to several monitors that are linked in a chain, if the monitors support it."
+    },
+    {
+      "id": "220-1201-3.2-014",
+      "objective": "3.2",
+      "type": "single-answer-choice",
+      "prompt": "A user connects a fast external USB-C SSD to a laptop with the cable from their phone charger. Files copy at only 40 MB/s. With the cable that came with the SSD, the same port copies at 900 MB/s. What is the most likely cause?",
+      "options": [
+        {"id": "a", "text": "The SSD has worn out and now writes slowly", "explanation": "The SSD is fast with its own cable."},
+        {"id": "b", "text": "The charger cable carries only USB 2.0 data"},
+        {"id": "c", "text": "The charger cable supplies too little power to it", "explanation": "Too little power would make the drive disconnect. It would not give a steady 40 MB/s."},
+        {"id": "d", "text": "The laptop's port supports only USB 2.0 data", "explanation": "The same port reaches 900 MB/s with the other cable."}
+      ],
+      "answer": "b",
+      "explanation": "Cables with the same USB-C plugs can support very different speeds. Many charging cables have only the wires for USB 2.0, which gives about 40 MB/s in practice."
+    },
+    {
+      "id": "220-1201-3.2-015",
+      "objective": "3.2",
+      "type": "ordering",
+      "prompt": "Put these network links in order of the maximum length that their standards allow, from shortest to longest.",
+      "items": [
+        {"id": "a", "text": "10 Gbps over Cat 6 copper"},
+        {"id": "b", "text": "40 Gbps over Cat 8 copper"},
+        {"id": "c", "text": "10 Gbps over OM4 multimode fibre"},
+        {"id": "d", "text": "10 Gbps over Cat 6a copper"},
+        {"id": "e", "text": "10 Gbps over single-mode fibre"}
+      ],
+      "answer": ["b", "a", "d", "c", "e"],
+      "explanation": "Cat 8 carries 40 Gbps for up to 30 metres. Cat 6 carries 10 Gbps for up to about 55 metres, and Cat 6a carries it for the full 100 metres. OM4 multimode fibre reaches about 400 metres, and single-mode fibre reaches 10 km or more."
+    },
+    {
+      "id": "220-1201-3.2-016",
+      "objective": "3.2",
+      "type": "performance-based",
+      "prompt": "A technician finds eight cables in a drawer. The picture shows one end of each cable.",
+      "explanation": "F-type connectors screw on, and carry cable internet and TV on coaxial cable. LC connectors are small and often come in pairs, so they fit small fibre modules. SC (5) is larger and square, and ST (6) is round and locks with a twist. DB9 has nine pins in two rows for serial connections. RJ11 is for telephone lines, and is narrower than the RJ45 plug (1) that Ethernet uses.",
+      "tasks": [
+        {
+          "id": "task-1",
+          "type": "hotspot",
+          "prompt": "A home has cable internet. Mark the cable end that screws onto the cable socket in the wall and the matching socket on the cable modem.",
+          "image": {"src": "images/cable-ends.svg", "alt": "Eight cable ends in numbered boxes, each with a different connector.", "width": 1004, "height": 700},
+          "regions": [
+            {"id": "a", "text": "3: F-type connector", "x": 506, "y": 10, "width": 236, "height": 335}
+          ]
+        },
+        {
+          "id": "task-2",
+          "type": "hotspot",
+          "prompt": "A switch has a small fibre module with two holes side by side. Mark the cable end that clips into it.",
+          "image": {"src": "images/cable-ends.svg", "alt": "Eight cable ends in numbered boxes, each with a different connector.", "width": 1004, "height": 700},
+          "regions": [
+            {"id": "a", "text": "4: LC connectors", "x": 754, "y": 10, "width": 236, "height": 335}
+          ]
+        },
+        {
+          "id": "task-3",
+          "type": "hotspot",
+          "prompt": "An old switch can be managed only through its nine-pin serial port. Mark the cable end that fits this port.",
+          "image": {"src": "images/cable-ends.svg", "alt": "Eight cable ends in numbered boxes, each with a different connector.", "width": 1004, "height": 700},
+          "regions": [
+            {"id": "a", "text": "8: DB9 connector", "x": 754, "y": 355, "width": 236, "height": 335}
+          ]
+        },
+        {
+          "id": "task-4",
+          "type": "hotspot",
+          "prompt": "A DSL modem connects to the telephone socket. Mark the cable end that plugs into the telephone line port on the modem.",
+          "image": {"src": "images/cable-ends.svg", "alt": "Eight cable ends in numbered boxes, each with a different connector.", "width": 1004, "height": 700},
+          "regions": [
+            {"id": "a", "text": "2: RJ11 connector", "x": 258, "y": 10, "width": 236, "height": 335}
+          ]
+        }
+      ]
     }
   ]
 }

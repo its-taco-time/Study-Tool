@@ -303,6 +303,136 @@
         }
       ],
       "explanation": "RAID 5 keeps working with one drive missing, but a second failure destroys the array. The server must work out the missing data from the other drives, so it is slow. Bay 2 still holds data that the rebuild needs, so its drive must stay until the array is whole again. A new drive must use the same interface and be at least as large as the old one."
+    },
+    {
+      "id": "220-1201-5.2-017",
+      "objective": "5.2",
+      "type": "single-answer-choice",
+      "prompt": "A hard drive makes a repeated clicking noise, and no PC can detect it, even with new cables. It holds the only copy of a company's accounts, and the company will pay whatever is needed to get them back. What should the technician do?",
+      "options": [
+        {"id": "a", "text": "Send the drive to a data recovery specialist"},
+        {"id": "b", "text": "Format the drive and then run undelete software", "explanation": "The drive is not detected, and this could not fix a mechanical fault."},
+        {"id": "c", "text": "Run CHKDSK on the drive from another PC", "explanation": "No PC can detect the drive, so CHKDSK cannot run on it."},
+        {"id": "d", "text": "Open the drive in the office and free its heads", "explanation": "Dust and touch can destroy the disk surface. This work needs a clean room."}
+      ],
+      "answer": "a",
+      "explanation": "Clicking and no detection mean that the drive has a mechanical fault. More attempts can cause more damage, so a specialist with the right equipment has the best chance."
+    },
+    {
+      "id": "220-1201-5.2-018",
+      "objective": "5.2",
+      "type": "single-answer-choice",
+      "prompt": "A portable hard drive takes its power from USB. It clicks and disconnects when it is plugged into a small USB hub that also runs four other devices. The hub has no power supply of its own. The drive works well when it is plugged straight into the same PC. What is the most likely cause?",
+      "options": [
+        {"id": "a", "text": "The PC has no driver for this type of drive", "explanation": "The same PC runs the drive well without the hub."},
+        {"id": "b", "text": "The hub cannot give the drive enough power"},
+        {"id": "c", "text": "The drive has a worn motor and is failing", "explanation": "The drive works well when it is plugged straight into the PC."},
+        {"id": "d", "text": "The drive has a file system the PC cannot read", "explanation": "The PC can read the drive without the hub, and a file system does not cause clicking."}
+      ],
+      "answer": "b",
+      "explanation": "The hub shares the power of one USB port between five devices. The drive does not get enough to spin properly, so it clicks and disconnects."
+    },
+    {
+      "id": "220-1201-5.2-019",
+      "objective": "5.2",
+      "type": "single-answer-choice",
+      "prompt": "A technician adds a new, empty 6 TB data drive to a Windows PC. Disk Management shows the full size, but the technician can create volumes only in the first 2 TB. The drive uses the MBR partition style. What should the technician do?",
+      "options": [
+        {"id": "a", "text": "Defragment the whole drive", "explanation": "The drive is empty, and moving files does not change the limit."},
+        {"id": "b", "text": "Format the drive with FAT32", "explanation": "The limit comes from the MBR partition style, not from the file system."},
+        {"id": "c", "text": "Replace the SATA data cable", "explanation": "The drive is detected with its full size, so the cable works."},
+        {"id": "d", "text": "Convert the drive to GPT"}
+      ],
+      "answer": "d",
+      "explanation": "On normal drives, MBR can use only the first 2 TB. GPT supports much larger drives, and an empty drive can be converted without losing data."
+    },
+    {
+      "id": "220-1201-5.2-020",
+      "objective": "5.2",
+      "type": "matching",
+      "prompt": "A technician reads messages in a RAID management program. Match each term to its meaning.",
+      "options": [
+        {"id": "a", "text": "Failed"},
+        {"id": "b", "text": "Rebuilding"},
+        {"id": "c", "text": "Hot spare"},
+        {"id": "d", "text": "Degraded"}
+      ],
+      "targets": [
+        {"id": "1", "text": "One drive has failed, but users can still open their files"},
+        {"id": "2", "text": "The array is writing recalculated data to a replacement drive"},
+        {"id": "3", "text": "More drives have failed than the RAID level can survive"},
+        {"id": "4", "text": "An unused drive waits to take over if another drive fails"}
+      ],
+      "answer": [
+        {"target": "1", "option": "d"},
+        {"target": "2", "option": "b"},
+        {"target": "3", "option": "a"},
+        {"target": "4", "option": "c"}
+      ],
+      "explanation": "A degraded array still works but has lost some or all of its protection. It rebuilds on a replacement drive, which can be a hot spare that is already fitted. If too many drives fail, the array itself fails and its data must come from a backup."
+    },
+    {
+      "id": "220-1201-5.2-021",
+      "objective": "5.2",
+      "type": "ordering",
+      "prompt": "Users say that a busy database is slow because its storage gives too few random reads per second (IOPS). Put these drives in order of the random read IOPS they usually give, from lowest to highest.",
+      "items": [
+        {"id": "a", "text": "SATA SSD"},
+        {"id": "b", "text": "5,400 rpm SATA hard drive"},
+        {"id": "c", "text": "15,000 rpm SAS hard drive"},
+        {"id": "d", "text": "NVMe SSD"},
+        {"id": "e", "text": "7,200 rpm SATA hard drive"}
+      ],
+      "answer": ["b", "e", "c", "a", "d"],
+      "explanation": "A hard drive must wait for its disk to turn, so a faster spindle gives more IOPS, but only up to a few hundred. An SSD has no moving parts and gives many thousands. NVMe SSDs handle far more requests at once than SATA SSDs."
+    },
+    {
+      "id": "220-1201-5.2-022",
+      "objective": "5.2",
+      "type": "performance-based",
+      "prompt": "A server beeps, and a technician looks at the lights on its drives. The picture shows the front of the server.",
+      "explanation": "The amber light alone shows a failed drive, which is in bay 2. The drive in bay 6 is a hot spare, so the controller can start to rebuild onto it without help. The drive in bay 5 still works, but a failure is predicted, so it should be replaced before it fails. The locate light and the serial number stop the technician from taking out a good drive by mistake.",
+      "tasks": [
+        {
+          "id": "task-1",
+          "type": "hotspot",
+          "prompt": "The controller has just reported a fault, and no rebuild has started. Mark the drive that has failed.",
+          "image": {"src": "images/drive-bays.svg", "alt": "The front of a server with eight drive bays. Bays 0 to 3 are in a RAID 5 array, bays 4 and 5 are in a RAID 1 array, bay 6 holds a spare and bay 7 is empty. Each drive has two status lights, and a key explains their colours.", "width": 1000, "height": 570},
+          "regions": [
+            {"id": "a", "text": "Bay 2: failed", "x": 504, "y": 30, "width": 228, "height": 175}
+          ]
+        },
+        {
+          "id": "task-2",
+          "type": "hotspot",
+          "prompt": "Mark the drive that the controller can use at once to rebuild the RAID 5 array, before anyone opens the server.",
+          "image": {"src": "images/drive-bays.svg", "alt": "The front of a server with eight drive bays. Bays 0 to 3 are in a RAID 5 array, bays 4 and 5 are in a RAID 1 array, bay 6 holds a spare and bay 7 is empty. Each drive has two status lights, and a key explains their colours.", "width": 1000, "height": 570},
+          "regions": [
+            {"id": "a", "text": "Bay 6: hot spare", "x": 504, "y": 220, "width": 228, "height": 175}
+          ]
+        },
+        {
+          "id": "task-3",
+          "type": "hotspot",
+          "prompt": "Mark the drive that still works, but that the technician should plan to replace soon.",
+          "image": {"src": "images/drive-bays.svg", "alt": "The front of a server with eight drive bays. Bays 0 to 3 are in a RAID 5 array, bays 4 and 5 are in a RAID 1 array, bay 6 holds a spare and bay 7 is empty. Each drive has two status lights, and a key explains their colours.", "width": 1000, "height": 570},
+          "regions": [
+            {"id": "a", "text": "Bay 5: failure predicted", "x": 267, "y": 220, "width": 228, "height": 175}
+          ]
+        },
+        {
+          "id": "task-4",
+          "type": "single-answer-choice",
+          "prompt": "The technician goes to the server room to take out the failed drive. All the drives look the same, and three other servers of the same model are in the rack. What is the safest way to find the right drive?",
+          "options": [
+            {"id": "a", "text": "Take out each drive until the alarm stops", "explanation": "Each good drive that is taken out can make an array fail and lose data."},
+            {"id": "b", "text": "Turn on the locate light and check the serial number"},
+            {"id": "c", "text": "Shut down all four servers and test every drive", "explanation": "This stops every service for no reason. The controller already knows which drive has failed."},
+            {"id": "d", "text": "Choose the drive that feels the hottest", "explanation": "A failed drive is often cool, because it may have stopped. Heat does not show which drive it is."}
+          ],
+          "answer": "b"
+        }
+      ]
     }
   ]
 }

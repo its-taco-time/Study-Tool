@@ -225,6 +225,79 @@
         }
       ],
       "explanation": "Each part of a laser printer has its own job, so the symptom shows which part has worn out. Thick media need the right paper type setting, which slows the paper or adds heat. Toner is a fine powder that needs a special vacuum, and light damages the drum. The printer cannot tell that parts are new, so the counter must be reset."
+    },
+    {
+      "id": "220-1201-3.8-011",
+      "objective": "3.8",
+      "type": "single-answer-choice",
+      "prompt": "A user fits new cartridges in an inkjet printer. All the colours print with no gaps, but vertical lines now look jagged and text has a slight shadow. The paper is new and dry. What should the user do?",
+      "options": [
+        {"id": "a", "text": "Run the printhead alignment tool"},
+        {"id": "b", "text": "Run the printhead cleaning cycle", "explanation": "This clears blocked nozzles, but the colours print with no gaps."},
+        {"id": "c", "text": "Load a thicker type of photo paper", "explanation": "The fault began with the new cartridges, not with the paper."},
+        {"id": "d", "text": "Replace the paper pickup rollers", "explanation": "These rollers pull paper from the tray. Worn ones cause feeding faults, not jagged lines."}
+      ],
+      "answer": "a",
+      "explanation": "New cartridges can sit in a slightly different position. Alignment adjusts the timing of the drops, so that lines and colours meet in the right place."
+    },
+    {
+      "id": "220-1201-3.8-012",
+      "objective": "3.8",
+      "type": "single-answer-choice",
+      "prompt": "An impact printer prints dark text, but a thin white line runs across the middle of every character. The technician fits a new ribbon, and the white line is still there. What should the technician do next?",
+      "options": [
+        {"id": "a", "text": "Load new multipart paper", "explanation": "The paper does not cause a gap at the same height in every character."},
+        {"id": "b", "text": "Replace the printhead"},
+        {"id": "c", "text": "Fit a second new ribbon", "explanation": "The text is dark and the line stayed after the first new ribbon, so the ribbon is not the cause."},
+        {"id": "d", "text": "Reload the tractor feed", "explanation": "A feed problem makes lines of text uneven or crooked. It does not remove part of each character."}
+      ],
+      "answer": "b",
+      "explanation": "The printhead forms characters with a column of small pins. If one pin is broken or stuck, there is a white line at the same height in every character."
+    },
+    {
+      "id": "220-1201-3.8-013",
+      "objective": "3.8",
+      "type": "performance-based",
+      "prompt": "A technician repairs a laser printer. The picture shows the inside from the side. The blue line is the path of the paper, which starts at the tray at the bottom.",
+      "explanation": "The pickup roller takes sheets from the tray, and it slips when it is worn or dirty. The fuser uses heat and pressure to melt the toner into the paper, so toner rubs off when the fuser is not hot enough. The imaging drum is sensitive to light. The transfer roller has an electric charge that pulls the toner from the drum to the paper.",
+      "tasks": [
+        {
+          "id": "task-1",
+          "type": "hotspot",
+          "prompt": "The printer often fails to pull a sheet out of the tray. The paper is new and dry. Mark the part that the technician should clean or replace.",
+          "image": {"src": "images/laser-printer-side.svg", "alt": "A side view of the inside of a laser printer. A blue line shows the path of the paper from the tray to the output.", "width": 900, "height": 650},
+          "regions": [
+            {"id": "a", "text": "Pickup roller", "x": 558, "y": 453, "width": 104, "height": 104}
+          ]
+        },
+        {
+          "id": "task-2",
+          "type": "hotspot",
+          "prompt": "The text on new pages looks sharp, but it comes off when someone rubs it. Mark the part that has failed.",
+          "image": {"src": "images/laser-printer-side.svg", "alt": "A side view of the inside of a laser printer. A blue line shows the path of the paper from the tray to the output.", "width": 900, "height": 650},
+          "regions": [
+            {"id": "a", "text": "Fuser", "x": 148, "y": 272, "width": 124, "height": 196}
+          ]
+        },
+        {
+          "id": "task-3",
+          "type": "hotspot",
+          "prompt": "Mark the part that bright light can damage, so the technician must cover it if they take it out.",
+          "image": {"src": "images/laser-printer-side.svg", "alt": "A side view of the inside of a laser printer. A blue line shows the path of the paper from the tray to the output.", "width": 900, "height": 650},
+          "regions": [
+            {"id": "a", "text": "Imaging drum", "x": 412, "y": 245, "width": 136, "height": 125}
+          ]
+        },
+        {
+          "id": "task-4",
+          "type": "hotspot",
+          "prompt": "Mark the part that pulls the toner onto the paper as the sheet passes over it.",
+          "image": {"src": "images/laser-printer-side.svg", "alt": "A side view of the inside of a laser printer. A blue line shows the path of the paper from the tray to the output.", "width": 900, "height": 650},
+          "regions": [
+            {"id": "a", "text": "Transfer roller", "x": 425, "y": 374, "width": 110, "height": 90}
+          ]
+        }
+      ]
     }
   ]
 }

@@ -302,6 +302,121 @@
         }
       ],
       "explanation": "The first job asks for A5 paper that is not loaded, so it holds up every job behind it. Only that job needs to go. Creased sheets and loose guides let paper go in crooked, which jams at the tray. The staple position depends on the page orientation, so it is a setting in the print job and not a printer fault."
+    },
+    {
+      "id": "220-1201-5.6-017",
+      "objective": "5.6",
+      "type": "single-answer-choice",
+      "prompt": "A small dark spot appears on every page from a laser printer. It repeats at exactly the same distance down each page. The printer's own test page shows the same marks. What is the most likely cause?",
+      "options": [
+        {"id": "a", "text": "A wrong driver on the user's PC", "explanation": "The printer makes its test page without the PC, and the marks are still there."},
+        {"id": "b", "text": "A mark on the drum or on a roller"},
+        {"id": "c", "text": "A paper tray that is too full of paper", "explanation": "This can cause jams or several sheets at once, not spots at equal distances."},
+        {"id": "d", "text": "A dirty glass on the flatbed scanner", "explanation": "The glass affects copies and scans. It does not affect the printer's own test page."}
+      ],
+      "answer": "b",
+      "explanation": "The drum and the rollers turn several times for each page. One damaged or dirty place touches the paper once in each turn, so the mark repeats at an equal distance."
+    },
+    {
+      "id": "220-1201-5.6-018",
+      "objective": "5.6",
+      "type": "single-answer-choice",
+      "prompt": "A user fits a new toner cartridge in a laser printer. Every page now comes out completely blank, including the printer's own test page. The old cartridge gave pale prints, but not blank ones. What should the user check first?",
+      "options": [
+        {"id": "a", "text": "That the paper in the tray is not the wrong side up", "explanation": "Most office paper prints on both sides. It would not make every page blank."},
+        {"id": "b", "text": "That the PC has the newest driver for this printer", "explanation": "The printer's own test page is blank too, so the PC's driver is not the cause."},
+        {"id": "c", "text": "That the fuser reaches the right temperature", "explanation": "A cold fuser gives toner that wipes off. It does not give blank pages."},
+        {"id": "d", "text": "That the seal has been removed from the cartridge"}
+      ],
+      "answer": "d",
+      "explanation": "Many new cartridges have a strip of tape that keeps the toner inside during transport. If it is still there, no toner can reach the drum, and the pages are blank."
+    },
+    {
+      "id": "220-1201-5.6-019",
+      "objective": "5.6",
+      "type": "matching",
+      "prompt": "Match each cause to the printer fault it explains.",
+      "options": [
+        {"id": "a", "text": "Tray not pushed fully in"},
+        {"id": "b", "text": "Wrong binding edge setting"},
+        {"id": "c", "text": "Faulty duplex unit"},
+        {"id": "d", "text": "Unplugged network cable"},
+        {"id": "e", "text": "Stuck paper sensor"}
+      ],
+      "targets": [
+        {"id": "1", "text": "The screen reports a jam, but the whole paper path is empty"},
+        {"id": "2", "text": "The screen says 'Tray 2 missing' just after a user refilled that tray"},
+        {"id": "3", "text": "Two-sided jobs jam every time, but one-sided jobs never do"},
+        {"id": "4", "text": "The punched holes are down the right side of each page, not the left"},
+        {"id": "5", "text": "All PCs show the printer as offline, but it prints from a USB stick"}
+      ],
+      "answer": [
+        {"target": "1", "option": "e"},
+        {"target": "2", "option": "a"},
+        {"target": "3", "option": "c"},
+        {"target": "4", "option": "b"},
+        {"target": "5", "option": "d"}
+      ],
+      "explanation": "A stuck sensor reports paper that is not there, and a tray that is not fully in is not detected. Jams only in two-sided jobs point to the duplex unit. The binding edge setting decides where the holes go. A printer that works alone but is offline for everyone has lost its network link."
+    },
+    {
+      "id": "220-1201-5.6-020",
+      "objective": "5.6",
+      "type": "ordering",
+      "prompt": "A damaged print job stays in the queue of a Windows PC, even after the technician restarts the PC. Put the steps to clear it by hand in order, from first to last.",
+      "items": [
+        {"id": "a", "text": "Start the Print Spooler service"},
+        {"id": "b", "text": "Stop the Print Spooler service"},
+        {"id": "c", "text": "Delete the files in the spool folder"},
+        {"id": "d", "text": "Print a test page"}
+      ],
+      "answer": ["b", "c", "a", "d"],
+      "explanation": "The spooler keeps the waiting job's files open, so it must stop before they can be deleted. It must start again before the PC can print the test page."
+    },
+    {
+      "id": "220-1201-5.6-021",
+      "objective": "5.6",
+      "type": "performance-based",
+      "prompt": "A technician collects test pages from six laser printers. Each printer has a different fault. The picture shows the pages.",
+      "explanation": "A wrong driver sends data that the printer cannot read, so it prints random characters. Loose paper guides let the sheet turn as it goes in. When there is little toner left, the print is faint. When old toner stays on the drum, a lighter copy of the same image appears further down the page. Page 1 has a line from a scratched or dirty part, and page 6 has specks of loose toner.",
+      "tasks": [
+        {
+          "id": "task-1",
+          "type": "hotspot",
+          "prompt": "The user printed a normal letter with the driver for a different printer. Mark the page that came out.",
+          "image": {"src": "images/printed-pages.svg", "alt": "Six numbered printed pages, each with a different appearance.", "width": 950, "height": 665},
+          "regions": [
+            {"id": "a", "text": "Page 3: garbled print", "x": 685, "y": 25, "width": 200, "height": 300}
+          ]
+        },
+        {
+          "id": "task-2",
+          "type": "hotspot",
+          "prompt": "The paper guides in the tray were too loose, so the sheet went in crooked. Mark the page that came out.",
+          "image": {"src": "images/printed-pages.svg", "alt": "Six numbered printed pages, each with a different appearance.", "width": 950, "height": 665},
+          "regions": [
+            {"id": "a", "text": "Page 4: crooked print", "x": 65, "y": 355, "width": 200, "height": 300}
+          ]
+        },
+        {
+          "id": "task-3",
+          "type": "hotspot",
+          "prompt": "The toner cartridge is almost empty. Mark the page that came out.",
+          "image": {"src": "images/printed-pages.svg", "alt": "Six numbered printed pages, each with a different appearance.", "width": 950, "height": 665},
+          "regions": [
+            {"id": "a", "text": "Page 2: faded print", "x": 375, "y": 25, "width": 200, "height": 300}
+          ]
+        },
+        {
+          "id": "task-4",
+          "type": "hotspot",
+          "prompt": "The printer did not clean the drum properly, so toner from the last turn was printed again further down the sheet. Mark the page that came out.",
+          "image": {"src": "images/printed-pages.svg", "alt": "Six numbered printed pages, each with a different appearance.", "width": 950, "height": 665},
+          "regions": [
+            {"id": "a", "text": "Page 5: echo image", "x": 375, "y": 355, "width": 200, "height": 300}
+          ]
+        }
+      ]
     }
   ]
 }

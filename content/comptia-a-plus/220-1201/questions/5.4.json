@@ -258,6 +258,107 @@
       ],
       "answer": ["f", "a", "d", "e", "c", "b"],
       "explanation": "Turn the power off before opening the case. Disconnect the old battery before lifting it out, so that its cable does not tear, and only then is there room for the new one. Test once the phone is back together."
+    },
+    {
+      "id": "220-1201-5.4-016",
+      "objective": "5.4",
+      "type": "single-answer-choice",
+      "prompt": "A user says that their phone takes nine hours to charge at work, where they plug it into an old USB 2.0 port on a PC. At home, it charges in under two hours from its own wall charger with the same cable. What is the most likely cause?",
+      "options": [
+        {"id": "a", "text": "The PC's port supplies much less power"},
+        {"id": "b", "text": "The PC is copying the phone's photos", "explanation": "Copying files uses very little power. It cannot turn two hours into nine."},
+        {"id": "c", "text": "The phone's cable has a broken wire", "explanation": "The same cable charges the phone quickly at home."},
+        {"id": "d", "text": "The phone's battery has worn out", "explanation": "A worn battery would cause trouble at home too, where the phone charges quickly."}
+      ],
+      "answer": "a",
+      "explanation": "An old USB 2.0 port normally gives only about 2.5 W. A modern phone charger gives many times more, so the same phone and cable charge much faster at home."
+    },
+    {
+      "id": "220-1201-5.4-017",
+      "objective": "5.4",
+      "type": "single-answer-choice",
+      "prompt": "A user brings their phone in from heavy rain and plugs in the USB-C cable. The phone shows 'Moisture detected in the charging port'. It works normally and has 60% charge. What should the user do?",
+      "options": [
+        {"id": "a", "text": "Leave the cable in so that the power dries the port", "explanation": "Power and water together can damage the contacts or cause a short circuit."},
+        {"id": "b", "text": "Unplug the cable and let the port dry in the air"},
+        {"id": "c", "text": "Dry the port inside with a metal pin wrapped in tissue", "explanation": "Metal can bend or short the contacts in the port."},
+        {"id": "d", "text": "Restart the phone and charge it with a stronger charger", "explanation": "The water would still be there, and more power could cause more damage."}
+      ],
+      "answer": "b",
+      "explanation": "The phone has found water in the port and stops charging to protect itself. The battery has enough charge, so the safe action is to unplug the cable and wait until the port is dry."
+    },
+    {
+      "id": "220-1201-5.4-018",
+      "objective": "5.4",
+      "type": "single-answer-choice",
+      "prompt": "A user tries to install their bank's app on an eight-year-old tablet. The store says that the app needs a newer version of the operating system. The tablet reports that it is up to date, and its maker has ended support for the model. What should the technician recommend?",
+      "options": [
+        {"id": "a", "text": "Turn off Wi-Fi and download the app with mobile data", "explanation": "The type of connection does not change the operating system version."},
+        {"id": "b", "text": "Delete unused apps and photos to free some storage", "explanation": "The store's message is about the operating system version, not about storage."},
+        {"id": "c", "text": "Move to a tablet that the maker still supports"},
+        {"id": "d", "text": "Install an old copy of the app from another website", "explanation": "Apps from unknown websites may contain malware, and this is a serious risk for a bank app."}
+      ],
+      "answer": "c",
+      "explanation": "The app needs a newer operating system, and this tablet can no longer get one. A supported device can run the app and also gets security updates."
+    },
+    {
+      "id": "220-1201-5.4-019",
+      "objective": "5.4",
+      "type": "multiple-answer-choice",
+      "prompt": "A user thinks that their phone has malware. Which TWO findings support this?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "The screen gets darker when the user is in a dark room", "explanation": "Automatic brightness does this. It is a normal feature."},
+        {"id": "b", "text": "Friends get texts with links that the user did not send"},
+        {"id": "c", "text": "An unknown app uses mobile data while the phone is idle"},
+        {"id": "d", "text": "The storage is full of videos that the user recorded", "explanation": "The user's own files fill the storage, so this has a normal cause."},
+        {"id": "e", "text": "The battery holds 78% of its first capacity after four years", "explanation": "This is normal ageing of a battery."}
+      ],
+      "answer": ["b", "c"],
+      "explanation": "Malware often sends data in the background and spreads by sending messages to a user's contacts. The other findings have normal explanations."
+    },
+    {
+      "id": "220-1201-5.4-020",
+      "objective": "5.4",
+      "type": "matching",
+      "prompt": "A help desk gets five questions about phone batteries. Match each cause to the problem.",
+      "options": [
+        {"id": "a", "text": "Radio searching for a mast"},
+        {"id": "b", "text": "Low battery temperature"},
+        {"id": "c", "text": "Background activity"},
+        {"id": "d", "text": "Optimised charging"},
+        {"id": "e", "text": "Metal ring in the case"}
+      ],
+      "targets": [
+        {"id": "1", "text": "Every night, the phone waits at 80% and reaches 100% just before the alarm"},
+        {"id": "2", "text": "A cable charges the phone, but a wireless pad does not since a new cover"},
+        {"id": "3", "text": "The battery empties fast in a valley where the signal comes and goes"},
+        {"id": "4", "text": "The phone turns off at 40% in the snow, but is fine again indoors"},
+        {"id": "5", "text": "One app that the user never opens takes half of the battery each day"}
+      ],
+      "answer": [
+        {"target": "1", "option": "d"},
+        {"target": "2", "option": "e"},
+        {"target": "3", "option": "a"},
+        {"target": "4", "option": "b"},
+        {"target": "5", "option": "c"}
+      ],
+      "explanation": "Optimised charging holds the level at 80% for much of the night to slow battery ageing. Metal blocks wireless charging, and a weak signal makes the radio work harder. Cold lowers a battery's output for a time, and background activity uses power even when an app is not open."
+    },
+    {
+      "id": "220-1201-5.4-021",
+      "objective": "5.4",
+      "type": "ordering",
+      "prompt": "An unwanted app covers an Android phone with adverts, so the user cannot reach the settings. The app has also given itself device admin rights, which stop anyone from removing it. Put the steps to remove it in order, from first to last.",
+      "items": [
+        {"id": "a", "text": "Restart the phone in normal mode"},
+        {"id": "b", "text": "Turn off the app's device admin rights"},
+        {"id": "c", "text": "Restart the phone in safe mode"},
+        {"id": "d", "text": "Check that the adverts have gone"},
+        {"id": "e", "text": "Uninstall the app"}
+      ],
+      "answer": ["c", "b", "e", "a", "d"],
+      "explanation": "In safe mode, Android does not run apps that the user added, so the settings can be reached. The phone does not allow the removal of an app with device admin rights, so those must go first. The check makes sense only after a normal restart."
     }
   ]
 }

@@ -313,6 +313,143 @@
         }
       ],
       "explanation": "MDM sends settings, apps and rules to every phone, so staff do not set them up by hand. The usage figures show that hotspot sharing uses most of the data. The car gets names from the phone's contacts, so the phone must let it read them. A remote lock protects a lost phone at once and, unlike a wipe, still lets the company find it."
+    },
+    {
+      "id": "220-1201-1.3-017",
+      "objective": "1.3",
+      "type": "single-answer-choice",
+      "prompt": "A user works in a basement office. The Wi-Fi there is strong, but the phone has no mobile signal, so nobody can call its normal number. The carrier and the phone support all common features. What should the user turn on?",
+      "options": [
+        {"id": "a", "text": "Wi-Fi calling"},
+        {"id": "b", "text": "Airplane mode", "explanation": "This turns off the mobile radio, but it does not route calls over Wi-Fi."},
+        {"id": "c", "text": "Data roaming", "explanation": "This lets a phone use other carriers' networks abroad. It does not help where there is no mobile signal."},
+        {"id": "d", "text": "A mobile hotspot", "explanation": "This shares the phone's mobile data, and the phone has no mobile signal to share."}
+      ],
+      "answer": "a",
+      "explanation": "Wi-Fi calling sends normal calls and texts through a Wi-Fi network. People can call the same number even when there is no mobile signal."
+    },
+    {
+      "id": "220-1201-1.3-018",
+      "objective": "1.3",
+      "type": "single-answer-choice",
+      "prompt": "A user's phone reaches 2 Gbps on 5G beside a mast in the street. When the user walks into the building next to it, the speed drops to 150 Mbps, but the phone still shows 5G. What is the most likely reason?",
+      "options": [
+        {"id": "a", "text": "The fastest 5G signals do not pass well through walls"},
+        {"id": "b", "text": "The user has reached the carrier's monthly data limit", "explanation": "The speed changes with the place, not with the amount of data used."},
+        {"id": "c", "text": "The building's Wi-Fi network slows down the mobile signal", "explanation": "Wi-Fi and mobile data use separate connections, and Wi-Fi does not cause such a drop."},
+        {"id": "d", "text": "The phone changes its SIM profile when it goes indoors", "explanation": "A phone does not change its SIM profile because the user goes into a building."}
+      ],
+      "answer": "a",
+      "explanation": "The fastest 5G uses very high frequencies, called millimetre wave. These signals have a short range and walls block them easily, so indoors the phone uses a slower 5G band."
+    },
+    {
+      "id": "220-1201-1.3-019",
+      "objective": "1.3",
+      "type": "single-answer-choice",
+      "prompt": "A user removes the built-in security limits on their work phone (called 'rooting') so that they can change how it looks. An hour later, work email stops, but personal apps and web pages still work. Colleagues have no trouble. What is the most likely cause?",
+      "options": [
+        {"id": "a", "text": "The phone has no working data connection", "explanation": "Web pages still load, so the data connection works."},
+        {"id": "b", "text": "The user's work account has expired", "explanation": "The timing points to the change on the phone. Nothing suggests a problem with the account."},
+        {"id": "c", "text": "The phone no longer meets the MDM policy"},
+        {"id": "d", "text": "The mail server is offline for repairs", "explanation": "Colleagues can still use work email, so the server is running."}
+      ],
+      "answer": "c",
+      "explanation": "MDM checks that each phone follows the company's security policy. A rooted phone usually fails this check, so MDM blocks its access to work email."
+    },
+    {
+      "id": "220-1201-1.3-020",
+      "objective": "1.3",
+      "type": "matching",
+      "prompt": "Match each mobile management feature to the need it meets.",
+      "options": [
+        {"id": "a", "text": "Compliance report"},
+        {"id": "b", "text": "Geofencing"},
+        {"id": "c", "text": "Kiosk mode"},
+        {"id": "d", "text": "Per-app VPN"},
+        {"id": "e", "text": "Zero-touch enrolment"}
+      ],
+      "targets": [
+        {"id": "1", "text": "The camera must turn off while a phone is inside the factory"},
+        {"id": "2", "text": "A shop's tablet must show only the catalogue app"},
+        {"id": "3", "text": "New phones must set themselves up when staff first turn them on"},
+        {"id": "4", "text": "Only one work app's traffic must go through the company network"},
+        {"id": "5", "text": "Managers need a list of phones that run an old operating system"}
+      ],
+      "answer": [
+        {"target": "1", "option": "b"},
+        {"target": "2", "option": "c"},
+        {"target": "3", "option": "e"},
+        {"target": "4", "option": "d"},
+        {"target": "5", "option": "a"}
+      ],
+      "explanation": "Geofencing applies rules in a place, and kiosk mode locks a device to one app. Zero-touch enrolment sets up new devices with no manual work, a per-app VPN protects only chosen apps, and a compliance report lists devices that break the rules."
+    },
+    {
+      "id": "220-1201-1.3-021",
+      "objective": "1.3",
+      "type": "performance-based",
+      "prompt": "A user gets a new work phone and asks a technician to set it up.",
+      "explanation": "IMAP keeps folders and read messages the same on every device, and it uses port 993 with SSL/TLS. Port 587 is the standard port for mail submission with STARTTLS. With data roaming off, the phone uses no mobile data abroad, but it can still take calls. Aeroplane mode would stop those calls. The hotspot must use a band and a security type that the old laptop supports.",
+      "tasks": [
+        {
+          "id": "task-1",
+          "type": "simulated-config-form",
+          "prompt": "Set up the work email account. The user must see the same folders and read messages on every device. The incoming server is imap.example.com, and the outgoing server is smtp.example.com. Incoming mail uses SSL/TLS from the start of the connection. Outgoing mail uses STARTTLS on the standard mail submission port.",
+          "title": "Add email account",
+          "fields": [
+            {"id": "type", "label": "Account type", "type": "dropdown", "options": [{"id": "a", "text": "POP3"}, {"id": "b", "text": "IMAP"}]},
+            {"id": "in", "label": "Incoming server", "type": "text"},
+            {"id": "insec", "label": "Incoming security", "type": "dropdown", "options": [{"id": "a", "text": "None"}, {"id": "b", "text": "SSL/TLS"}]},
+            {"id": "inport", "label": "Incoming port", "type": "dropdown", "options": [{"id": "a", "text": "110"}, {"id": "b", "text": "143"}, {"id": "c", "text": "993"}, {"id": "d", "text": "995"}]},
+            {"id": "out", "label": "Outgoing server", "type": "text"},
+            {"id": "outsec", "label": "Outgoing security", "type": "dropdown", "options": [{"id": "a", "text": "None"}, {"id": "b", "text": "STARTTLS"}]},
+            {"id": "outport", "label": "Outgoing port", "type": "dropdown", "options": [{"id": "a", "text": "25"}, {"id": "b", "text": "110"}, {"id": "c", "text": "443"}, {"id": "d", "text": "587"}]}
+          ],
+          "answer": [
+            {"field": "type", "value": "b"},
+            {"field": "in", "value": "imap.example.com"},
+            {"field": "insec", "value": "b"},
+            {"field": "inport", "value": "c"},
+            {"field": "out", "value": "smtp.example.com"},
+            {"field": "outsec", "value": "b"},
+            {"field": "outport", "value": "d"}
+          ]
+        },
+        {
+          "id": "task-2",
+          "type": "simulated-config-form",
+          "prompt": "The user is going to a country where mobile data is very expensive. They will use hotel Wi-Fi for data, and also for calls when the mobile signal is weak. Normal calls must still reach the phone through the mobile network. App updates must never use mobile data, at home or abroad.",
+          "title": "Network and data",
+          "fields": [
+            {"id": "air", "label": "Aeroplane mode", "type": "toggle", "initial": false},
+            {"id": "roam", "label": "Data roaming", "type": "toggle", "initial": true},
+            {"id": "wcall", "label": "Wi-Fi calling", "type": "toggle", "initial": false},
+            {"id": "upd", "label": "Update apps over", "type": "dropdown", "options": [{"id": "a", "text": "Wi-Fi or mobile data"}, {"id": "b", "text": "Wi-Fi only"}], "initial": "a"}
+          ],
+          "answer": [
+            {"field": "air", "value": false},
+            {"field": "roam", "value": false},
+            {"field": "wcall", "value": true},
+            {"field": "upd", "value": "b"}
+          ]
+        },
+        {
+          "id": "task-3",
+          "type": "simulated-config-form",
+          "prompt": "At home, the user wants to share the phone's mobile data with an old laptop. The laptop supports only 802.11n on 2.4 GHz, and its newest security type is WPA2. Strangers must not be able to join. The hotspot must turn itself off when nothing uses it.",
+          "title": "Wi-Fi hotspot",
+          "fields": [
+            {"id": "band", "label": "Band", "type": "dropdown", "options": [{"id": "a", "text": "2.4 GHz"}, {"id": "b", "text": "5 GHz"}, {"id": "c", "text": "6 GHz"}], "initial": "b"},
+            {"id": "sec", "label": "Security", "type": "dropdown", "options": [{"id": "a", "text": "None"}, {"id": "b", "text": "WPA2-Personal"}, {"id": "c", "text": "WPA3-Personal"}], "initial": "c"},
+            {"id": "off", "label": "Turn off when no devices are connected", "type": "toggle", "initial": false}
+          ],
+          "answer": [
+            {"field": "band", "value": "a"},
+            {"field": "sec", "value": "b"},
+            {"field": "off", "value": true}
+          ]
+        }
+      ]
     }
   ]
 }

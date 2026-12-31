@@ -24,8 +24,17 @@ test('every A+ Core 1 Objective has Questions', () => {
   expect(objectives.filter((objective) => !covered.has(objective))).toEqual([])
 })
 
-test('the A+ Core 1 Question Bank uses every choice and drag-and-drop Interaction Type', () => {
+test('the A+ Core 1 Question Bank uses every Interaction Type', () => {
   const types = new Set(core1Questions.map((question) => question.type))
 
-  expect([...types].sort()).toEqual(['matching', 'multiple-answer-choice', 'ordering', 'performance-based', 'single-answer-choice'])
+  expect([...types].sort()).toEqual([
+    'hotspot',
+    'matching',
+    'multiple-answer-choice',
+    'ordering',
+    'performance-based',
+    'simulated-config-form',
+    'simulated-terminal',
+    'single-answer-choice',
+  ])
 })

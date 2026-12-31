@@ -226,6 +226,127 @@
         }
       ],
       "explanation": "The printer needs power and a network address before PCs can use it. Badge release, the audit log, duplex and the scan folder each meet one of the firm's needs. 'Access denied' is a permissions problem, not a network problem. The feeder scans through its own narrow strip of glass, so dirt there marks only pages from the feeder."
+    },
+    {
+      "id": "220-1201-3.7-012",
+      "objective": "3.7",
+      "type": "single-answer-choice",
+      "prompt": "A user scans a 20-page colour contract at 1200 dpi and sends it from the printer by scan to email. The mail server rejects it with the message 'Attachment too large'. One-page scans arrive normally. What should the user do?",
+      "options": [
+        {"id": "a", "text": "Use the flatbed instead of the feeder", "explanation": "This changes how the paper is read. The file would be just as large."},
+        {"id": "b", "text": "Enter the mail server's address again", "explanation": "One-page scans arrive, so the server address is correct."},
+        {"id": "c", "text": "Scan the pages in landscape", "explanation": "Turning the page does not make the file much smaller."},
+        {"id": "d", "text": "Lower the scan resolution"}
+      ],
+      "answer": "d",
+      "explanation": "A high resolution makes a very large image file for each page. A setting such as 300 dpi is clear enough for text and makes a much smaller file."
+    },
+    {
+      "id": "220-1201-3.7-013",
+      "objective": "3.7",
+      "type": "single-answer-choice",
+      "prompt": "A user prints a portrait report on both sides of the paper and staples it on the left. When the reader turns a page like a book, the text on the back of each sheet is upside down. What should the user change in the print settings?",
+      "options": [
+        {"id": "a", "text": "Set the page orientation of the report to landscape", "explanation": "This changes the shape of every page. The report should stay in portrait."},
+        {"id": "b", "text": "Set the printer to print the pages in reverse order", "explanation": "This changes the order of the pages, not which way up the backs are."},
+        {"id": "c", "text": "Set two-sided printing to flip on the short edge", "explanation": "This is the setting that causes the fault for a portrait report that opens like a book."},
+        {"id": "d", "text": "Set two-sided printing to flip on the long edge"}
+      ],
+      "answer": "d",
+      "explanation": "A portrait page that is bound on the left turns on its long edge. If the printer flips on the short edge, the back of each sheet is upside down."
+    },
+    {
+      "id": "220-1201-3.7-014",
+      "objective": "3.7",
+      "type": "matching",
+      "prompt": "Match each way of connecting to a printer to its description.",
+      "options": [
+        {"id": "a", "text": "Cloud printing"},
+        {"id": "b", "text": "Print server"},
+        {"id": "c", "text": "Shared local printer"},
+        {"id": "d", "text": "Direct IP printing"},
+        {"id": "e", "text": "Wi-Fi Direct"}
+      ],
+      "targets": [
+        {"id": "1", "text": "A phone prints straight to the printer by radio, with no router"},
+        {"id": "2", "text": "A user's own PC offers its USB printer to others and must stay on"},
+        {"id": "3", "text": "One central machine holds the queues and drivers for many printers"},
+        {"id": "4", "text": "Each PC sends jobs over the LAN to the printer, with no server between"},
+        {"id": "5", "text": "A user at home prints to the office through an online service"}
+      ],
+      "answer": [
+        {"target": "1", "option": "e"},
+        {"target": "2", "option": "c"},
+        {"target": "3", "option": "b"},
+        {"target": "4", "option": "d"},
+        {"target": "5", "option": "a"}
+      ],
+      "explanation": "Wi-Fi Direct makes a direct link between two devices. A shared local printer depends on one user's PC, and a print server is a central machine for many printers. Direct IP printing goes straight to the printer's network address, and cloud printing goes through the internet."
+    },
+    {
+      "id": "220-1201-3.7-015",
+      "objective": "3.7",
+      "type": "performance-based",
+      "prompt": "A technician sets up a new office printer through its settings pages.",
+      "explanation": "A manual address must be on the same network as the other devices, outside the DHCP pool and not in use, so only 192.168.10.20 fits. To turn like a book, portrait pages flip on the long edge. Telnet and FTP send passwords as plain text, and HTTPS encrypts the settings page. When jobs wait for a PIN, pages do not lie in the output tray.",
+      "tasks": [
+        {
+          "id": "task-1",
+          "type": "simulated-config-form",
+          "prompt": "The printer needs an address that never changes. The office network is 192.168.10.0 with the mask 255.255.255.0. The router is 192.168.10.1, the file server is 192.168.10.5, and the DHCP pool is 192.168.10.100 to 192.168.10.199. No other addresses are in use. The DHCP server cannot make reservations.",
+          "title": "Printer network settings",
+          "fields": [
+            {"id": "mode", "label": "IP settings", "type": "dropdown", "options": [{"id": "a", "text": "DHCP"}, {"id": "b", "text": "Manual"}], "initial": "a"},
+            {"id": "ip", "label": "IP address", "type": "dropdown", "options": [{"id": "a", "text": "192.168.10.5"}, {"id": "b", "text": "192.168.10.20"}, {"id": "c", "text": "192.168.10.150"}, {"id": "d", "text": "192.168.11.20"}]},
+            {"id": "mask", "label": "Subnet mask", "type": "dropdown", "options": [{"id": "a", "text": "255.0.0.0"}, {"id": "b", "text": "255.255.0.0"}, {"id": "c", "text": "255.255.255.0"}]},
+            {"id": "gw", "label": "Default gateway", "type": "dropdown", "options": [{"id": "a", "text": "192.168.10.1"}, {"id": "b", "text": "192.168.10.5"}, {"id": "c", "text": "192.168.10.100"}]}
+          ],
+          "answer": [
+            {"field": "mode", "value": "b"},
+            {"field": "ip", "value": "b"},
+            {"field": "mask", "value": "c"},
+            {"field": "gw", "value": "a"}
+          ]
+        },
+        {
+          "id": "task-2",
+          "type": "simulated-config-form",
+          "prompt": "Tray 1 holds A4 label sheets, and Tray 2 holds plain A4 paper. Normal jobs must print on plain paper. They must use both sides, and portrait pages must turn like the pages of a book. Normal jobs must not use colour toner. Set the defaults for all users.",
+          "title": "Default print settings",
+          "fields": [
+            {"id": "size", "label": "Paper size", "type": "dropdown", "options": [{"id": "a", "text": "A4"}, {"id": "b", "text": "A5"}, {"id": "c", "text": "Letter"}], "initial": "c"},
+            {"id": "tray", "label": "Paper source", "type": "dropdown", "options": [{"id": "a", "text": "Tray 1"}, {"id": "b", "text": "Tray 2"}], "initial": "a"},
+            {"id": "dup", "label": "Two-sided printing", "type": "dropdown", "options": [{"id": "a", "text": "Off"}, {"id": "b", "text": "Flip on long edge"}, {"id": "c", "text": "Flip on short edge"}], "initial": "a"},
+            {"id": "col", "label": "Colour", "type": "dropdown", "options": [{"id": "a", "text": "Colour"}, {"id": "b", "text": "Black and white"}], "initial": "a"}
+          ],
+          "answer": [
+            {"field": "size", "value": "a"},
+            {"field": "tray", "value": "b"},
+            {"field": "dup", "value": "b"},
+            {"field": "col", "value": "b"}
+          ]
+        },
+        {
+          "id": "task-3",
+          "type": "simulated-config-form",
+          "prompt": "The security team has four rules. The printer must not offer services that send passwords as plain text. Administrators must be able to use the printer's settings page over an encrypted connection. Staff PCs send their jobs to port 9100, and this must keep working. Pages must wait until their owner is at the printer.",
+          "title": "Services and security",
+          "fields": [
+            {"id": "telnet", "label": "Telnet", "type": "toggle", "initial": true},
+            {"id": "ftp", "label": "FTP", "type": "toggle", "initial": true},
+            {"id": "https", "label": "HTTPS settings page", "type": "toggle", "initial": false},
+            {"id": "raw", "label": "Raw printing (port 9100)", "type": "toggle", "initial": true},
+            {"id": "pin", "label": "Hold jobs until the user enters a PIN", "type": "toggle", "initial": false}
+          ],
+          "answer": [
+            {"field": "telnet", "value": false},
+            {"field": "ftp", "value": false},
+            {"field": "https", "value": true},
+            {"field": "raw", "value": true},
+            {"field": "pin", "value": true}
+          ]
+        }
+      ]
     }
   ]
 }

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 500" font-family="Arial, Helvetica, sans-serif">
+<rect x="0" y="430" width="1000" height="70" rx="0" fill="#3f6b5c" stroke="#1f3a31" stroke-width="2"/>
+<line x1="70" y1="400" x2="70" y2="440" stroke="#999" stroke-width="5"/>
+<line x1="115" y1="400" x2="115" y2="440" stroke="#999" stroke-width="5"/>
+<path d="M30 205 v-14 h125 v14 z" fill="#d9d9d9" stroke="#333" stroke-width="2"/>
+<rect x="30" y="200" width="125" height="210" rx="3" fill="#2b3a67" stroke="#333" stroke-width="2"/>
+<rect x="122" y="200" width="22" height="210" rx="0" fill="#c9cfdf" stroke="#c9cfdf" stroke-width="2"/>
+<text x="76" y="320" font-size="22" fill="#fff" text-anchor="middle" font-weight="normal">16V</text>
+<line x1="233" y1="400" x2="233" y2="440" stroke="#999" stroke-width="5"/>
+<line x1="278" y1="400" x2="278" y2="440" stroke="#999" stroke-width="5"/>
+<path d="M193 205 Q255 120 318 205 z" fill="#d9d9d9" stroke="#333" stroke-width="2"/>
+<path d="M238 172 L255 160 L277 175" fill="none" stroke="#7a4a1a" stroke-width="5"/>
+<rect x="193" y="200" width="125" height="210" rx="3" fill="#2b3a67" stroke="#333" stroke-width="2"/>
+<rect x="285" y="200" width="22" height="210" rx="0" fill="#c9cfdf" stroke="#c9cfdf" stroke-width="2"/>
+<text x="239" y="320" font-size="22" fill="#fff" text-anchor="middle" font-weight="normal">16V</text>
+<line x1="396" y1="400" x2="396" y2="440" stroke="#999" stroke-width="5"/>
+<line x1="441" y1="400" x2="441" y2="440" stroke="#999" stroke-width="5"/>
+<path d="M356 205 v-14 h125 v14 z" fill="#d9d9d9" stroke="#333" stroke-width="2"/>
+<rect x="356" y="200" width="125" height="210" rx="3" fill="#2b3a67" stroke="#333" stroke-width="2"/>
+<rect x="448" y="200" width="22" height="210" rx="0" fill="#c9cfdf" stroke="#c9cfdf" stroke-width="2"/>
+<text x="402" y="320" font-size="22" fill="#fff" text-anchor="middle" font-weight="normal">16V</text>
+<line x1="559" y1="400" x2="559" y2="440" stroke="#999" stroke-width="5"/>
+<line x1="604" y1="400" x2="604" y2="440" stroke="#999" stroke-width="5"/>
+<path d="M519 205 v-14 h125 v14 z" fill="#d9d9d9" stroke="#333" stroke-width="2"/>
+<rect x="519" y="200" width="125" height="210" rx="3" fill="#2b3a67" stroke="#333" stroke-width="2"/>
+<rect x="611" y="200" width="22" height="210" rx="0" fill="#c9cfdf" stroke="#c9cfdf" stroke-width="2"/>
+<text x="565" y="320" font-size="22" fill="#fff" text-anchor="middle" font-weight="normal">16V</text>
+<line x1="722" y1="400" x2="722" y2="440" stroke="#999" stroke-width="5"/>
+<line x1="767" y1="400" x2="767" y2="440" stroke="#999" stroke-width="5"/>
+<path d="M682 205 Q744 120 807 205 z" fill="#d9d9d9" stroke="#333" stroke-width="2"/>
+<path d="M727 172 L744 160 L766 175" fill="none" stroke="#7a4a1a" stroke-width="5"/>
+<rect x="682" y="200" width="125" height="210" rx="3" fill="#2b3a67" stroke="#333" stroke-width="2"/>
+<rect x="774" y="200" width="22" height="210" rx="0" fill="#c9cfdf" stroke="#c9cfdf" stroke-width="2"/>
+<text x="728" y="320" font-size="22" fill="#fff" text-anchor="middle" font-weight="normal">16V</text>
+<line x1="885" y1="400" x2="885" y2="440" stroke="#999" stroke-width="5"/>
+<line x1="930" y1="400" x2="930" y2="440" stroke="#999" stroke-width="5"/>
+<path d="M845 205 v-14 h125 v14 z" fill="#d9d9d9" stroke="#333" stroke-width="2"/>
+<rect x="845" y="200" width="125" height="210" rx="3" fill="#2b3a67" stroke="#333" stroke-width="2"/>
+<rect x="937" y="200" width="22" height="210" rx="0" fill="#c9cfdf" stroke="#c9cfdf" stroke-width="2"/>
+<text x="891" y="320" font-size="22" fill="#fff" text-anchor="middle" font-weight="normal">16V</text>
+<path d="M700 432 q50 -22 100 0 q24 14 -30 18 h-60 q-40 -4 -10 -18 z" fill="#8a5a2a" stroke="#6a401a" stroke-width="2"/>
+</svg>

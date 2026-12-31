@@ -350,6 +350,124 @@
         }
       ],
       "explanation": "With SaaS the provider runs everything, with PaaS the customer brings only code, and with IaaS the customer looks after the operating system. December costs 4 servers × 24 hours × 31 days × £0.20 = £595.20. Only files stored on the laptop work without internet. Egress is data that leaves the cloud, so fewer or smaller downloads cut that charge."
+    },
+    {
+      "id": "220-1201-4.2-020",
+      "objective": "4.2",
+      "type": "single-answer-choice",
+      "prompt": "Two users open the same report from a synced cloud folder while both are offline. Each of them changes it. When they go online again, the folder holds two versions, and one has 'conflicted copy' in its name. Why did this happen?",
+      "options": [
+        {"id": "a", "text": "The service made a backup copy at a set time each day", "explanation": "The name shows a conflict between two changes, not a planned backup."},
+        {"id": "b", "text": "Both changed the file before the service could sync"},
+        {"id": "c", "text": "One user had permission only to read the file", "explanation": "A user with read permission could not have changed the shared file."},
+        {"id": "d", "text": "The cloud storage was full when they went online", "explanation": "A full account stops new files from uploading. It does not name a file as a conflicted copy."}
+      ],
+      "answer": "b",
+      "explanation": "The service cannot decide which offline change is the right one. It keeps both versions, so that the users can combine them and lose no work."
+    },
+    {
+      "id": "220-1201-4.2-021",
+      "objective": "4.2",
+      "type": "single-answer-choice",
+      "prompt": "A company's cloud servers are all in Europe. Users in Australia say that every page takes a long time to respond, although their internet lines are fast and the servers are not busy. What would help these users most?",
+      "options": [
+        {"id": "a", "text": "Moving the servers to a private cloud in Europe", "explanation": "The servers would still be just as far from the users."},
+        {"id": "b", "text": "Running a copy in an Australian region"},
+        {"id": "c", "text": "Adding more memory to the servers in Europe", "explanation": "The servers are not busy, so more memory would not shorten the distance."},
+        {"id": "d", "text": "Turning on metered use for the servers in Europe", "explanation": "This is a way to charge for services. It does not change the response time."}
+      ],
+      "answer": "b",
+      "explanation": "Data takes time to travel between Europe and Australia, and each page needs many trips. Servers in a region near the users make each trip much shorter."
+    },
+    {
+      "id": "220-1201-4.2-022",
+      "objective": "4.2",
+      "type": "single-answer-choice",
+      "prompt": "A film company must move 40 TB of video to cloud storage within two weeks. Its internet line uploads at 100 Mbps, so the upload would take more than a month. A faster line is not available. What is the best solution?",
+      "options": [
+        {"id": "a", "text": "Buy more storage space in the same cloud account", "explanation": "The problem is the speed of the upload, not the amount of space."},
+        {"id": "b", "text": "Change the cloud service from public to community", "explanation": "A different deployment model does not make the internet line faster."},
+        {"id": "c", "text": "Send it on a storage device from the provider"},
+        {"id": "d", "text": "Upload it through several browser windows at once", "explanation": "All the windows share the same 100 Mbps line, so the total time stays the same."}
+      ],
+      "answer": "c",
+      "explanation": "Some large cloud providers can send a secure storage device to a customer. The customer copies the data on to it locally and sends it back, which is faster than a slow line for this much data."
+    },
+    {
+      "id": "220-1201-4.2-023",
+      "objective": "4.2",
+      "type": "single-answer-choice",
+      "prompt": "Staff in two offices, and others who work at home, suddenly cannot open the company's SaaS accounts program. All other websites work for them. What should the technician check first?",
+      "options": [
+        {"id": "a", "text": "The company's own server room", "explanation": "A SaaS program runs on the provider's servers, not on the company's."},
+        {"id": "b", "text": "The provider's service status page"},
+        {"id": "c", "text": "The browser version on each PC", "explanation": "It is unlikely that every PC in several places got the same browser fault at once."},
+        {"id": "d", "text": "The network switch in each office", "explanation": "Home users have the same problem, and other websites work in the offices."}
+      ],
+      "answer": "b",
+      "explanation": "Users in different places share only the service itself, so the fault is probably at the provider. The status page shows if the provider knows about a fault."
+    },
+    {
+      "id": "220-1201-4.2-024",
+      "objective": "4.2",
+      "type": "multiple-answer-choice",
+      "prompt": "Ransomware encrypts the files in a user's synced cloud folder, and the encrypted files sync to all of the user's devices. The malware has now been removed. Which TWO sources could give back the good files?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "A new sync of the folder from the PC", "explanation": "The PC holds the encrypted files, so this would copy them again."},
+        {"id": "b", "text": "The cloud service's version history"},
+        {"id": "c", "text": "The same folder on the user's phone", "explanation": "The encrypted files synced to every device, including the phone."},
+        {"id": "d", "text": "A separate backup made last week"},
+        {"id": "e", "text": "A larger storage plan for the account", "explanation": "More space does not bring back the earlier versions of the files."}
+      ],
+      "answer": ["b", "d"],
+      "explanation": "Many cloud services keep older versions of each file, so the user can go back to a version from before the attack. A separate backup is not part of the sync, so its files were not changed."
+    },
+    {
+      "id": "220-1201-4.2-025",
+      "objective": "4.2",
+      "type": "matching",
+      "prompt": "Match each way of charging to the cloud service that is most likely to use it.",
+      "options": [
+        {"id": "a", "text": "Per user, per month"},
+        {"id": "b", "text": "Per GB of data sent out"},
+        {"id": "c", "text": "Per request"},
+        {"id": "d", "text": "Per GB stored, per month"},
+        {"id": "e", "text": "Per hour of running time"}
+      ],
+      "targets": [
+        {"id": "1", "text": "Email accounts for 50 staff, supplied as SaaS"},
+        {"id": "2", "text": "A virtual server that the customer turns on only when needed"},
+        {"id": "3", "text": "Old records that nobody opens, kept in an online archive"},
+        {"id": "4", "text": "A popular public file that thousands of people download"},
+        {"id": "5", "text": "A small piece of code that runs only when an app calls it"}
+      ],
+      "answer": [
+        {"target": "1", "option": "a"},
+        {"target": "2", "option": "e"},
+        {"target": "3", "option": "d"},
+        {"target": "4", "option": "b"},
+        {"target": "5", "option": "c"}
+      ],
+      "explanation": "Metered use means that each service is measured in the way that fits it. SaaS is usually charged by user, servers by running time, archives by the space they fill, downloads by the data sent out and small functions by the number of requests."
+    },
+    {
+      "id": "220-1201-4.2-026",
+      "objective": "4.2",
+      "type": "simulated-config-form",
+      "prompt": "A company's website runs on identical cloud servers. The site must stay online if one server fails, even at quiet times, but it must not pay for more servers than this needs. At busy times, the number of servers must grow by itself. Each server costs £0.25 an hour, and the company will spend at most £2.00 an hour. Use the whole budget as the upper limit.",
+      "title": "Scaling settings",
+      "fields": [
+        {"id": "auto", "label": "Automatic scaling", "type": "toggle", "initial": false},
+        {"id": "min", "label": "Minimum servers", "type": "dropdown", "options": [{"id": "a", "text": "1"}, {"id": "b", "text": "2"}, {"id": "c", "text": "4"}, {"id": "d", "text": "8"}], "initial": "a"},
+        {"id": "max", "label": "Maximum servers", "type": "dropdown", "options": [{"id": "a", "text": "2"}, {"id": "b", "text": "4"}, {"id": "c", "text": "8"}, {"id": "d", "text": "10"}], "initial": "a"}
+      ],
+      "answer": [
+        {"field": "auto", "value": true},
+        {"field": "min", "value": "b"},
+        {"field": "max", "value": "c"}
+      ],
+      "explanation": "Two servers are the fewest that keep the site online when one fails. At £0.25 an hour each, eight servers cost £2.00 an hour, so eight is the limit. This use of automatic scaling is called elasticity: the company gets more servers when it needs them, and stops paying when it does not."
     }
   ]
 }

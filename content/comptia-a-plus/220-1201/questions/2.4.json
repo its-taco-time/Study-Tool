@@ -212,6 +212,111 @@
         }
       ],
       "explanation": "The MX record says where to deliver a domain's email. SPF lists the servers that may send it, so it must name the provider. DKIM lets receivers check a signature, and a DMARC policy of reject tells them to refuse email that fails the checks. Other DNS servers keep an old record until its time to live (TTL) ends."
+    },
+    {
+      "id": "220-1201-2.4-012",
+      "objective": "2.4",
+      "type": "single-answer-choice",
+      "prompt": "A PC gets an address from a DHCP server with a lease of 8 days. The PC stays on and connected all the time. When does it normally first try to renew the lease?",
+      "options": [
+        {"id": "a", "text": "After 4 days"},
+        {"id": "b", "text": "After 8 days", "explanation": "The lease ends at this point. The PC tries to renew long before that, so that it keeps its address."},
+        {"id": "c", "text": "After 7 days", "explanation": "The PC first tries to renew much earlier than this."},
+        {"id": "d", "text": "After 1 day", "explanation": "This is too early. A PC normally waits until half of the lease has passed."}
+      ],
+      "answer": "a",
+      "explanation": "A DHCP client normally tries to renew when half of its lease time has passed. Half of 8 days is 4 days."
+    },
+    {
+      "id": "220-1201-2.4-013",
+      "objective": "2.4",
+      "type": "single-answer-choice",
+      "prompt": "A company has offices in two cities. All PCs in each office must always be able to reach the other office through the internet, with encryption. Users must not have to install or start anything. What should the company set up?",
+      "options": [
+        {"id": "a", "text": "A remote access VPN", "explanation": "Each user would have to start VPN software on their own PC."},
+        {"id": "b", "text": "A site-to-site VPN"},
+        {"id": "c", "text": "A VLAN for each office", "explanation": "A VLAN divides a local network. It does not encrypt traffic over the internet."},
+        {"id": "d", "text": "A shared DHCP scope", "explanation": "DHCP gives out IP settings. It does not link two offices or encrypt traffic."}
+      ],
+      "answer": "b",
+      "explanation": "A site-to-site VPN runs between the routers or firewalls of the two offices. It encrypts all traffic between them, and the users' PCs need no VPN software."
+    },
+    {
+      "id": "220-1201-2.4-014",
+      "objective": "2.4",
+      "type": "matching",
+      "prompt": "A technician reads the values in a domain's DNS zone. Match each record type to the value it holds.",
+      "options": [
+        {"id": "a", "text": "CNAME"},
+        {"id": "b", "text": "MX"},
+        {"id": "c", "text": "AAAA"},
+        {"id": "d", "text": "TXT"},
+        {"id": "e", "text": "A"}
+      ],
+      "targets": [
+        {"id": "1", "text": "192.0.2.15"},
+        {"id": "2", "text": "2001:db8::15"},
+        {"id": "3", "text": "10 mail.example.com"},
+        {"id": "4", "text": "shop.example.net"},
+        {"id": "5", "text": "\"v=spf1 mx -all\""}
+      ],
+      "answer": [
+        {"target": "1", "option": "e"},
+        {"target": "2", "option": "c"},
+        {"target": "3", "option": "b"},
+        {"target": "4", "option": "a"},
+        {"target": "5", "option": "d"}
+      ],
+      "explanation": "An A record holds an IPv4 address and an AAAA record holds an IPv6 address. An MX record holds a priority number and a mail server name, a CNAME holds another host name, and a TXT record holds text such as an SPF rule."
+    },
+    {
+      "id": "220-1201-2.4-015",
+      "objective": "2.4",
+      "type": "simulated-config-form",
+      "prompt": "A cafe has a guest network with the addresses 192.168.30.1 to 192.168.30.254. The router is 192.168.30.1. Devices with static addresses use 192.168.30.2 to 192.168.30.20. The guest pool must start straight after them and hold exactly 150 addresses. Guests stay for about an hour, and hundreds visit each day. Set up the DHCP scope.",
+      "title": "DHCP scope",
+      "fields": [
+        {"id": "start", "label": "First address", "type": "text"},
+        {"id": "end", "label": "Last address", "type": "text"},
+        {"id": "mask", "label": "Subnet mask", "type": "dropdown", "options": [{"id": "a", "text": "255.0.0.0"}, {"id": "b", "text": "255.255.0.0"}, {"id": "c", "text": "255.255.255.0"}]},
+        {"id": "gw", "label": "Default gateway", "type": "text"},
+        {"id": "lease", "label": "Lease time", "type": "dropdown", "options": [{"id": "a", "text": "2 hours"}, {"id": "b", "text": "8 days"}, {"id": "c", "text": "30 days"}], "initial": "b"}
+      ],
+      "answer": [
+        {"field": "start", "value": "192.168.30.21"},
+        {"field": "end", "value": "192.168.30.170"},
+        {"field": "mask", "value": "c"},
+        {"field": "gw", "value": "192.168.30.1"},
+        {"field": "lease", "value": "a"}
+      ],
+      "explanation": "The pool starts at .21, straight after the static addresses. The addresses from .21 to .170 make 150, because both ends count. Guests send internet traffic to the router, so it is the default gateway. A short lease soon frees the addresses of guests who have left."
+    },
+    {
+      "id": "220-1201-2.4-016",
+      "objective": "2.4",
+      "type": "simulated-terminal",
+      "prompt": "Email between your company and a partner company, example.com, fails in both directions. Use nslookup to show two things: the mail servers that accept email for example.com, and the text records that hold its SPF rule. Type each command in full on one line.",
+      "shell": "windows",
+      "shellPrompt": "C:\\>",
+      "commands": [
+        {"id": "mx", "accepts": ["nslookup -type=mx example.com", "nslookup -q=mx example.com", "nslookup -querytype=mx example.com", "nslookup -query=mx example.com", "nslookup -ty=mx example.com", "nslookup -type=mx example.com 192.168.1.10"], "output": "Server:  dns.example.net\nAddress:  192.168.1.10\n\nNon-authoritative answer:\nexample.com     MX preference = 10, mail exchanger = mail1.example.com\nexample.com     MX preference = 20, mail exchanger = mail2.example.com"},
+        {"id": "txt", "accepts": ["nslookup -type=txt example.com", "nslookup -q=txt example.com", "nslookup -querytype=txt example.com", "nslookup -query=txt example.com", "nslookup -ty=txt example.com", "nslookup -type=txt example.com 192.168.1.10"], "output": "Server:  dns.example.net\nAddress:  192.168.1.10\n\nNon-authoritative answer:\nexample.com     text =\n\n        \"v=spf1 ip4:203.0.113.25 -all\""},
+        {"id": "a", "accepts": ["nslookup example.com", "nslookup -type=a example.com", "nslookup -q=a example.com"], "output": "Server:  dns.example.net\nAddress:  192.168.1.10\n\nNon-authoritative answer:\nName:    example.com\nAddress:  203.0.113.80"},
+        {"id": "ns", "accepts": ["nslookup -type=ns example.com", "nslookup -q=ns example.com"], "output": "Server:  dns.example.net\nAddress:  192.168.1.10\n\nNon-authoritative answer:\nexample.com     nameserver = ns1.example.com\nexample.com     nameserver = ns2.example.com"},
+        {"id": "spf", "accepts": ["nslookup -type=spf example.com", "nslookup -q=spf example.com"], "output": "unknown query type: spf\nServer:  dns.example.net\nAddress:  192.168.1.10\n\nNon-authoritative answer:\nName:    example.com\nAddress:  203.0.113.80"},
+        {"id": "ping", "accepts": ["ping example.com"], "output": "Pinging example.com [203.0.113.80] with 32 bytes of data:\nRequest timed out.\nRequest timed out.\nRequest timed out.\nRequest timed out.\n\nPing statistics for 203.0.113.80:\n    Packets: Sent = 4, Received = 0, Lost = 4 (100% loss),"},
+        {"id": "ip", "accepts": ["ipconfig"], "output": "\nWindows IP Configuration\n\nEthernet adapter Ethernet:\n\n   Connection-specific DNS Suffix  . :\n   IPv4 Address. . . . . . . . . . . : 192.168.1.21\n   Subnet Mask . . . . . . . . . . . : 255.255.255.0\n   Default Gateway . . . . . . . . . : 192.168.1.1"},
+        {"id": "al", "accepts": ["ipconfig /all"], "output": "\nWindows IP Configuration\n\n   Host Name . . . . . . . . . . . . : OFFICE-PC\n   Node Type . . . . . . . . . . . . : Hybrid\n   IP Routing Enabled. . . . . . . . : No\n   WINS Proxy Enabled. . . . . . . . : No\n\nEthernet adapter Ethernet:\n\n   Connection-specific DNS Suffix  . :\n   Description . . . . . . . . . . . : Gigabit Network Connection\n   Physical Address. . . . . . . . . : 00-00-5E-00-53-1A\n   DHCP Enabled. . . . . . . . . . . : Yes\n   IPv4 Address. . . . . . . . . . . : 192.168.1.21(Preferred)\n   Subnet Mask . . . . . . . . . . . : 255.255.255.0\n   Default Gateway . . . . . . . . . : 192.168.1.1\n   DHCP Server . . . . . . . . . . . : 192.168.1.1\n   DNS Servers . . . . . . . . . . . : 192.168.1.10"},
+        {"id": "tr", "accepts": ["tracert 203.0.113.80", "tracert -d 203.0.113.80"], "output": "\nTracing route to 203.0.113.80 over a maximum of 30 hops\n\n  1    <1 ms    <1 ms    <1 ms  192.168.1.1\n  2     8 ms     8 ms     8 ms  198.51.100.1\n  3        *        *        *     Request timed out.\n  4        *        *        *     Request timed out.\n  5        *        *        *     Request timed out.\n  6        *        *        *     Request timed out.\n  7        *        *        *     Request timed out.\n  8        *        *        *     Request timed out.\n  9        *        *        *     Request timed out.\n 10        *        *        *     Request timed out.\n 11        *        *        *     Request timed out.\n 12        *        *        *     Request timed out.\n 13        *        *        *     Request timed out.\n 14        *        *        *     Request timed out.\n 15        *        *        *     Request timed out.\n 16        *        *        *     Request timed out.\n 17        *        *        *     Request timed out.\n 18        *        *        *     Request timed out.\n 19        *        *        *     Request timed out.\n 20        *        *        *     Request timed out.\n 21        *        *        *     Request timed out.\n 22        *        *        *     Request timed out.\n 23        *        *        *     Request timed out.\n 24        *        *        *     Request timed out.\n 25        *        *        *     Request timed out.\n 26        *        *        *     Request timed out.\n 27        *        *        *     Request timed out.\n 28        *        *        *     Request timed out.\n 29        *        *        *     Request timed out.\n 30        *        *        *     Request timed out.\n\nTrace complete."},
+        {"id": "nsh", "accepts": ["netsh interface ip show config", "netsh interface ipv4 show config", "netsh int ip show config"], "output": "\nConfiguration for interface \"Ethernet\"\n    DHCP enabled:                         Yes\n    IP Address:                           192.168.1.21\n    Subnet Prefix:                        192.168.1.0/24 (mask 255.255.255.0)\n    Default Gateway:                      192.168.1.1\n    DNS servers configured through DHCP:  192.168.1.10"},
+        {"id": "arp", "accepts": ["arp -a"], "output": "\nInterface: 192.168.1.21 --- 0x4\n  Internet Address      Physical Address      Type\n  192.168.1.1           00-00-5e-00-53-01     dynamic"},
+        {"id": "hn", "accepts": ["hostname"], "output": "OFFICE-PC"}
+      ],
+      "answer": [
+        {"id": "g1", "text": "Show the mail servers for example.com", "commands": ["mx"]},
+        {"id": "g2", "text": "Show the text records for example.com", "commands": ["txt"]}
+      ],
+      "explanation": "MX records name the mail servers that accept email for a domain, so the command asks for the type mx. SPF rules are stored in a TXT record, so the second command asks for the type txt. Without a type, nslookup shows only the IP addresses."
     }
   ]
 }

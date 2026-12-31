@@ -340,6 +340,126 @@
         }
       ],
       "explanation": "A dedicated host suits a Type 1 hypervisor. The three servers use 40 GB of RAM and the hypervisor uses 4 GB, so 20 GB is left, which is enough for two test machines of 8 GB. Old systems are safest when they are cut off from the internet. When one guest is short of memory and the host has some free, the guest's share can grow."
+    },
+    {
+      "id": "220-1201-4.1-020",
+      "objective": "4.1",
+      "type": "single-answer-choice",
+      "prompt": "A company runs its web services in containers on a Linux server. It now needs to run a program that works only on Windows Server, on the same hardware. What should it do?",
+      "options": [
+        {"id": "a", "text": "Give the containers more processor time", "explanation": "More processor time does not make a Windows program run on Linux."},
+        {"id": "b", "text": "Run Windows Server in a virtual machine"},
+        {"id": "c", "text": "Install the program in a Linux container", "explanation": "The container shares the Linux kernel, and the program works only on Windows."},
+        {"id": "d", "text": "Move the containers to a faster SSD", "explanation": "A faster drive does not change the operating system that the program needs."}
+      ],
+      "answer": "b",
+      "explanation": "Containers use the kernel of the host, so a Linux host runs Linux containers. A virtual machine has its own complete operating system, so it can run Windows Server."
+    },
+    {
+      "id": "220-1201-4.1-021",
+      "objective": "4.1",
+      "type": "single-answer-choice",
+      "prompt": "A technician installs Windows in a new virtual machine. It works, but the screen stays at a low resolution and the mouse pointer moves in jumps. The host has plenty of free CPU time and RAM. What should the technician do?",
+      "options": [
+        {"id": "a", "text": "Install a faster graphics card driver on the host", "explanation": "The host's own display is not the problem. The guest does not use the host's driver directly."},
+        {"id": "b", "text": "Reinstall Windows in the guest from a new image", "explanation": "The new installation would have the same problem, because it would still lack the right drivers."},
+        {"id": "c", "text": "Move the virtual machine's disk file to another folder", "explanation": "The place of the disk file does not affect the screen size or the mouse."},
+        {"id": "d", "text": "Install the hypervisor's guest tools in the guest"}
+      ],
+      "answer": "d",
+      "explanation": "Hypervisors supply a set of drivers for the guest, such as VMware Tools or VirtualBox Guest Additions. These drivers give a better screen resolution and smooth mouse movement."
+    },
+    {
+      "id": "220-1201-4.1-022",
+      "objective": "4.1",
+      "type": "single-answer-choice",
+      "prompt": "A technician copies a virtual machine that has a static IP address. The copy gets a new MAC address. The technician then runs the original and the copy on the same bridged network. Both machines now lose their network connection at random. What should the technician do?",
+      "options": [
+        {"id": "a", "text": "Turn off the host's own network card", "explanation": "A bridged network uses this card, so both machines would lose the network completely."},
+        {"id": "b", "text": "Give both machines the same host name", "explanation": "This would add another conflict instead of fixing the first one."},
+        {"id": "c", "text": "Give the copy more virtual memory", "explanation": "The machines lose the network. Nothing shows that they are short of memory."},
+        {"id": "d", "text": "Give the copy its own IP address"}
+      ],
+      "answer": "d",
+      "explanation": "The copy has the same static address as the original. Two devices with the same address on one network disturb each other, so the copy needs a different address."
+    },
+    {
+      "id": "220-1201-4.1-023",
+      "objective": "4.1",
+      "type": "single-answer-choice",
+      "prompt": "A branch office uses thin clients, and all its desktops run in a provider's cloud. When the office's only internet line fails, nobody can do any work. Which change would best reduce this risk?",
+      "options": [
+        {"id": "a", "text": "Add a faster switch for the thin clients in the office", "explanation": "The local network was not the part that failed."},
+        {"id": "b", "text": "Add more virtual processors to each of the cloud desktops", "explanation": "The desktops still run. The users just cannot reach them."},
+        {"id": "c", "text": "Add more memory to each of the thin clients", "explanation": "The desktops run in the cloud, so memory in the thin clients does not help when the line fails."},
+        {"id": "d", "text": "Add a second internet line from another provider"}
+      ],
+      "answer": "d",
+      "explanation": "Cloud desktops depend completely on the network connection. A second line lets staff keep working when the first one fails."
+    },
+    {
+      "id": "220-1201-4.1-024",
+      "objective": "4.1",
+      "type": "multiple-answer-choice",
+      "prompt": "A company replaces its staff laptops with a virtual desktop infrastructure (VDI). Which TWO benefits should it expect?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "The company no longer needs any Windows licences", "explanation": "Each virtual desktop still needs the correct licence."},
+        {"id": "b", "text": "IT staff can update one image for many desktops"},
+        {"id": "c", "text": "Staff can keep working with no network connection", "explanation": "The desktops run on servers, so users need a network connection to reach them."},
+        {"id": "d", "text": "Each user needs a more powerful device on their desk", "explanation": "The servers do the heavy work, so a simple device is enough. A higher cost for devices would not be a benefit."},
+        {"id": "e", "text": "A stolen thin client holds no company files"}
+      ],
+      "answer": ["b", "e"],
+      "explanation": "In VDI, the desktops and files stay on central servers, not on the user's device. Many desktops can come from one master image, so IT staff update that image once."
+    },
+    {
+      "id": "220-1201-4.1-025",
+      "objective": "4.1",
+      "type": "matching",
+      "prompt": "Match each virtual machine setting to the problem it solves.",
+      "options": [
+        {"id": "a", "text": "Larger virtual disk"},
+        {"id": "b", "text": "Mounted ISO file"},
+        {"id": "c", "text": "More virtual CPUs"},
+        {"id": "d", "text": "Private virtual network"},
+        {"id": "e", "text": "USB passthrough"}
+      ],
+      "targets": [
+        {"id": "1", "text": "A new, empty virtual machine has no installer to start from"},
+        {"id": "2", "text": "The guest's only processor is at 100%, but the host is almost idle"},
+        {"id": "3", "text": "The guest's drive is full, but the host's drive has plenty of space"},
+        {"id": "4", "text": "The guest must use a device that is plugged into the host"},
+        {"id": "5", "text": "Two guests must reach each other, but not the host or the LAN"}
+      ],
+      "answer": [
+        {"target": "1", "option": "b"},
+        {"target": "2", "option": "c"},
+        {"target": "3", "option": "a"},
+        {"target": "4", "option": "e"},
+        {"target": "5", "option": "d"}
+      ],
+      "explanation": "An ISO file acts as an installation disc. More virtual CPUs and a larger virtual disk give the guest more of what the host has free. USB passthrough gives the guest a device from the host, and a private network links only the guests."
+    },
+    {
+      "id": "220-1201-4.1-026",
+      "objective": "4.1",
+      "type": "simulated-config-form",
+      "prompt": "A security analyst wants to open a suspicious file in a virtual machine. The virtual machine must not be able to reach any other computer, not even its host. The analyst must be able to put it back to a clean state after the test. The file must not be able to read anything that is copied on the host.",
+      "title": "Virtual machine settings",
+      "fields": [
+        {"id": "net", "label": "Network adapter", "type": "dropdown", "options": [{"id": "a", "text": "Bridged"}, {"id": "b", "text": "NAT"}, {"id": "c", "text": "Host-only"}, {"id": "d", "text": "Not connected"}], "initial": "a"},
+        {"id": "share", "label": "Shared folders with host", "type": "toggle", "initial": true},
+        {"id": "clip", "label": "Shared clipboard", "type": "toggle", "initial": true},
+        {"id": "snap", "label": "Snapshots", "type": "dropdown", "options": [{"id": "a", "text": "None"}, {"id": "b", "text": "Take one before start"}], "initial": "a"}
+      ],
+      "answer": [
+        {"field": "net", "value": "d"},
+        {"field": "share", "value": false},
+        {"field": "clip", "value": false},
+        {"field": "snap", "value": "b"}
+      ],
+      "explanation": "Only a disconnected adapter keeps the virtual machine away from every computer. Host-only mode still lets it reach the host. Shared folders and a shared clipboard are ways between the virtual machine and the host, so both must be off. A snapshot lets the analyst go back to the state before the test."
     }
   ]
 }

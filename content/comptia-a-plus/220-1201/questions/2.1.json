@@ -258,6 +258,69 @@
         }
       ],
       "explanation": "Each service listens on a known port, so each rule opens only the port that its service needs. Port 80 is still useful when it only sends visitors to HTTPS. Live calls use UDP because a packet that is sent again arrives too late. Administration services are not for the public, so the internet must not reach them directly."
+    },
+    {
+      "id": "220-1201-2.1-014",
+      "objective": "2.1",
+      "type": "single-answer-choice",
+      "prompt": "An FTP server works in active mode. The client logs in and sends commands on one port. Which port does the server use by default to send the file itself?",
+      "options": [
+        {"id": "a", "text": "TCP 22", "explanation": "This is the port for SSH, not FTP."},
+        {"id": "b", "text": "TCP 21", "explanation": "This port carries the commands of the FTP session, not the file in active mode."},
+        {"id": "c", "text": "TCP 23", "explanation": "This is the port for Telnet, not FTP."},
+        {"id": "d", "text": "TCP 20"}
+      ],
+      "answer": "d",
+      "explanation": "FTP uses two connections. In active mode, commands go to TCP port 21, and the server sends file data from TCP port 20."
+    },
+    {
+      "id": "220-1201-2.1-015",
+      "objective": "2.1",
+      "type": "single-answer-choice",
+      "prompt": "A network capture shows a DHCP server answering a new PC, but the PC never gets an address. The PC's own firewall is dropping the server's replies as they arrive. Which port should the technician allow for incoming traffic on the PC?",
+      "options": [
+        {"id": "a", "text": "UDP 53", "explanation": "This port is for DNS, not DHCP."},
+        {"id": "b", "text": "TCP 68", "explanation": "DHCP uses UDP. A TCP rule would not allow the replies."},
+        {"id": "c", "text": "UDP 68"},
+        {"id": "d", "text": "UDP 67", "explanation": "The server listens on this port. The replies go to the client's port."}
+      ],
+      "answer": "c",
+      "explanation": "A DHCP server listens on UDP port 67, and the client listens on UDP port 68. The server's replies arrive at port 68 on the PC."
+    },
+    {
+      "id": "220-1201-2.1-016",
+      "objective": "2.1",
+      "type": "ordering",
+      "prompt": "A user sends an email from an app on their PC to a person at another company. Put the stages in order, from first to last.",
+      "items": [
+        {"id": "a", "text": "The mail server sends the email across the internet with SMTP"},
+        {"id": "b", "text": "The other person's app reads the email with IMAP"},
+        {"id": "c", "text": "The user's app sends the email to their own mail server"},
+        {"id": "d", "text": "The other company's server puts the email in a mailbox"},
+        {"id": "e", "text": "The mail server asks DNS for the other company's mail server"}
+      ],
+      "answer": ["c", "e", "a", "d", "b"],
+      "explanation": "The user's server must have the email before it can pass it on, and it must know the other server's address before it can connect. IMAP is used only at the end, to read the email from the mailbox."
+    },
+    {
+      "id": "220-1201-2.1-017",
+      "objective": "2.1",
+      "type": "simulated-config-form",
+      "prompt": "A Linux server sits behind the company's firewall. Administrators at head office must reach its command line through the internet, over an encrypted connection. Head office uses the public addresses 203.0.113.0/24. Nobody else on the internet may connect. Set up the rule.",
+      "title": "New inbound rule",
+      "fields": [
+        {"id": "act", "label": "Action", "type": "dropdown", "options": [{"id": "a", "text": "Allow"}, {"id": "b", "text": "Block"}], "initial": "b"},
+        {"id": "proto", "label": "Protocol", "type": "dropdown", "options": [{"id": "a", "text": "Any"}, {"id": "b", "text": "TCP"}, {"id": "c", "text": "UDP"}, {"id": "d", "text": "ICMP"}], "initial": "a"},
+        {"id": "port", "label": "Destination port", "type": "dropdown", "options": [{"id": "a", "text": "22"}, {"id": "b", "text": "23"}, {"id": "c", "text": "443"}, {"id": "d", "text": "3389"}]},
+        {"id": "src", "label": "Source", "type": "dropdown", "options": [{"id": "a", "text": "Any"}, {"id": "b", "text": "192.168.0.0/16"}, {"id": "c", "text": "203.0.113.0/24"}], "initial": "a"}
+      ],
+      "answer": [
+        {"field": "act", "value": "a"},
+        {"field": "proto", "value": "b"},
+        {"field": "port", "value": "a"},
+        {"field": "src", "value": "c"}
+      ],
+      "explanation": "SSH gives an encrypted command line, and it uses TCP port 22. Telnet on port 23 has no encryption. Limiting the source to the addresses of head office keeps everyone else on the internet out."
     }
   ]
 }

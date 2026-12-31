@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 640" font-family="Arial, Helvetica, sans-serif">
+<path d="M60 110 q-40 -60 30 -70 q30 -40 80 -10 q60 -20 60 40 q30 45 -30 50 h-110 q-25 0 -30 -10 z" fill="#e3edf7" stroke="#333" stroke-width="2"/>
+<text x="145" y="88" font-size="22" fill="#222" text-anchor="middle" font-weight="normal">Internet</text>
+<line x1="230" y1="85" x2="300" y2="85" stroke="#555" stroke-width="5"/>
+<line x1="450" y1="85" x2="530" y2="85" stroke="#555" stroke-width="5"/>
+<line x1="605" y1="120" x2="605" y2="200" stroke="#555" stroke-width="5"/>
+<line x1="560" y1="270" x2="330" y2="360" stroke="#555" stroke-width="5"/>
+<line x1="650" y1="270" x2="790" y2="360" stroke="#555" stroke-width="5"/>
+<line x1="530" y1="235" x2="230" y2="235" stroke="#555" stroke-width="5"/>
+<line x1="260" y1="430" x2="95" y2="540" stroke="#555" stroke-width="5"/>
+<line x1="290" y1="430" x2="275" y2="540" stroke="#555" stroke-width="5"/>
+<line x1="760" y1="430" x2="640" y2="540" stroke="#555" stroke-width="5"/>
+<line x1="800" y1="430" x2="815" y2="540" stroke="#555" stroke-width="5"/>
+<rect x="300" y="50" width="150" height="70" rx="8" fill="#f4f6f8" stroke="#333" stroke-width="2"/><text x="375.0" y="93" font-size="22" fill="#222" text-anchor="middle" font-weight="bold">Modem</text>
+<rect x="530" y="50" width="150" height="70" rx="8" fill="#f4f6f8" stroke="#333" stroke-width="2"/><text x="605.0" y="80" font-size="22" fill="#222" text-anchor="middle" font-weight="bold">Router</text><text x="605.0" y="108" font-size="22" fill="#222" text-anchor="middle" font-weight="normal">192.168.1.1</text>
+<rect x="530" y="200" width="150" height="70" rx="8" fill="#f4f6f8" stroke="#333" stroke-width="2"/><text x="605.0" y="243" font-size="22" fill="#222" text-anchor="middle" font-weight="bold">Main switch</text>
+<rect x="80" y="200" width="150" height="70" rx="8" fill="#f4f6f8" stroke="#333" stroke-width="2"/><text x="155.0" y="230" font-size="22" fill="#222" text-anchor="middle" font-weight="bold">Server</text><text x="155.0" y="258" font-size="22" fill="#222" text-anchor="middle" font-weight="normal">192.168.1.10</text>
+<rect x="230" y="360" width="150" height="70" rx="8" fill="#f4f6f8" stroke="#333" stroke-width="2"/><text x="305.0" y="403" font-size="22" fill="#222" text-anchor="middle" font-weight="bold">Switch A</text>
+<rect x="720" y="360" width="150" height="70" rx="8" fill="#f4f6f8" stroke="#333" stroke-width="2"/><text x="795.0" y="403" font-size="22" fill="#222" text-anchor="middle" font-weight="bold">Switch B</text>
+<rect x="20" y="540" width="150" height="70" rx="8" fill="#f4f6f8" stroke="#333" stroke-width="2"/><text x="95.0" y="583" font-size="22" fill="#222" text-anchor="middle" font-weight="bold">PC 1</text>
+<rect x="200" y="540" width="150" height="70" rx="8" fill="#f4f6f8" stroke="#333" stroke-width="2"/><text x="275.0" y="583" font-size="22" fill="#222" text-anchor="middle" font-weight="bold">PC 2</text>
+<rect x="565" y="540" width="150" height="70" rx="8" fill="#f4f6f8" stroke="#333" stroke-width="2"/><text x="640.0" y="583" font-size="22" fill="#222" text-anchor="middle" font-weight="bold">PC 3</text>
+<rect x="745" y="540" width="150" height="70" rx="8" fill="#f4f6f8" stroke="#333" stroke-width="2"/><text x="820.0" y="583" font-size="22" fill="#222" text-anchor="middle" font-weight="bold">Printer</text>
+</svg>
