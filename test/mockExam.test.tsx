@@ -256,7 +256,25 @@ test('the review screen lists unanswered and Marked for Review Questions, and ea
   expect(await result()).toHaveTextContent('4 of 4 Points')
 })
 
-describe('answers of every form are kept when the learner moves on without submitting them', () => {
+test('focus moves to the top of each new Question and of the review screen', async () => {
+  const { user } = renderApp({ library: libraryWith(12, 8) })
+  await startMockExam(user)
+  await goTo(user, 10)
+  expect(screen.getByRole('heading', { name: 'Question 10 of 10' })).toHaveFocus()
+  await answer(user, 'Right')
+  expect(screen.getByRole('heading', { name: 'Review' })).toHaveFocus()
+})
+
+test('a double click on "Back to Question" stays on that Question', async () => {
+  const { user } = renderApp({ library: libraryWith(12, 8) })
+  await startMockExam(user)
+  await user.click(screen.getByRole('button', { name: 'Review answers' }))
+  const back = screen.getByRole('button', { name: 'Back to Question 1' })
+  await user.dblClick(back)
+  expect(screen.getByText('Question 1 of 10')).toBeInTheDocument()
+})
+
+describe('answers of every Interaction Type are kept when the learner moves on without submitting them', () => {
   /** A Mock Exam of two Questions: the given one, and a single-answer choice Question to move to. */
   async function startWith(question: Question) {
     const library = libraryWith(1, 1, { questionLimit: 2 })
@@ -311,17 +329,25 @@ describe('answers of every form are kept when the learner moves on without submi
     expect(status()).toBe('answered')
   })
 
-  test('ordering counts as answered once the learner moves an item or submits the order', async () => {
-    const { user, leaveAndReturn, status } = await startWith({
-      ...base, type: 'ordering', prompt: 'Put the numbers in order.',
-      items: [{ id: 'two', text: 'Two' }, { id: 'one', text: 'One' }], answer: ['one', 'two'],
-    })
+  const ordering: Question = {
+    ...base, type: 'ordering', prompt: 'Put the numbers in order.',
+    items: [{ id: 'two', text: 'Two' }, { id: 'one', text: 'One' }], answer: ['one', 'two'],
+  }
+
+  test('ordering counts as answered once the learner moves an item', async () => {
+    const { user, leaveAndReturn, status } = await startWith(ordering)
     await leaveAndReturn()
     expect(status()).toBe('unanswered')
     await user.click(screen.getByRole('button', { name: 'Move One up' }))
     await leaveAndReturn()
     const items = within(screen.getByRole('list', { name: 'Items' })).getAllByRole('listitem')
     expect(items[0]).toHaveTextContent('One')
+    expect(status()).toBe('answered')
+  })
+
+  test('ordering counts as answered once the learner submits the order it started with', async () => {
+    const { user, status } = await startWith(ordering)
+    await user.click(screen.getByRole('button', { name: 'Submit answer' }))
     expect(status()).toBe('answered')
   })
 })

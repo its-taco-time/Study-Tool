@@ -1,4 +1,4 @@
-import { useEffect, useEffectEvent, useState } from 'react'
+import { Fragment, useEffect, useEffectEvent, useRef, useState } from 'react'
 import { FlagIcon } from 'lucide-react'
 import { Link } from 'react-router'
 import { Badge } from '@/components/ui/badge'
@@ -195,6 +195,10 @@ function MockExamQuestions({
     setMarked(next)
   }
 
+  // The control that changed the view is often gone or far down the page, so focus and scroll go back to the top.
+  const heading = useRef<HTMLHeadingElement>(null)
+  useEffect(() => heading.current?.focus(), [position, reviewing])
+
   function goTo(next: number) {
     setPosition(next)
     setReviewing(false)
@@ -207,13 +211,16 @@ function MockExamQuestions({
     <Card>
       <CardContent className="flex flex-col gap-4">
         <div className="flex items-center justify-between gap-4 text-sm text-muted-foreground">
-          <p>{reviewing ? 'Review' : `Question ${position + 1} of ${questions.length}`}</p>
+          <h2 ref={heading} tabIndex={-1} className="outline-none">
+            {reviewing ? 'Review' : `Question ${position + 1} of ${questions.length}`}
+          </h2>
           <p role="timer" aria-label="Time left" className="font-medium tabular-nums text-foreground">
             {clock(deadline - now)}
           </p>
         </div>
         {reviewing ? (
-          <>
+          // The keys keep one view's buttons from turning into the other's under a double click.
+          <Fragment key="review">
             <ReviewList
               title="Unanswered"
               none="You answered every Question."
@@ -236,9 +243,9 @@ function MockExamQuestions({
                 Back to Question {position + 1}
               </Button>
             </div>
-          </>
+          </Fragment>
         ) : (
-          <>
+          <Fragment key="question">
             <p className="font-medium">{question.prompt}</p>
             <Answering
               // Each Question has its own answer form, which starts with what the learner gave before.
@@ -274,26 +281,56 @@ function MockExamQuestions({
                 Review answers
               </Button>
             </div>
-          </>
+          </Fragment>
         )}
-        <nav aria-label="Questions" className="grid grid-cols-[repeat(auto-fill,minmax(2.75rem,1fr))] gap-2">
-          {questions.map((each, index) => (
-            <Button
-              key={each.id}
-              variant={isAnswered(each) ? 'secondary' : 'outline'}
-              size="lg"
-              className="tabular-nums aria-[current]:border-primary"
-              aria-label={`Question ${index + 1}, ${isAnswered(each) ? 'answered' : 'unanswered'}${marked.has(each.id) ? ', Marked for Review' : ''}`}
-              aria-current={!reviewing && index === position ? 'step' : undefined}
-              onClick={() => goTo(index)}
-            >
-              {index + 1}
-              {marked.has(each.id) && <FlagIcon className="size-3 fill-current" />}
-            </Button>
-          ))}
-        </nav>
+        <QuestionNavigation
+          questions={questions}
+          current={reviewing ? undefined : position}
+          isAnswered={isAnswered}
+          isMarked={(each) => marked.has(each.id)}
+          onOpen={goTo}
+        />
       </CardContent>
     </Card>
+  )
+}
+
+/** Every Question by number, showing which are answered and which are Marked for Review. Each one opens. */
+function QuestionNavigation({
+  questions,
+  current,
+  isAnswered,
+  isMarked,
+  onOpen,
+}: {
+  questions: Question[]
+  /** The position of the Question on screen, if there is one. */
+  current: number | undefined
+  isAnswered: (question: Question) => boolean
+  isMarked: (question: Question) => boolean
+  onOpen: (position: number) => void
+}) {
+  return (
+    <nav aria-label="Questions" className="grid grid-cols-[repeat(auto-fill,minmax(2.75rem,1fr))] gap-2">
+      {questions.map((question, position) => {
+        const answered = isAnswered(question)
+        const marked = isMarked(question)
+        return (
+          <Button
+            key={question.id}
+            variant={answered ? 'secondary' : 'outline'}
+            size="lg"
+            className="tabular-nums aria-[current]:border-primary"
+            aria-label={`Question ${position + 1}, ${answered ? 'answered' : 'unanswered'}${marked ? ', Marked for Review' : ''}`}
+            aria-current={position === current ? 'step' : undefined}
+            onClick={() => onOpen(position)}
+          >
+            {position + 1}
+            {marked && <FlagIcon className="size-3 fill-current" />}
+          </Button>
+        )
+      })}
+    </nav>
   )
 }
 

@@ -1,6 +1,7 @@
 import type { ComponentType } from 'react'
 import type { Question } from '@/content/questions'
 
+/** How a screen gives a Question to its answer controls, and hears back from them. */
 export interface AnsweringProps<Q extends Question, Answer> {
   question: Q
   /** What the controls start with, such as an answer the learner gave earlier and may change. */
@@ -17,7 +18,7 @@ export interface AnsweringProps<Q extends Question, Answer> {
  * `Answer` is what the learner gave, in the form this Interaction Type captures it.
  */
 export interface InteractionType<Q extends Question, Answer> {
-  /** Shows the Question's answer controls and calls `onSubmit` with the learner's answer. */
+  /** Shows the Question's answer controls, which report each change and the submitted answer. */
   Answering: ComponentType<AnsweringProps<Q, Answer>>
   /** Shows the given answer against the answer key, with why each wrong choice is wrong. */
   Feedback: ComponentType<{ question: Q; answer: Answer }>
