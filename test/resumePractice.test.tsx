@@ -154,6 +154,17 @@ test('going Back from a resumed session offers it again from the latest Question
   expect(await screen.findByText('Question 3 of 4')).toBeInTheDocument()
 })
 
+test('going Back from a resumed session that the learner ended does not offer it again', async () => {
+  const { user } = await resumeAndReachThirdQuestion()
+  await user.click(screen.getByRole('button', { name: 'End Practice' }))
+  await screen.findByText('2 Questions answered')
+
+  window.history.back()
+  await screen.findByRole('heading', { name: 'Certifications' })
+  await new Promise((resolve) => setTimeout(resolve, 50))
+  expect(screen.queryByRole('region', { name: 'Unfinished Practice' })).not.toBeInTheDocument()
+})
+
 test('going Back then Forward returns to a resumed session at the latest Question', async () => {
   await resumeAndReachThirdQuestion()
 
@@ -194,4 +205,18 @@ test('an offered session can still be resumed after answering a Question of a ne
   await answer(second.user, 'The sprocket')
   await second.user.click(screen.getByRole('button', { name: 'Finish Practice' }))
   expect(await screen.findByText('2 Questions answered')).toBeInTheDocument()
+})
+
+test('changing the scope in the address starts a new session on that scope', async () => {
+  window.location.hash = '#/example-certification/EXM-100/practice?objective=1.1'
+  // As in a browser, an address typed by hand brings no router state with it.
+  window.history.replaceState(null, '')
+  const { user } = renderApp({ reload: true })
+  await answer(user, 'It widgets')
+  await user.click(screen.getByRole('button', { name: 'Next Question' }))
+  await screen.findByText('Question 2 of 2')
+
+  window.location.hash = '#/example-certification/EXM-100/practice?objective=1.2'
+  expect(await screen.findByRole('heading', { name: 'Practice: 1.2' })).toBeInTheDocument()
+  expect(await screen.findByText('Which tools are needed to install a widget?')).toBeInTheDocument()
 })

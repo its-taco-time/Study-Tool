@@ -72,8 +72,9 @@ export function PracticeScreen() {
       </PageHeader>
 
       <StoredPractice
-        // Each visit reads the store again, and starts a new session or resumes one.
-        key={location.key}
+        // Each visit reads the store again, and starts a new session or resumes one. An
+        // address typed by hand has no key of its own, so the path and scope count too.
+        key={`${location.key}|${location.pathname}${location.search}`}
         exam={exam}
         resume={linkState?.resume}
         returnTo={returnTo}
@@ -174,7 +175,7 @@ function PracticeSession({
   results: resultsAtStart,
   position: positionAtStart,
   answer: answerAtStart,
-  sessionId,
+  sessionId: sessionIdAtStart,
   returnTo,
   savedScope,
 }: SessionStart & {
@@ -183,6 +184,7 @@ function PracticeSession({
 }) {
   /** The order is fixed when the session starts, so answering a Question does not move it. */
   const [items] = useState(itemsAtStart)
+  const [sessionId] = useState(sessionIdAtStart)
   const [position, setPosition] = useState(positionAtStart)
   /** The learner's answer to the current Question, once submitted. */
   const [answer, setAnswer] = useState<SubmittedAnswer | undefined>(answerAtStart)
