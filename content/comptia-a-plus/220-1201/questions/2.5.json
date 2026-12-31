@@ -83,6 +83,64 @@
       ],
       "answer": "b",
       "explanation": "802.3at, or PoE+, supplies up to 30 W per port. That is enough for devices such as pan-tilt cameras and many access points."
+    },
+    {
+      "id": "220-1201-2.5-007",
+      "objective": "2.5",
+      "type": "matching",
+      "prompt": "Match each piece of network hardware to its job.",
+      "options": [
+        {"id": "a", "text": "NIC"},
+        {"id": "b", "text": "Firewall"},
+        {"id": "c", "text": "Cable modem"},
+        {"id": "d", "text": "Access point"},
+        {"id": "e", "text": "DSL modem"}
+      ],
+      "targets": [
+        {"id": "1", "text": "Allows or blocks traffic by following a set of rules"},
+        {"id": "2", "text": "Links a home to its provider over a coaxial line"},
+        {"id": "3", "text": "Gives a PC its connection to the network"},
+        {"id": "4", "text": "Links a home to its provider over a telephone line"},
+        {"id": "5", "text": "Lets wireless devices join a wired network"}
+      ],
+      "answer": [
+        {"target": "1", "option": "b"},
+        {"target": "2", "option": "c"},
+        {"target": "3", "option": "a"},
+        {"target": "4", "option": "e"},
+        {"target": "5", "option": "d"}
+      ],
+      "explanation": "A firewall filters traffic with rules, and an access point joins Wi-Fi devices to the wired network. Cable modems use coaxial lines and DSL modems use telephone lines. A network interface card (NIC) connects one computer."
+    },
+    {
+      "id": "220-1201-2.5-008",
+      "objective": "2.5",
+      "type": "multiple-answer-choice",
+      "prompt": "Which TWO statements about the MAC address of a wired network card are correct?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "It is written as 12 hexadecimal digits"},
+        {"id": "b", "text": "It includes a subnet mask", "explanation": "Subnet masks belong to IPv4 addresses, not to MAC addresses."},
+        {"id": "c", "text": "A DHCP server assigns it to the card", "explanation": "DHCP assigns IP addresses. The maker gives the card its MAC address."},
+        {"id": "d", "text": "Switches use it to forward frames"},
+        {"id": "e", "text": "Routers use it to find a path across the internet", "explanation": "Routers use IP addresses to choose a path. A MAC address is used only on the local network."}
+      ],
+      "answer": ["a", "d"],
+      "explanation": "A MAC address has 48 bits, written as 12 hexadecimal digits. A switch learns which MAC address is on each port and sends frames to the right one."
+    },
+    {
+      "id": "220-1201-2.5-009",
+      "objective": "2.5",
+      "type": "single-answer-choice",
+      "prompt": "A PoE switch can supply 60 W in total. Five cameras that use 12 W each work well. A sixth identical camera does not turn on, but it starts on the same port and cable when another camera is unplugged. What is the cause?",
+      "options": [
+        {"id": "a", "text": "The switch has no PoE power left"},
+        {"id": "b", "text": "The sixth camera has a hardware fault", "explanation": "The sixth camera works when another is unplugged, so it is not faulty."},
+        {"id": "c", "text": "The camera's cable is too long", "explanation": "The camera works over the same cable when another is unplugged."},
+        {"id": "d", "text": "The switch port has no PoE support", "explanation": "The camera starts on this port when another camera is unplugged, so the port does supply PoE."}
+      ],
+      "answer": "a",
+      "explanation": "Five cameras at 12 W use the full 60 W, which is the switch's PoE budget. The sixth gets power only when another camera frees some."
     }
   ]
 }

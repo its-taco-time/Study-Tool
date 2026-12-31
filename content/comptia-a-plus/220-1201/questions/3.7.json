@@ -1,0 +1,161 @@
+{
+  "questions": [
+    {
+      "id": "220-1201-3.7-001",
+      "objective": "3.7",
+      "type": "single-answer-choice",
+      "prompt": "A technician sets up a printer that supports only PCL. Every job prints pages of code, and the first line is \"%!PS-Adobe-3.0\". What should the technician do?",
+      "options": [
+        {"id": "a", "text": "Install the PostScript driver for this printer on the PC", "explanation": "The code on the page is PostScript, so the PC already sends PostScript. This printer cannot read it."},
+        {"id": "b", "text": "Move the printer from a USB to an Ethernet connection", "explanation": "The jobs reach the printer without a problem. A new connection would carry the same unreadable data."},
+        {"id": "c", "text": "Install the PCL driver for this printer on the PC"},
+        {"id": "d", "text": "Choose a higher print quality in the printer settings", "explanation": "Quality changes how sharp the page looks. It does not change the language that the driver sends."}
+      ],
+      "answer": "c",
+      "explanation": "The driver turns a document into a language the printer understands. The code shows that the PC sends PostScript to a printer that reads only PCL, so the driver must change."
+    },
+    {
+      "id": "220-1201-3.7-002",
+      "objective": "3.7",
+      "type": "single-answer-choice",
+      "prompt": "An office printer connects by USB to one user's PC, which shares it with the team. Nobody else can print on days when that user is away and their PC is off. What is the best fix?",
+      "options": [
+        {"id": "a", "text": "Give every PC in the team a static IP address", "explanation": "The other PCs can reach the printer when the sharing PC is on, so their addresses are not the problem."},
+        {"id": "b", "text": "Connect the printer to a dedicated print server"},
+        {"id": "c", "text": "Install the newest driver on every PC in the team", "explanation": "The drivers work on the days when the sharing PC is on, so they are not the cause."},
+        {"id": "d", "text": "Set the shared printer as the default on every PC", "explanation": "A default setting only picks which printer is used first. The printer still cannot be reached when the sharing PC is off."}
+      ],
+      "answer": "b",
+      "explanation": "A shared printer works only while the PC that shares it is on. A print server stays on all the time, so the printer no longer depends on one user's PC."
+    },
+    {
+      "id": "220-1201-3.7-003",
+      "objective": "3.7",
+      "type": "single-answer-choice",
+      "prompt": "A printer holds plain paper in Tray 1 and headed paper in Tray 2. A user's letters always print on plain paper, although Tray 2 is full and other users can print on headed paper. What should the user change?",
+      "options": [
+        {"id": "a", "text": "The paper source in the print settings"},
+        {"id": "b", "text": "The print quality in the print settings", "explanation": "Quality sets how sharp the print is and how much toner is used. It does not select a tray."},
+        {"id": "c", "text": "The duplex option in the print settings", "explanation": "Duplex prints on both sides of the sheet. The sheet would still come from Tray 1."},
+        {"id": "d", "text": "The page orientation in the print settings", "explanation": "Orientation turns the page to portrait or landscape. It does not choose which paper is used."}
+      ],
+      "answer": "a",
+      "explanation": "The paper source, or tray, setting tells the printer where to take the paper from. This user's jobs go to Tray 1, so they must select Tray 2."
+    },
+    {
+      "id": "220-1201-3.7-004",
+      "objective": "3.7",
+      "type": "single-answer-choice",
+      "prompt": "A technician has unboxed a large office laser printer. Which place is the best one for it?",
+      "options": [
+        {"id": "a", "text": "On a level stand with clear space around the vents"},
+        {"id": "b", "text": "Next to a warm radiator, so that the paper stays dry", "explanation": "Extra heat can make the printer overheat and can curl the paper."},
+        {"id": "c", "text": "Inside a closed cupboard, so that the office stays quiet", "explanation": "A closed cupboard traps heat and blocks access to the trays, so the printer may overheat."},
+        {"id": "d", "text": "Under a sunny window, so that users can see the panel", "explanation": "Direct sunlight heats the printer and can damage light-sensitive parts such as the imaging drum."}
+      ],
+      "answer": "a",
+      "explanation": "A laser printer makes heat, so its vents need free air. A level surface also helps the paper feed properly."
+    },
+    {
+      "id": "220-1201-3.7-005",
+      "objective": "3.7",
+      "type": "single-answer-choice",
+      "prompt": "A multifunction printer scans to a shared folder on a file server. This stopped working on the day the IT team changed the password of the account the printer uses. Scan to email still works, and PCs can open the folder. What should the technician do?",
+      "options": [
+        {"id": "a", "text": "Enter a new mail server in the printer's email settings", "explanation": "Scan to email still works, so the mail server settings are correct."},
+        {"id": "b", "text": "Replace the network cable between the printer and the switch", "explanation": "Scan to email uses the same network connection and still works, so the cable is good."},
+        {"id": "c", "text": "Create the shared folder again on the file server", "explanation": "PCs can open the folder, so the share itself works."},
+        {"id": "d", "text": "Enter the new password in the printer's SMB settings"}
+      ],
+      "answer": "d",
+      "explanation": "Scan to SMB signs in to the file server with an account saved on the printer. The saved password is now out of date, so the server refuses the sign-in."
+    },
+    {
+      "id": "220-1201-3.7-006",
+      "objective": "3.7",
+      "type": "single-answer-choice",
+      "prompt": "A confidential report was found on an office printer. The manager wants to know which user printed it and at what time. Users already sign in at the printer. What should the technician check?",
+      "options": [
+        {"id": "a", "text": "The firmware version", "explanation": "This shows which software the printer runs. It does not record who printed a job."},
+        {"id": "b", "text": "The page counter", "explanation": "This shows how many pages the printer has made in total. It does not name users or documents."},
+        {"id": "c", "text": "The driver settings", "explanation": "These control how a PC sends its jobs. They do not keep a history of what each user printed."},
+        {"id": "d", "text": "The audit logs"}
+      ],
+      "answer": "d",
+      "explanation": "Audit logs record each job with details such as the user, the time and the file name. This works well here because users sign in at the printer."
+    },
+    {
+      "id": "220-1201-3.7-007",
+      "objective": "3.7",
+      "type": "multiple-answer-choice",
+      "prompt": "A multifunction printer has an automatic document feeder (ADF) and a flatbed scanner. For which TWO jobs should a user choose the flatbed?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "A page in a thick bound book"},
+        {"id": "b", "text": "A stack of 30 loose A4 invoices", "explanation": "The ADF feeds loose sheets one after another, which is much quicker than placing each one by hand."},
+        {"id": "c", "text": "A pile of new single-sheet forms", "explanation": "Separate, undamaged sheets are what the ADF is made for."},
+        {"id": "d", "text": "A torn and fragile old letter"},
+        {"id": "e", "text": "A ten-page contract on plain paper", "explanation": "Loose plain sheets in good condition feed well through the ADF."}
+      ],
+      "answer": ["a", "d"],
+      "explanation": "An ADF pulls loose sheets through rollers. A bound book cannot go through them, and the rollers could damage a torn sheet, so both belong on the flat glass."
+    },
+    {
+      "id": "220-1201-3.7-008",
+      "objective": "3.7",
+      "type": "multiple-answer-choice",
+      "prompt": "A technician is about to update the firmware on a network printer. Which TWO actions reduce the chance of a failed update?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "Get the file for the exact printer model from the maker"},
+        {"id": "b", "text": "Remove the printer driver from each user's PC", "explanation": "The driver runs on the PC and the firmware runs on the printer. Removing drivers only stops users from printing."},
+        {"id": "c", "text": "Use the file for a newer printer in the same range", "explanation": "Firmware is made for one model or a group of listed models. The wrong file may be refused or may stop the printer working."},
+        {"id": "d", "text": "Take out the toner cartridges before the update", "explanation": "Cartridges do not affect the update, and some printers will not start it when one is missing."},
+        {"id": "e", "text": "Keep the printer switched on until the update ends"}
+      ],
+      "answer": ["a", "e"],
+      "explanation": "Firmware must match the printer model. If power is lost while it is being written, the printer may not start again."
+    },
+    {
+      "id": "220-1201-3.7-009",
+      "objective": "3.7",
+      "type": "matching",
+      "prompt": "Match each print setting to what it does.",
+      "options": [
+        {"id": "a", "text": "Landscape"},
+        {"id": "b", "text": "Portrait"},
+        {"id": "c", "text": "Duplex"},
+        {"id": "d", "text": "Collate"},
+        {"id": "e", "text": "Draft quality"}
+      ],
+      "targets": [
+        {"id": "1", "text": "Turns the page so that the long edge is at the top"},
+        {"id": "2", "text": "Uses less ink or toner for a quick test copy"},
+        {"id": "3", "text": "Prints each copy of a long document as a complete set"},
+        {"id": "4", "text": "Prints on both sides of each sheet"}
+      ],
+      "answer": [
+        {"target": "1", "option": "a"},
+        {"target": "2", "option": "e"},
+        {"target": "3", "option": "d"},
+        {"target": "4", "option": "c"}
+      ],
+      "explanation": "Duplex uses both sides of the paper and landscape turns the page sideways. Draft quality saves ink or toner, and collate prints pages 1 to the end before it starts the next copy."
+    },
+    {
+      "id": "220-1201-3.7-010",
+      "objective": "3.7",
+      "type": "ordering",
+      "prompt": "A printer uses secured print, and each user has a badge. Put the steps for printing a private document in order, from first to last.",
+      "items": [
+        {"id": "a", "text": "The printer checks who the user is and releases the job"},
+        {"id": "b", "text": "The user sends the job from their PC as a secured print"},
+        {"id": "c", "text": "The user taps their badge on the printer's reader"},
+        {"id": "d", "text": "The user takes the printed pages from the tray"},
+        {"id": "e", "text": "The printer stores the job without printing it"}
+      ],
+      "answer": ["b", "e", "c", "a", "d"],
+      "explanation": "Secured print holds the job until its owner is at the printer and proves who they are. This way, private pages do not lie in the tray for others to read."
+    }
+  ]
+}

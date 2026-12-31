@@ -1,0 +1,248 @@
+{
+  "questions": [
+    {
+      "id": "220-1201-5.2-001",
+      "objective": "5.2",
+      "type": "single-answer-choice",
+      "prompt": "Large files open slowly from an old PC's hard drive. The drive passes its health tests, is half empty and makes no odd noises. A disk tool shows that most large files are split into hundreds of pieces across the drive. What should the technician do?",
+      "options": [
+        {"id": "a", "text": "Replace the hard drive's SATA cable", "explanation": "The drive passes its tests, and a cable does not cause fragmentation."},
+        {"id": "b", "text": "Delete files to free up space on the drive", "explanation": "The drive is already half empty, so space is not the problem."},
+        {"id": "c", "text": "Defragment the drive's files in Windows"},
+        {"id": "d", "text": "Run the TRIM command on the hard drive", "explanation": "TRIM helps SSDs manage deleted data. It does not join up file pieces on this hard drive."}
+      ],
+      "answer": "c",
+      "explanation": "Pieces of each file are spread around the platters, so the heads must move many times to read one file. Defragmenting puts the pieces together."
+    },
+    {
+      "id": "220-1201-5.2-002",
+      "objective": "5.2",
+      "type": "ordering",
+      "prompt": "A technician adds a blank second drive to a PC, but it does not appear in File Explorer. Put the steps that make it ready for files in order, from first to last.",
+      "items": [
+        {"id": "a", "text": "Create a partition on the disk"},
+        {"id": "b", "text": "Copy files to the new volume"},
+        {"id": "c", "text": "Check that the UEFI and Windows detect the disk"},
+        {"id": "d", "text": "Format the partition with a file system"},
+        {"id": "e", "text": "Initialise the disk with a GPT partition table"}
+      ],
+      "answer": ["c", "e", "a", "d", "b"],
+      "explanation": "Windows must detect the disk before it can initialise it. Initialising adds a partition table, which must exist before a partition. A partition must exist before it can be formatted, and files need a formatted volume."
+    },
+    {
+      "id": "220-1201-5.2-003",
+      "objective": "5.2",
+      "type": "matching",
+      "prompt": "Match each storage symptom to its most likely cause.",
+      "options": [
+        {"id": "a", "text": "Loose SATA cable"},
+        {"id": "b", "text": "Missing boot files"},
+        {"id": "c", "text": "Poor cooling of the drive"},
+        {"id": "d", "text": "Worn mechanical parts"},
+        {"id": "e", "text": "Worn-out flash memory"}
+      ],
+      "targets": [
+        {"id": "1", "text": "A hard drive makes a grinding noise as it spins"},
+        {"id": "2", "text": "A drive disappears each time the case is moved"},
+        {"id": "3", "text": "An old SSD is read-only and reports that its rated life is used up"},
+        {"id": "4", "text": "A healthy drive will not start Windows after a partition was deleted"},
+        {"id": "5", "text": "An M.2 SSD starts fast, then slows down at 85 °C"}
+      ],
+      "answer": [
+        {"target": "1", "option": "d"},
+        {"target": "2", "option": "a"},
+        {"target": "3", "option": "e"},
+        {"target": "4", "option": "b"},
+        {"target": "5", "option": "c"}
+      ],
+      "explanation": "Grinding comes from moving parts, so the hard drive is wearing out. A movement-related fault points to a cable, and an SSD that has used up its writes can become read-only. Without boot files a healthy drive cannot start the PC, and hot SSDs slow down to protect themselves."
+    },
+    {
+      "id": "220-1201-5.2-004",
+      "objective": "5.2",
+      "type": "single-answer-choice",
+      "prompt": "A user often finds damaged files on a USB flash drive. They copy files to it and pull it out the moment the copy window closes. The same thing happens with a brand new flash drive. What should the user do?",
+      "options": [
+        {"id": "a", "text": "Give the drive the same letter each time", "explanation": "The drive letter does not affect whether files finish copying."},
+        {"id": "b", "text": "Defragment the flash drive each week", "explanation": "Fragmentation does not damage files, and defragmenting adds wear to flash memory."},
+        {"id": "c", "text": "Eject the drive before they remove it"},
+        {"id": "d", "text": "Use a flash drive with more free space", "explanation": "Nothing suggests that the drive is full, and a new drive had the same problem."}
+      ],
+      "answer": "c",
+      "explanation": "The computer may still be writing data when the user pulls the drive out. Ejecting it first makes sure that all the data has been written."
+    },
+    {
+      "id": "220-1201-5.2-005",
+      "objective": "5.2",
+      "type": "single-answer-choice",
+      "prompt": "A server uses a RAID 5 array of four drives. One drive failed last week and was not replaced. Today a second drive failed, and the array is offline. How should the technician get the data back?",
+      "options": [
+        {"id": "a", "text": "Change the array to RAID 1 and restart it", "explanation": "Changing the level of a failed array does not bring back lost data."},
+        {"id": "b", "text": "Fit new drives, then restore from a backup"},
+        {"id": "c", "text": "Fit one new drive and rebuild from parity", "explanation": "One new drive still leaves the array one drive short, so parity cannot rebuild the data."},
+        {"id": "d", "text": "Fit two new drives and let the array rebuild", "explanation": "A RAID 5 rebuild needs all the other drives to work. Two are missing."}
+      ],
+      "answer": "b",
+      "explanation": "RAID 5 can survive the loss of only one drive. After a second failure, the array cannot rebuild its data, so it must come from a backup."
+    },
+    {
+      "id": "220-1201-5.2-006",
+      "objective": "5.2",
+      "type": "single-answer-choice",
+      "prompt": "A PC says \"No bootable device found\" this morning. It worked last night, when the user copied files to a USB flash drive that is still plugged in. The UEFI settings list USB first in the boot order, then the internal SSD, which is detected. What should the technician try first?",
+      "options": [
+        {"id": "a", "text": "Convert the internal SSD to MBR format", "explanation": "The SSD started the PC last night, so its format is not the problem."},
+        {"id": "b", "text": "Reinstall Windows on the internal SSD", "explanation": "Nothing shows that Windows is damaged. This step is slow and may delete data."},
+        {"id": "c", "text": "Remove the flash drive and restart"},
+        {"id": "d", "text": "Replace the internal SSD and restart", "explanation": "The UEFI still detects the SSD, and nothing shows that it has failed."}
+      ],
+      "answer": "c",
+      "explanation": "Some PCs stop at a USB drive that has no operating system instead of trying the next device. The flash drive is the only thing that changed, so removing it is the quickest first test."
+    },
+    {
+      "id": "220-1201-5.2-007",
+      "objective": "5.2",
+      "type": "ordering",
+      "prompt": "One drive in a hot-swap RAID 5 array has failed. The array has no spare drive. Put the repair steps in order, from first to last.",
+      "items": [
+        {"id": "a", "text": "Insert a matching new drive in the empty bay"},
+        {"id": "b", "text": "Let the array rebuild its data on the new drive"},
+        {"id": "c", "text": "Confirm that the array status is healthy again"},
+        {"id": "d", "text": "Pull the failed drive out of its bay"},
+        {"id": "e", "text": "Identify the bay that holds the failed drive"}
+      ],
+      "answer": ["e", "d", "a", "b", "c"],
+      "explanation": "Find the failed drive before touching any drive, because pulling a good one would take the array offline. The bay must be empty before the new drive goes in, the rebuild needs the new drive, and the array is healthy only after the rebuild ends."
+    },
+    {
+      "id": "220-1201-5.2-008",
+      "objective": "5.2",
+      "type": "matching",
+      "prompt": "Match each task to the best tool.",
+      "options": [
+        {"id": "a", "text": "Disk benchmark"},
+        {"id": "b", "text": "RAID management utility"},
+        {"id": "c", "text": "Disk Management"},
+        {"id": "d", "text": "CHKDSK"},
+        {"id": "e", "text": "S.M.A.R.T. utility"}
+      ],
+      "targets": [
+        {"id": "1", "text": "Find and repair file system errors on a Windows volume"},
+        {"id": "2", "text": "Read the count of reallocated sectors that a drive has recorded"},
+        {"id": "3", "text": "See if a hardware array is healthy, degraded or rebuilding"},
+        {"id": "4", "text": "Measure the IOPS that a drive can reach"},
+        {"id": "5", "text": "See a new disk that Windows has not initialised yet"}
+      ],
+      "answer": [
+        {"target": "1", "option": "d"},
+        {"target": "2", "option": "e"},
+        {"target": "3", "option": "b"},
+        {"target": "4", "option": "a"},
+        {"target": "5", "option": "c"}
+      ],
+      "explanation": "CHKDSK checks a volume and can repair its file system. A S.M.A.R.T. utility reads the drive's own health data, a RAID management utility shows each array member, a benchmark measures speed, and Disk Management shows disks that File Explorer cannot."
+    },
+    {
+      "id": "220-1201-5.2-009",
+      "objective": "5.2",
+      "type": "multiple-answer-choice",
+      "prompt": "A laptop's SSD writes much more slowly than when it was new. It is 98% full, and a technician finds that TRIM is turned off. The drive's health and temperature are good. Which TWO actions should the technician take?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "Fit a larger heat sink on the SSD", "explanation": "The drive's temperature is already good."},
+        {"id": "b", "text": "Raise the SSD's spindle speed", "explanation": "An SSD has no spindle or other moving parts."},
+        {"id": "c", "text": "Turn on TRIM in the operating system"},
+        {"id": "d", "text": "Defragment the SSD every day", "explanation": "File position hardly affects SSD speed, and daily defragmenting adds wear."},
+        {"id": "e", "text": "Delete or move files to free up space"}
+      ],
+      "answer": ["c", "e"],
+      "explanation": "An SSD needs empty blocks to write quickly. Free space provides them, and TRIM tells the SSD which blocks hold deleted data so it can clear them early."
+    },
+    {
+      "id": "220-1201-5.2-010",
+      "objective": "5.2",
+      "type": "single-answer-choice",
+      "prompt": "A user connects an external drive that works on other PCs. It does not appear in File Explorer. Disk Management shows it as online with a healthy NTFS volume, but no letter is next to it. What should the technician do?",
+      "options": [
+        {"id": "a", "text": "Initialise the disk and create a volume", "explanation": "The disk already has a healthy volume, so it has been initialised."},
+        {"id": "b", "text": "Assign a drive letter to the existing volume"},
+        {"id": "c", "text": "Connect the drive with a different USB cable", "explanation": "Windows detects the drive and its volume, so the cable works."},
+        {"id": "d", "text": "Format the volume with the NTFS file system", "explanation": "The volume already uses NTFS, and formatting would erase the data."}
+      ],
+      "answer": "b",
+      "explanation": "Windows can read the volume, but File Explorer needs a drive letter to list it there. Assigning one does not change the data."
+    },
+    {
+      "id": "220-1201-5.2-011",
+      "objective": "5.2",
+      "type": "single-answer-choice",
+      "prompt": "A technician cleans the inside of a PC. Afterwards, the PC reports that it cannot find a boot device. The UEFI settings no longer list the 2.5-inch SATA SSD, which was healthy before. What should the technician do first?",
+      "options": [
+        {"id": "a", "text": "Move the SSD to the top of the boot order", "explanation": "A drive that the UEFI does not detect cannot be placed in the boot order."},
+        {"id": "b", "text": "Check the SSD's data and power cables"},
+        {"id": "c", "text": "Run CHKDSK on the SSD to find bad sectors", "explanation": "CHKDSK needs a drive that the PC can detect."},
+        {"id": "d", "text": "Repair the boot files from a recovery USB", "explanation": "Damaged boot files would not make the drive vanish from the UEFI settings."}
+      ],
+      "answer": "b",
+      "explanation": "The drive vanished straight after work inside the case, and even the firmware cannot see it. A loose data or power cable is the most likely cause."
+    },
+    {
+      "id": "220-1201-5.2-012",
+      "objective": "5.2",
+      "type": "single-answer-choice",
+      "prompt": "A database on a server answers slowly when many people use it. CPU, RAM and network use are all low. The storage is a single 7,200 rpm hard drive with a long queue of small, random reads. Which change will help most?",
+      "options": [
+        {"id": "a", "text": "Move the database to an enterprise SSD"},
+        {"id": "b", "text": "Add more RAM and a second network card", "explanation": "RAM and network use are already low, so neither is the limit."},
+        {"id": "c", "text": "Replace the CPU with one that has more cores", "explanation": "CPU use is low. The CPU is waiting for the storage."},
+        {"id": "d", "text": "Move the database to a larger 7,200 rpm drive", "explanation": "More space does not make a drive much faster at small, random reads."}
+      ],
+      "answer": "a",
+      "explanation": "A hard drive must move its heads for each random read, so it handles few operations per second (IOPS). An SSD has no moving parts and handles far more."
+    },
+    {
+      "id": "220-1201-5.2-013",
+      "objective": "5.2",
+      "type": "multiple-answer-choice",
+      "prompt": "A NAS sounds an alarm because one drive in its RAID array has failed. The array is still working. A technician must pull the right drive from a row of identical drives. Which TWO sources can show which drive has failed?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "The RAID level that the array uses", "explanation": "The RAID level describes the whole array. It does not show which drive has failed."},
+        {"id": "b", "text": "The amount of free space on the shared folder", "explanation": "Free space covers the whole array. It does not identify one drive."},
+        {"id": "c", "text": "The fault light on the drive bay"},
+        {"id": "d", "text": "The model number printed on each drive", "explanation": "The drives are identical, so the model number is the same on all of them."},
+        {"id": "e", "text": "The drive status in the RAID management page"}
+      ],
+      "answer": ["c", "e"],
+      "explanation": "The fault light marks the bay, and the RAID management page names the failed drive. Checking both helps the technician avoid pulling a good drive."
+    },
+    {
+      "id": "220-1201-5.2-014",
+      "objective": "5.2",
+      "type": "single-answer-choice",
+      "prompt": "A PC shows a S.M.A.R.T. warning at startup that its hard drive is likely to fail soon. Windows still loads and all files open. What should the technician do first?",
+      "options": [
+        {"id": "a", "text": "Defragment the drive to reduce wear", "explanation": "Defragmenting puts heavy work on a weak drive and may cause it to fail sooner."},
+        {"id": "b", "text": "Format the drive and reinstall Windows", "explanation": "This erases the data and does not repair a failing drive."},
+        {"id": "c", "text": "Turn off the warning in the UEFI", "explanation": "This hides the message. The drive will still fail."},
+        {"id": "d", "text": "Copy the important data to another drive"}
+      ],
+      "answer": "d",
+      "explanation": "S.M.A.R.T. warns before a drive fails, so there may be little time left. Copy the data while the drive still works, then replace the drive."
+    },
+    {
+      "id": "220-1201-5.2-015",
+      "objective": "5.2",
+      "type": "single-answer-choice",
+      "prompt": "A PC starts from a RAID 1 array made by the motherboard's RAID feature. After a technician resets the UEFI settings to defaults, the array is missing and Windows will not start. The UEFI lists both drives as healthy single disks. What is the best next step?",
+      "options": [
+        {"id": "a", "text": "Create a new array from the two drives", "explanation": "Creating a new array can erase the data that is still on the drives."},
+        {"id": "b", "text": "Set the SATA controller back to RAID mode"},
+        {"id": "c", "text": "Restore Windows to one drive from a backup", "explanation": "The data is still on both drives. One firmware setting is wrong."},
+        {"id": "d", "text": "Replace one drive and rebuild the array", "explanation": "Both drives are healthy, so there is nothing to replace."}
+      ],
+      "answer": "b",
+      "explanation": "The reset changed the SATA controller from RAID mode to its default mode, so the PC sees two separate disks. Setting RAID mode again lets the controller find the array."
+    }
+  ]
+}

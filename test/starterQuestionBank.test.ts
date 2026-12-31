@@ -1,5 +1,6 @@
 import { expect, test } from 'vitest'
 import { checkQuestionBank, formatProblem } from '@/content/questionBankCheck'
+import type { ExamFile } from '@/content/library'
 import type { Question } from '@/content/questions'
 
 /** The real A+ Core 1 content files, as raw text keyed by path. */
@@ -15,17 +16,16 @@ test('the shipped Question Bank passes the Question Bank check', () => {
   expect(checkQuestionBank(files).map(formatProblem)).toEqual([])
 })
 
-test('the A+ Core 1 Question Bank covers at least 5 Objectives across at least 3 Domains', () => {
-  const objectives = new Set(core1Questions.map((question) => question.objective))
-  const domains = new Set([...objectives].map((objective) => objective.split('.')[0]))
+test('every A+ Core 1 Objective has Questions', () => {
+  const exam = JSON.parse(files['/content/comptia-a-plus/220-1201/exam.json']!) as ExamFile
+  const objectives = exam.domains.flatMap((domain) => domain.objectives.map((objective) => objective.number))
+  const covered = new Set(core1Questions.map((question) => question.objective))
 
-  expect(objectives.size).toBeGreaterThanOrEqual(5)
-  expect(domains.size).toBeGreaterThanOrEqual(3)
+  expect(objectives.filter((objective) => !covered.has(objective))).toEqual([])
 })
 
-test('the A+ Core 1 Question Bank has both single-answer and multiple-answer choice Questions', () => {
+test('the A+ Core 1 Question Bank uses every Interaction Type the app has', () => {
   const types = new Set(core1Questions.map((question) => question.type))
 
-  expect(types).toContain('single-answer-choice')
-  expect(types).toContain('multiple-answer-choice')
+  expect([...types].sort()).toEqual(['matching', 'multiple-answer-choice', 'ordering', 'single-answer-choice'])
 })

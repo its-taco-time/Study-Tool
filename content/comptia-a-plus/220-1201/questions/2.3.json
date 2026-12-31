@@ -69,6 +69,78 @@
       ],
       "answer": "c",
       "explanation": "SCADA systems monitor and control industrial processes such as utilities and factories. Many are older embedded systems that need careful protection."
+    },
+    {
+      "id": "220-1201-2.3-006",
+      "objective": "2.3",
+      "type": "matching",
+      "prompt": "Match each type of server to its job.",
+      "options": [
+        {"id": "a", "text": "Print server"},
+        {"id": "b", "text": "File server"},
+        {"id": "c", "text": "DHCP server"},
+        {"id": "d", "text": "Database server"},
+        {"id": "e", "text": "DNS server"}
+      ],
+      "targets": [
+        {"id": "1", "text": "Stores structured records that applications query"},
+        {"id": "2", "text": "Gives new devices their IP settings"},
+        {"id": "3", "text": "Holds shared folders that staff open and save to"},
+        {"id": "4", "text": "Turns host names into IP addresses"},
+        {"id": "5", "text": "Queues jobs and sends them to shared printers"}
+      ],
+      "answer": [
+        {"target": "1", "option": "d"},
+        {"target": "2", "option": "c"},
+        {"target": "3", "option": "b"},
+        {"target": "4", "option": "e"},
+        {"target": "5", "option": "a"}
+      ],
+      "explanation": "A database server answers queries for records, and a file server holds shared folders. DHCP gives out IP settings, DNS resolves names, and a print server manages jobs for shared printers."
+    },
+    {
+      "id": "220-1201-2.3-007",
+      "objective": "2.3",
+      "type": "single-answer-choice",
+      "prompt": "An engineer compares the logs of three servers after a fault. The same event appears at three different times because the servers' clocks do not agree. Which type of server should all three use to fix this?",
+      "options": [
+        {"id": "a", "text": "AAA server", "explanation": "An AAA server controls and records user access. It does not set clocks."},
+        {"id": "b", "text": "DNS server", "explanation": "A DNS server resolves names. It does not set clocks."},
+        {"id": "c", "text": "Syslog server", "explanation": "A syslog server collects logs in one place, but it does not correct the clocks of the devices that send them."},
+        {"id": "d", "text": "NTP server"}
+      ],
+      "answer": "d",
+      "explanation": "Network Time Protocol (NTP) keeps the clocks of many devices in step with one time source, so their log times match."
+    },
+    {
+      "id": "220-1201-2.3-008",
+      "objective": "2.3",
+      "type": "single-answer-choice",
+      "prompt": "Staff share one Wi-Fi password today. The company wants each person to sign in to the Wi-Fi with their own account, and wants a record of who connected and when. Which type of server does it need?",
+      "options": [
+        {"id": "a", "text": "Database server", "explanation": "A database server stores records for applications. It does not authenticate Wi-Fi users."},
+        {"id": "b", "text": "DHCP server", "explanation": "A DHCP server gives an address to a device. It does not check a user's account."},
+        {"id": "c", "text": "AAA server"},
+        {"id": "d", "text": "Proxy server", "explanation": "A proxy server handles web requests from users who are already connected. It does not control who joins the Wi-Fi."}
+      ],
+      "answer": "c",
+      "explanation": "An AAA server, such as a RADIUS server, authenticates each user, decides what they may access and records their sessions."
+    },
+    {
+      "id": "220-1201-2.3-009",
+      "objective": "2.3",
+      "type": "multiple-answer-choice",
+      "prompt": "An office adds smart thermostats and smart lights to its network. Which TWO steps reduce the security risk of these IoT devices?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "Change their default passwords"},
+        {"id": "b", "text": "Put them on a separate network"},
+        {"id": "c", "text": "Turn off automatic firmware updates", "explanation": "Without updates, known security faults stay open on the devices."},
+        {"id": "d", "text": "Turn on UPnP on the office router", "explanation": "UPnP lets devices open router ports by themselves, which increases the risk."},
+        {"id": "e", "text": "Forward inbound ports to each device", "explanation": "Port forwarding lets anyone on the internet try to reach the devices."}
+      ],
+      "answer": ["a", "b"],
+      "explanation": "Attackers know the default passwords of common IoT devices, so change them. A separate network stops a hacked device from reaching the office PCs."
     }
   ]
 }

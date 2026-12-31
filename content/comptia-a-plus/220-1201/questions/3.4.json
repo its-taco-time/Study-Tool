@@ -1,0 +1,190 @@
+{
+  "questions": [
+    {
+      "id": "220-1201-3.4-001",
+      "objective": "3.4",
+      "type": "single-answer-choice",
+      "prompt": "A technician builds a RAID 5 array from four 4 TB drives. How much space can the user store data on?",
+      "options": [
+        {"id": "a", "text": "16 TB", "explanation": "This is the total size of all the drives. RAID 5 uses part of it for parity."},
+        {"id": "b", "text": "4 TB", "explanation": "This is the size of one drive. RAID 5 loses only one drive's worth of space."},
+        {"id": "c", "text": "12 TB"},
+        {"id": "d", "text": "8 TB", "explanation": "This is the space that RAID 6 or RAID 10 would give with these drives."}
+      ],
+      "answer": "c",
+      "explanation": "RAID 5 uses the space of one drive for parity. With four drives, three drives' worth is left: 3 x 4 TB = 12 TB."
+    },
+    {
+      "id": "220-1201-3.4-002",
+      "objective": "3.4",
+      "type": "single-answer-choice",
+      "prompt": "A PC uses RAID 1 with two healthy drives. The user deletes a folder by mistake and empties the recycle bin. What is the most reliable way to get the folder back?",
+      "options": [
+        {"id": "a", "text": "Swap the order of the two drives", "explanation": "Both drives hold the same data, so their order makes no difference."},
+        {"id": "b", "text": "Rebuild the array from parity", "explanation": "RAID 1 has no parity, and a rebuild only copies the present state of the good drive."},
+        {"id": "c", "text": "Restore it from a separate backup"},
+        {"id": "d", "text": "Copy it from the second drive", "explanation": "RAID 1 makes every change on both drives at once, so the folder is gone from both."}
+      ],
+      "answer": "c",
+      "explanation": "RAID protects against a failed drive. It does not protect against deleted files, because each change is made on every drive. A separate backup keeps an older copy."
+    },
+    {
+      "id": "220-1201-3.4-003",
+      "objective": "3.4",
+      "type": "single-answer-choice",
+      "prompt": "A technician fits a new NVMe SSD in the only M.2 slot of an older desktop. The drive fits firmly, but UEFI does not show it. The same drive works in another PC, and a SATA M.2 drive works in this slot. What is the most likely cause?",
+      "options": [
+        {"id": "a", "text": "The slot has failed and gives no power", "explanation": "A SATA M.2 drive works in this slot, so the slot has power."},
+        {"id": "b", "text": "The slot supports only SATA drives"},
+        {"id": "c", "text": "The SSD has not yet been partitioned", "explanation": "UEFI finds a drive even when it is blank. Partitions matter later, in the operating system."},
+        {"id": "d", "text": "The SSD needs a Molex power cable", "explanation": "M.2 drives get their power from the slot and have no power cable."}
+      ],
+      "answer": "b",
+      "explanation": "M.2 is a physical form factor. An M.2 slot can support SATA, NVMe or both. A slot wired only for SATA cannot use an NVMe drive, even when the drive fits."
+    },
+    {
+      "id": "220-1201-3.4-004",
+      "objective": "3.4",
+      "type": "single-answer-choice",
+      "prompt": "A technician wants to use a SAS hard drive from an old server in a desktop PC. The motherboard has only SATA ports. What does the PC need?",
+      "options": [
+        {"id": "a", "text": "A SAS controller card"},
+        {"id": "b", "text": "An M.2 to SATA adapter", "explanation": "This gives another SATA connection, which a SAS drive cannot use."},
+        {"id": "c", "text": "A 2.5-inch drive bracket", "explanation": "A bracket only holds a drive in the case. It does not change the interface."},
+        {"id": "d", "text": "A longer SATA data cable", "explanation": "The length of the cable is not the problem. A SATA port cannot talk to a SAS drive."}
+      ],
+      "answer": "a",
+      "explanation": "A SAS controller can use both SAS and SATA drives, but a SATA port cannot use a SAS drive. A SAS controller card in a PCIe slot adds the right interface."
+    },
+    {
+      "id": "220-1201-3.4-005",
+      "objective": "3.4",
+      "type": "single-answer-choice",
+      "prompt": "A technician replaces a 3.5-inch SATA hard drive in a desktop with a 2.5-inch SATA SSD. The case has only 3.5-inch bays. What do they need to fit the drive securely?",
+      "options": [
+        {"id": "a", "text": "A Molex adapter", "explanation": "The old SATA drive already used a SATA power cable, and the SSD uses the same type."},
+        {"id": "b", "text": "An M.2 riser card", "explanation": "This holds M.2 drives. This SSD is a 2.5-inch drive."},
+        {"id": "c", "text": "A mounting bracket"},
+        {"id": "d", "text": "A new data cable", "explanation": "Both SATA drives use the same data connector, so the old cable will work."}
+      ],
+      "answer": "c",
+      "explanation": "SATA drives of both sizes use the same data and power connectors. Only the size is different, so a 2.5-inch to 3.5-inch bracket holds the SSD in the bay."
+    },
+    {
+      "id": "220-1201-3.4-006",
+      "objective": "3.4",
+      "type": "single-answer-choice",
+      "prompt": "A user puts a new 128 GB SDXC card in an old camera. The camera shows a card error, but the card works in a laptop. The camera's manual says that it supports SD and SDHC. Which card should the user buy?",
+      "options": [
+        {"id": "a", "text": "A 256 GB SDXC card", "explanation": "A larger card is still SDXC, so the camera would not be able to use it."},
+        {"id": "b", "text": "A 32 GB SDHC card"},
+        {"id": "c", "text": "A 32 GB CompactFlash card", "explanation": "CompactFlash is a larger card with a different shape. It does not fit an SD slot."},
+        {"id": "d", "text": "A 64 GB SDXC card", "explanation": "This is still SDXC, which the camera does not support."}
+      ],
+      "answer": "b",
+      "explanation": "SDHC covers cards above 2 GB and up to 32 GB. SDXC starts above 32 GB, and devices made only for SDHC do not support it."
+    },
+    {
+      "id": "220-1201-3.4-007",
+      "objective": "3.4",
+      "type": "multiple-answer-choice",
+      "prompt": "A desktop has a free PCIe x4 slot and a free M.2 slot that supports PCIe. Which TWO products would add NVMe storage?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "An SSD on a PCIe expansion card"},
+        {"id": "b", "text": "A 2.5-inch SSD that uses SATA", "explanation": "This drive uses the slower SATA interface, not NVMe."},
+        {"id": "c", "text": "An M.2 SSD that uses PCIe"},
+        {"id": "d", "text": "An mSATA SSD in an M.2 adapter", "explanation": "mSATA drives use the SATA interface. An adapter does not turn them into NVMe drives."},
+        {"id": "e", "text": "A 3.5-inch HDD that uses SAS", "explanation": "This is a spinning drive with a SAS interface, not NVMe."}
+      ],
+      "answer": ["a", "c"],
+      "explanation": "NVMe works over the PCIe bus. An NVMe SSD can be a small M.2 module or a full card that fits in a PCIe expansion slot."
+    },
+    {
+      "id": "220-1201-3.4-008",
+      "objective": "3.4",
+      "type": "multiple-answer-choice",
+      "prompt": "A user asks why they should replace a laptop hard drive with an SSD. Which TWO are advantages of the SSD?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "It has no moving parts to damage if the laptop is dropped"},
+        {"id": "b", "text": "It finds data faster because no head has to move"},
+        {"id": "c", "text": "It can be written to an unlimited number of times", "explanation": "Flash memory wears out. SSDs have a limit on how much data can be written to them."},
+        {"id": "d", "text": "It spins faster than a 7,200 rpm hard drive", "explanation": "An SSD does not spin. It stores data in flash memory chips."},
+        {"id": "e", "text": "It costs less per terabyte than a hard drive", "explanation": "Hard drives still cost less for each terabyte."}
+      ],
+      "answer": ["a", "b"],
+      "explanation": "An SSD stores data in flash chips. With no platters or moving heads, it handles knocks better and reaches data much faster."
+    },
+    {
+      "id": "220-1201-3.4-009",
+      "objective": "3.4",
+      "type": "matching",
+      "prompt": "Match each RAID level to the way it stores data.",
+      "options": [
+        {"id": "a", "text": "RAID 6"},
+        {"id": "b", "text": "RAID 10"},
+        {"id": "c", "text": "RAID 1"},
+        {"id": "d", "text": "RAID 5"},
+        {"id": "e", "text": "RAID 0"}
+      ],
+      "targets": [
+        {"id": "1", "text": "Keeps the same data on each drive, with no striping"},
+        {"id": "2", "text": "Stripes data with one set of parity, and survives one failed drive"},
+        {"id": "3", "text": "Stripes data with two sets of parity, and survives any two failed drives"},
+        {"id": "4", "text": "Stripes data for speed, with no protection if a drive fails"},
+        {"id": "5", "text": "Stripes data across mirrored pairs of drives"}
+      ],
+      "answer": [
+        {"target": "1", "option": "c"},
+        {"target": "2", "option": "d"},
+        {"target": "3", "option": "a"},
+        {"target": "4", "option": "e"},
+        {"target": "5", "option": "b"}
+      ],
+      "explanation": "RAID 0 is striping only. RAID 1 is mirroring only. RAID 5 needs at least three drives and RAID 6 needs at least four, because it stores two sets of parity. RAID 10 joins mirroring and striping."
+    },
+    {
+      "id": "220-1201-3.4-010",
+      "objective": "3.4",
+      "type": "matching",
+      "prompt": "Match each optical disc to its standard capacity.",
+      "options": [
+        {"id": "a", "text": "Dual-layer Blu-ray"},
+        {"id": "b", "text": "CD"},
+        {"id": "c", "text": "Single-layer DVD"},
+        {"id": "d", "text": "Single-layer Blu-ray"},
+        {"id": "e", "text": "Dual-layer DVD"}
+      ],
+      "targets": [
+        {"id": "1", "text": "4.7 GB"},
+        {"id": "2", "text": "50 GB"},
+        {"id": "3", "text": "25 GB"},
+        {"id": "4", "text": "About 700 MB"},
+        {"id": "5", "text": "8.5 GB"}
+      ],
+      "answer": [
+        {"target": "1", "option": "c"},
+        {"target": "2", "option": "a"},
+        {"target": "3", "option": "d"},
+        {"target": "4", "option": "b"},
+        {"target": "5", "option": "e"}
+      ],
+      "explanation": "A CD holds about 700 MB. A DVD holds 4.7 GB on one layer and 8.5 GB on two. Blu-ray holds 25 GB on each layer."
+    },
+    {
+      "id": "220-1201-3.4-011",
+      "objective": "3.4",
+      "type": "ordering",
+      "prompt": "Put these drives in order of maximum sequential read speed, from slowest to fastest.",
+      "items": [
+        {"id": "a", "text": "NVMe SSD on PCIe 4.0 x4"},
+        {"id": "b", "text": "NVMe SSD on PCIe 3.0 x4"},
+        {"id": "c", "text": "5,400 rpm hard drive"},
+        {"id": "d", "text": "SATA SSD"}
+      ],
+      "answer": ["c", "d", "b", "a"],
+      "explanation": "A 5,400 rpm hard drive reads at well under 300 MB/s. SATA limits an SSD to about 550 MB/s. A PCIe 3.0 x4 link allows about 3,500 MB/s, and PCIe 4.0 doubles that."
+    }
+  ]
+}

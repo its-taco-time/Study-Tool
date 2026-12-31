@@ -1,0 +1,279 @@
+{
+  "questions": [
+    {
+      "id": "220-1201-5.1-001",
+      "objective": "5.1",
+      "type": "single-answer-choice",
+      "prompt": "Nothing happens when a user presses the power button on a desktop PC. The standby light on the motherboard is lit. When a technician briefly bridges the two power switch pins on the motherboard, the PC starts normally. Which part is most likely faulty?",
+      "options": [
+        {"id": "a", "text": "Case power button or its cable"},
+        {"id": "b", "text": "Main 24-pin motherboard power cable", "explanation": "The PC could not start from the pins if this cable had failed."},
+        {"id": "c", "text": "Power supply unit or its mains cable", "explanation": "The standby light is lit and the PC can start, so the power supply works."},
+        {"id": "d", "text": "Processor or its power connector", "explanation": "A PC with a faulty processor would not start normally from the pins."}
+      ],
+      "answer": "a",
+      "explanation": "The PC starts when the pins are bridged, so the power supply and motherboard work. The fault is in the case button or its cable."
+    },
+    {
+      "id": "220-1201-5.1-002",
+      "objective": "5.1",
+      "type": "single-answer-choice",
+      "prompt": "A desktop PC makes a loud, steady rattle from the moment it is turned on. It has only SSD storage. The rattle stops when a technician briefly unplugs the rear case fan, and no cables touch the fan. What should the technician do?",
+      "options": [
+        {"id": "a", "text": "Leave the rear case fan unplugged", "explanation": "This stops the noise but reduces airflow, so the PC may overheat."},
+        {"id": "b", "text": "Move the data to a new storage drive", "explanation": "SSDs have no moving parts, so they do not rattle."},
+        {"id": "c", "text": "Replace the rear case fan"},
+        {"id": "d", "text": "Replace the power supply unit", "explanation": "The power supply was still running when the noise stopped."}
+      ],
+      "answer": "c",
+      "explanation": "The noise stops with the fan, so the fan's bearing is worn. A new fan removes the noise and keeps the airflow."
+    },
+    {
+      "id": "220-1201-5.1-003",
+      "objective": "5.1",
+      "type": "single-answer-choice",
+      "prompt": "A technician adds a graphics card to a PC that used the motherboard's built-in video. The PC now starts with a normal single beep and its lights are on, but the monitor says \"No signal\". The monitor cable was not moved. What should the technician do first?",
+      "options": [
+        {"id": "a", "text": "Connect the monitor to the new graphics card"},
+        {"id": "b", "text": "Reinstall the operating system from a USB drive", "explanation": "The fault appeared with the hardware change, and the cable is still in the old port."},
+        {"id": "c", "text": "Install a power supply with a higher wattage", "explanation": "The PC powers on and passes its checks, so it has enough power to start."},
+        {"id": "d", "text": "Replace the motherboard's coin cell battery", "explanation": "A flat battery loses the time and settings. Nothing here points to it."}
+      ],
+      "answer": "a",
+      "explanation": "Many PCs turn off the built-in video output when a graphics card is fitted. The monitor must connect to a port on the new card."
+    },
+    {
+      "id": "220-1201-5.1-004",
+      "objective": "5.1",
+      "type": "single-answer-choice",
+      "prompt": "A PC gives one long beep and three short beeps, then stops with a blank screen. Nobody has changed the hardware. How should the technician find out what the beeps mean?",
+      "options": [
+        {"id": "a", "text": "Use a beep code chart from any other PC maker", "explanation": "Makers use different codes, so another maker's chart can point to the wrong part."},
+        {"id": "b", "text": "Start in Safe Mode and check Device Manager", "explanation": "The PC stops during its hardware checks, so it cannot reach Safe Mode."},
+        {"id": "c", "text": "Look up the code in the motherboard manual"},
+        {"id": "d", "text": "Read the latest errors in Windows Event Viewer", "explanation": "The PC stops before Windows loads, so Event Viewer cannot open or record this fault."}
+      ],
+      "answer": "c",
+      "explanation": "Beep codes differ between firmware and motherboard makers, so the maker's documentation gives the right meaning for this PC."
+    },
+    {
+      "id": "220-1201-5.1-005",
+      "objective": "5.1",
+      "type": "single-answer-choice",
+      "prompt": "A user reports a burning smell from their desktop PC. The PC is still running, and a little smoke is coming from the rear vent. What should the technician do first?",
+      "options": [
+        {"id": "a", "text": "Check the temperatures in the UEFI settings", "explanation": "This leaves a smoking PC running. Safety comes before diagnosis."},
+        {"id": "b", "text": "Turn off and unplug the PC at the wall socket"},
+        {"id": "c", "text": "Open the case to find the burnt part", "explanation": "Opening a case while the PC still has mains power is dangerous."},
+        {"id": "d", "text": "Shut down and restart to clear the fault", "explanation": "A restart puts power back into the damaged part and does not remove the danger."}
+      ],
+      "answer": "b",
+      "explanation": "A burning smell with smoke is a fire and shock risk. Cut the mains power first, then look for the fault."
+    },
+    {
+      "id": "220-1201-5.1-006",
+      "objective": "5.1",
+      "type": "multiple-answer-choice",
+      "prompt": "A desktop PC gets very hot and its fans run at full speed all day. It sits in a closed cupboard, and its front vents are full of dust. All fans work. Which TWO actions should a technician take?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "Take off the side panel and leave it off", "explanation": "This exposes the parts to dust and damage, and the closed cupboard still traps the heat."},
+        {"id": "b", "text": "Move the PC to an open, ventilated place"},
+        {"id": "c", "text": "Replace the power supply with a larger one", "explanation": "Nothing suggests a lack of power. The problem is poor airflow."},
+        {"id": "d", "text": "Clean the dust from the vents and fans"},
+        {"id": "e", "text": "Lower the speed of the fans in the UEFI", "explanation": "Slower fans remove less heat, so the PC would get hotter."}
+      ],
+      "answer": ["b", "d"],
+      "explanation": "Dust blocks airflow through the case, and a closed cupboard traps the hot air. Fixing both lets cool air reach the parts."
+    },
+    {
+      "id": "220-1201-5.1-007",
+      "objective": "5.1",
+      "type": "ordering",
+      "prompt": "A CPU overheats because its thermal paste is dry. The PC is off, unplugged and open. Put the repair steps in order, from first to last.",
+      "items": [
+        {"id": "a", "text": "Start the PC and check CPU temperature under load"},
+        {"id": "b", "text": "Refit the heat sink and connect its fan"},
+        {"id": "c", "text": "Apply a small amount of new thermal paste"},
+        {"id": "d", "text": "Clean off the old thermal paste"},
+        {"id": "e", "text": "Remove the heat sink from the CPU"}
+      ],
+      "answer": ["e", "d", "c", "b", "a"],
+      "explanation": "The heat sink must come off before the old paste can be cleaned away. New paste goes on a clean surface, then the heat sink and its fan go back, and only then is it safe to run the CPU under load."
+    },
+    {
+      "id": "220-1201-5.1-008",
+      "objective": "5.1",
+      "type": "single-answer-choice",
+      "prompt": "A user unplugs their desktop PC every weekend. Each Monday, the clock shows a date several years in the past. The user corrects it, and it stays right until the next weekend. What is the most likely cause?",
+      "options": [
+        {"id": "a", "text": "Flat motherboard battery"},
+        {"id": "b", "text": "Wrong time zone in the OS", "explanation": "A wrong time zone changes the time by some hours, not by years."},
+        {"id": "c", "text": "Blocked internet time server", "explanation": "The clock would slowly drift if it could not sync. It would not reset only after the PC loses mains power."},
+        {"id": "d", "text": "Failing power supply unit", "explanation": "The PC runs normally all week, and a power supply does not keep the clock running while it is unplugged."}
+      ],
+      "answer": "a",
+      "explanation": "The coin cell battery on the motherboard keeps the clock running when the PC has no mains power. When it is flat, the clock resets each time the PC is unplugged."
+    },
+    {
+      "id": "220-1201-5.1-009",
+      "objective": "5.1",
+      "type": "multiple-answer-choice",
+      "prompt": "A PC takes ten minutes to become usable after sign-in. Task Manager lists 30 apps that open at sign-in. The SSD has 1% of its space free. CPU, RAM and temperatures are normal once the apps have opened. Which TWO actions should a technician take?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "Replace the motherboard's coin cell battery", "explanation": "This battery keeps the clock and settings. It does not affect speed."},
+        {"id": "b", "text": "Apply new thermal paste to the processor", "explanation": "Temperatures are normal, so the cooling works."},
+        {"id": "c", "text": "Lower the screen resolution of the monitor", "explanation": "The slow period is caused by startup apps and a full drive, not by the display."},
+        {"id": "d", "text": "Disable startup apps the user does not need"},
+        {"id": "e", "text": "Remove unneeded files to free up drive space"}
+      ],
+      "answer": ["d", "e"],
+      "explanation": "Many startup apps compete for the PC's resources at sign-in, and an almost full system drive leaves little room for temporary files and updates. Fixing both speeds up the PC."
+    },
+    {
+      "id": "220-1201-5.1-010",
+      "objective": "5.1",
+      "type": "single-answer-choice",
+      "prompt": "A user fits a powerful new graphics card. The PC works well for email, but it turns off without warning a few seconds after any 3D game starts. CPU and graphics card temperatures are normal at that moment. What is the most likely cause?",
+      "options": [
+        {"id": "a", "text": "The monitor's refresh rate is set too high", "explanation": "A wrong refresh rate affects the picture. It does not turn the PC off."},
+        {"id": "b", "text": "The power supply wattage is too low"},
+        {"id": "c", "text": "The heat sink has old, dry thermal paste", "explanation": "Dry paste causes high temperatures, but the temperatures here are normal."},
+        {"id": "d", "text": "The motherboard's coin cell battery is flat", "explanation": "A flat coin cell resets the clock. It does not turn off a PC under load."}
+      ],
+      "answer": "b",
+      "explanation": "The new card draws much more power in games. If the power supply cannot provide enough, the PC cuts out under load even when temperatures are normal."
+    },
+    {
+      "id": "220-1201-5.1-011",
+      "objective": "5.1",
+      "type": "ordering",
+      "prompt": "A working PC is turned on. Put the stages of a normal start in order, from first to last. Knowing them helps a technician see where a failed start stopped.",
+      "items": [
+        {"id": "a", "text": "The firmware starts the boot loader from the drive"},
+        {"id": "b", "text": "The boot loader loads the operating system kernel"},
+        {"id": "c", "text": "The power supply gives stable power to the motherboard"},
+        {"id": "d", "text": "The firmware tests the hardware (POST)"},
+        {"id": "e", "text": "The sign-in screen appears"}
+      ],
+      "answer": ["c", "d", "a", "b", "e"],
+      "explanation": "Stable power must come first, then the firmware tests the hardware. The firmware then starts the boot loader, the boot loader loads the operating system kernel, and the sign-in screen comes last."
+    },
+    {
+      "id": "220-1201-5.1-012",
+      "objective": "5.1",
+      "type": "matching",
+      "prompt": "Match each description of a crash or fault to its name.",
+      "options": [
+        {"id": "a", "text": "Kernel panic"},
+        {"id": "b", "text": "Application hang"},
+        {"id": "c", "text": "POST beep code"},
+        {"id": "d", "text": "Spinning pinwheel"},
+        {"id": "e", "text": "Stop error (BSOD)"}
+      ],
+      "targets": [
+        {"id": "1", "text": "Windows stops completely and displays a stop code"},
+        {"id": "2", "text": "A Mac restarts and reports that it restarted because of a problem"},
+        {"id": "3", "text": "A Mac's pointer turns into a coloured wheel while an app is busy"},
+        {"id": "4", "text": "One Windows program is \"Not Responding\" while the others work"},
+        {"id": "5", "text": "A pattern of sounds plays before any operating system loads"}
+      ],
+      "answer": [
+        {"target": "1", "option": "e"},
+        {"target": "2", "option": "a"},
+        {"target": "3", "option": "d"},
+        {"target": "4", "option": "b"},
+        {"target": "5", "option": "c"}
+      ],
+      "explanation": "Windows shows a stop code on a blue or black screen after a system crash, and a serious macOS crash is a kernel panic. A pinwheel means a Mac app is busy or stuck, while \"Not Responding\" is one frozen Windows app. Beep codes come from the firmware before any operating system loads."
+    },
+    {
+      "id": "220-1201-5.1-013",
+      "objective": "5.1",
+      "type": "single-answer-choice",
+      "prompt": "Straight after a graphics driver update, a Windows PC shows a stop error each time it starts normally. It runs without errors in Safe Mode. What should the technician do next?",
+      "options": [
+        {"id": "a", "text": "Roll back the graphics driver in Safe Mode"},
+        {"id": "b", "text": "Reset the UEFI settings to factory defaults", "explanation": "The fault began with a Windows driver, not with a firmware setting."},
+        {"id": "c", "text": "Replace the RAM and run a full memory test", "explanation": "The timing points to the driver, and faulty RAM would also be likely to crash Safe Mode."},
+        {"id": "d", "text": "Wipe the drive and install a new copy of Windows", "explanation": "This may work, but it removes data and takes much longer than undoing one driver."}
+      ],
+      "answer": "a",
+      "explanation": "The crash began with the new driver, and Safe Mode avoids it by using a basic display driver. Rolling back returns the last working version."
+    },
+    {
+      "id": "220-1201-5.1-014",
+      "objective": "5.1",
+      "type": "multiple-answer-choice",
+      "prompt": "After a PC is moved to a new desk, its fans spin but the screen stays blank and there are no beeps. The monitor and its cable work with a laptop. Which TWO steps should the technician try next?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "Replace the monitor", "explanation": "The monitor works with a laptop, so it is not the fault."},
+        {"id": "b", "text": "Defragment the hard drive", "explanation": "The PC does not reach the operating system, and fragmentation does not cause a blank screen."},
+        {"id": "c", "text": "Reseat the graphics card"},
+        {"id": "d", "text": "Update the network driver", "explanation": "A network driver has no effect before the operating system loads."},
+        {"id": "e", "text": "Reseat the RAM modules"}
+      ],
+      "answer": ["c", "e"],
+      "explanation": "A move can loosen parts in their slots. Loose RAM or a loose graphics card can stop the PC from showing a picture, and reseating them is quick and free."
+    },
+    {
+      "id": "220-1201-5.1-015",
+      "objective": "5.1",
+      "type": "single-answer-choice",
+      "prompt": "An out-of-warranty office PC restarts at random. Inside, a technician finds several capacitors on the motherboard with bulging tops. The power supply and RAM pass their tests. What is the best fix?",
+      "options": [
+        {"id": "a", "text": "Update the motherboard firmware", "explanation": "New firmware cannot repair a physically damaged part."},
+        {"id": "b", "text": "Replace the power supply unit", "explanation": "The power supply passed its test, and a new one does not repair the capacitors on the board."},
+        {"id": "c", "text": "Replace the whole motherboard"},
+        {"id": "d", "text": "Clean the motherboard with compressed air", "explanation": "Cleaning removes dust. A swollen capacitor stays faulty."}
+      ],
+      "answer": "c",
+      "explanation": "Bulging capacitors have failed and cannot give the motherboard steady power. The usual repair in the field is to replace the whole board."
+    },
+    {
+      "id": "220-1201-5.1-016",
+      "objective": "5.1",
+      "type": "matching",
+      "prompt": "Match each situation to the tool a technician should use first.",
+      "options": [
+        {"id": "a", "text": "Memory diagnostic"},
+        {"id": "b", "text": "Event Viewer"},
+        {"id": "c", "text": "Compressed air"},
+        {"id": "d", "text": "Loopback plug"},
+        {"id": "e", "text": "Power supply tester"},
+        {"id": "f", "text": "Hardware monitoring software"}
+      ],
+      "targets": [
+        {"id": "1", "text": "Stop codes differ at each crash, and no software has changed"},
+        {"id": "2", "text": "No lights or fans, though the socket and power cable work"},
+        {"id": "3", "text": "An app closed overnight and nobody saw the error message"},
+        {"id": "4", "text": "Thick dust covers the fins of the heat sink"},
+        {"id": "5", "text": "The fans are loud, and the technician wants the CPU temperature"}
+      ],
+      "answer": [
+        {"target": "1", "option": "a"},
+        {"target": "2", "option": "e"},
+        {"target": "3", "option": "b"},
+        {"target": "4", "option": "c"},
+        {"target": "5", "option": "f"}
+      ],
+      "explanation": "A memory test finds faulty RAM, which often causes random crashes with changing codes. A power supply tester checks output voltages, Event Viewer keeps a record of past errors, compressed air removes dust, and monitoring software shows live temperatures."
+    },
+    {
+      "id": "220-1201-5.1-017",
+      "objective": "5.1",
+      "type": "single-answer-choice",
+      "prompt": "A PC becomes very slow when a user opens a web browser and a spreadsheet together. Task Manager shows memory at 97%, CPU at 15% and constant reading and writing of the page file on a healthy SSD. Which change will help most?",
+      "options": [
+        {"id": "a", "text": "Install a faster CPU", "explanation": "The CPU is only at 15%, so it is not the limit."},
+        {"id": "b", "text": "Install a better cooler", "explanation": "Nothing shows overheating, and the CPU is lightly used."},
+        {"id": "c", "text": "Install a larger SSD", "explanation": "The SSD is busy only because memory is full. More storage space does not add RAM."},
+        {"id": "d", "text": "Install additional RAM"}
+      ],
+      "answer": "d",
+      "explanation": "Memory is nearly full, so Windows keeps moving data to and from the page file on the drive. More RAM removes that need."
+    }
+  ]
+}

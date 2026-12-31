@@ -1,0 +1,173 @@
+{
+  "questions": [
+    {
+      "id": "220-1201-3.1-001",
+      "objective": "3.1",
+      "type": "single-answer-choice",
+      "prompt": "A touch screen laptop shows a clear, bright image, and the touchpad works normally. The screen does not respond to a finger or a stylus, even in the UEFI setup screen. Which part has most likely failed?",
+      "options": [
+        {"id": "a", "text": "Digitizer"},
+        {"id": "b", "text": "LCD panel", "explanation": "The LCD panel makes the image, and the image here is clear."},
+        {"id": "c", "text": "Graphics chip", "explanation": "A faulty graphics chip would affect the picture. It does not sense touch."},
+        {"id": "d", "text": "Inverter", "explanation": "An inverter powers the backlight in older LCD screens. A fault would make the picture dark, but this image is bright."}
+      ],
+      "answer": "a",
+      "explanation": "The digitizer is the layer that turns touch into input. It can fail while the display behind it still works. The fault also appears outside the operating system, so it is not a driver problem."
+    },
+    {
+      "id": "220-1201-3.1-002",
+      "objective": "3.1",
+      "type": "single-answer-choice",
+      "prompt": "An old laptop has an LCD screen with a fluorescent (CCFL) backlight. The screen looks black, but a faint image appears when a torch shines on it. A new backlight lamp did not help. Which part should the technician replace next?",
+      "options": [
+        {"id": "a", "text": "Graphics card", "explanation": "The faint image is correct, so the graphics card is sending a good signal."},
+        {"id": "b", "text": "Digitizer", "explanation": "The digitizer senses touch. It has no effect on how bright the image is."},
+        {"id": "c", "text": "Wi-Fi antenna", "explanation": "The Wi-Fi antenna often runs around the screen, but it carries only radio signals."},
+        {"id": "d", "text": "Inverter"}
+      ],
+      "answer": "d",
+      "explanation": "A CCFL backlight needs high-voltage AC power, which the inverter makes from the laptop's DC power. A faint image with no light, and a lamp that is known to be good, points to the inverter."
+    },
+    {
+      "id": "220-1201-3.1-003",
+      "objective": "3.1",
+      "type": "single-answer-choice",
+      "prompt": "Four monitors all have a resolution of 1920 x 1080. Which screen size has the highest pixel density?",
+      "options": [
+        {"id": "a", "text": "24 inch", "explanation": "The same pixels cover a larger area than on the smallest screen here, so fewer fit in each inch."},
+        {"id": "b", "text": "32 inch", "explanation": "This is the largest screen, so it has the lowest pixel density of the four."},
+        {"id": "c", "text": "27 inch", "explanation": "This screen spreads the same pixels over a much larger area, which lowers the density."},
+        {"id": "d", "text": "22 inch"}
+      ],
+      "answer": "d",
+      "explanation": "Pixel density is the number of pixels per inch (PPI). When the resolution is the same, the smallest screen packs its pixels closest together."
+    },
+    {
+      "id": "220-1201-3.1-004",
+      "objective": "3.1",
+      "type": "single-answer-choice",
+      "prompt": "A user buys a 144 Hz monitor. The graphics card and the DisplayPort cable both support 144 Hz at the monitor's resolution, but motion looks no smoother than on their old 60 Hz screen. What should the technician check first?",
+      "options": [
+        {"id": "a", "text": "The text scaling in the operating system's display settings", "explanation": "Scaling changes the size of text and icons, not how often the screen updates."},
+        {"id": "b", "text": "The brightness level in the monitor's own on-screen menu", "explanation": "Brightness changes how much light the screen gives out, not how smooth motion looks."},
+        {"id": "c", "text": "The refresh rate in the operating system's display settings"},
+        {"id": "d", "text": "The colour profile in the operating system's display settings", "explanation": "A colour profile changes how colours look. It does not change how often the screen updates."}
+      ],
+      "answer": "c",
+      "explanation": "An operating system can keep a new monitor at 60 Hz until someone selects a higher refresh rate. The hardware already supports 144 Hz, so the setting is the first thing to check."
+    },
+    {
+      "id": "220-1201-3.1-005",
+      "objective": "3.1",
+      "type": "single-answer-choice",
+      "prompt": "A photo editor needs a monitor that can show almost all of the Adobe RGB range of colours. Which specification should they compare?",
+      "options": [
+        {"id": "a", "text": "Pixel density", "explanation": "Pixel density is how closely the pixels are packed together."},
+        {"id": "b", "text": "Response time", "explanation": "Response time is how fast a pixel changes from one shade to another."},
+        {"id": "c", "text": "Refresh rate", "explanation": "Refresh rate is how many times the screen updates each second."},
+        {"id": "d", "text": "Colour gamut"}
+      ],
+      "answer": "d",
+      "explanation": "Colour gamut is the range of colours that a display can show. Makers often give it as a percentage of a standard such as sRGB, Adobe RGB or DCI-P3."
+    },
+    {
+      "id": "220-1201-3.1-006",
+      "objective": "3.1",
+      "type": "single-answer-choice",
+      "prompt": "A user has a 27-inch monitor with a resolution of 1920 x 1080. They want a new 27-inch monitor that fits more spreadsheet rows on the screen at once, with the same text scaling setting. Which specification should be higher on the new monitor?",
+      "options": [
+        {"id": "a", "text": "Refresh rate", "explanation": "This is how often the screen updates. It does not change how much fits on the screen."},
+        {"id": "b", "text": "Contrast ratio", "explanation": "This compares the brightest white with the darkest black. It does not add space for more rows."},
+        {"id": "c", "text": "Colour gamut", "explanation": "This is the range of colours that the screen can show. It does not add space for more rows."},
+        {"id": "d", "text": "Resolution"}
+      ],
+      "answer": "d",
+      "explanation": "A higher resolution gives more pixels on the same size of screen. With the same scaling setting, each row uses the same number of pixels, so more rows fit, although they look smaller."
+    },
+    {
+      "id": "220-1201-3.1-007",
+      "objective": "3.1",
+      "type": "multiple-answer-choice",
+      "prompt": "Which TWO statements about OLED displays are true?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "Each pixel makes its own light"},
+        {"id": "b", "text": "A fixed image shown for a long time can cause burn-in"},
+        {"id": "c", "text": "An inverter is needed to power the backlight", "explanation": "OLED has no backlight. Inverters were used with CCFL backlights in older LCD screens."},
+        {"id": "d", "text": "Black areas glow because the backlight stays on", "explanation": "This happens on LCD screens. An OLED pixel turns off to show true black."},
+        {"id": "e", "text": "Liquid crystals block light to make each colour", "explanation": "This describes an LCD. OLED pixels give out light and do not use liquid crystals."}
+      ],
+      "answer": ["a", "b"],
+      "explanation": "OLED pixels light up one by one, so there is no backlight and black is truly dark. The organic material wears with use, so a fixed image can leave a permanent mark."
+    },
+    {
+      "id": "220-1201-3.1-008",
+      "objective": "3.1",
+      "type": "matching",
+      "prompt": "Match each display type to its description.",
+      "options": [
+        {"id": "a", "text": "OLED"},
+        {"id": "b", "text": "TN"},
+        {"id": "c", "text": "VA"},
+        {"id": "d", "text": "IPS"},
+        {"id": "e", "text": "Mini-LED"}
+      ],
+      "targets": [
+        {"id": "1", "text": "LCD type known for accurate colour and wide viewing angles"},
+        {"id": "2", "text": "LCD type with fast response and low cost, but poor viewing angles"},
+        {"id": "3", "text": "LCD backlight made of thousands of tiny lights in separate dimming zones"},
+        {"id": "4", "text": "LCD type known for high contrast and deep blacks, but slower pixel response"}
+      ],
+      "answer": [
+        {"target": "1", "option": "d"},
+        {"target": "2", "option": "b"},
+        {"target": "3", "option": "e"},
+        {"target": "4", "option": "c"}
+      ],
+      "explanation": "TN is cheap and fast but looks washed out from the side. IPS gives the best colour and viewing angles of the LCD types, and VA gives the best contrast. Mini-LED is a backlight for an LCD, not a new kind of pixel. OLED has no backlight and is not an LCD."
+    },
+    {
+      "id": "220-1201-3.1-009",
+      "objective": "3.1",
+      "type": "matching",
+      "prompt": "Match each monitor specification to what it measures.",
+      "options": [
+        {"id": "a", "text": "Contrast ratio"},
+        {"id": "b", "text": "Brightness"},
+        {"id": "c", "text": "Resolution"},
+        {"id": "d", "text": "Response time"},
+        {"id": "e", "text": "Refresh rate"}
+      ],
+      "targets": [
+        {"id": "1", "text": "How many times each second the screen updates, in hertz"},
+        {"id": "2", "text": "How much light the screen gives out, in nits (cd/m²)"},
+        {"id": "3", "text": "How quickly a pixel changes from one shade to another, in milliseconds"},
+        {"id": "4", "text": "The number of pixels across and down the screen"},
+        {"id": "5", "text": "The difference between the brightest white and the darkest black"}
+      ],
+      "answer": [
+        {"target": "1", "option": "e"},
+        {"target": "2", "option": "b"},
+        {"target": "3", "option": "d"},
+        {"target": "4", "option": "c"},
+        {"target": "5", "option": "a"}
+      ],
+      "explanation": "Resolution is a pixel count, such as 1920 x 1080. Refresh rate is in hertz, response time is in milliseconds, and brightness is in nits. Contrast ratio compares white with black, such as 1000:1."
+    },
+    {
+      "id": "220-1201-3.1-010",
+      "objective": "3.1",
+      "type": "ordering",
+      "prompt": "Put these display resolutions in order, from the fewest pixels to the most.",
+      "items": [
+        {"id": "a", "text": "4K UHD"},
+        {"id": "b", "text": "8K UHD"},
+        {"id": "c", "text": "HD"},
+        {"id": "d", "text": "Full HD"},
+        {"id": "e", "text": "Quad HD (QHD)"}
+      ],
+      "answer": ["c", "d", "e", "a", "b"],
+      "explanation": "HD is 1280 x 720, Full HD is 1920 x 1080, QHD is 2560 x 1440, 4K UHD is 3840 x 2160 and 8K UHD is 7680 x 4320."
+    }
+  ]
+}

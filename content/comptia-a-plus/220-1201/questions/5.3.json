@@ -1,0 +1,248 @@
+{
+  "questions": [
+    {
+      "id": "220-1201-5.3-001",
+      "objective": "5.3",
+      "type": "multiple-answer-choice",
+      "prompt": "A desktop PC and its monitor were cleaned last night. Today the monitor's power light is on, but it says \"No signal\". It is set to the correct input. The PC's power light is off. Which TWO checks should the technician make first?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "The video cable is firmly in place at both ends"},
+        {"id": "b", "text": "The monitor's native resolution is selected", "explanation": "The monitor receives no signal at all, so resolution is not the first concern."},
+        {"id": "c", "text": "The graphics driver is the newest version", "explanation": "A driver matters only when the PC is running, and its power light is off."},
+        {"id": "d", "text": "The monitor's colour profile is correct", "explanation": "A colour profile changes how colours look. It does not cause a missing signal."},
+        {"id": "e", "text": "The PC is turned on and receiving power"}
+      ],
+      "answer": ["a", "e"],
+      "explanation": "The PC sends no picture if it is off, and the cleaning may also have loosened the video cable. Both checks are quick."
+    },
+    {
+      "id": "220-1201-5.3-002",
+      "objective": "5.3",
+      "type": "matching",
+      "prompt": "Match each display symptom to its most likely cause.",
+      "options": [
+        {"id": "a", "text": "Stuck pixel"},
+        {"id": "b", "text": "Burn-in"},
+        {"id": "c", "text": "Loose video cable"},
+        {"id": "d", "text": "Cracked LCD panel"},
+        {"id": "e", "text": "Backlight bleed"},
+        {"id": "f", "text": "Display scaling set too low"}
+      ],
+      "targets": [
+        {"id": "1", "text": "A faint outline of an old toolbar shows in every image"},
+        {"id": "2", "text": "One bright green dot shows on a black background"},
+        {"id": "3", "text": "A dark blot and coloured lines appear after the screen is knocked"},
+        {"id": "4", "text": "The edges glow unevenly when the picture is black"},
+        {"id": "5", "text": "Text is sharp but tiny on a 14-inch 4K screen"}
+      ],
+      "answer": [
+        {"target": "1", "option": "b"},
+        {"target": "2", "option": "a"},
+        {"target": "3", "option": "d"},
+        {"target": "4", "option": "e"},
+        {"target": "5", "option": "f"}
+      ],
+      "explanation": "Burn-in leaves a faint copy of an old image, and a stuck pixel stays lit in one colour. A knock can break the LCD layer, which leaves blots and lines. Bleed is backlight leaking at the edges, and low scaling makes items tiny on a small, high-resolution screen."
+    },
+    {
+      "id": "220-1201-5.3-003",
+      "objective": "5.3",
+      "type": "single-answer-choice",
+      "prompt": "A shop's OLED screen shows the same menu all day. After a year, the menu's outline can be seen in every other image. The shop has bought a new OLED screen. What will best protect the new screen?",
+      "options": [
+        {"id": "a", "text": "Change the content often and use a screen saver"},
+        {"id": "b", "text": "Set the screen to a higher refresh rate all day", "explanation": "A still image wears the same pixels at any refresh rate."},
+        {"id": "c", "text": "Run the screen at its highest brightness all day", "explanation": "High brightness wears the pixels faster and makes burn-in more likely."},
+        {"id": "d", "text": "Connect the screen with a shielded HDMI cable", "explanation": "A better cable does not change how the pixels wear."}
+      ],
+      "answer": "a",
+      "explanation": "Burn-in happens when the same pixels show the same image for a long time. Changing the image often spreads the wear."
+    },
+    {
+      "id": "220-1201-5.3-004",
+      "objective": "5.3",
+      "type": "single-answer-choice",
+      "prompt": "A laptop screen looks almost black, even at full brightness. When a technician shines a torch on it, they can just see the desktop. An external monitor works normally. Which part has most likely failed?",
+      "options": [
+        {"id": "a", "text": "The screen's backlight"},
+        {"id": "b", "text": "The touch digitizer", "explanation": "The digitizer senses touch. It does not light the screen."},
+        {"id": "c", "text": "The graphics processor", "explanation": "The external monitor works normally, so the graphics processor works."},
+        {"id": "d", "text": "The laptop's RAM", "explanation": "The laptop runs normally and the image is still there, so the RAM is not the cause."}
+      ],
+      "answer": "a",
+      "explanation": "The panel still forms an image, because the torch shows it. The light behind the panel is missing, so the backlight has failed."
+    },
+    {
+      "id": "220-1201-5.3-005",
+      "objective": "5.3",
+      "type": "single-answer-choice",
+      "prompt": "Text looks fuzzy on a user's 1920 x 1080 LCD monitor, but it was sharp yesterday. The operating system's display settings now show 1280 x 720. The cable is secure. What should the technician do?",
+      "options": [
+        {"id": "a", "text": "Set the monitor to a higher contrast level", "explanation": "Contrast does not add the detail that the low resolution removes."},
+        {"id": "b", "text": "Set the refresh rate to 75 Hz", "explanation": "Refresh rate affects how smooth motion looks, not how sharp still text is."},
+        {"id": "c", "text": "Set the resolution to 1920 x 1080"},
+        {"id": "d", "text": "Set the text scaling to 150%", "explanation": "Larger text would still be fuzzy, because the resolution is still too low."}
+      ],
+      "answer": "c",
+      "explanation": "An LCD is sharpest at its native resolution, where each image pixel uses one screen pixel. At other resolutions, the monitor must stretch the image."
+    },
+    {
+      "id": "220-1201-5.3-006",
+      "objective": "5.3",
+      "type": "single-answer-choice",
+      "prompt": "A ceiling projector turns itself off after about 20 minutes and its temperature light comes on. It works again after it cools down. The room is cool, the fan spins and the lamp is new. What should the technician do first?",
+      "options": [
+        {"id": "a", "text": "Raise the lamp to its highest brightness", "explanation": "A brighter lamp makes more heat, so the projector would turn off sooner."},
+        {"id": "b", "text": "Clean the projector's air filter and vents"},
+        {"id": "c", "text": "Turn off sleep mode on the connected laptop", "explanation": "Laptop sleep would remove the signal. It would not turn on the projector's temperature light."},
+        {"id": "d", "text": "Replace the projector's lamp with a new one", "explanation": "The lamp is already new, and the temperature light points to heat."}
+      ],
+      "answer": "b",
+      "explanation": "The projector turns off to protect itself from heat. With a working fan and a cool room, a blocked filter or vent is the most likely cause."
+    },
+    {
+      "id": "220-1201-5.3-007",
+      "objective": "5.3",
+      "type": "ordering",
+      "prompt": "A projector's lamp has burnt out. The maker lets users change the lamp. Put the steps in order, from first to last.",
+      "items": [
+        {"id": "a", "text": "Take out the old lamp"},
+        {"id": "b", "text": "Open the lamp cover"},
+        {"id": "c", "text": "Turn off the projector and let it cool down"},
+        {"id": "d", "text": "Turn on the projector and reset the lamp timer"},
+        {"id": "e", "text": "Fit the new lamp and close the lamp cover"}
+      ],
+      "answer": ["c", "b", "a", "e", "d"],
+      "explanation": "The lamp gets very hot, so the projector must be off and cool before anyone opens it. The old lamp must come out before the new one goes in, the projector needs its cover closed to run, and the lamp timer is reset from the menu once it is running."
+    },
+    {
+      "id": "220-1201-5.3-008",
+      "objective": "5.3",
+      "type": "multiple-answer-choice",
+      "prompt": "Everything on a user's monitor looks slightly orange, but screenshots look normal on other computers. The cable is good and the monitor is not faulty. Which TWO settings could cause this?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "The monitor uses its native resolution", "explanation": "The native resolution gives a sharp picture. It does not add a tint."},
+        {"id": "b", "text": "The refresh rate is set to 60 Hz in Windows", "explanation": "Refresh rate changes how often the picture updates, not its colour."},
+        {"id": "c", "text": "The monitor uses a warm colour temperature preset"},
+        {"id": "d", "text": "The display scaling is set to 150% in Windows", "explanation": "Scaling changes the size of text and icons, not their colour."},
+        {"id": "e", "text": "Night light is turned on in Windows"}
+      ],
+      "answer": ["c", "e"],
+      "explanation": "Night light makes the screen warmer to reduce blue light, and a warm monitor preset does the same. Neither changes the colours saved in a screenshot."
+    },
+    {
+      "id": "220-1201-5.3-009",
+      "objective": "5.3",
+      "type": "single-answer-choice",
+      "prompt": "A user connects a new HDMI monitor that has no speakers. The picture is good, but their desktop speakers go silent. The speakers are on, and their cable has not been moved. What should the technician do first?",
+      "options": [
+        {"id": "a", "text": "Lower the refresh rate of the new monitor", "explanation": "Refresh rate does not decide where the sound goes."},
+        {"id": "b", "text": "Choose the speakers as the audio output"},
+        {"id": "c", "text": "Replace the HDMI cable with a longer one", "explanation": "The picture is good, so the cable works, and its length does not affect the speakers."},
+        {"id": "d", "text": "Replace the speakers with a USB headset", "explanation": "The speakers worked until the monitor was connected, so they are probably not faulty."}
+      ],
+      "answer": "b",
+      "explanation": "HDMI also carries sound, so the operating system may switch its audio output to the monitor. Choosing the speakers again sends the sound back to them."
+    },
+    {
+      "id": "220-1201-5.3-010",
+      "objective": "5.3",
+      "type": "single-answer-choice",
+      "prompt": "A new 4K monitor goes black for a second every few minutes at 120 Hz. It is steady at 60 Hz. The PC and the monitor both support 4K at 120 Hz. The user kept an old HDMI cable from a previous monitor. What should the technician try first?",
+      "options": [
+        {"id": "a", "text": "Calibrate the monitor's colours and contrast", "explanation": "Calibration corrects colours. It does not stop a signal from dropping out."},
+        {"id": "b", "text": "Fit an HDMI cable rated for 4K at 120 Hz"},
+        {"id": "c", "text": "Replace the monitor's backlight and inverter", "explanation": "A failing backlight would cause trouble at 60 Hz too."},
+        {"id": "d", "text": "Fit a graphics card that supports 4K at 120 Hz", "explanation": "The PC already supports 4K at 120 Hz."}
+      ],
+      "answer": "b",
+      "explanation": "4K at 120 Hz carries much more data than 4K at 60 Hz. An old cable may not carry it reliably, so the signal drops out."
+    },
+    {
+      "id": "220-1201-5.3-011",
+      "objective": "5.3",
+      "type": "single-answer-choice",
+      "prompt": "A user sees one tiny black dot in the same place on their LCD monitor. It stays black on a white background, does not wipe off and is there with every computer they connect. What is the most likely cause?",
+      "options": [
+        {"id": "a", "text": "Image burn-in", "explanation": "Burn-in leaves a faint shape of an old image, not one black dot."},
+        {"id": "b", "text": "A stuck pixel", "explanation": "A stuck pixel stays lit in one colour, such as red or green. It is not black."},
+        {"id": "c", "text": "A failing graphics card", "explanation": "The dot appears with every computer, so the fault is in the monitor."},
+        {"id": "d", "text": "A dead pixel"}
+      ],
+      "answer": "d",
+      "explanation": "A pixel that no longer lights up stays black in every image. It is a fault in the panel, so changing the computer does not help."
+    },
+    {
+      "id": "220-1201-5.3-012",
+      "objective": "5.3",
+      "type": "single-answer-choice",
+      "prompt": "A presenter connects a laptop to a meeting room projector. The laptop is plugged into the projector's HDMI 2 port. The projector shows \"HDMI 1: no signal\". The same laptop and cable worked in another room. What should the presenter do first?",
+      "options": [
+        {"id": "a", "text": "Fit a new HDMI cable to the laptop", "explanation": "The cable worked in another room with the same laptop."},
+        {"id": "b", "text": "Replace the lamp inside the projector", "explanation": "The projector can show a message, so its lamp works."},
+        {"id": "c", "text": "Lower the laptop's display resolution", "explanation": "The laptop is on a different input from the one shown, so its resolution does not matter yet."},
+        {"id": "d", "text": "Change the projector's source to HDMI 2"}
+      ],
+      "answer": "d",
+      "explanation": "The projector is showing the wrong input. The laptop is on HDMI 2, so the projector must use that source."
+    },
+    {
+      "id": "220-1201-5.3-013",
+      "objective": "5.3",
+      "type": "single-answer-choice",
+      "prompt": "The picture on a VGA monitor has turned pink. When a user moves the plug at the back of the PC, the colour returns to normal for a moment. The monitor looks normal with a different VGA cable. What is the most likely cause?",
+      "options": [
+        {"id": "a", "text": "A damaged pin or wire in the cable"},
+        {"id": "b", "text": "A refresh rate that the monitor cannot show", "explanation": "A wrong refresh rate can give a blank or unstable picture. It would not change when the plug moves."},
+        {"id": "c", "text": "A night light setting in the operating system", "explanation": "A software setting would not change when the plug moves."},
+        {"id": "d", "text": "A failing backlight inside the monitor", "explanation": "The monitor looks normal with a different cable, so its backlight works."}
+      ],
+      "answer": "a",
+      "explanation": "VGA uses separate pins for red, green and blue. If one of these connections is poor, that colour is weak or missing and the whole picture changes colour."
+    },
+    {
+      "id": "220-1201-5.3-014",
+      "objective": "5.3",
+      "type": "matching",
+      "prompt": "Match each projector problem to the control that fixes it.",
+      "options": [
+        {"id": "a", "text": "Zoom ring"},
+        {"id": "b", "text": "Normal lamp mode"},
+        {"id": "c", "text": "Ceiling mount mode"},
+        {"id": "d", "text": "Keystone correction"},
+        {"id": "e", "text": "Focus ring"}
+      ],
+      "targets": [
+        {"id": "1", "text": "The image is much wider at the top than at the bottom"},
+        {"id": "2", "text": "The whole image is soft, but the laptop's own screen is sharp"},
+        {"id": "3", "text": "The image is too big for the screen, and the projector is fixed in place"},
+        {"id": "4", "text": "The image is upside down on a projector fixed to the ceiling"},
+        {"id": "5", "text": "The lamp is new, but the image is dim because eco mode is on"}
+      ],
+      "answer": [
+        {"target": "1", "option": "d"},
+        {"target": "2", "option": "e"},
+        {"target": "3", "option": "a"},
+        {"target": "4", "option": "c"},
+        {"target": "5", "option": "b"}
+      ],
+      "explanation": "Keystone correction squares up an image with sloping sides, and the focus ring makes it sharp. The zoom ring changes its size, ceiling mode turns it the right way up, and leaving eco mode gives a brighter lamp."
+    },
+    {
+      "id": "220-1201-5.3-015",
+      "objective": "5.3",
+      "type": "single-answer-choice",
+      "prompt": "A technician connects a PC to a television by HDMI. The PC uses the television's native resolution, but the taskbar and the edges of the desktop are cut off on all four sides. What should the technician change?",
+      "options": [
+        {"id": "a", "text": "Turn down the resolution on the PC", "explanation": "The PC already uses the native resolution, so a lower one would only make the picture less sharp."},
+        {"id": "b", "text": "Turn off overscan on the television"},
+        {"id": "c", "text": "Turn on keystone correction on the PC", "explanation": "Keystone correction fixes a projector image with sloping sides, not cut-off edges."},
+        {"id": "d", "text": "Turn up the television's sharpness", "explanation": "Sharpness changes how edges look. It does not change the picture size."}
+      ],
+      "answer": "b",
+      "explanation": "Overscan enlarges the picture so that its edges fall outside the screen. Turning it off in the television's settings shows the whole desktop."
+    }
+  ]
+}

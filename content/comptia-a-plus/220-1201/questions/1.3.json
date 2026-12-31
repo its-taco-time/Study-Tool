@@ -1,0 +1,247 @@
+{
+  "questions": [
+    {
+      "id": "220-1201-1.3-001",
+      "objective": "1.3",
+      "type": "single-answer-choice",
+      "prompt": "A user is going abroad and wants to buy a local data plan before they leave. Their home SIM must stay in the phone's only card slot so that they keep their number. The phone is unlocked and supports eSIM. What should they do?",
+      "options": [
+        {"id": "a", "text": "Turn on data roaming for the home SIM", "explanation": "This uses the home carrier's plan abroad. It does not give the user a local plan."},
+        {"id": "b", "text": "Turn on Wi-Fi calling for the home SIM", "explanation": "This sends calls over Wi-Fi. It does not provide mobile data."},
+        {"id": "c", "text": "Order a physical SIM from a local carrier", "explanation": "The only card slot must stay in use for the home SIM."},
+        {"id": "d", "text": "Add an eSIM from a carrier in that country"}
+      ],
+      "answer": "d",
+      "explanation": "An eSIM is built into the phone, and the user downloads a carrier's plan to it. It can work beside the physical SIM, so the user keeps their home number."
+    },
+    {
+      "id": "220-1201-1.3-002",
+      "objective": "1.3",
+      "type": "single-answer-choice",
+      "prompt": "A company phone that is managed with MDM has been stolen. It is still online and has customer records stored on it. Which action best protects the records on the phone?",
+      "options": [
+        {"id": "a", "text": "Turn on location tracking", "explanation": "This may show where the phone is, but the records are still on it."},
+        {"id": "b", "text": "Change the user's email password", "explanation": "This protects the email account, but the records are still on the phone."},
+        {"id": "c", "text": "Send a remote wipe command"},
+        {"id": "d", "text": "Ask the carrier to block the SIM", "explanation": "This stops calls and mobile data, but the records are still on the phone."}
+      ],
+      "answer": "c",
+      "explanation": "A remote wipe erases the data on the phone. The phone must be online to receive the command, so the technician should send it quickly."
+    },
+    {
+      "id": "220-1201-1.3-003",
+      "objective": "1.3",
+      "type": "single-answer-choice",
+      "prompt": "Staff use their own phones for work email. When someone leaves, the company must be able to delete its data without touching personal photos and apps. What should the company set up?",
+      "options": [
+        {"id": "a", "text": "Full device management with a factory reset", "explanation": "A factory reset would delete the user's personal photos and apps too."},
+        {"id": "b", "text": "A managed work profile on each phone"},
+        {"id": "c", "text": "A shared mailbox password for each team", "explanation": "A shared password is poor security and does not remove data from a phone."},
+        {"id": "d", "text": "A separate guest Wi-Fi network for the phones", "explanation": "This keeps the phones off the main network. It does not control the data on them."}
+      ],
+      "answer": "b",
+      "explanation": "A work profile keeps company apps and data separate from personal ones. The company can delete the profile and leave the rest of the phone alone, which suits BYOD."
+    },
+    {
+      "id": "220-1201-1.3-004",
+      "objective": "1.3",
+      "type": "single-answer-choice",
+      "prompt": "A user reaches their monthly mobile data limit after ten days. The usage screen shows that a cloud photo app has used most of it by uploading while they travel. The photos do not need to upload straight away. What is the best fix?",
+      "options": [
+        {"id": "a", "text": "Set the phone to turn off Bluetooth", "explanation": "Bluetooth traffic does not count towards the mobile data limit."},
+        {"id": "b", "text": "Set the phone to allow data roaming", "explanation": "Roaming allows mobile data on other networks. It does not reduce the data used."},
+        {"id": "c", "text": "Set photos to sync on Wi-Fi only"},
+        {"id": "d", "text": "Set the phone to use 4G instead of 5G", "explanation": "The same photos would still upload and use the same amount of the data limit."}
+      ],
+      "answer": "c",
+      "explanation": "The photos will wait until the phone is on Wi-Fi, so they no longer use mobile data. The user keeps their cloud copies."
+    },
+    {
+      "id": "220-1201-1.3-005",
+      "objective": "1.3",
+      "type": "single-answer-choice",
+      "prompt": "A user has turned off GPS, Wi-Fi and Bluetooth on their phone, but mobile data is on. A weather app still shows their location to within a few kilometres. What is the phone most likely using to find its location?",
+      "options": [
+        {"id": "a", "text": "Signals from satellites", "explanation": "The phone needs its GPS receiver for these, and the user has turned it off."},
+        {"id": "b", "text": "The phone's built-in compass", "explanation": "A compass shows direction. It does not show where the phone is."},
+        {"id": "c", "text": "Nearby mobile phone masts"},
+        {"id": "d", "text": "Names of nearby Wi-Fi networks", "explanation": "The phone must scan with its Wi-Fi radio to find these, and it is turned off."}
+      ],
+      "answer": "c",
+      "explanation": "The phone and carrier know which masts are in range and where they are. This gives a rough location that is less exact than GPS."
+    },
+    {
+      "id": "220-1201-1.3-006",
+      "objective": "1.3",
+      "type": "single-answer-choice",
+      "prompt": "A user added their work Microsoft 365 account to a phone as an IMAP account. Email arrives, but work calendar entries and contacts do not appear. What should the technician do?",
+      "options": [
+        {"id": "a", "text": "Change the outgoing SMTP server port", "explanation": "SMTP only sends email. It has no effect on calendars or contacts."},
+        {"id": "b", "text": "Increase how often the account checks for mail", "explanation": "IMAP carries only email, so checking more often will not bring the calendar or contacts."},
+        {"id": "c", "text": "Change the incoming server type to POP3", "explanation": "POP3 only downloads email. It does not sync calendars or contacts."},
+        {"id": "d", "text": "Add the account again as an Exchange account"}
+      ],
+      "answer": "d",
+      "explanation": "IMAP handles only email. An Exchange account type syncs email, calendar and contacts together."
+    },
+    {
+      "id": "220-1201-1.3-007",
+      "objective": "1.3",
+      "type": "single-answer-choice",
+      "prompt": "A user moves a working SIM from their old phone to a second-hand phone. The second-hand phone shows 'SIM not supported'. The SIM still works when it is put back in the old phone. What is the most likely cause?",
+      "options": [
+        {"id": "a", "text": "The second-hand phone is in aeroplane mode", "explanation": "Aeroplane mode turns off the radios. It does not say that a SIM is not supported."},
+        {"id": "b", "text": "The user has reached their monthly data limit", "explanation": "A data limit slows or stops mobile data. It does not cause a SIM error."},
+        {"id": "c", "text": "The second-hand phone is locked to a carrier"},
+        {"id": "d", "text": "The SIM was damaged when it was moved", "explanation": "The SIM still works in the old phone, so it is not damaged."}
+      ],
+      "answer": "c",
+      "explanation": "A carrier-locked phone accepts only SIMs from that carrier, and the user's SIM is from a different one. The original carrier must unlock it before another SIM will work."
+    },
+    {
+      "id": "220-1201-1.3-008",
+      "objective": "1.3",
+      "type": "single-answer-choice",
+      "prompt": "A user's 5G phone always shows 4G. A colleague at the next desk has the same phone model, carrier and plan, and their phone shows 5G. What should the technician check first on the user's phone?",
+      "options": [
+        {"id": "a", "text": "The Wi-Fi calling setting", "explanation": "This sends calls over Wi-Fi. It does not control which mobile generation the phone uses."},
+        {"id": "b", "text": "The preferred network type setting"},
+        {"id": "c", "text": "The data roaming setting", "explanation": "Roaming is for use on another carrier's network. The user is on their own carrier's network."},
+        {"id": "d", "text": "The location services setting", "explanation": "Apps use location services to find where the phone is. They do not turn 5G on or off."}
+      ],
+      "answer": "b",
+      "explanation": "The colleague's phone shows that the coverage, plan and model all support 5G. The user's phone has probably been set to use 4G/LTE only, and the technician can change this in the mobile network settings."
+    },
+    {
+      "id": "220-1201-1.3-009",
+      "objective": "1.3",
+      "type": "single-answer-choice",
+      "prompt": "A company has 300 phones that are enrolled in MDM. Every phone needs the company's private expenses app, and staff should not have to install it themselves. What should the administrator do?",
+      "options": [
+        {"id": "a", "text": "Ask all staff to download the app from the public app store", "explanation": "The app is private, and staff should not have to install it themselves."},
+        {"id": "b", "text": "Assign the app to the phones in the MDM console"},
+        {"id": "c", "text": "Connect each of the phones to a computer and copy the app across", "explanation": "This is very slow for 300 phones, and copying a file does not install the app."},
+        {"id": "d", "text": "Email the app's installation file to all of the staff", "explanation": "Staff would have to install it themselves, and many phones block apps from outside the store."}
+      ],
+      "answer": "b",
+      "explanation": "MDM can install apps on enrolled phones over the network. The administrator assigns the app once and all the phones receive it."
+    },
+    {
+      "id": "220-1201-1.3-010",
+      "objective": "1.3",
+      "type": "multiple-answer-choice",
+      "prompt": "A user wants to get their laptop online through their phone's Wi-Fi hotspot while on a train. Which TWO things must be true?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "The phone and laptop are paired over Bluetooth", "explanation": "A Wi-Fi hotspot uses Wi-Fi, so the laptop joins with a password."},
+        {"id": "b", "text": "The phone has location services turned on", "explanation": "Location services find the phone's position. They do not share its connection."},
+        {"id": "c", "text": "The laptop has its own SIM card or eSIM", "explanation": "The laptop uses the phone's connection, so it does not need a SIM."},
+        {"id": "d", "text": "The phone has a working mobile data connection"},
+        {"id": "e", "text": "The carrier allows hotspot use on the user's plan"}
+      ],
+      "answer": ["d", "e"],
+      "explanation": "The hotspot shares the phone's own mobile data, so that connection must work. Some carriers block or limit hotspot use, so the plan must allow it too."
+    },
+    {
+      "id": "220-1201-1.3-011",
+      "objective": "1.3",
+      "type": "multiple-answer-choice",
+      "prompt": "An administrator is writing an MDM policy for company-owned phones. Which THREE things can the policy enforce?",
+      "choose": 3,
+      "options": [
+        {"id": "a", "text": "Encryption of stored data"},
+        {"id": "b", "text": "A list of blocked apps"},
+        {"id": "c", "text": "A higher data limit from the carrier", "explanation": "The carrier sets the data limit in the contract. MDM cannot raise it."},
+        {"id": "d", "text": "Updates that the maker has stopped providing", "explanation": "MDM can require an available update, but it cannot supply updates that the maker no longer makes."},
+        {"id": "e", "text": "A minimum passcode length"},
+        {"id": "f", "text": "Removal of a carrier lock from the phone", "explanation": "Only the carrier can approve the removal of its lock. MDM controls settings on the phone."}
+      ],
+      "answer": ["a", "b", "e"],
+      "explanation": "MDM controls settings on enrolled phones, such as passcode rules, allowed apps and encryption. It cannot change what a carrier or phone maker provides."
+    },
+    {
+      "id": "220-1201-1.3-012",
+      "objective": "1.3",
+      "type": "matching",
+      "prompt": "A user syncs four types of data between their devices. Match each type of data to the result the user sees.",
+      "options": [
+        {"id": "a", "text": "Mail"},
+        {"id": "b", "text": "Cloud storage"},
+        {"id": "c", "text": "Calendar"},
+        {"id": "d", "text": "Contacts"}
+      ],
+      "targets": [
+        {"id": "1", "text": "A meeting booked on the laptop also appears on the phone"},
+        {"id": "2", "text": "A client's new phone number appears on every device"},
+        {"id": "3", "text": "A message read on the tablet shows as read on the phone"},
+        {"id": "4", "text": "A report saved on the laptop can be opened on the phone"}
+      ],
+      "answer": [
+        {"target": "1", "option": "c"},
+        {"target": "2", "option": "d"},
+        {"target": "3", "option": "a"},
+        {"target": "4", "option": "b"}
+      ],
+      "explanation": "Calendar sync shares appointments, contacts sync shares people's details, and mail sync keeps messages and their read status the same. Cloud storage sync makes files available on each device."
+    },
+    {
+      "id": "220-1201-1.3-013",
+      "objective": "1.3",
+      "type": "matching",
+      "prompt": "Match each mobile term to its description. One term is not used.",
+      "options": [
+        {"id": "a", "text": "GPS"},
+        {"id": "b", "text": "MDM"},
+        {"id": "c", "text": "BYOD"},
+        {"id": "d", "text": "5G"},
+        {"id": "e", "text": "SIM card"},
+        {"id": "f", "text": "4G"}
+      ],
+      "targets": [
+        {"id": "1", "text": "Mobile generation that added very fast millimetre-wave bands"},
+        {"id": "2", "text": "Works out a position from satellite signals"},
+        {"id": "3", "text": "Mobile generation that is also called LTE"},
+        {"id": "4", "text": "Staff use devices that they own for work"},
+        {"id": "5", "text": "Removable card that identifies a customer to the carrier"}
+      ],
+      "answer": [
+        {"target": "1", "option": "d"},
+        {"target": "2", "option": "a"},
+        {"target": "3", "option": "f"},
+        {"target": "4", "option": "c"},
+        {"target": "5", "option": "e"}
+      ],
+      "explanation": "A SIM card identifies the customer, and GPS uses satellites to find a position. BYOD means 'bring your own device'. LTE is the 4G technology, and 5G is the newer generation that can use millimetre-wave bands. MDM is software that manages phones."
+    },
+    {
+      "id": "220-1201-1.3-014",
+      "objective": "1.3",
+      "type": "ordering",
+      "prompt": "A user wants to connect a Bluetooth keyboard to a tablet for the first time. The keyboard is already in pairing mode, but Bluetooth is off on the tablet. Put the steps in order, from first to last.",
+      "items": [
+        {"id": "a", "text": "Select the keyboard from the list"},
+        {"id": "b", "text": "Enter the PIN that the tablet shows"},
+        {"id": "c", "text": "Turn on Bluetooth on the tablet"},
+        {"id": "d", "text": "Type in an app to test the connection"},
+        {"id": "e", "text": "Scan for nearby devices"}
+      ],
+      "answer": ["c", "e", "a", "b", "d"],
+      "explanation": "The tablet cannot scan until Bluetooth is on, and the keyboard is not in the list until the scan finds it. Selecting it starts pairing, which asks for the PIN. The user can test the keyboard only after pairing is complete."
+    },
+    {
+      "id": "220-1201-1.3-015",
+      "objective": "1.3",
+      "type": "ordering",
+      "prompt": "A company lets a phone open work email only after the phone is enrolled in MDM and meets the company's policies. Put the enrolment steps in order, from first to last.",
+      "items": [
+        {"id": "a", "text": "Install the MDM app from the app store"},
+        {"id": "b", "text": "Let the phone receive and apply the policies"},
+        {"id": "c", "text": "Open work email on the phone"},
+        {"id": "d", "text": "Sign in to the MDM app with a work account"},
+        {"id": "e", "text": "Approve the management profile for that account"}
+      ],
+      "answer": ["a", "d", "e", "b", "c"],
+      "explanation": "The user needs the app before they can sign in, and signing in tells the MDM service which profile to offer. The phone accepts policies only after the profile is approved. Work email opens once the phone meets the policies."
+    }
+  ]
+}

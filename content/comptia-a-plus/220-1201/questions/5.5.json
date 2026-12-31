@@ -1,0 +1,249 @@
+{
+  "questions": [
+    {
+      "id": "220-1201-5.5-001",
+      "objective": "5.5",
+      "type": "single-answer-choice",
+      "prompt": "A switch log shows the link to one desk going up and down every few seconds. The fault stays when the desk's cable moves to another switch port, and when a different laptop uses the same cable. What is the most likely cause?",
+      "options": [
+        {"id": "a", "text": "A failing network card", "explanation": "A different laptop has the same fault, so the first PC's card is not the cause."},
+        {"id": "b", "text": "A faulty switch port", "explanation": "The fault stays when the cable moves to another port."},
+        {"id": "c", "text": "A duplicate IP address", "explanation": "A duplicate address does not make the physical link drop."},
+        {"id": "d", "text": "A damaged cable"}
+      ],
+      "answer": "d",
+      "explanation": "This is port flapping. The switch port and the computer have both been swapped, so the cable is the only part left."
+    },
+    {
+      "id": "220-1201-5.5-002",
+      "objective": "5.5",
+      "type": "single-answer-choice",
+      "prompt": "A PC with a gigabit network card copies files at about a tenth of the speed of its neighbours. Its link shows 100 Mbps, but other PCs on the same gigabit switch show 1 Gbps. What is the most likely cause?",
+      "options": [
+        {"id": "a", "text": "Interference from nearby access points", "explanation": "This PC uses a cable, so Wi-Fi interference does not affect its link."},
+        {"id": "b", "text": "A wrong default gateway on the PC", "explanation": "A wrong gateway stops traffic to other networks but does not change the link speed."},
+        {"id": "c", "text": "A broken wire pair in the PC's cable"},
+        {"id": "d", "text": "A slow response from the DNS server", "explanation": "DNS only finds addresses. It does not change the link speed."}
+      ],
+      "answer": "c",
+      "explanation": "Gigabit Ethernet over copper needs all four wire pairs, but 100 Mbps needs only two. A damaged pair often makes the link drop to 100 Mbps."
+    },
+    {
+      "id": "220-1201-5.5-003",
+      "objective": "5.5",
+      "type": "single-answer-choice",
+      "prompt": "Voices on internet calls sound choppy and robotic. Tests show plenty of bandwidth, no lost packets and a low average delay, but the gap between packets jumps between 5 ms and 90 ms. What is this problem called?",
+      "options": [
+        {"id": "a", "text": "Port flapping", "explanation": "Port flapping is a link that keeps going up and down. No packets are lost here."},
+        {"id": "b", "text": "Attenuation", "explanation": "Attenuation is a signal getting weaker over distance, not uneven packet timing."},
+        {"id": "c", "text": "Jitter"},
+        {"id": "d", "text": "Latency", "explanation": "Latency is the delay itself. The average delay here is low."}
+      ],
+      "answer": "c",
+      "explanation": "Jitter is variation in packet delay. Voice needs a steady flow of packets, so uneven gaps make speech break up."
+    },
+    {
+      "id": "220-1201-5.5-004",
+      "objective": "5.5",
+      "type": "single-answer-choice",
+      "prompt": "A user changed their company password yesterday. Today their laptop cannot join the staff Wi-Fi, which uses company accounts to sign in, but it can join the guest Wi-Fi. Their colleagues have no trouble. What is the most likely cause?",
+      "options": [
+        {"id": "a", "text": "The laptop's wireless adapter is turned off", "explanation": "The laptop joins the guest Wi-Fi, so its adapter is on."},
+        {"id": "b", "text": "The staff network's access point has lost power", "explanation": "Colleagues can still use the staff Wi-Fi, so it has power."},
+        {"id": "c", "text": "The authentication server has gone offline", "explanation": "Colleagues can still sign in, so the server is working."},
+        {"id": "d", "text": "The laptop is sending the old saved password"}
+      ],
+      "answer": "d",
+      "explanation": "The laptop still holds the old password, so the server rejects it. Forget the network, then join again with the new password."
+    },
+    {
+      "id": "220-1201-5.5-005",
+      "objective": "5.5",
+      "type": "single-answer-choice",
+      "prompt": "At 2 pm each weekday, web pages and remote sessions become very slow on every PC in an office. Pings to the office router stay at 1 ms, but pings to the IP address of the provider's first router rise from 10 ms to 400 ms. A server starts a large cloud backup at 2 pm. What is the best fix?",
+      "options": [
+        {"id": "a", "text": "Replace the main office network switch", "explanation": "Pings to the router stay at 1 ms, so the local network is working well."},
+        {"id": "b", "text": "Run the backup outside office hours"},
+        {"id": "c", "text": "Reinstall the network driver on each PC", "explanation": "Every PC slows down at the same time, so individual drivers are not the cause."},
+        {"id": "d", "text": "Set each PC to use another DNS server", "explanation": "DNS only finds addresses. The pings to an IP address are slow too."}
+      ],
+      "answer": "b",
+      "explanation": "The delay starts beyond the office router at the same time as the upload. The backup fills the internet link, so other traffic must wait."
+    },
+    {
+      "id": "220-1201-5.5-006",
+      "objective": "5.5",
+      "type": "single-answer-choice",
+      "prompt": "Laptops near an office kitchen lose their 2.4 GHz Wi-Fi for a few minutes at a time, but only when someone uses the microwave oven. What is the best fix?",
+      "options": [
+        {"id": "a", "text": "Widen the 2.4 GHz channel to 40 MHz", "explanation": "A wider channel covers more of the band and picks up more interference."},
+        {"id": "b", "text": "Give each laptop a static IP address", "explanation": "The radio signal is being disrupted, so the way addresses are given out makes no difference."},
+        {"id": "c", "text": "Change the wireless network's name", "explanation": "A new name does not change the frequency that the network uses."},
+        {"id": "d", "text": "Connect the laptops to 5 GHz instead"}
+      ],
+      "answer": "d",
+      "explanation": "Microwave ovens leak noise around 2.4 GHz. The 5 GHz band is well away from that noise."
+    },
+    {
+      "id": "220-1201-5.5-007",
+      "objective": "5.5",
+      "type": "single-answer-choice",
+      "prompt": "A remote farm uses internet from a satellite in high geostationary orbit. Large downloads run at a good speed, but video calls have a long delay all day, even on a wired PC. What is the most likely cause?",
+      "options": [
+        {"id": "a", "text": "Interference on the farm's Wi-Fi network", "explanation": "The wired PC has the same delay, so Wi-Fi is not the cause."},
+        {"id": "b", "text": "The long distance the signal travels"},
+        {"id": "c", "text": "A damaged cable between the PC and router", "explanation": "A damaged cable usually causes dropouts or low speed, and downloads are fine."},
+        {"id": "d", "text": "A monthly data limit that has been reached", "explanation": "Reaching a limit usually slows downloads, but these run at a good speed."}
+      ],
+      "answer": "b",
+      "explanation": "A geostationary satellite is about 36,000 km above the equator, so each trip up and down adds a long delay. Bandwidth can be good while latency stays high."
+    },
+    {
+      "id": "220-1201-5.5-008",
+      "objective": "5.5",
+      "type": "single-answer-choice",
+      "prompt": "Several times a day, every device in a small office loses the internet for ten minutes. File sharing and printing inside the office still work, and the modem's online light goes out each time. What should the technician do next?",
+      "options": [
+        {"id": "a", "text": "Update the network drivers on every PC", "explanation": "Every device fails at the same moment, so individual drivers are not the cause."},
+        {"id": "b", "text": "Replace the office's main network switch", "explanation": "Local file sharing and printing keep working, so the switch is fine."},
+        {"id": "c", "text": "Check the modem's line and call the provider"},
+        {"id": "d", "text": "Move the access point to a quieter channel", "explanation": "The online light on the modem goes out, so the fault is not on the Wi-Fi side."}
+      ],
+      "answer": "c",
+      "explanation": "The local network stays up while the modem loses its connection. This points to the line, the modem or the provider's service."
+    },
+    {
+      "id": "220-1201-5.5-009",
+      "objective": "5.5",
+      "type": "single-answer-choice",
+      "prompt": "Wi-Fi in a training room is fast with 5 people but very slow when 60 people attend. The signal is strong everywhere in the room, one access point serves it, and the wired network stays fast. What is the best fix?",
+      "options": [
+        {"id": "a", "text": "Add more access points in the room"},
+        {"id": "b", "text": "Shorten the DHCP lease time", "explanation": "Shorter leases free addresses sooner but do not add wireless capacity."},
+        {"id": "c", "text": "Raise the access point's transmit power", "explanation": "The signal is already strong. More power does not add capacity for more users."},
+        {"id": "d", "text": "Stop broadcasting the network's name", "explanation": "Hiding the name does not reduce the number of people who share the access point."}
+      ],
+      "answer": "a",
+      "explanation": "All users on one access point share its airtime. More access points on different channels spread the load."
+    },
+    {
+      "id": "220-1201-5.5-010",
+      "objective": "5.5",
+      "type": "multiple-answer-choice",
+      "prompt": "Voice calls from a laptop on busy office Wi-Fi often break up, mostly when others upload large files. Which TWO changes will best improve the calls?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "Assign the laptop a public IP address", "explanation": "The type of address does not change how busy the network is."},
+        {"id": "b", "text": "Connect the laptop by Ethernet cable"},
+        {"id": "c", "text": "Give voice traffic priority with QoS"},
+        {"id": "d", "text": "Turn off encryption on the Wi-Fi", "explanation": "This removes security and does not stop uploads from crowding out the calls."},
+        {"id": "e", "text": "Set the laptop to use another DNS server", "explanation": "DNS is used to find addresses. It does not carry the voice packets."}
+      ],
+      "answer": ["b", "c"],
+      "explanation": "A cable takes the laptop off the crowded wireless channel. QoS sends voice packets ahead of large uploads when the connection is busy."
+    },
+    {
+      "id": "220-1201-5.5-011",
+      "objective": "5.5",
+      "type": "multiple-answer-choice",
+      "prompt": "In a flat, a laptop's 2.4 GHz Wi-Fi is unreliable, but 5 GHz works well in the same spot. Which TWO nearby devices are most likely to be interfering?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "A portable FM radio", "explanation": "FM radio uses roughly 88 to 108 MHz, far below 2.4 GHz."},
+        {"id": "b", "text": "A contactless payment card", "explanation": "These cards use NFC at 13.56 MHz and only work over a few centimetres."},
+        {"id": "c", "text": "An infrared TV remote control", "explanation": "Infrared remotes use light, not radio waves."},
+        {"id": "d", "text": "A neighbour's Wi-Fi router"},
+        {"id": "e", "text": "A wireless video baby monitor"}
+      ],
+      "answer": ["d", "e"],
+      "explanation": "Wi-Fi routers and many wireless baby monitors transmit in the crowded 2.4 GHz band. The other devices do not use that band."
+    },
+    {
+      "id": "220-1201-5.5-012",
+      "objective": "5.5",
+      "type": "multiple-answer-choice",
+      "prompt": "Laptops in a back office have a very weak Wi-Fi signal and often disconnect. The only access point is inside a metal cabinet at the far end of the building. Which THREE changes would improve the signal there?",
+      "choose": 3,
+      "options": [
+        {"id": "a", "text": "Point the laptops at a faster DNS server", "explanation": "DNS speed has no effect on the strength of a radio signal."},
+        {"id": "b", "text": "Add a second access point near the office"},
+        {"id": "c", "text": "Set a longer passphrase on the network", "explanation": "A longer passphrase improves security, not signal strength."},
+        {"id": "d", "text": "Move the access point closer to the office"},
+        {"id": "e", "text": "Increase the number of DHCP addresses", "explanation": "The laptops lose their radio signal, not their supply of addresses."},
+        {"id": "f", "text": "Take the access point out of the cabinet"}
+      ],
+      "answer": ["b", "d", "f"],
+      "explanation": "Metal blocks radio waves and distance weakens them. Removing the cabinet, reducing the distance or adding an access point all give a stronger signal."
+    },
+    {
+      "id": "220-1201-5.5-013",
+      "objective": "5.5",
+      "type": "matching",
+      "prompt": "A technician works through five wired network tickets. Match each cause to its symptom.",
+      "options": [
+        {"id": "a", "text": "Duplicate IP address"},
+        {"id": "b", "text": "Broken cable run"},
+        {"id": "c", "text": "Wrong VLAN"},
+        {"id": "d", "text": "DNS failure"},
+        {"id": "e", "text": "Full DHCP scope"}
+      ],
+      "targets": [
+        {"id": "1", "text": "Websites open by IP address but not by name"},
+        {"id": "2", "text": "Two PCs keep knocking each other offline since one was set up by hand"},
+        {"id": "3", "text": "New devices get no network settings, while devices already online work"},
+        {"id": "4", "text": "One wall socket never gives a link light, whichever laptop or patch cable is used"},
+        {"id": "5", "text": "A staff PC has a link and a valid address, but only reaches the guest network"}
+      ],
+      "answer": [
+        {"target": "1", "option": "d"},
+        {"target": "2", "option": "a"},
+        {"target": "3", "option": "e"},
+        {"target": "4", "option": "b"},
+        {"target": "5", "option": "c"}
+      ],
+      "explanation": "DNS turns names into addresses, so only names fail when it does. Two devices cannot share an address, a full scope has none left to give, and no link light at one socket points to its cable. A port in the wrong VLAN puts the PC on the wrong network."
+    },
+    {
+      "id": "220-1201-5.5-014",
+      "objective": "5.5",
+      "type": "matching",
+      "prompt": "Match each cause to the wireless problem it explains.",
+      "options": [
+        {"id": "a", "text": "Captive portal"},
+        {"id": "b", "text": "Unsupported band"},
+        {"id": "c", "text": "Crowded channel"},
+        {"id": "d", "text": "MAC address filter"},
+        {"id": "e", "text": "Weak signal"}
+      ],
+      "targets": [
+        {"id": "1", "text": "Signal is strong, but speeds drop each evening in a large block of flats"},
+        {"id": "2", "text": "The passphrase is correct, but only devices on the router's list can join"},
+        {"id": "3", "text": "A phone joins hotel Wi-Fi, but every web page leads to a sign-in screen"},
+        {"id": "4", "text": "An old laptop sees its neighbours' networks, but never the office's 5 GHz one"},
+        {"id": "5", "text": "Speed falls and bars disappear as the user walks away from the access point"}
+      ],
+      "answer": [
+        {"target": "1", "option": "c"},
+        {"target": "2", "option": "d"},
+        {"target": "3", "option": "a"},
+        {"target": "4", "option": "b"},
+        {"target": "5", "option": "e"}
+      ],
+      "explanation": "Busy neighbours share the same channel, and a MAC filter only admits listed devices. A captive portal holds back access until the user signs in. A 2.4 GHz-only laptop cannot see a 5 GHz network, and signal weakens with distance."
+    },
+    {
+      "id": "220-1201-5.5-015",
+      "objective": "5.5",
+      "type": "ordering",
+      "prompt": "A PC cannot reach a website. A technician pings a series of targets to find where the connection breaks. Put the targets in order, from nearest to the PC to farthest away.",
+      "items": [
+        {"id": "a", "text": "The website's server"},
+        {"id": "b", "text": "The loopback address, 127.0.0.1"},
+        {"id": "c", "text": "The first router at the internet provider"},
+        {"id": "d", "text": "The PC's default gateway"}
+      ],
+      "answer": ["b", "d", "c", "a"],
+      "explanation": "Loopback tests the PC's own network software. The gateway is the edge of the local network, the provider's router is the next hop beyond it, and the website is at the far end. The first target that fails shows roughly where the fault is."
+    }
+  ]
+}

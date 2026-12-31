@@ -83,6 +83,107 @@
       ],
       "answer": "b",
       "explanation": "DHCP uses UDP. The server listens on port 67 and the client uses port 68."
+    },
+    {
+      "id": "220-1201-2.1-007",
+      "objective": "2.1",
+      "type": "matching",
+      "prompt": "Match each default port to what the protocol on that port does.",
+      "options": [
+        {"id": "a", "text": "TCP 21"},
+        {"id": "b", "text": "TCP 389"},
+        {"id": "c", "text": "TCP 110"},
+        {"id": "d", "text": "TCP 23"},
+        {"id": "e", "text": "TCP 25"}
+      ],
+      "targets": [
+        {"id": "1", "text": "Looks up user accounts in a directory service"},
+        {"id": "2", "text": "Passes email from one mail server to another"},
+        {"id": "3", "text": "Carries the commands of a file transfer session"},
+        {"id": "4", "text": "Gives an unencrypted remote command line"},
+        {"id": "5", "text": "Downloads email from a mailbox to a single device"}
+      ],
+      "answer": [
+        {"target": "1", "option": "b"},
+        {"target": "2", "option": "e"},
+        {"target": "3", "option": "a"},
+        {"target": "4", "option": "d"},
+        {"target": "5", "option": "c"}
+      ],
+      "explanation": "LDAP uses 389 for directory lookups and SMTP uses 25 to pass on email. FTP uses 21 for commands (and 20 for data), Telnet uses 23, and POP3 uses 110 to download email."
+    },
+    {
+      "id": "220-1201-2.1-008",
+      "objective": "2.1",
+      "type": "single-answer-choice",
+      "prompt": "After a firewall change, users cannot open any website by name. They can still open an internal website by typing its IP address. Which port did the change most likely block?",
+      "options": [
+        {"id": "a", "text": "Port 443", "explanation": "Port 443 is HTTPS. Blocking it would stop secure sites by name and by address, but names would still resolve."},
+        {"id": "b", "text": "Port 80", "explanation": "Port 80 is HTTP. Blocking it would not stop names from being resolved, and websites on HTTPS would still open by name."},
+        {"id": "c", "text": "Port 68", "explanation": "Port 68 is used by DHCP clients. The PCs already have working addresses, because they can reach the internal website."},
+        {"id": "d", "text": "Port 53"}
+      ],
+      "answer": "d",
+      "explanation": "DNS uses port 53 to turn names into IP addresses. When it is blocked, connections by IP address still work but names cannot be resolved."
+    },
+    {
+      "id": "220-1201-2.1-009",
+      "objective": "2.1",
+      "type": "multiple-answer-choice",
+      "prompt": "A security team wants to stop using protocols that send data as plain text. Which TWO protocols should it replace?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "SSH", "explanation": "SSH encrypts the whole session, including the password."},
+        {"id": "b", "text": "RDP", "explanation": "RDP encrypts its remote desktop sessions by default."},
+        {"id": "c", "text": "FTP"},
+        {"id": "d", "text": "HTTPS", "explanation": "HTTPS uses TLS to encrypt web traffic."},
+        {"id": "e", "text": "HTTP"}
+      ],
+      "answer": ["c", "e"],
+      "explanation": "HTTP and FTP send everything as plain text, including FTP passwords. HTTPS can replace HTTP, and a secure file transfer protocol such as SFTP can replace FTP."
+    },
+    {
+      "id": "220-1201-2.1-010",
+      "objective": "2.1",
+      "type": "single-answer-choice",
+      "prompt": "A company puts a web server behind a firewall. Visitors must reach the site only over an encrypted connection. Which inbound port should the administrator open?",
+      "options": [
+        {"id": "a", "text": "TCP 443"},
+        {"id": "b", "text": "TCP 80", "explanation": "TCP 80 is HTTP, which does not encrypt the traffic."},
+        {"id": "c", "text": "TCP 22", "explanation": "TCP 22 is SSH. It is encrypted, but it is for remote command lines, not for web pages."},
+        {"id": "d", "text": "TCP 445", "explanation": "TCP 445 is SMB, for file sharing. It should not be open to the internet."}
+      ],
+      "answer": "a",
+      "explanation": "HTTPS uses TCP port 443 by default and encrypts web traffic with TLS."
+    },
+    {
+      "id": "220-1201-2.1-011",
+      "objective": "2.1",
+      "type": "ordering",
+      "prompt": "A browser opens a web page over a new TCP connection. Put these steps in order, from first to last.",
+      "items": [
+        {"id": "a", "text": "The client sends its web request"},
+        {"id": "b", "text": "The client sends an ACK"},
+        {"id": "c", "text": "The client sends a SYN"},
+        {"id": "d", "text": "The server sends the web page"},
+        {"id": "e", "text": "The server replies with a SYN-ACK"}
+      ],
+      "answer": ["c", "e", "b", "a", "d"],
+      "explanation": "TCP sets up the connection first with a three-way handshake: SYN, SYN-ACK, ACK. Only then can the client send its request and the server answer it."
+    },
+    {
+      "id": "220-1201-2.1-012",
+      "objective": "2.1",
+      "type": "single-answer-choice",
+      "prompt": "An old Windows application finds other PCs with NetBIOS over TCP/IP. Which range of ports must the internal firewall allow?",
+      "options": [
+        {"id": "a", "text": "Ports 67 to 68", "explanation": "Ports 67 and 68 are DHCP, for giving out IP addresses."},
+        {"id": "b", "text": "Ports 20 to 21", "explanation": "Ports 20 and 21 are FTP, for file transfer."},
+        {"id": "c", "text": "Ports 137 to 139"},
+        {"id": "d", "text": "Ports 161 to 162", "explanation": "Ports 161 and 162 are SNMP, for monitoring network devices."}
+      ],
+      "answer": "c",
+      "explanation": "NetBIOS over TCP/IP uses ports 137 (names), 138 (datagrams) and 139 (sessions)."
     }
   ]
 }

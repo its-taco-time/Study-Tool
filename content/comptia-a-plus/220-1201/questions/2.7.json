@@ -69,6 +69,63 @@
       ],
       "answer": "c",
       "explanation": "DSL runs over existing copper telephone lines. The further the home is from the provider's equipment, the slower the connection."
+    },
+    {
+      "id": "220-1201-2.7-006",
+      "objective": "2.7",
+      "type": "matching",
+      "prompt": "Match each internet connection type to its description. One of the options is not needed.",
+      "options": [
+        {"id": "a", "text": "Fibre"},
+        {"id": "b", "text": "Satellite"},
+        {"id": "c", "text": "DSL"},
+        {"id": "d", "text": "Cellular"},
+        {"id": "e", "text": "WISP"},
+        {"id": "f", "text": "Cable"}
+      ],
+      "targets": [
+        {"id": "1", "text": "Uses a SIM and a mobile operator's masts"},
+        {"id": "2", "text": "Shares a coaxial line with television channels"},
+        {"id": "3", "text": "Works far from any mast or line, with a clear view of the sky"},
+        {"id": "4", "text": "Carries data as light through glass"},
+        {"id": "5", "text": "Links a fixed rooftop antenna to a local provider's tower"}
+      ],
+      "answer": [
+        {"target": "1", "option": "d"},
+        {"target": "2", "option": "f"},
+        {"target": "3", "option": "b"},
+        {"target": "4", "option": "a"},
+        {"target": "5", "option": "e"}
+      ],
+      "explanation": "Cellular needs a SIM, and a wireless internet service provider (WISP) uses a fixed antenna aimed at its tower. Cable uses coaxial lines, fibre uses light, and satellite needs only a view of the sky. DSL is not needed: it uses a telephone line."
+    },
+    {
+      "id": "220-1201-2.7-007",
+      "objective": "2.7",
+      "type": "ordering",
+      "prompt": "Put these network types in order of the area they usually cover, from smallest to largest.",
+      "items": [
+        {"id": "a", "text": "MAN"},
+        {"id": "b", "text": "WAN"},
+        {"id": "c", "text": "PAN"},
+        {"id": "d", "text": "LAN"}
+      ],
+      "answer": ["c", "d", "a", "b"],
+      "explanation": "A personal area network covers one person's devices, and a local area network covers a home or building. A metropolitan area network covers a city, and a wide area network can cover countries."
+    },
+    {
+      "id": "220-1201-2.7-008",
+      "objective": "2.7",
+      "type": "single-answer-choice",
+      "prompt": "A video studio in a city uploads very large files all day. It wants an upload speed as fast as its download speed, at 1 Gbps or more. Which connection type fits best?",
+      "options": [
+        {"id": "a", "text": "DSL", "explanation": "DSL is far slower than 1 Gbps on most lines, and its upload speed is usually lower still."},
+        {"id": "b", "text": "Cable", "explanation": "Cable can download at 1 Gbps, but its upload speed is usually much lower."},
+        {"id": "c", "text": "Fibre"},
+        {"id": "d", "text": "Satellite", "explanation": "Satellite upload speeds are far below 1 Gbps."}
+      ],
+      "answer": "c",
+      "explanation": "Fibre services can offer the same speed in both directions, at 1 Gbps and above."
     }
   ]
 }

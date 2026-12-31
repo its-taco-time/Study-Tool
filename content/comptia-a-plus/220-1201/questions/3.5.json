@@ -1,0 +1,242 @@
+{
+  "questions": [
+    {
+      "id": "220-1201-3.5-001",
+      "objective": "3.5",
+      "type": "single-answer-choice",
+      "prompt": "Windows will not load on a desktop PC, and a technician thinks that the CPU may be too hot. Where can they read the CPU temperature without starting an operating system?",
+      "options": [
+        {"id": "a", "text": "The boot order page in the UEFI settings", "explanation": "This page lists the devices that the PC can start from. It does not show temperatures."},
+        {"id": "b", "text": "The performance page in Task Manager", "explanation": "Task Manager is part of Windows, and Windows will not load on this PC."},
+        {"id": "c", "text": "The hardware monitor page in the UEFI settings"},
+        {"id": "d", "text": "The Secure Boot page in the UEFI settings", "explanation": "This page controls checks on boot software. It does not show temperatures."}
+      ],
+      "answer": "c",
+      "explanation": "Most UEFI setup screens have a hardware monitor page that shows temperatures, fan speeds and voltages. It works before any operating system loads."
+    },
+    {
+      "id": "220-1201-3.5-002",
+      "objective": "3.5",
+      "type": "single-answer-choice",
+      "prompt": "A public kiosk PC must stop people from changing its UEFI settings. It must still start by itself after a power cut, with no one there to type anything. What should the technician set?",
+      "options": [
+        {"id": "a", "text": "A Windows account password", "explanation": "This protects the Windows account. People could still open and change UEFI settings."},
+        {"id": "b", "text": "A UEFI boot password", "explanation": "This would stop the PC at each start until someone types the password."},
+        {"id": "c", "text": "A UEFI supervisor password"},
+        {"id": "d", "text": "A BitLocker startup PIN", "explanation": "Someone must type this PIN at each start, and it does not protect UEFI settings."}
+      ],
+      "answer": "c",
+      "explanation": "A supervisor (administrator) password is needed only to open or change UEFI settings. The PC can still start normally without it."
+    },
+    {
+      "id": "220-1201-3.5-003",
+      "objective": "3.5",
+      "type": "single-answer-choice",
+      "prompt": "A technician fits a new graphics card in a PCIe x16 slot. The PC turns on, but the card's fans do not move and there is no picture. The card has an empty 8-pin socket on its edge. The power supply has enough wattage. What should the technician do?",
+      "options": [
+        {"id": "a", "text": "Connect a CPU power cable to the card", "explanation": "The 8-pin CPU (EPS) plug has different wiring and must not be used in a graphics card."},
+        {"id": "b", "text": "Connect a SATA data cable to the card", "explanation": "SATA data cables join drives to the motherboard. They carry no power for a graphics card."},
+        {"id": "c", "text": "Connect a fan header cable to the card", "explanation": "Motherboard fan headers give a small amount of power for case and CPU fans only."},
+        {"id": "d", "text": "Connect a PCIe power cable to the card"}
+      ],
+      "answer": "d",
+      "explanation": "A PCIe x16 slot gives up to 75 W. A card that needs more has its own 6-pin, 8-pin or 16-pin power socket, which must be connected to the power supply."
+    },
+    {
+      "id": "220-1201-3.5-004",
+      "objective": "3.5",
+      "type": "single-answer-choice",
+      "prompt": "A user buys a new Windows laptop with an ARM processor. Their old label printer needs a driver, and the maker offers it only for x64. Printing fails because the driver will not install. What is the best solution?",
+      "options": [
+        {"id": "a", "text": "Install an x64 processor in the laptop", "explanation": "The processor is part of the laptop's main board and cannot be changed for a different type."},
+        {"id": "b", "text": "Run the x64 driver with more memory", "explanation": "The problem is the type of processor, not the amount of memory."},
+        {"id": "c", "text": "Get a printer that has an ARM64 driver"},
+        {"id": "d", "text": "Install the x86 driver for the printer", "explanation": "The maker offers only an x64 driver. An x86 driver would also not work on ARM Windows."}
+      ],
+      "answer": "c",
+      "explanation": "Windows on ARM can run many x64 apps through emulation, but drivers must be made for ARM64. With no ARM64 driver, the user needs a printer that has one."
+    },
+    {
+      "id": "220-1201-3.5-005",
+      "objective": "3.5",
+      "type": "single-answer-choice",
+      "prompt": "A technician takes off a CPU cooler to clean out dust, then fits the same cooler again. The fan spins and the cooler is held down firmly, but the CPU now gets much hotter than before. What did the technician most likely forget?",
+      "options": [
+        {"id": "a", "text": "To apply new thermal paste"},
+        {"id": "b", "text": "To add another case fan", "explanation": "The PC stayed cool with its old case fans, so airflow is not what changed."},
+        {"id": "c", "text": "To refit the CMOS battery", "explanation": "This battery keeps the clock and settings. It has no effect on cooling."},
+        {"id": "d", "text": "To update the UEFI firmware", "explanation": "The firmware did not change, and temperatures were normal before this work."}
+      ],
+      "answer": "a",
+      "explanation": "Thermal paste fills tiny gaps between the CPU and the heat sink. When the cooler comes off, the technician should clean off the old paste and apply new paste."
+    },
+    {
+      "id": "220-1201-3.5-006",
+      "objective": "3.5",
+      "type": "single-answer-choice",
+      "prompt": "A user has a motherboard with an AM4 socket. They want to upgrade to an AMD CPU that uses the AM5 socket. What must they do?",
+      "options": [
+        {"id": "a", "text": "Fit a larger CPU cooler on the AM4 motherboard", "explanation": "A better cooler removes more heat, but the CPU still does not fit the socket."},
+        {"id": "b", "text": "Replace the motherboard with an AM5 model"},
+        {"id": "c", "text": "Update the UEFI firmware on the AM4 motherboard", "explanation": "New firmware can add support for other AM4 CPUs. It cannot change the physical socket."},
+        {"id": "d", "text": "Turn on virtualisation on the AM4 motherboard", "explanation": "This setting helps to run virtual machines. It does not change which CPUs fit."}
+      ],
+      "answer": "b",
+      "explanation": "The CPU must match the motherboard's socket. AM4 has holes for pins on the CPU, but AM5 has contact pins in the socket, so an AM5 CPU cannot fit in an AM4 board."
+    },
+    {
+      "id": "220-1201-3.5-007",
+      "objective": "3.5",
+      "type": "single-answer-choice",
+      "prompt": "A bank wants one dedicated, tamper-resistant device on its network to create and store encryption keys for many servers. What should it use?",
+      "options": [
+        {"id": "a", "text": "KVM", "explanation": "A KVM switch lets one keyboard, screen and mouse control several computers."},
+        {"id": "b", "text": "NAS", "explanation": "A NAS shares files over the network. It is not made to protect encryption keys."},
+        {"id": "c", "text": "HSM"},
+        {"id": "d", "text": "TPM", "explanation": "A TPM is a chip that protects keys for the one computer it is in."}
+      ],
+      "answer": "c",
+      "explanation": "A hardware security module (HSM) is a secure device that creates, stores and uses keys. It can serve many systems at once."
+    },
+    {
+      "id": "220-1201-3.5-008",
+      "objective": "3.5",
+      "type": "single-answer-choice",
+      "prompt": "Staff must not connect USB flash drives to a shared PC, even if they start it from another operating system. The keyboard and mouse use PS/2 ports. What is the best way to do this?",
+      "options": [
+        {"id": "a", "text": "Remove USB drives from the boot order", "explanation": "This stops the PC starting from USB, but a running system could still use a flash drive."},
+        {"id": "b", "text": "Disable the USB ports in UEFI"},
+        {"id": "c", "text": "Uninstall the USB drivers in Windows", "explanation": "This affects only the installed copy of Windows, not another operating system."},
+        {"id": "d", "text": "Block USB storage with a Windows policy", "explanation": "A Windows policy does nothing when a different operating system is running."}
+      ],
+      "answer": "b",
+      "explanation": "UEFI settings apply before any operating system loads, so the ports stay off whichever system starts. The keyboard and mouse still work because they do not use USB."
+    },
+    {
+      "id": "220-1201-3.5-009",
+      "objective": "3.5",
+      "type": "multiple-answer-choice",
+      "prompt": "A technician has a PCIe x4 expansion card. Which TWO free motherboard slots will the card fit?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "PCIe x1 with a closed end", "explanation": "This slot is shorter than the card's connector, and the closed end blocks it."},
+        {"id": "b", "text": "PCI", "explanation": "PCI is an older standard with a different slot and connector."},
+        {"id": "c", "text": "PCIe x8"},
+        {"id": "d", "text": "PCIe x16"},
+        {"id": "e", "text": "DDR4 DIMM", "explanation": "This slot is for memory modules, not expansion cards."}
+      ],
+      "answer": ["c", "d"],
+      "explanation": "A PCIe card fits in a slot of its own size or longer. The card then runs with the number of lanes that both sides support."
+    },
+    {
+      "id": "220-1201-3.5-010",
+      "objective": "3.5",
+      "type": "multiple-answer-choice",
+      "prompt": "A PC has a modern CPU, 16 GB of RAM and a 1 TB SSD, and it already starts in UEFI mode. A check tool says that it does not meet the Windows 11 requirements for security features. Which TWO features should the technician make available in the UEFI settings?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "Legacy boot mode", "explanation": "Windows 11 needs UEFI mode, which this PC already uses. Changing to legacy mode would make the problem worse."},
+        {"id": "b", "text": "Fan speed control", "explanation": "Fan control affects noise and cooling. Windows 11 does not ask for it."},
+        {"id": "c", "text": "Secure Boot"},
+        {"id": "d", "text": "TPM 2.0"},
+        {"id": "e", "text": "Boot password", "explanation": "A boot password is an optional way to stop others starting the PC."}
+      ],
+      "answer": ["c", "d"],
+      "explanation": "Windows 11 requires TPM 2.0 and a PC that is capable of Secure Boot. Many motherboards support both but may have them turned off. The TPM setting may be called Intel PTT or AMD fTPM."
+    },
+    {
+      "id": "220-1201-3.5-011",
+      "objective": "3.5",
+      "type": "matching",
+      "prompt": "Match each expansion card to the need it meets.",
+      "options": [
+        {"id": "a", "text": "Sound card"},
+        {"id": "b", "text": "Network interface card"},
+        {"id": "c", "text": "TPM module"},
+        {"id": "d", "text": "Capture card"},
+        {"id": "e", "text": "Video card"}
+      ],
+      "targets": [
+        {"id": "1", "text": "Running several monitors and 3D games"},
+        {"id": "2", "text": "Adding a faster Ethernet port"},
+        {"id": "3", "text": "Recording the video output of a games console on a PC"},
+        {"id": "4", "text": "Adding better inputs and outputs for microphones and speakers"}
+      ],
+      "answer": [
+        {"target": "1", "option": "e"},
+        {"target": "2", "option": "b"},
+        {"target": "3", "option": "d"},
+        {"target": "4", "option": "a"}
+      ],
+      "explanation": "A capture card takes in video from another device. A sound card handles audio, and a video card draws the image for monitors. A network interface card (NIC) connects the PC to a network."
+    },
+    {
+      "id": "220-1201-3.5-012",
+      "objective": "3.5",
+      "type": "matching",
+      "prompt": "Match each motherboard connector to what plugs into it.",
+      "options": [
+        {"id": "a", "text": "M.2 slot"},
+        {"id": "b", "text": "4-pin PWM header"},
+        {"id": "c", "text": "19-pin USB 3.0 header"},
+        {"id": "d", "text": "24-pin ATX connector"},
+        {"id": "e", "text": "8-pin EPS connector"},
+        {"id": "f", "text": "Front panel header"}
+      ],
+      "targets": [
+        {"id": "1", "text": "The main power cable from the power supply"},
+        {"id": "2", "text": "The thin wires from the case power button and status lights"},
+        {"id": "3", "text": "The cable from the fast USB ports on the front of the case"},
+        {"id": "4", "text": "The cable that gives extra power to the CPU"},
+        {"id": "5", "text": "A fan whose speed the motherboard controls"}
+      ],
+      "answer": [
+        {"target": "1", "option": "d"},
+        {"target": "2", "option": "f"},
+        {"target": "3", "option": "c"},
+        {"target": "4", "option": "e"},
+        {"target": "5", "option": "b"}
+      ],
+      "explanation": "The 24-pin connector powers the whole board, and the 8-pin EPS connector powers the CPU. PWM headers control fan speed. The front panel header takes the case button and light wires, and the USB 3.0 header serves the front USB ports."
+    },
+    {
+      "id": "220-1201-3.5-013",
+      "objective": "3.5",
+      "type": "matching",
+      "prompt": "Match each cooling part to its description.",
+      "options": [
+        {"id": "a", "text": "Liquid cooling pump"},
+        {"id": "b", "text": "Thermal pad"},
+        {"id": "c", "text": "Heat sink"},
+        {"id": "d", "text": "Case fan"}
+      ],
+      "targets": [
+        {"id": "1", "text": "A soft, solid sheet that carries heat from a chip, with no paste to spread"},
+        {"id": "2", "text": "Moves cool air in and hot air out of the whole PC"},
+        {"id": "3", "text": "Moves coolant between the CPU block and the radiator"},
+        {"id": "4", "text": "Metal fins that take heat from a chip and pass it to the air"}
+      ],
+      "answer": [
+        {"target": "1", "option": "b"},
+        {"target": "2", "option": "d"},
+        {"target": "3", "option": "a"},
+        {"target": "4", "option": "c"}
+      ],
+      "explanation": "A heat sink spreads heat over a large metal surface, and case fans carry the hot air away. A thermal pad fills gaps like paste but is easier to place. In a liquid cooler, a pump moves the heat in coolant to a radiator."
+    },
+    {
+      "id": "220-1201-3.5-014",
+      "objective": "3.5",
+      "type": "ordering",
+      "prompt": "Put these motherboard form factors in order of size, from smallest to largest.",
+      "items": [
+        {"id": "a", "text": "microATX"},
+        {"id": "b", "text": "Extended ATX (E-ATX)"},
+        {"id": "c", "text": "ATX"},
+        {"id": "d", "text": "Mini-ITX"}
+      ],
+      "answer": ["d", "a", "c", "b"],
+      "explanation": "Mini-ITX is 170 x 170 mm. microATX is up to 244 x 244 mm, ATX is 305 x 244 mm, and E-ATX is wider than ATX, at up to 305 x 330 mm."
+    }
+  ]
+}

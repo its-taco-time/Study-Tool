@@ -57,6 +57,176 @@
       ],
       "answer": ["a", "c"],
       "explanation": "Bluetooth and NFC are both wireless. Bluetooth connects accessories such as headsets and keyboards, and NFC works over a few centimetres for payments and quick pairing. USB-C, Lightning and Micro-USB are wired connectors."
+    },
+    {
+      "id": "220-1201-1.2-005",
+      "objective": "1.2",
+      "type": "single-answer-choice",
+      "prompt": "A user has an older laptop. They want to leave their monitor, keyboard, mouse and network cable plugged in at their desk, and attach the laptop to them all at once. They need only the same types of port that the laptop already has. Which accessory is made for this?",
+      "options": [
+        {"id": "a", "text": "A KVM switch", "explanation": "A KVM switch shares one keyboard, monitor and mouse between several computers. This user has one laptop."},
+        {"id": "b", "text": "A network switch", "explanation": "A network switch connects wired network devices. It has no ports for a monitor or keyboard."},
+        {"id": "c", "text": "A wireless access point", "explanation": "An access point connects devices to a network by Wi-Fi. It does not connect a monitor or keyboard."},
+        {"id": "d", "text": "A port replicator"}
+      ],
+      "answer": "d",
+      "explanation": "A port replicator copies the laptop's own ports, so the desk cables can stay plugged in. The user makes one connection instead of several."
+    },
+    {
+      "id": "220-1201-1.2-006",
+      "objective": "1.2",
+      "type": "single-answer-choice",
+      "prompt": "A company wants to buy one type of cable for its new laptops and Android phones. The plug must fit either way up, and the cable must be able to carry charging power, data and video. Which connector should it choose?",
+      "options": [
+        {"id": "a", "text": "USB-C"},
+        {"id": "b", "text": "Mini-USB", "explanation": "This older plug fits only one way up and is not used on new laptops or phones."},
+        {"id": "c", "text": "USB-A", "explanation": "This plug fits only one way up and is not used as the charging port on phones."},
+        {"id": "d", "text": "Micro-USB", "explanation": "This plug fits only one way up and is not used to charge new laptops."}
+      ],
+      "answer": "a",
+      "explanation": "USB-C has a reversible plug and can carry power, data and video. What a cable supports can vary, so the company should check its rating."
+    },
+    {
+      "id": "220-1201-1.2-007",
+      "objective": "1.2",
+      "type": "single-answer-choice",
+      "prompt": "A user has an iPhone 14 and has lost its charging cable. Which connector must the phone end of the new cable have?",
+      "options": [
+        {"id": "a", "text": "Lightning"},
+        {"id": "b", "text": "Micro-USB", "explanation": "This is found on older Android phones and accessories, not on iPhones."},
+        {"id": "c", "text": "Mini-USB", "explanation": "This is found on older cameras and similar devices, not on iPhones."},
+        {"id": "d", "text": "USB-C", "explanation": "Apple moved to USB-C with the iPhone 15, so this plug does not fit an iPhone 14."}
+      ],
+      "answer": "a",
+      "explanation": "The iPhone 14 has a Lightning port. Apple used Lightning on iPhones from the iPhone 5 to the iPhone 14 range."
+    },
+    {
+      "id": "220-1201-1.2-008",
+      "objective": "1.2",
+      "type": "single-answer-choice",
+      "prompt": "A user needs to get a laptop online through their phone's mobile data. Company policy has turned off every wireless radio in the laptop. Which method will work?",
+      "options": [
+        {"id": "a", "text": "USB tethering"},
+        {"id": "b", "text": "An NFC connection", "explanation": "NFC is a wireless radio with a range of a few centimetres. It is not used to share internet access."},
+        {"id": "c", "text": "Bluetooth tethering", "explanation": "The laptop would need its Bluetooth radio, and this is turned off."},
+        {"id": "d", "text": "A Wi-Fi hotspot", "explanation": "The laptop would need its Wi-Fi radio to join the hotspot, and this is turned off."}
+      ],
+      "answer": "a",
+      "explanation": "USB tethering shares the phone's mobile data through a cable, so the laptop does not need a wireless radio."
+    },
+    {
+      "id": "220-1201-1.2-009",
+      "objective": "1.2",
+      "type": "single-answer-choice",
+      "prompt": "An illustrator wants to sketch by hand on a desktop computer. They want a flat surface that connects by USB and follows the position and pressure of a pen. The computer's monitor is not a touch screen. What should they buy?",
+      "options": [
+        {"id": "a", "text": "A trackball", "explanation": "A trackball moves the pointer when the user rolls a ball. It has no surface for a pen."},
+        {"id": "b", "text": "A document scanner", "explanation": "A scanner copies finished drawings from paper. It does not follow a pen."},
+        {"id": "c", "text": "A trackpad", "explanation": "A trackpad is made for finger movements and does not measure the pressure of a pen."},
+        {"id": "d", "text": "A drawing pad"}
+      ],
+      "answer": "d",
+      "explanation": "A drawing pad, also called a graphics tablet, senses the position and pressure of its pen and sends them to the computer. The monitor does not need to be a touch screen."
+    },
+    {
+      "id": "220-1201-1.2-010",
+      "objective": "1.2",
+      "type": "single-answer-choice",
+      "prompt": "A user takes notes on a tablet. They want lines that get thicker when they press harder, and a tablet that ignores their palm. What should they buy?",
+      "options": [
+        {"id": "a", "text": "A passive stylus with a thin metal barrel", "explanation": "The barrel makes no difference. A passive stylus has no electronics to report pressure."},
+        {"id": "b", "text": "A plastic stylus made for resistive screens", "explanation": "This type only presses on a resistive screen. Modern tablets have capacitive screens and will not detect it."},
+        {"id": "c", "text": "An active stylus that the tablet supports"},
+        {"id": "d", "text": "A passive stylus with a wide rubber tip", "explanation": "A passive stylus acts like a finger, so the tablet cannot measure its pressure."}
+      ],
+      "answer": "c",
+      "explanation": "An active stylus has electronics that work with the tablet's screen. This allows pressure sensitivity and helps the tablet tell the pen from a palm, but the stylus and tablet must be compatible."
+    },
+    {
+      "id": "220-1201-1.2-011",
+      "objective": "1.2",
+      "type": "multiple-answer-choice",
+      "prompt": "A user often shares their phone's internet connection by Wi-Fi hotspot in busy cafes. Which TWO actions help to stop strangers from using it?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "Set a long, unique hotspot password"},
+        {"id": "b", "text": "Set the hotspot security type to open", "explanation": "An open hotspot has no password, so anyone nearby can join."},
+        {"id": "c", "text": "Turn off the hotspot when it is not in use"},
+        {"id": "d", "text": "Turn on Bluetooth as well as the hotspot", "explanation": "Bluetooth has no effect on who can join the Wi-Fi hotspot."},
+        {"id": "e", "text": "Put the user's name in the hotspot name", "explanation": "This tells strangers whose hotspot it is. It does not stop them from joining."}
+      ],
+      "answer": ["a", "c"],
+      "explanation": "A strong password stops people from guessing their way in. When the hotspot is off, there is no network for anyone to join."
+    },
+    {
+      "id": "220-1201-1.2-012",
+      "objective": "1.2",
+      "type": "multiple-answer-choice",
+      "prompt": "Which TWO tasks are a good use of NFC on a phone?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "Tapping a speaker to start Bluetooth pairing"},
+        {"id": "b", "text": "Sharing mobile data with a nearby laptop", "explanation": "This needs Wi-Fi, Bluetooth or USB. NFC is too slow and its range is too short."},
+        {"id": "c", "text": "Reading a small tag stuck on a poster"},
+        {"id": "d", "text": "Streaming music to a headset across a room", "explanation": "NFC works over a few centimetres only. Bluetooth is used for this."},
+        {"id": "e", "text": "Sending video to an external monitor", "explanation": "Video needs a fast link such as USB-C. NFC is far too slow."}
+      ],
+      "answer": ["a", "c"],
+      "explanation": "NFC sends small amounts of data over a few centimetres. That suits a quick tap to read a tag or to swap pairing details, after which Bluetooth does the rest."
+    },
+    {
+      "id": "220-1201-1.2-013",
+      "objective": "1.2",
+      "type": "matching",
+      "prompt": "Match each accessory or input device to its description.",
+      "options": [
+        {"id": "a", "text": "Headset"},
+        {"id": "b", "text": "Webcam"},
+        {"id": "c", "text": "Track point"},
+        {"id": "d", "text": "Trackpad"},
+        {"id": "e", "text": "External speakers"}
+      ],
+      "targets": [
+        {"id": "1", "text": "Combines a microphone and earphones for private calls"},
+        {"id": "2", "text": "Plays sound for everyone in a room to hear"},
+        {"id": "3", "text": "Sends live pictures of the user to a video call"},
+        {"id": "4", "text": "A small stick between the keys that moves the pointer"},
+        {"id": "5", "text": "A flat surface below the keyboard that follows a finger"}
+      ],
+      "answer": [
+        {"target": "1", "option": "a"},
+        {"target": "2", "option": "e"},
+        {"target": "3", "option": "b"},
+        {"target": "4", "option": "c"},
+        {"target": "5", "option": "d"}
+      ],
+      "explanation": "A track point and a trackpad both move the pointer, but one is a stick and the other is a flat touch surface. A webcam handles video. A headset has a microphone and keeps sound private, while speakers share it with the room."
+    },
+    {
+      "id": "220-1201-1.2-014",
+      "objective": "1.2",
+      "type": "matching",
+      "prompt": "Match each connector to its description. One connector is not used.",
+      "options": [
+        {"id": "a", "text": "USB-A"},
+        {"id": "b", "text": "3.5 mm audio"},
+        {"id": "c", "text": "Micro-USB"},
+        {"id": "d", "text": "Mini-USB"},
+        {"id": "e", "text": "Lightning"}
+      ],
+      "targets": [
+        {"id": "1", "text": "Small, thicker plug used on many early digital cameras"},
+        {"id": "2", "text": "Thin plug that fits one way up, used to charge many older Android phones"},
+        {"id": "3", "text": "Round plug used by wired headphones"},
+        {"id": "4", "text": "Flat, rectangular plug that fits the standard USB port on a desktop PC"}
+      ],
+      "answer": [
+        {"target": "1", "option": "d"},
+        {"target": "2", "option": "c"},
+        {"target": "3", "option": "b"},
+        {"target": "4", "option": "a"}
+      ],
+      "explanation": "Micro-USB replaced the thicker Mini-USB on small devices. USB-A is the common rectangular plug at the computer end of a cable, and the 3.5 mm plug carries analogue sound. Lightning is a small reversible plug found on older Apple devices."
     }
   ]
 }

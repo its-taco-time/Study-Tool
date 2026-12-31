@@ -1,0 +1,234 @@
+{
+  "questions": [
+    {
+      "id": "220-1201-1.1-001",
+      "objective": "1.1",
+      "type": "single-answer-choice",
+      "prompt": "A four-year-old laptop charges to 100%, but then runs for only 40 minutes without the charger. A battery report shows that its full charge capacity is 35% of its design capacity. What should the technician replace?",
+      "options": [
+        {"id": "a", "text": "The DC power jack", "explanation": "A faulty jack would stop or interrupt charging, and this laptop charges fully."},
+        {"id": "b", "text": "The CMOS battery", "explanation": "The CMOS battery keeps the clock and firmware settings. It does not run the laptop."},
+        {"id": "c", "text": "The charger", "explanation": "The laptop still charges to 100%, so the charger is doing its job."},
+        {"id": "d", "text": "The battery"}
+      ],
+      "answer": "d",
+      "explanation": "Batteries lose capacity as they age. This one can hold only about a third of its original charge, so a new battery is the fix."
+    },
+    {
+      "id": "220-1201-1.1-002",
+      "objective": "1.1",
+      "type": "single-answer-choice",
+      "prompt": "One key cap has come off a laptop keyboard, and the plastic clip under it is broken. Pressing the rubber dome still types the letter, and all the other keys work. Which repair fixes the fault at the lowest cost?",
+      "options": [
+        {"id": "a", "text": "Reseat the keyboard ribbon cable", "explanation": "A loose ribbon cable would stop many keys or all of them, not break one clip."},
+        {"id": "b", "text": "Fit a new key cap and clip"},
+        {"id": "c", "text": "Fit a new keyboard assembly", "explanation": "This would work, but it costs more and takes longer than replacing one key."},
+        {"id": "d", "text": "Update the keyboard driver", "explanation": "The letter still types, so the driver works. A driver cannot mend a broken clip."}
+      ],
+      "answer": "b",
+      "explanation": "The switch under the key still works, so only the cap and its clip need to be replaced. These parts are sold for many laptop models."
+    },
+    {
+      "id": "220-1201-1.1-003",
+      "objective": "1.1",
+      "type": "single-answer-choice",
+      "prompt": "A user wants more memory in a thin laptop. The service manual says: 'Memory: 8 GB LPDDR5, onboard. Memory slots: none.' What should the technician tell the user?",
+      "options": [
+        {"id": "a", "text": "The memory can be increased with a firmware update", "explanation": "Firmware cannot add memory chips to the board."},
+        {"id": "b", "text": "The memory is soldered and cannot be upgraded"},
+        {"id": "c", "text": "The memory can be added in the M.2 storage slot", "explanation": "M.2 slots take storage and wireless cards, not system memory."},
+        {"id": "d", "text": "The memory can be replaced with a larger SODIMM", "explanation": "A SODIMM needs a memory slot, and this laptop has none."}
+      ],
+      "answer": "b",
+      "explanation": "Onboard memory is soldered to the motherboard. With no slots, the user must choose a laptop with more memory when they buy it."
+    },
+    {
+      "id": "220-1201-1.1-004",
+      "objective": "1.1",
+      "type": "single-answer-choice",
+      "prompt": "A technician is replacing a laptop's working hard drive with an SSD of the same size. The user wants Windows, all installed programs, settings and files to be the same as before. What should the technician do?",
+      "options": [
+        {"id": "a", "text": "Restore the user's cloud files to the SSD", "explanation": "Cloud files do not include Windows or the installed programs."},
+        {"id": "b", "text": "Install a fresh copy of Windows on the SSD", "explanation": "A clean install starts again without the user's programs, settings and files."},
+        {"id": "c", "text": "Clone the hard drive to the SSD"},
+        {"id": "d", "text": "Copy the user's folders to the SSD", "explanation": "This moves the files only. Windows and the installed programs would be missing."}
+      ],
+      "answer": "c",
+      "explanation": "Cloning copies everything on the drive, including the boot files, Windows, programs and data. The laptop can then start from the SSD as before."
+    },
+    {
+      "id": "220-1201-1.1-005",
+      "objective": "1.1",
+      "type": "single-answer-choice",
+      "prompt": "An older laptop has one 2.5-inch SATA drive bay and no M.2 or mSATA slots. The user wants a faster internal drive. Which drive should the technician buy?",
+      "options": [
+        {"id": "a", "text": "A 2.5-inch SATA SSD"},
+        {"id": "b", "text": "An M.2 NVMe SSD", "explanation": "This drive needs an M.2 slot, and the laptop does not have one."},
+        {"id": "c", "text": "An mSATA SSD", "explanation": "This card-style drive needs an mSATA slot, and the laptop does not have one."},
+        {"id": "d", "text": "A 3.5-inch SATA hard drive", "explanation": "This is a desktop size that does not fit a 2.5-inch bay, and it is not faster than an SSD."}
+      ],
+      "answer": "a",
+      "explanation": "A 2.5-inch SATA SSD has the same shape and connectors as the old hard drive, and it is much faster."
+    },
+    {
+      "id": "220-1201-1.1-006",
+      "objective": "1.1",
+      "type": "single-answer-choice",
+      "prompt": "A technician replaces the wireless card in a laptop. Afterwards the laptop finds the office Wi-Fi only when it is right beside the access point. Other laptops work across the whole office. What is the most likely cause?",
+      "options": [
+        {"id": "a", "text": "The new card has no driver in the operating system", "explanation": "Without a driver, the card would not find or join any network."},
+        {"id": "b", "text": "The antenna leads are not attached to the new card"},
+        {"id": "c", "text": "The new card is turned off in the UEFI settings", "explanation": "A card that is turned off would not find any network, even at close range."},
+        {"id": "d", "text": "The access point is on a channel with interference", "explanation": "Interference on the access point would affect the other laptops too."}
+      ],
+      "answer": "b",
+      "explanation": "Laptop wireless cards use small push-on antenna leads. If they are left off, the card still works but its range is very short."
+    },
+    {
+      "id": "220-1201-1.1-007",
+      "objective": "1.1",
+      "type": "single-answer-choice",
+      "prompt": "A company wants staff to sign in to their laptops by tapping an ID badge on the palm rest. The badge must not be inserted into anything. Which component must the laptops have?",
+      "options": [
+        {"id": "a", "text": "A near-field scanner"},
+        {"id": "b", "text": "An infrared camera", "explanation": "This is used for face recognition. It does not read a badge."},
+        {"id": "c", "text": "A fingerprint reader", "explanation": "This reads the user's finger, not an ID badge."},
+        {"id": "d", "text": "A smart card slot", "explanation": "A user must insert the card into a slot, and this company wants staff to tap it."}
+      ],
+      "answer": "a",
+      "explanation": "A near-field scanner reads a contactless badge from a few centimetres away, so a tap on the laptop is enough."
+    },
+    {
+      "id": "220-1201-1.1-008",
+      "objective": "1.1",
+      "type": "single-answer-choice",
+      "prompt": "After a laptop's display assembly is replaced, people on calls cannot hear the user through the built-in microphone. A USB headset works in the same calling app, and the built-in speakers work. What is the most likely cause?",
+      "options": [
+        {"id": "a", "text": "The laptop's sound chip has failed", "explanation": "The built-in speakers use the same sound chip, and they still work."},
+        {"id": "b", "text": "The new display panel has the wrong resolution", "explanation": "Screen resolution affects the picture. It has no effect on sound."},
+        {"id": "c", "text": "The microphone cable was left unplugged"},
+        {"id": "d", "text": "The calling app is blocked from using microphones", "explanation": "The headset microphone works in the same app, so the app has permission."}
+      ],
+      "answer": "c",
+      "explanation": "Many laptops have the microphone in the display bezel. Its cable is easy to miss when the display is replaced, so the technician should check it first."
+    },
+    {
+      "id": "220-1201-1.1-009",
+      "objective": "1.1",
+      "type": "single-answer-choice",
+      "prompt": "A user's built-in webcam shows only a black picture in every app. The camera light turns on, no app shows an error, and Device Manager shows no fault. A patterned plastic cover is visible over the lens. What should the technician do first?",
+      "options": [
+        {"id": "a", "text": "Slide the privacy shutter open"},
+        {"id": "b", "text": "Replace the webcam module", "explanation": "The camera should not be replaced until the cover over the lens has been moved."},
+        {"id": "c", "text": "Reinstall the webcam driver", "explanation": "The camera turns on without errors, so the driver is working."},
+        {"id": "d", "text": "Allow camera access in the privacy settings", "explanation": "The light turns on in the apps, so they already have access to the camera."}
+      ],
+      "answer": "a",
+      "explanation": "Many laptops have a small physical shutter over the webcam. When it is closed, the camera runs but sees only the cover."
+    },
+    {
+      "id": "220-1201-1.1-010",
+      "objective": "1.1",
+      "type": "multiple-answer-choice",
+      "prompt": "A technician is ordering a third-party replacement battery for a laptop. Which TWO details must they check against the original battery?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "The voltage rating"},
+        {"id": "b", "text": "The current charge level", "explanation": "The charge level changes all the time. It does not show if a battery is suitable."},
+        {"id": "c", "text": "The number of charge cycles used", "explanation": "The cycle count shows how worn the old battery is. It does not show which new battery fits the laptop."},
+        {"id": "d", "text": "The part number or supported laptop model"},
+        {"id": "e", "text": "The operating system version", "explanation": "A battery does not depend on the operating system version."}
+      ],
+      "answer": ["a", "d"],
+      "explanation": "The battery must be made for that laptop model so that its shape and connector fit. Its voltage must also match, because the wrong voltage can damage the laptop."
+    },
+    {
+      "id": "220-1201-1.1-011",
+      "objective": "1.1",
+      "type": "multiple-answer-choice",
+      "prompt": "A technician is replacing the whole display assembly on a typical laptop. Which TWO other components are usually built into the same assembly?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "The webcam"},
+        {"id": "b", "text": "The wireless card", "explanation": "The wireless card is usually on the motherboard. Only its antennas are in the display assembly."},
+        {"id": "c", "text": "The SODIMM modules", "explanation": "Memory modules are in slots on the motherboard, in the base of the laptop."},
+        {"id": "d", "text": "The trackpad", "explanation": "The trackpad is in the palm rest, in the base of the laptop."},
+        {"id": "e", "text": "The Wi-Fi antennas"}
+      ],
+      "answer": ["a", "e"],
+      "explanation": "Wi-Fi antennas usually sit around the screen, where reception is better, and the webcam sits above it. Their cables pass through the hinge, so the technician must move them with care."
+    },
+    {
+      "id": "220-1201-1.1-012",
+      "objective": "1.1",
+      "type": "matching",
+      "prompt": "Match each laptop security or privacy component to what it does.",
+      "options": [
+        {"id": "a", "text": "Cable lock"},
+        {"id": "b", "text": "Fingerprint reader"},
+        {"id": "c", "text": "Infrared camera"},
+        {"id": "d", "text": "Privacy filter"},
+        {"id": "e", "text": "Smart card reader"}
+      ],
+      "targets": [
+        {"id": "1", "text": "Unlocks the laptop by scanning the user's face, even in the dark"},
+        {"id": "2", "text": "Stops people at the side from reading the screen"},
+        {"id": "3", "text": "Unlocks the laptop by reading the ridges on a user's skin"},
+        {"id": "4", "text": "Reads the chip on an ID card that the user inserts"},
+        {"id": "5", "text": "Fastens the laptop to a desk so it is harder to steal"}
+      ],
+      "answer": [
+        {"target": "1", "option": "c"},
+        {"target": "2", "option": "d"},
+        {"target": "3", "option": "b"},
+        {"target": "4", "option": "e"},
+        {"target": "5", "option": "a"}
+      ],
+      "explanation": "Fingerprint readers and infrared cameras are biometric, because they check the user's body. A smart card reader checks an inserted card. A privacy filter protects what is on the screen, and a cable lock protects the laptop itself."
+    },
+    {
+      "id": "220-1201-1.1-013",
+      "objective": "1.1",
+      "type": "matching",
+      "prompt": "Match each new laptop part to the problem it would solve.",
+      "options": [
+        {"id": "a", "text": "Larger SODIMM"},
+        {"id": "b", "text": "Wireless card"},
+        {"id": "c", "text": "SSD"},
+        {"id": "d", "text": "Webcam module"},
+        {"id": "e", "text": "Keyboard"}
+      ],
+      "targets": [
+        {"id": "1", "text": "Several keys do not type, but all keys on a USB keyboard work"},
+        {"id": "2", "text": "The built-in camera is not detected, but a USB camera works"},
+        {"id": "3", "text": "No Wi-Fi networks are found, but a USB Wi-Fi adapter works"},
+        {"id": "4", "text": "Memory use stays near 100% with everyday apps open"},
+        {"id": "5", "text": "Start-up is slow and the hard drive is always busy, but memory use is low"}
+      ],
+      "answer": [
+        {"target": "1", "option": "e"},
+        {"target": "2", "option": "d"},
+        {"target": "3", "option": "b"},
+        {"target": "4", "option": "a"},
+        {"target": "5", "option": "c"}
+      ],
+      "explanation": "A larger SODIMM adds memory, and an SSD removes the delay of a slow hard drive. For the other three, a working USB device shows that the laptop itself is fine and the built-in part is faulty."
+    },
+    {
+      "id": "220-1201-1.1-014",
+      "objective": "1.1",
+      "type": "ordering",
+      "prompt": "A technician is replacing the memory module in a laptop that has an internal battery. Put the steps in order, from first to last.",
+      "items": [
+        {"id": "a", "text": "Release the clips and lift out the old module"},
+        {"id": "b", "text": "Press the new module into the slot"},
+        {"id": "c", "text": "Shut down the laptop and unplug the charger"},
+        {"id": "d", "text": "Reconnect the battery and refit the cover"},
+        {"id": "e", "text": "Disconnect the internal battery"},
+        {"id": "f", "text": "Remove the bottom cover"}
+      ],
+      "answer": ["c", "f", "e", "a", "b", "d"],
+      "explanation": "The laptop must be off and unplugged before it is opened. The battery is under the cover, and it must be disconnected before any part is touched. The old module must come out before the new one goes in, and the battery and cover go back last."
+    }
+  ]
+}
