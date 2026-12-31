@@ -242,6 +242,77 @@
       ],
       "answer": ["a", "d", "e", "b", "c"],
       "explanation": "The user needs the app before they can sign in, and signing in tells the MDM service which profile to offer. The phone accepts policies only after the profile is approved. Work email opens once the phone meets the policies."
+    },
+    {
+      "id": "220-1201-1.3-016",
+      "objective": "1.3",
+      "type": "performance-based",
+      "prompt": "A company gives a new phone to each of its 12 sales staff. The company owns the phones and manages them with mobile device management (MDM). Staff visit customers all day, often in places with no Wi-Fi. They need work email, a calendar and the company's customer app. Each phone has 10 GB of mobile data a month.",
+      "tasks": [
+        {
+          "id": "policies",
+          "type": "matching",
+          "prompt": "Match each MDM setting to the need it meets. One setting is not needed.",
+          "options": [
+            {"id": "a", "text": "Required app"},
+            {"id": "b", "text": "Always-on VPN"},
+            {"id": "c", "text": "Kiosk mode"},
+            {"id": "d", "text": "Passcode policy"},
+            {"id": "e", "text": "Email account profile"}
+          ],
+          "targets": [
+            {"id": "1", "text": "Traffic to the office must be encrypted on any network."},
+            {"id": "2", "text": "The customer app must appear on every phone without staff adding it."},
+            {"id": "3", "text": "Work email and calendar must work without staff typing server details."},
+            {"id": "4", "text": "A person who finds a phone must not be able to open it."}
+          ],
+          "answer": [
+            {"target": "1", "option": "b"},
+            {"target": "2", "option": "a"},
+            {"target": "3", "option": "e"},
+            {"target": "4", "option": "d"}
+          ]
+        },
+        {
+          "id": "data-use",
+          "type": "single-answer-choice",
+          "prompt": "One phone used 9 GB in its first week: customer app 0.4 GB, email 0.3 GB, system 0.4 GB and hotspot 7.9 GB. Which MDM change deals with the cause?",
+          "options": [
+            {"id": "a", "text": "Limit the customer app to Wi-Fi", "explanation": "The app used only 0.4 GB, and staff need it where there is no Wi-Fi."},
+            {"id": "b", "text": "Make email sync only once an hour", "explanation": "Email used only 0.3 GB, so this saves almost nothing."},
+            {"id": "c", "text": "Delay system updates until month end", "explanation": "The system used only 0.4 GB, and late updates leave security holes."},
+            {"id": "d", "text": "Block sharing of the phone's connection"}
+          ],
+          "answer": "d"
+        },
+        {
+          "id": "car",
+          "type": "single-answer-choice",
+          "prompt": "A user pairs their phone with their car by Bluetooth. Calls work, but the car shows only phone numbers and never names. What should they do?",
+          "options": [
+            {"id": "a", "text": "Let the car read the phone's contacts"},
+            {"id": "b", "text": "Add the work email account to the phone again", "explanation": "The names are on the phone. They are not reaching the car."},
+            {"id": "c", "text": "Turn on the phone's location services", "explanation": "Location shows where the phone is. It does not give the car any names."},
+            {"id": "d", "text": "Pair the phone with a new Bluetooth PIN", "explanation": "The phone is already paired, as the calls show."}
+          ],
+          "answer": "a"
+        },
+        {
+          "id": "lost-phone",
+          "type": "multiple-answer-choice",
+          "prompt": "A user has just left their phone on a train. It is still online. The company must protect its data at once, but also hopes to get the phone back. Which TWO MDM actions should the administrator take first?",
+          "choose": 2,
+          "options": [
+            {"id": "a", "text": "Cancel the phone's mobile plan", "explanation": "The phone would go offline and could not receive any MDM commands."},
+            {"id": "b", "text": "Lock the phone remotely"},
+            {"id": "c", "text": "Remove the phone from MDM", "explanation": "The company would lose all control of the phone."},
+            {"id": "d", "text": "Show the phone's location"},
+            {"id": "e", "text": "Erase the phone remotely", "explanation": "This protects the data, but the company may no longer be able to find the phone. It is the next step if the phone is not found."}
+          ],
+          "answer": ["b", "d"]
+        }
+      ],
+      "explanation": "MDM sends settings, apps and rules to every phone, so staff do not set them up by hand. The usage figures show that hotspot sharing uses most of the data. The car gets names from the phone's contacts, so the phone must let it read them. A remote lock protects a lost phone at once and, unlike a wipe, still lets the company find it."
     }
   ]
 }

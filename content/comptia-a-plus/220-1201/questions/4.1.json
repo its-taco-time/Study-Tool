@@ -283,6 +283,63 @@
       ],
       "answer": ["e", "a", "b", "c", "d"],
       "explanation": "The snapshot must be taken after the operating system is installed but before the file is opened. Going back to it removes any changes that the file made to the guest."
+    },
+    {
+      "id": "220-1201-4.1-019",
+      "objective": "4.1",
+      "type": "performance-based",
+      "prompt": "A company replaces three old servers with virtual machines on one new host. The host has 64 GB of RAM and 2,000 GB of storage, and it will do no other work. The hypervisor keeps 4 GB of RAM for itself. The file server needs 16 GB of RAM and 1,000 GB of storage. The accounts server needs 16 GB and 300 GB. The web server needs 8 GB and 100 GB.",
+      "tasks": [
+        {
+          "id": "hypervisor",
+          "type": "single-answer-choice",
+          "prompt": "Which software should the company install on the new host first?",
+          "options": [
+            {"id": "a", "text": "A desktop system with a Type 2 hypervisor", "explanation": "The desktop system would use RAM and CPU time that the servers need."},
+            {"id": "b", "text": "An application virtualisation package", "explanation": "This runs single applications apart from each other. It does not run whole servers."},
+            {"id": "c", "text": "A container engine on a Linux system", "explanation": "Containers share one kernel. The company wants full virtual machines."},
+            {"id": "d", "text": "A Type 1 hypervisor"}
+          ],
+          "answer": "d"
+        },
+        {
+          "id": "capacity",
+          "type": "single-answer-choice",
+          "prompt": "The company also wants test machines with 8 GB of RAM and 150 GB of storage each. All the machines run at the same time, and no RAM or storage is promised twice. How many test machines fit?",
+          "options": [
+            {"id": "a", "text": "1", "explanation": "One test machine leaves 12 GB of RAM free, so there is room for one more."},
+            {"id": "b", "text": "2"},
+            {"id": "c", "text": "3", "explanation": "Three need 24 GB of RAM, but only 20 GB is free."},
+            {"id": "d", "text": "4", "explanation": "The free 600 GB of storage is enough for four, but they need 32 GB of RAM."}
+          ],
+          "answer": "b"
+        },
+        {
+          "id": "legacy",
+          "type": "single-answer-choice",
+          "prompt": "The accounts team must sometimes open an old program. It runs only on an old version of Windows that gets no more security updates. What is the safest way to run it?",
+          "options": [
+            {"id": "a", "text": "On the web server's virtual machine", "explanation": "The web server faces the internet, and the program cannot run on a current system."},
+            {"id": "b", "text": "On an old PC on the office network", "explanation": "The old system could be attacked, and could then spread malware to other PCs."},
+            {"id": "c", "text": "In its own virtual machine with no network"},
+            {"id": "d", "text": "In its own virtual machine with internet access", "explanation": "Attackers could reach the old system through its known security holes."}
+          ],
+          "answer": "c"
+        },
+        {
+          "id": "slow-guest",
+          "type": "single-answer-choice",
+          "prompt": "Later, the web server's virtual machine becomes slow. It uses 98% of its own RAM. The host has 12 GB of RAM free, and its CPU and storage are not busy. What should the administrator do?",
+          "options": [
+            {"id": "a", "text": "Move the web server to a faster drive", "explanation": "The storage is not busy. More RAM deals with the cause."},
+            {"id": "b", "text": "Give the web server more CPU cores", "explanation": "The machine is short of RAM, not CPU time."},
+            {"id": "c", "text": "Give the web server more of the host's RAM"},
+            {"id": "d", "text": "Buy more RAM for the host", "explanation": "The host already has 12 GB free, so this costs money for no gain."}
+          ],
+          "answer": "c"
+        }
+      ],
+      "explanation": "A dedicated host suits a Type 1 hypervisor. The three servers use 40 GB of RAM and the hypervisor uses 4 GB, so 20 GB is left, which is enough for two test machines of 8 GB. Old systems are safest when they are cut off from the internet. When one guest is short of memory and the host has some free, the guest's share can grow."
     }
   ]
 }

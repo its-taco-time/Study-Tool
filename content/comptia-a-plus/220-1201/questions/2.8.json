@@ -129,6 +129,66 @@
       ],
       "answer": ["b", "c"],
       "explanation": "The cable stripper removes the outer jacket without damage to the wires. The punchdown tool then pushes each wire into its terminal on the panel and the jack."
+    },
+    {
+      "id": "220-1201-2.8-010",
+      "objective": "2.8",
+      "type": "performance-based",
+      "prompt": "A technician adds two desks to an office. Each desk needs a run of solid Cat 6 cable from the patch panel in the network room to a new wall jack, about 40 metres away. The office uses the T568B wiring standard. The technician tests both runs with a cable tester that shows which pin at one end connects to which pin at the other end.",
+      "tasks": [
+        {
+          "id": "run-cable",
+          "type": "ordering",
+          "prompt": "Put the steps for one cable run in order, from first to last.",
+          "items": [
+            {"id": "a", "text": "Punch the wires down at the jack and the panel"},
+            {"id": "b", "text": "Pull the cable from the network room to the desk"},
+            {"id": "c", "text": "Connect the panel port to the switch"},
+            {"id": "d", "text": "Test the run with the cable tester"},
+            {"id": "e", "text": "Strip the outer jacket at each end"}
+          ],
+          "answer": ["b", "e", "a", "d", "c"]
+        },
+        {
+          "id": "run-1",
+          "type": "single-answer-choice",
+          "prompt": "The tester shows this for the first run: 1-1, 2-2, 3-3, 4-4, 5-5, 6-6, 7-7, and nothing for pin 8. What should the technician do first?",
+          "options": [
+            {"id": "a", "text": "Change the jack to the T568A standard", "explanation": "A wrong standard connects pins to other pins. It does not leave one with no contact."},
+            {"id": "b", "text": "Punch down wire 8 again at both ends"},
+            {"id": "c", "text": "Move the run to a different switch port", "explanation": "The tester checks only the cable, so the switch is not the cause."},
+            {"id": "d", "text": "Replace the cable with a Cat 6a cable", "explanation": "A higher category has the same eight wires. The bad contact could happen again."}
+          ],
+          "answer": "b"
+        },
+        {
+          "id": "run-2",
+          "type": "single-answer-choice",
+          "prompt": "The tester shows this for the second run: 1-3, 2-6, 3-1, 4-4, 5-5, 6-2, 7-7, 8-8. What is wrong?",
+          "options": [
+            {"id": "a", "text": "Both ends are wired as T568A", "explanation": "Both ends would match, so every pin would connect to the same pin."},
+            {"id": "b", "text": "One end is wired as T568A"},
+            {"id": "c", "text": "The cable run is too long", "explanation": "This run is about 40 metres, and length does not swap pins."},
+            {"id": "d", "text": "Four of the wires are broken", "explanation": "Broken wires show no connection. Here, all eight wires connect."}
+          ],
+          "answer": "b"
+        },
+        {
+          "id": "good-practice",
+          "type": "multiple-answer-choice",
+          "prompt": "Which TWO things should the technician do to get the full speed from Cat 6 cable?",
+          "choose": 2,
+          "options": [
+            {"id": "a", "text": "Untwist 10 cm of each pair before punching down", "explanation": "Long untwisted ends let the pairs interfere with each other."},
+            {"id": "b", "text": "Keep each pair twisted close to the terminals"},
+            {"id": "c", "text": "Make wide, gentle bends in the cable"},
+            {"id": "d", "text": "Lay the cable against mains power cables", "explanation": "Mains cables can cause interference in the network cable."},
+            {"id": "e", "text": "Pull cable ties as tight as possible", "explanation": "Tight ties crush the cable and change the shape of the pairs."}
+          ],
+          "answer": ["b", "c"]
+        }
+      ],
+      "explanation": "Each step in the job needs the one before it, and a run is tested before it goes live. A missing pin shows a wire with no contact. Pins 1 and 2 swapped with 3 and 6 show T568A at one end and T568B at the other. Short untwisted ends and gentle bends keep interference between the pairs low."
     }
   ]
 }

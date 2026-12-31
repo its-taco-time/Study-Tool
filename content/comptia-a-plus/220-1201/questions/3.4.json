@@ -185,6 +185,79 @@
       ],
       "answer": ["c", "d", "b", "a"],
       "explanation": "A 5,400 rpm hard drive reads at well under 300 MB/s. SATA limits an SSD to about 550 MB/s. A PCIe 3.0 x4 link allows about 3,500 MB/s, and PCIe 4.0 doubles that."
+    },
+    {
+      "id": "220-1201-3.4-012",
+      "objective": "3.4",
+      "type": "performance-based",
+      "prompt": "A design studio buys network-attached storage (NAS) with four drive bays and four 6 TB SATA hard drives. The studio has 9 TB of work now and expects to have 15 TB in two years. All the files must fit on one array. The array must keep working if any one drive fails.",
+      "tasks": [
+        {
+          "id": "level",
+          "type": "single-answer-choice",
+          "prompt": "Which RAID level meets all of the studio's needs?",
+          "options": [
+            {"id": "a", "text": "RAID 6", "explanation": "It can lose two drives, but it gives only 12 TB, which is too small for 15 TB."},
+            {"id": "b", "text": "RAID 0", "explanation": "It gives the most space, but one failed drive destroys the whole array."},
+            {"id": "c", "text": "RAID 5"},
+            {"id": "d", "text": "RAID 10", "explanation": "It can lose one drive, but it gives only 12 TB, which is too small for 15 TB."}
+          ],
+          "answer": "c"
+        },
+        {
+          "id": "space",
+          "type": "single-answer-choice",
+          "prompt": "How much space does the right array give the studio for its files?",
+          "options": [
+            {"id": "a", "text": "24 TB", "explanation": "This is the total size of the drives, with no space kept for protection."},
+            {"id": "b", "text": "18 TB"},
+            {"id": "c", "text": "6 TB", "explanation": "This is the space of one drive."},
+            {"id": "d", "text": "12 TB", "explanation": "This is what four drives give when half of the space is used for protection."}
+          ],
+          "answer": "b"
+        },
+        {
+          "id": "not-protected",
+          "type": "multiple-answer-choice",
+          "prompt": "The manager thinks that the array makes backups unnecessary. Which TWO events could still destroy the studio's work?",
+          "choose": 2,
+          "options": [
+            {"id": "a", "text": "Ransomware encrypts the shared folders"},
+            {"id": "b", "text": "One drive stops because its motor fails", "explanation": "The array keeps working when any one drive fails."},
+            {"id": "c", "text": "One drive reports many bad sectors", "explanation": "The array can rebuild that drive's data from the other drives."},
+            {"id": "d", "text": "A user deletes a project and empties the recycle bin"},
+            {"id": "e", "text": "One drive is pulled out by mistake", "explanation": "The array keeps working without one drive and can be rebuilt."}
+          ],
+          "answer": ["a", "d"]
+        },
+        {
+          "id": "other-storage",
+          "type": "matching",
+          "prompt": "The studio has other storage needs. Match each product to the need it meets.",
+          "options": [
+            {"id": "a", "text": "Write-once Blu-ray disc"},
+            {"id": "b", "text": "microSD card"},
+            {"id": "c", "text": "NVMe M.2 SSD"},
+            {"id": "d", "text": "External USB hard drive"},
+            {"id": "e", "text": "2.5-inch SATA SSD"}
+          ],
+          "targets": [
+            {"id": "1", "text": "A faster drive for an old laptop that has only one SATA drive bay"},
+            {"id": "2", "text": "A 20 GB copy of signed contracts that nobody can change later"},
+            {"id": "3", "text": "More space for photos in a small drone"},
+            {"id": "4", "text": "The fastest work drive for a video editing PC with a free PCIe M.2 slot"},
+            {"id": "5", "text": "A low-cost 10 TB backup that someone takes home each Friday"}
+          ],
+          "answer": [
+            {"target": "1", "option": "e"},
+            {"target": "2", "option": "a"},
+            {"target": "3", "option": "b"},
+            {"target": "4", "option": "c"},
+            {"target": "5", "option": "d"}
+          ]
+        }
+      ],
+      "explanation": "RAID 5 uses the space of one drive for parity, so four 6 TB drives give 18 TB and the array can lose any one drive. RAID 6 and RAID 10 give only 12 TB here, and RAID 0 gives no protection. RAID protects against a failed drive. It does not protect against deleted or encrypted files, so the studio still needs backups."
     }
   ]
 }

@@ -141,6 +141,66 @@
       ],
       "answer": ["b", "c"],
       "explanation": "Every client is set to send its DNS queries to the DNS server's address and its internet traffic to the router's LAN address. If either changed, clients would lose service."
+    },
+    {
+      "id": "220-1201-2.6-010",
+      "objective": "2.6",
+      "type": "performance-based",
+      "prompt": "A technician sets up the network in a new dental surgery. The router's address on the office network is 192.168.10.1, with the subnet mask 255.255.255.0. Its DHCP scope is 192.168.10.100 to 192.168.10.199. Patients use a separate guest Wi-Fi network, which gives out 192.168.20.x addresses. A file server needs a static address.",
+      "tasks": [
+        {
+          "id": "server-address",
+          "type": "single-answer-choice",
+          "prompt": "Which static address should the technician give the file server?",
+          "options": [
+            {"id": "a", "text": "192.168.10.20"},
+            {"id": "b", "text": "192.168.20.20", "explanation": "This belongs to the guest network, not the office network."},
+            {"id": "c", "text": "192.168.10.1", "explanation": "The router already uses this address."},
+            {"id": "d", "text": "192.168.10.150", "explanation": "This is in the DHCP scope, so another device could get the same address."}
+          ],
+          "answer": "a"
+        },
+        {
+          "id": "pc-settings",
+          "type": "matching",
+          "prompt": "Staff report problems with their PCs. Match each cause to the settings that the PC shows. One cause is not needed.",
+          "options": [
+            {"id": "a", "text": "No answer from the DHCP server"},
+            {"id": "b", "text": "Wrong gateway typed by hand"},
+            {"id": "c", "text": "Same address as the router"},
+            {"id": "d", "text": "Joined the guest Wi-Fi"},
+            {"id": "e", "text": "DNS server is switched off"}
+          ],
+          "targets": [
+            {"id": "1", "text": "Address 192.168.10.1, mask 255.255.255.0, gateway 192.168.10.1"},
+            {"id": "2", "text": "Address 192.168.10.31, mask 255.255.255.0, gateway 192.168.1.1"},
+            {"id": "3", "text": "Address 192.168.20.15, mask 255.255.255.0, gateway 192.168.20.1"},
+            {"id": "4", "text": "Address 169.254.8.30, mask 255.255.0.0, no gateway"}
+          ],
+          "answer": [
+            {"target": "1", "option": "c"},
+            {"target": "2", "option": "b"},
+            {"target": "3", "option": "d"},
+            {"target": "4", "option": "a"}
+          ]
+        },
+        {
+          "id": "secure-router",
+          "type": "multiple-answer-choice",
+          "prompt": "The router still has its factory settings. Which THREE changes make the network safer?",
+          "choose": 3,
+          "options": [
+            {"id": "a", "text": "Let apps open router ports by themselves with UPnP", "explanation": "Malware could also open ports, with nobody checking."},
+            {"id": "b", "text": "Block guests from the office network"},
+            {"id": "c", "text": "Allow router settings to be opened from the internet", "explanation": "This lets attackers anywhere try to sign in to the router."},
+            {"id": "d", "text": "Install the latest firmware"},
+            {"id": "e", "text": "Change the administrator password"},
+            {"id": "f", "text": "Use WEP so that older devices can connect", "explanation": "WEP is broken, and attackers can get past it in minutes."}
+          ],
+          "answer": ["b", "d", "e"]
+        }
+      ],
+      "explanation": "A static address must be in the same subnet as the router, outside the DHCP scope and not already in use. The other parts of a PC's settings then show the fault: 169.254.x.x means no DHCP, and 192.168.20.x means the guest network. New routers also need a new password, current firmware and separate guest access."
     }
   ]
 }

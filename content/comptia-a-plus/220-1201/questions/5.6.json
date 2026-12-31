@@ -245,6 +245,63 @@
       ],
       "answer": ["e", "d", "b", "a", "c"],
       "explanation": "The pickup roller takes a sheet from the tray, and the registration rollers line it up. The transfer roller moves the toner image onto it, the fuser melts the toner into it, and then it leaves through the output tray."
+    },
+    {
+      "id": "220-1201-5.6-016",
+      "objective": "5.6",
+      "type": "performance-based",
+      "prompt": "An office has one laser printer, shared by a print server. Tray 1 holds plain A4 paper and Tray 2 holds A4 headed paper. This morning, nobody can print. The print queue shows a 40-page report at the top with an error, and eight jobs waiting behind it. The printer's screen says 'Load A5 paper in Tray 2'. The printer can still print its own test page.",
+      "tasks": [
+        {
+          "id": "why-stopped",
+          "type": "single-answer-choice",
+          "prompt": "Why are the other eight jobs waiting?",
+          "options": [
+            {"id": "a", "text": "The printer has no toner left", "explanation": "The printer can still print its own test page."},
+            {"id": "b", "text": "The printer has lost its network connection", "explanation": "The printer's screen asks for the paper in the first job, so that job reached it."},
+            {"id": "c", "text": "The print server's spooler has stopped", "explanation": "The screen shows that the printer received the first job and waits for its paper."},
+            {"id": "d", "text": "The first job needs paper that is not loaded"}
+          ],
+          "answer": "d"
+        },
+        {
+          "id": "clear-queue",
+          "type": "single-answer-choice",
+          "prompt": "The owner of the report says that it should be on A4 paper. What should the technician do?",
+          "options": [
+            {"id": "a", "text": "Put A5 paper in Tray 2 and let the report print", "explanation": "The report would print on the wrong size of paper."},
+            {"id": "b", "text": "Turn the printer off and on again", "explanation": "The report stays in the queue, so the printer would ask for A5 again."},
+            {"id": "c", "text": "Cancel all nine jobs and ask for them again", "explanation": "The other eight jobs are fine and can print when the first one is gone."},
+            {"id": "d", "text": "Cancel the report and ask for it again in A4"}
+          ],
+          "answer": "d"
+        },
+        {
+          "id": "tray-jams",
+          "type": "single-answer-choice",
+          "prompt": "Later, sheets from Tray 2 go in crooked and jam near the tray. Tray 1 works well. In Tray 2, several sheets have bent corners and the paper guides are loose. What should the technician do first?",
+          "options": [
+            {"id": "a", "text": "Remove the bent sheets and set the guides"},
+            {"id": "b", "text": "Move the headed paper to Tray 1", "explanation": "The bent sheets would now jam Tray 1. The guides in Tray 2 would still be loose."},
+            {"id": "c", "text": "Install the printer driver again", "explanation": "A driver does not make sheets go in crooked."},
+            {"id": "d", "text": "Replace the fuser", "explanation": "Paper from Tray 1 uses the same fuser and prints well."}
+          ],
+          "answer": "a"
+        },
+        {
+          "id": "staples",
+          "type": "single-answer-choice",
+          "prompt": "The printer staples portrait reports in the top left corner, as users want. It staples landscape reports in the wrong corner. What should the users do?",
+          "options": [
+            {"id": "a", "text": "Print the reports on heavier paper", "explanation": "Paper weight does not change the corner that is stapled."},
+            {"id": "b", "text": "Fill the staple cartridge with new staples", "explanation": "The printer has staples. It puts them in the wrong place."},
+            {"id": "c", "text": "Empty the waste box of the hole punch", "explanation": "The hole punch does not control the staples."},
+            {"id": "d", "text": "Choose a staple position for landscape pages"}
+          ],
+          "answer": "d"
+        }
+      ],
+      "explanation": "The first job asks for A5 paper that is not loaded, so it holds up every job behind it. Only that job needs to go. Creased sheets and loose guides let paper go in crooked, which jams at the tray. The staple position depends on the page orientation, so it is a setting in the print job and not a printer fault."
     }
   ]
 }

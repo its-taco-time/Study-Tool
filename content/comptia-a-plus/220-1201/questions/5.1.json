@@ -274,6 +274,63 @@
       ],
       "answer": "d",
       "explanation": "Memory is nearly full, so Windows keeps moving data to and from the page file on the drive. More RAM removes that need."
+    },
+    {
+      "id": "220-1201-5.1-018",
+      "objective": "5.1",
+      "type": "performance-based",
+      "prompt": "A five-year-old desktop PC turns off without warning after about ten minutes, and sooner during heavy work. It starts again only after a rest. Nobody has changed the hardware. Just before one shutdown, the monitoring software showed: CPU 99 °C, CPU fan 0 rpm, case fan 900 rpm, 12 V supply 12.1 V, SSD health good.",
+      "tasks": [
+        {
+          "id": "cause",
+          "type": "single-answer-choice",
+          "prompt": "What is the most likely reason that the PC turns off?",
+          "options": [
+            {"id": "a", "text": "The CPU protects itself from heat damage"},
+            {"id": "b", "text": "The case fan is too slow to cool the PC", "explanation": "The case fan turns at a normal speed. Another reading is far worse."},
+            {"id": "c", "text": "The SSD stops working during long tasks", "explanation": "The SSD's health is good, and a failed drive causes errors, not a sudden power-off."},
+            {"id": "d", "text": "The power supply gives too little voltage", "explanation": "The 12 V supply reads 12.1 V, which is normal."}
+          ],
+          "answer": "a"
+        },
+        {
+          "id": "part",
+          "type": "single-answer-choice",
+          "prompt": "The CPU fan is clean and turns freely by hand, but it does not spin on its motherboard header. A spare fan spins on the same header. What should the technician replace?",
+          "options": [
+            {"id": "a", "text": "The CPU fan"},
+            {"id": "b", "text": "The CPU", "explanation": "The CPU gets hot because of poor cooling. It is not the cause."},
+            {"id": "c", "text": "The motherboard", "explanation": "The spare fan spins on the header, so the motherboard works."},
+            {"id": "d", "text": "The power supply", "explanation": "The header powers the spare fan, and the 12 V supply is normal."}
+          ],
+          "answer": "a"
+        },
+        {
+          "id": "still-hot",
+          "type": "single-answer-choice",
+          "prompt": "After the repair, all the fans spin. The CPU is 38 °C when idle, but it reaches 96 °C within a minute of heavy work. The heat sink is clean and held down firmly. What should the technician do next?",
+          "options": [
+            {"id": "a", "text": "Install more RAM", "explanation": "RAM does not cool the CPU."},
+            {"id": "b", "text": "Add a second case fan", "explanation": "A rise this fast shows that heat is not leaving the CPU. Case airflow comes later."},
+            {"id": "c", "text": "Turn off the temperature protection", "explanation": "The CPU could be damaged. The heat problem would remain."},
+            {"id": "d", "text": "Replace the old thermal paste"}
+          ],
+          "answer": "d"
+        },
+        {
+          "id": "inspection",
+          "type": "single-answer-choice",
+          "prompt": "The technician looks over the inside of the PC. Which finding means that the motherboard should be replaced?",
+          "options": [
+            {"id": "a", "text": "A coin battery that reads 2.1 V", "explanation": "The battery is flat, but it is cheap and easy to replace."},
+            {"id": "b", "text": "A layer of dust on the memory slots", "explanation": "Compressed air removes dust."},
+            {"id": "c", "text": "An empty M.2 slot with no screw", "explanation": "The slot is not in use, and a missing screw is not a fault."},
+            {"id": "d", "text": "Two capacitors with bulging tops"}
+          ],
+          "answer": "d"
+        }
+      ],
+      "explanation": "The CPU fan has stopped, so the CPU overheats and the PC turns itself off to protect it. The spare fan works on the same header, so the header is good and the fan is bad. If the CPU still gets hot with a good fan and a firm, clean heat sink, the thermal paste is the likely cause. Bulging capacitors mean that the motherboard is failing."
     }
   ]
 }

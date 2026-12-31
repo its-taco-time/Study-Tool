@@ -282,6 +282,74 @@
       ],
       "answer": ["d", "b", "a", "c"],
       "explanation": "With SaaS the customer manages only its users and data. PaaS adds the application, IaaS adds the operating system, and with on-premises servers the customer manages the hardware as well."
+    },
+    {
+      "id": "220-1201-4.2-019",
+      "objective": "4.2",
+      "type": "performance-based",
+      "prompt": "A charity has 30 staff and no IT team. One old server in its office runs its email, its shared files and its website. The charity wants to move everything to the cloud. The website is quiet for most of the year, but very busy in December.",
+      "tasks": [
+        {
+          "id": "models",
+          "type": "matching",
+          "prompt": "Match each cloud model to the charity's need. One option is not needed.",
+          "options": [
+            {"id": "a", "text": "Private cloud"},
+            {"id": "b", "text": "SaaS"},
+            {"id": "c", "text": "IaaS"},
+            {"id": "d", "text": "PaaS"}
+          ],
+          "targets": [
+            {"id": "1", "text": "A contractor sets up and patches a rented virtual server for an old program."},
+            {"id": "2", "text": "A volunteer uploads the website's code, and the provider runs the servers for it."},
+            {"id": "3", "text": "Staff use email and documents in a browser, and the provider runs all of it."}
+          ],
+          "answer": [
+            {"target": "1", "option": "c"},
+            {"target": "2", "option": "d"},
+            {"target": "3", "option": "b"}
+          ]
+        },
+        {
+          "id": "december-cost",
+          "type": "single-answer-choice",
+          "prompt": "The website uses servers that cost £0.20 an hour each. In December, four servers run all day for all 31 days. What do they cost for the month?",
+          "options": [
+            {"id": "a", "text": "£446.40", "explanation": "This is the cost of three servers for 31 days."},
+            {"id": "b", "text": "£148.80", "explanation": "This is the cost of one server for 31 days."},
+            {"id": "c", "text": "£595.20"},
+            {"id": "d", "text": "£576.00", "explanation": "This is the cost of four servers for 30 days, but December has 31."}
+          ],
+          "answer": "c"
+        },
+        {
+          "id": "no-internet",
+          "type": "single-answer-choice",
+          "prompt": "The office internet will be off for one morning. A user must keep working on a shared document on their laptop. What should they do before then?",
+          "options": [
+            {"id": "a", "text": "Ask the provider for a second data centre", "explanation": "The provider still works. It is the office that has no connection."},
+            {"id": "b", "text": "Mark the document as online-only", "explanation": "Only a link to the document would stay on the laptop, so it would not open."},
+            {"id": "c", "text": "Mark the document to be kept offline"},
+            {"id": "d", "text": "Open the document's web link once", "explanation": "The web version needs the internet connection."}
+          ],
+          "answer": "c"
+        },
+        {
+          "id": "high-bill",
+          "type": "multiple-answer-choice",
+          "prompt": "One month's bill shows servers £144, storage £12, data ingress £0 and data egress £210. Thousands of supporters downloaded a 2 GB video from the website. Which TWO changes would cut the largest charge?",
+          "choose": 2,
+          "options": [
+            {"id": "a", "text": "Run the website on fewer servers", "explanation": "This cuts the server charge, not the charge for downloads."},
+            {"id": "b", "text": "Make the video file much smaller"},
+            {"id": "c", "text": "Delete old files from the cloud storage", "explanation": "This cuts the storage charge, which is only £12."},
+            {"id": "d", "text": "Put the video on a free video-sharing site"},
+            {"id": "e", "text": "Upload new videos less often", "explanation": "Uploads are ingress, which costs nothing here."}
+          ],
+          "answer": ["b", "d"]
+        }
+      ],
+      "explanation": "With SaaS the provider runs everything, with PaaS the customer brings only code, and with IaaS the customer looks after the operating system. December costs 4 servers × 24 hours × 31 days × £0.20 = £595.20. Only files stored on the laptop work without internet. Egress is data that leaves the cloud, so fewer or smaller downloads cut that charge."
     }
   ]
 }

@@ -229,6 +229,64 @@
       ],
       "answer": ["c", "f", "e", "a", "b", "d"],
       "explanation": "The laptop must be off and unplugged before it is opened. The battery is under the cover, and it must be disconnected before any part is touched. The old module must come out before the new one goes in, and the battery and cover go back last."
+    },
+    {
+      "id": "220-1201-1.1-015",
+      "objective": "1.1",
+      "type": "performance-based",
+      "prompt": "A user brings in a three-year-old laptop. The bottom cover no longer sits flat, because the battery is swollen and pushes against it. The user also says that Windows starts slowly and that files take a long time to open. The laptop has a 2.5-inch SATA hard drive and a free M.2 slot that supports both SATA and NVMe drives. The user wants to keep Windows, their apps and their files.",
+      "tasks": [
+        {
+          "id": "battery-safety",
+          "type": "single-answer-choice",
+          "prompt": "What should the user do with the laptop until the battery is replaced?",
+          "options": [
+            {"id": "a", "text": "Turn it off and leave it unplugged"},
+            {"id": "b", "text": "Press the cover flat and tighten its screws", "explanation": "Pressure on a swollen battery can break its cells and start a fire."},
+            {"id": "c", "text": "Use it only while it is plugged in", "explanation": "Mains power charges the swollen battery, which makes a fire more likely."},
+            {"id": "d", "text": "Charge it to 100% before each use", "explanation": "Charging a swollen battery makes a fire more likely."}
+          ],
+          "answer": "a"
+        },
+        {
+          "id": "old-battery",
+          "type": "single-answer-choice",
+          "prompt": "The technician has taken out the swollen battery. What should they do with it?",
+          "options": [
+            {"id": "a", "text": "Store it as a spare for another laptop", "explanation": "A swollen battery has failed and is not safe to use again."},
+            {"id": "b", "text": "Take it to a battery recycling point"},
+            {"id": "c", "text": "Make a small hole to let the gas out", "explanation": "The gas can burn, and a damaged cell can catch fire."},
+            {"id": "d", "text": "Put it in the general waste bin", "explanation": "Lithium batteries can start fires in bins and waste lorries."}
+          ],
+          "answer": "b"
+        },
+        {
+          "id": "new-drive",
+          "type": "single-answer-choice",
+          "prompt": "Which new drive will give the user the biggest gain in speed?",
+          "options": [
+            {"id": "a", "text": "A SATA SSD in the M.2 slot", "explanation": "It is much faster than a hard drive, but SATA limits it to about 600 MB/s."},
+            {"id": "b", "text": "An NVMe SSD in the M.2 slot"},
+            {"id": "c", "text": "A 7,200 rpm drive in the 2.5-inch bay", "explanation": "It is still a hard drive with moving parts, so it is the slowest choice here."},
+            {"id": "d", "text": "A SATA SSD in the 2.5-inch bay", "explanation": "It is much faster than a hard drive, but SATA limits it to about 600 MB/s."}
+          ],
+          "answer": "b"
+        },
+        {
+          "id": "move-to-new-drive",
+          "type": "ordering",
+          "prompt": "The laptop has its new battery. Put the steps for moving to the new drive in order, from first to last.",
+          "items": [
+            {"id": "a", "text": "Erase the old drive"},
+            {"id": "b", "text": "Start Windows from the new drive and check the files"},
+            {"id": "c", "text": "Set the new drive as the first boot device"},
+            {"id": "d", "text": "Fit the new drive and keep the old one connected"},
+            {"id": "e", "text": "Clone the old drive to the new drive"}
+          ],
+          "answer": ["d", "e", "c", "b", "a"]
+        }
+      ],
+      "explanation": "A swollen lithium battery can catch fire, so nobody should use, charge, press or open it, and it needs proper recycling. An NVMe SSD is the fastest drive that this laptop can take. Cloning needs both drives connected, and the old drive should be erased only after the new one is proved to work."
     }
   ]
 }

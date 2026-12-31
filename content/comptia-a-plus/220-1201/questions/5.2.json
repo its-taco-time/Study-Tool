@@ -243,6 +243,66 @@
       ],
       "answer": "b",
       "explanation": "The reset changed the SATA controller from RAID mode to its default mode, so the PC sees two separate disks. Setting RAID mode again lets the controller find the array."
+    },
+    {
+      "id": "220-1201-5.2-016",
+      "objective": "5.2",
+      "type": "performance-based",
+      "prompt": "On Monday, a small office's server beeps. Shared files open, but more slowly than usual. The files are on a hot-swap RAID 5 array of four 4 TB, 7,200 rpm SATA hard drives. The management page shows: bay 1 online, bay 2 online with a S.M.A.R.T. warning, bay 3 failed, bay 4 online. The last good backup is from Sunday night.",
+      "tasks": [
+        {
+          "id": "state",
+          "type": "single-answer-choice",
+          "prompt": "What is the state of the array?",
+          "options": [
+            {"id": "a", "text": "It works, but it cannot lose another drive"},
+            {"id": "b", "text": "It works, and it can lose one more drive", "explanation": "RAID 5 can lose only one drive, and bay 3 has already failed."},
+            {"id": "c", "text": "It is healthy, and only the alarm is faulty", "explanation": "The management page shows a failed drive in bay 3."},
+            {"id": "d", "text": "It has failed, and the files must be restored", "explanation": "The files still open, so the array has not failed."}
+          ],
+          "answer": "a"
+        },
+        {
+          "id": "slow",
+          "type": "single-answer-choice",
+          "prompt": "Why do the files open more slowly than usual?",
+          "options": [
+            {"id": "a", "text": "The array has changed itself to RAID 1", "explanation": "An array does not change its RAID level when a drive fails."},
+            {"id": "b", "text": "The server must work out the missing data"},
+            {"id": "c", "text": "The alarm uses most of the server's CPU time", "explanation": "The alarm is only a sound. It uses almost no CPU time."},
+            {"id": "d", "text": "The backup is still copying files from Sunday", "explanation": "The backup finished on Sunday night."}
+          ],
+          "answer": "b"
+        },
+        {
+          "id": "repair",
+          "type": "ordering",
+          "prompt": "Put the repair steps in the safest order, from first to last.",
+          "items": [
+            {"id": "a", "text": "Back up the files that changed since Sunday"},
+            {"id": "b", "text": "Wait until the array has rebuilt on bay 2"},
+            {"id": "c", "text": "Replace the drive in bay 2"},
+            {"id": "d", "text": "Replace the drive in bay 3"},
+            {"id": "e", "text": "Wait until the array has rebuilt on bay 3"}
+          ],
+          "answer": ["a", "d", "e", "c", "b"]
+        },
+        {
+          "id": "spares",
+          "type": "multiple-answer-choice",
+          "prompt": "Which TWO of these drives could replace a drive in this array?",
+          "choose": 2,
+          "options": [
+            {"id": "a", "text": "4 TB, 7,200 rpm SAS hard drive", "explanation": "A SAS drive does not work in a SATA bay."},
+            {"id": "b", "text": "4 TB, 7,200 rpm SATA hard drive"},
+            {"id": "c", "text": "4 TB NVMe M.2 SSD", "explanation": "It does not fit a SATA drive bay."},
+            {"id": "d", "text": "6 TB, 7,200 rpm SATA hard drive"},
+            {"id": "e", "text": "3 TB, 7,200 rpm SATA hard drive", "explanation": "It is smaller than the other drives, so the rebuild cannot start."}
+          ],
+          "answer": ["b", "d"]
+        }
+      ],
+      "explanation": "RAID 5 keeps working with one drive missing, but a second failure destroys the array. The server must work out the missing data from the other drives, so it is slow. Bay 2 still holds data that the rebuild needs, so its drive must stay until the array is whole again. A new drive must use the same interface and be at least as large as the old one."
     }
   ]
 }

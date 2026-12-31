@@ -27,5 +27,5 @@ test('every A+ Core 1 Objective has Questions', () => {
 test('the A+ Core 1 Question Bank uses every Interaction Type the app has', () => {
   const types = new Set(core1Questions.map((question) => question.type))
 
-  expect([...types].sort()).toEqual(['matching', 'multiple-answer-choice', 'ordering', 'single-answer-choice'])
+  expect([...types].sort()).toEqual(['matching', 'multiple-answer-choice', 'ordering', 'performance-based', 'single-answer-choice'])
 })

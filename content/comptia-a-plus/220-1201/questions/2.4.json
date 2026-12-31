@@ -153,6 +153,65 @@
       ],
       "answer": "a",
       "explanation": "A virtual private network (VPN) makes an encrypted tunnel over the internet, so the employee can use office resources as if they were on site."
+    },
+    {
+      "id": "220-1201-2.4-011",
+      "objective": "2.4",
+      "type": "performance-based",
+      "prompt": "A company moves its email from its own server to a cloud provider. The old mail server's address is 198.51.100.20. All email, in and out, must now go through the provider. The website stays on the same web server. The domain has the TXT record \"v=spf1 ip4:198.51.100.20 -all\". Its DMARC policy is \"p=none\".",
+      "tasks": [
+        {
+          "id": "incoming",
+          "type": "single-answer-choice",
+          "prompt": "Which DNS record must change so that other companies' email arrives at the provider?",
+          "options": [
+            {"id": "a", "text": "The domain's A record", "explanation": "This points to the web server, which does not move."},
+            {"id": "b", "text": "The domain's DMARC record", "explanation": "This says what to do with email that fails checks. It does not say where to deliver email."},
+            {"id": "c", "text": "The CNAME record for www", "explanation": "This is another name for the website. It does not direct email."},
+            {"id": "d", "text": "The domain's MX record"}
+          ],
+          "answer": "d"
+        },
+        {
+          "id": "outgoing",
+          "type": "single-answer-choice",
+          "prompt": "Staff now send email through the provider, but receivers reject it because it fails the SPF check. What should the administrator do?",
+          "options": [
+            {"id": "a", "text": "List the provider's servers in the SPF record"},
+            {"id": "b", "text": "Change \"-all\" to \"~all\" and keep the old address", "explanation": "Receivers may be less strict, but the provider still fails the check."},
+            {"id": "c", "text": "Publish the SPF record as a CNAME record", "explanation": "SPF works only as a TXT record."},
+            {"id": "d", "text": "Add the web server's address to the SPF record", "explanation": "The web server does not send the staff's email."}
+          ],
+          "answer": "a"
+        },
+        {
+          "id": "forged",
+          "type": "multiple-answer-choice",
+          "prompt": "Criminals send email that pretends to come from the company. Receivers must be able to check a signature on real email, and must refuse forged email. Which TWO changes are needed?",
+          "choose": 2,
+          "options": [
+            {"id": "a", "text": "Change the DMARC policy to \"p=reject\""},
+            {"id": "b", "text": "Change the end of the SPF record to \"+all\"", "explanation": "This lets any server send email for the domain, so it helps the criminals."},
+            {"id": "c", "text": "Add an AAAA record for the web server", "explanation": "This gives the website an IPv6 address. It does not affect email."},
+            {"id": "d", "text": "Shorten the DHCP lease time in the office", "explanation": "DHCP gives addresses to local devices. It does not affect email from outside."},
+            {"id": "e", "text": "Turn on DKIM signing and publish its key"}
+          ],
+          "answer": ["a", "e"]
+        },
+        {
+          "id": "late-mail",
+          "type": "single-answer-choice",
+          "prompt": "Two hours after the DNS change, a few companies' email still arrives at the old server. What should the administrator do?",
+          "options": [
+            {"id": "a", "text": "Ask the provider to use the old server's IP address", "explanation": "The address belongs to the company's connection. The delay ends without this."},
+            {"id": "b", "text": "Keep the old server on until the old record's TTL ends"},
+            {"id": "c", "text": "Turn the old server off so that senders use the new one", "explanation": "Senders with the old record would get errors or delays until it ends."},
+            {"id": "d", "text": "Undo the DNS change and try again at a quieter time", "explanation": "The change works. Some DNS servers have only not seen it yet."}
+          ],
+          "answer": "b"
+        }
+      ],
+      "explanation": "The MX record says where to deliver a domain's email. SPF lists the servers that may send it, so it must name the provider. DKIM lets receivers check a signature, and a DMARC policy of reject tells them to refuse email that fails the checks. Other DNS servers keep an old record until its time to live (TTL) ends."
     }
   ]
 }
