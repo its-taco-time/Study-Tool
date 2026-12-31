@@ -1,0 +1,160 @@
+{
+  "questions": [
+    {
+      "id": "220-1201-3.8-001",
+      "objective": "3.8",
+      "type": "single-answer-choice",
+      "prompt": "A technician replaces all four toner cartridges in a colour laser printer. The print is now dark enough, but the colours are slightly out of line with each other and edges show coloured shadows. What should the technician do next?",
+      "options": [
+        {"id": "a", "text": "Run the printer's calibration"},
+        {"id": "b", "text": "Replace the fuser assembly", "explanation": "A worn fuser leaves toner that smears or rubs off. It does not put the colours out of line."},
+        {"id": "c", "text": "Clean the paper pickup rollers", "explanation": "Dirty pickup rollers cause sheets that do not feed. The paper feeds properly here."},
+        {"id": "d", "text": "Load a heavier type of paper", "explanation": "Paper weight affects feeding and fusing. It does not line up the four colours."}
+      ],
+      "answer": "a",
+      "explanation": "Calibration lines up the colour layers and corrects their strength. It is often needed after toner cartridges are changed."
+    },
+    {
+      "id": "220-1201-3.8-002",
+      "objective": "3.8",
+      "type": "single-answer-choice",
+      "prompt": "An inkjet printer was not used for two months. Prints now have thin white lines through them, although all the cartridges are nearly full. What should the technician try first?",
+      "options": [
+        {"id": "a", "text": "Replace the paper feed roller", "explanation": "A worn feed roller stops paper from feeding or makes it slip. It does not block ink."},
+        {"id": "b", "text": "Run the printhead cleaning cycle"},
+        {"id": "c", "text": "Run the printhead alignment tool", "explanation": "Alignment fixes crooked lines and blurred edges. It does not clear dried ink."},
+        {"id": "d", "text": "Replace every ink cartridge", "explanation": "The cartridges are nearly full, so new ones would waste money and may not clear the blocked nozzles."}
+      ],
+      "answer": "b",
+      "explanation": "Ink can dry in the nozzles when a printer is not used, which leaves gaps in the print. The cleaning cycle pushes ink through the nozzles to clear them."
+    },
+    {
+      "id": "220-1201-3.8-003",
+      "objective": "3.8",
+      "type": "single-answer-choice",
+      "prompt": "A shop worker changes the paper roll in a direct thermal receipt printer. Receipts now feed out blank. A fingernail scratch leaves a dark mark on one side of the paper, and that side faces away from the heating element. What should the worker do?",
+      "options": [
+        {"id": "a", "text": "Refit the roll with standard uncoated till paper", "explanation": "Uncoated paper does not react to heat, so every receipt would be blank."},
+        {"id": "b", "text": "Refit the roll so the other side faces the element"},
+        {"id": "c", "text": "Replace the heating element inside the printer", "explanation": "The printer worked until the roll was changed, and the paper is the wrong way round, so the element is not to blame."},
+        {"id": "d", "text": "Replace the ink ribbon that sits behind the paper", "explanation": "A direct thermal printer has no ribbon. The coating on the paper makes the image."}
+      ],
+      "answer": "b",
+      "explanation": "Thermal paper has a heat-sensitive coating, usually on one side only. The coated side marks when scratched, and it must face the heating element."
+    },
+    {
+      "id": "220-1201-3.8-004",
+      "objective": "3.8",
+      "type": "single-answer-choice",
+      "prompt": "A garage prints invoices on multipart paper with an impact printer. The top sheet is very faint all over, but the copies underneath are clear. Which part should the technician replace?",
+      "options": [
+        {"id": "a", "text": "The printhead", "explanation": "The copies underneath are clear, so the pins still strike with enough force."},
+        {"id": "b", "text": "The multipart paper", "explanation": "The pressure of the pins makes clear copies, so the paper works properly."},
+        {"id": "c", "text": "The tractor feed", "explanation": "This moves the paper through the printer. A fault here causes skewed or jammed paper, not faint print."},
+        {"id": "d", "text": "The ribbon"}
+      ],
+      "answer": "d",
+      "explanation": "The ribbon puts ink on the top sheet only. The lower copies are made by the pressure of the pins, so clear copies with a faint top sheet mean that the ribbon is worn."
+    },
+    {
+      "id": "220-1201-3.8-005",
+      "objective": "3.8",
+      "type": "single-answer-choice",
+      "prompt": "A toner cartridge breaks and spills toner inside a laser printer. What should the technician use to remove the toner?",
+      "options": [
+        {"id": "a", "text": "A cloth soaked in hot water, wiped over the spill", "explanation": "Heat can melt toner so that it sticks to the parts, and water can damage the printer."},
+        {"id": "b", "text": "A vacuum made for toner, with a fine filter"},
+        {"id": "c", "text": "A household vacuum with a standard filter", "explanation": "Toner is so fine that it passes through a standard filter and blows back into the room."},
+        {"id": "d", "text": "A can of compressed air held near the spill", "explanation": "Compressed air spreads toner through the printer and into the air, where people can breathe it in."}
+      ],
+      "answer": "b",
+      "explanation": "Toner is a very fine powder. A toner vacuum has a filter that traps the powder, and it is built to avoid static damage to the printer."
+    },
+    {
+      "id": "220-1201-3.8-006",
+      "objective": "3.8",
+      "type": "multiple-answer-choice",
+      "prompt": "A warehouse uses direct thermal label printers. Which TWO jobs belong in their routine maintenance?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "Wiping the heating element with isopropyl alcohol"},
+        {"id": "b", "text": "Clearing paper dust from the feed assembly"},
+        {"id": "c", "text": "Running a cleaning cycle on the ink nozzles", "explanation": "Ink nozzles belong to inkjet printers. A direct thermal printer uses no ink."},
+        {"id": "d", "text": "Replacing the toner cartridge and imaging drum", "explanation": "Toner and drums are laser printer parts. A direct thermal printer has neither."},
+        {"id": "e", "text": "Changing the inked ribbon that the pins strike", "explanation": "Pins and an inked ribbon belong to impact printers. A direct thermal printer marks the paper with heat alone."}
+      ],
+      "answer": ["a", "b"],
+      "explanation": "Dust and sticky residue build up in a thermal printer and cause gaps in the print or poor feeding. Isopropyl alcohol cleans the cool heating element, and the feed path must be kept free of debris."
+    },
+    {
+      "id": "220-1201-3.8-007",
+      "objective": "3.8",
+      "type": "matching",
+      "prompt": "Match each printer part to its job.",
+      "options": [
+        {"id": "a", "text": "Carriage belt"},
+        {"id": "b", "text": "Thermal printhead"},
+        {"id": "c", "text": "Pickup roller"},
+        {"id": "d", "text": "Dot matrix printhead"},
+        {"id": "e", "text": "Fuser"}
+      ],
+      "targets": [
+        {"id": "1", "text": "Bonds toner to the paper with heat and pressure"},
+        {"id": "2", "text": "Moves an inkjet printhead from side to side"},
+        {"id": "3", "text": "Strikes a ribbon with pins to form characters"},
+        {"id": "4", "text": "Pulls a sheet of paper out of the tray"},
+        {"id": "5", "text": "Heats coated paper to make it turn dark"}
+      ],
+      "answer": [
+        {"target": "1", "option": "e"},
+        {"target": "2", "option": "a"},
+        {"target": "3", "option": "d"},
+        {"target": "4", "option": "c"},
+        {"target": "5", "option": "b"}
+      ],
+      "explanation": "The fuser is a laser printer part, the dot matrix printhead belongs to impact printers and the carriage belt belongs to inkjets. The thermal printhead marks coated paper, and the pickup roller starts each sheet on its way through the printer."
+    },
+    {
+      "id": "220-1201-3.8-008",
+      "objective": "3.8",
+      "type": "matching",
+      "prompt": "Match each supply to the printer that needs it.",
+      "options": [
+        {"id": "a", "text": "Heat-sensitive paper"},
+        {"id": "b", "text": "Fabric ribbon"},
+        {"id": "c", "text": "Plastic filament"},
+        {"id": "d", "text": "Powder cartridge"},
+        {"id": "e", "text": "Liquid ink cartridge"}
+      ],
+      "targets": [
+        {"id": "1", "text": "A direct thermal printer for till receipts"},
+        {"id": "2", "text": "A laser printer in a busy office"},
+        {"id": "3", "text": "An impact printer that makes carbon copies"},
+        {"id": "4", "text": "An inkjet printer for photos at home"}
+      ],
+      "answer": [
+        {"target": "1", "option": "a"},
+        {"target": "2", "option": "d"},
+        {"target": "3", "option": "b"},
+        {"target": "4", "option": "e"}
+      ],
+      "explanation": "Laser printers use powdered toner and inkjets spray liquid ink. Impact printers strike an inked ribbon, and direct thermal printers need paper that darkens with heat."
+    },
+    {
+      "id": "220-1201-3.8-009",
+      "objective": "3.8",
+      "type": "ordering",
+      "prompt": "A laser printer that has just been printing shows a \"maintenance required\" message. Put the steps for replacing its fuser from the maintenance kit in order, from first to last.",
+      "items": [
+        {"id": "a", "text": "Take out the worn fuser"},
+        {"id": "b", "text": "Reset the maintenance counter in the printer menu"},
+        {"id": "c", "text": "Fit the new fuser"},
+        {"id": "d", "text": "Switch the printer off and unplug it"},
+        {"id": "e", "text": "Wait for the hot fuser to cool down"},
+        {"id": "f", "text": "Plug the printer in and switch it on"}
+      ],
+      "answer": ["d", "e", "a", "c", "f", "b"],
+      "explanation": "The power must be off, and the fuser must be cool before anyone touches it. The counter is reset last because the printer must be running again to open its menu."
+    }
+  ]
+}

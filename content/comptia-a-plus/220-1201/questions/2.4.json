@@ -69,6 +69,90 @@
       ],
       "answer": "b",
       "explanation": "A VLAN splits one physical switch into separate logical networks. Traffic between VLANs must pass through a router or firewall, where it can be controlled."
+    },
+    {
+      "id": "220-1201-2.4-006",
+      "objective": "2.4",
+      "type": "matching",
+      "prompt": "Match each DNS record or email security method to its description. One of the options is not needed.",
+      "options": [
+        {"id": "a", "text": "DKIM"},
+        {"id": "b", "text": "MX"},
+        {"id": "c", "text": "CNAME"},
+        {"id": "d", "text": "A"},
+        {"id": "e", "text": "DMARC"}
+      ],
+      "targets": [
+        {"id": "1", "text": "Tells receivers what to do with email that fails checks"},
+        {"id": "2", "text": "Makes one host name an alias of another"},
+        {"id": "3", "text": "Points a host name to an IPv4 address"},
+        {"id": "4", "text": "Adds a digital signature to each email"}
+      ],
+      "answer": [
+        {"target": "1", "option": "e"},
+        {"target": "2", "option": "c"},
+        {"target": "3", "option": "d"},
+        {"target": "4", "option": "a"}
+      ],
+      "explanation": "DMARC sets the policy for email that fails SPF or DKIM checks, and DKIM signs each email. A CNAME record is an alias, and an A record holds an IPv4 address. MX is not needed: it names a domain's incoming mail servers."
+    },
+    {
+      "id": "220-1201-2.4-007",
+      "objective": "2.4",
+      "type": "ordering",
+      "prompt": "A laptop gets its first IP address from a DHCP server. Put the four messages in order, from first to last.",
+      "items": [
+        {"id": "a", "text": "Acknowledge"},
+        {"id": "b", "text": "Discover"},
+        {"id": "c", "text": "Request"},
+        {"id": "d", "text": "Offer"}
+      ],
+      "answer": ["b", "d", "c", "a"],
+      "explanation": "The client broadcasts a Discover and the server makes an Offer. The client then sends a Request for the offered address, and the server confirms it with an Acknowledge."
+    },
+    {
+      "id": "220-1201-2.4-008",
+      "objective": "2.4",
+      "type": "multiple-answer-choice",
+      "prompt": "A café's guest Wi-Fi has a DHCP scope of 50 addresses and a lease of 8 days. About 40 different guests visit each day for an hour. By the second day, new guests get no address. Which TWO changes fix this?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "Shorten the lease to two hours"},
+        {"id": "b", "text": "Add exclusions to the scope", "explanation": "Exclusions take addresses out of the pool, so it would run out sooner."},
+        {"id": "c", "text": "Add more addresses to the scope"},
+        {"id": "d", "text": "Give guests a different DNS server", "explanation": "The DNS server setting does not change how many addresses are free."},
+        {"id": "e", "text": "Add a reservation for each guest", "explanation": "A reservation holds an address for one device all the time, which leaves fewer for other guests."}
+      ],
+      "answer": ["a", "c"],
+      "explanation": "Each guest's address stays in use for 8 days after a one-hour visit. A short lease returns addresses quickly, and a larger scope gives the server more to hand out."
+    },
+    {
+      "id": "220-1201-2.4-009",
+      "objective": "2.4",
+      "type": "single-answer-choice",
+      "prompt": "A DHCP scope covers 192.168.5.10 to 192.168.5.200. Three servers have static addresses from 192.168.5.20 to 192.168.5.22, and PCs sometimes get the same addresses as the servers. What should the administrator do?",
+      "options": [
+        {"id": "a", "text": "Set the servers as the scope's DNS servers", "explanation": "This changes a setting that clients get. The scope would still give out the servers' addresses."},
+        {"id": "b", "text": "Set a longer lease time for the whole scope", "explanation": "A longer lease lets PCs hold the servers' addresses for even longer."},
+        {"id": "c", "text": "Exclude the servers' addresses from the scope"},
+        {"id": "d", "text": "Create a CNAME record for each server", "explanation": "A CNAME record is a DNS alias. It does not change which addresses DHCP gives out."}
+      ],
+      "answer": "c",
+      "explanation": "An exclusion stops the DHCP server from giving out certain addresses inside its scope, so PCs cannot get the addresses that the servers use."
+    },
+    {
+      "id": "220-1201-2.4-010",
+      "objective": "2.4",
+      "type": "single-answer-choice",
+      "prompt": "An employee at home needs to open files on an office server that is not reachable from the internet. Their traffic must be encrypted between home and the office. What should the administrator set up?",
+      "options": [
+        {"id": "a", "text": "A VPN"},
+        {"id": "b", "text": "A DHCP scope", "explanation": "A DHCP scope is a range of addresses for local devices. It does not give remote access."},
+        {"id": "c", "text": "A VLAN", "explanation": "A VLAN separates devices inside the office network. It does not connect a home user or encrypt traffic."},
+        {"id": "d", "text": "A DMZ", "explanation": "A DMZ is for servers that the public can reach, and it does not encrypt traffic."}
+      ],
+      "answer": "a",
+      "explanation": "A virtual private network (VPN) makes an encrypted tunnel over the internet, so the employee can use office resources as if they were on site."
     }
   ]
 }

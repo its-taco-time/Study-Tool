@@ -1,0 +1,263 @@
+{
+  "questions": [
+    {
+      "id": "220-1201-5.4-001",
+      "objective": "5.4",
+      "type": "single-answer-choice",
+      "prompt": "The back cover of a user's phone is bulging and has started to lift away from the frame. What should the user do first?",
+      "options": [
+        {"id": "a", "text": "Press the cover flat again and hold it in place with a rigid case", "explanation": "Pressure can puncture a swollen battery and make it catch fire."},
+        {"id": "b", "text": "Install the latest system update and turn on battery saver mode", "explanation": "Software cannot undo gas that has built up inside the battery."},
+        {"id": "c", "text": "Leave it on charge overnight, then recalibrate the battery level", "explanation": "Charging a swollen battery adds heat and energy and raises the risk of fire."},
+        {"id": "d", "text": "Power it off, stop charging it and arrange a battery replacement"}
+      ],
+      "answer": "d",
+      "explanation": "A bulging case points to a swollen lithium battery, which is a fire risk. Take it out of use and have the battery replaced and recycled safely."
+    },
+    {
+      "id": "220-1201-5.4-002",
+      "objective": "5.4",
+      "type": "single-answer-choice",
+      "prompt": "A user dropped their phone. The picture still looks perfect, but a strip down the left side ignores every touch, even after a restart. The phone has no screen protector. What is the most likely cause?",
+      "options": [
+        {"id": "a", "text": "Cracked display panel", "explanation": "A cracked display panel shows lines or blotches, but this picture is perfect."},
+        {"id": "b", "text": "Low storage space", "explanation": "Low storage slows the whole phone. It does not stop touch in one strip."},
+        {"id": "c", "text": "Damaged digitizer"},
+        {"id": "d", "text": "Failed backlight", "explanation": "A failed backlight makes the picture dark, but this picture looks perfect."}
+      ],
+      "answer": "c",
+      "explanation": "The digitizer senses touch and is separate from the part that makes the picture. Damage from a drop can leave one area with no touch response."
+    },
+    {
+      "id": "220-1201-5.4-003",
+      "objective": "5.4",
+      "type": "single-answer-choice",
+      "prompt": "A phone that lives in a work-trouser pocket has started to charge on and off. The plug no longer clicks fully into the port, but the same cable fits and charges other phones well. What should a technician do first?",
+      "options": [
+        {"id": "a", "text": "Remove any lint from the port with a non-metal pick"},
+        {"id": "b", "text": "Replace the cable with one from the phone's maker", "explanation": "The same cable fits and works in other phones, so it is not at fault."},
+        {"id": "c", "text": "Reset all of the phone's settings to their defaults", "explanation": "Settings cannot stop a plug from going fully into the port."},
+        {"id": "d", "text": "Replace the battery with one of the same capacity", "explanation": "The plug does not seat fully, so the problem is at the port and not in the battery."}
+      ],
+      "answer": "a",
+      "explanation": "Pocket lint packs into the port and stops the plug from seating fully. Careful cleaning with the phone turned off is a quick, cheap first step."
+    },
+    {
+      "id": "220-1201-5.4-004",
+      "objective": "5.4",
+      "type": "single-answer-choice",
+      "prompt": "Adverts cover a phone's home screen even when no apps are open, and mobile data use has tripled. It began the day the user installed a free torch app from a website. What is the best next step?",
+      "options": [
+        {"id": "a", "text": "Clear the web browser's history and cookies", "explanation": "The adverts appear outside the browser, so clearing its data does not remove the cause."},
+        {"id": "b", "text": "Reset the phone's saved network settings", "explanation": "This removes saved networks and pairings but leaves the bad app in place."},
+        {"id": "c", "text": "Remove the app and run a malware scan"},
+        {"id": "d", "text": "Ask the mobile carrier for a larger data plan", "explanation": "This pays for the extra data use but leaves the malware running."}
+      ],
+      "answer": "c",
+      "explanation": "Pop-ups outside any app and a sudden jump in data use point to malware from the unofficial app. Remove it, then scan for anything else it left behind."
+    },
+    {
+      "id": "220-1201-5.4-005",
+      "objective": "5.4",
+      "type": "single-answer-choice",
+      "prompt": "A 3 GB app fails to install on a tablet each time, but a 20 MB app from the same store installs at once. The Wi-Fi is fast and the operating system is up to date. What should the technician check?",
+      "options": [
+        {"id": "a", "text": "The tablet's touch calibration", "explanation": "Calibration affects where taps land, not whether an app can install."},
+        {"id": "b", "text": "The app store account password", "explanation": "The same account has just installed another app, so sign-in works."},
+        {"id": "c", "text": "The amount of free storage"},
+        {"id": "d", "text": "The strength of the Wi-Fi signal", "explanation": "The connection is fast and the smaller app downloaded without trouble."}
+      ],
+      "answer": "c",
+      "explanation": "Small apps install and large ones fail, which suggests that the tablet lacks free space. Removing unused apps and files should fix it."
+    },
+    {
+      "id": "220-1201-5.4-006",
+      "objective": "5.4",
+      "type": "single-answer-choice",
+      "prompt": "On a Windows tablet, every tap registers about 2 cm to the left of the user's finger, across the whole screen. The glass is clean and undamaged. What should a technician try first?",
+      "options": [
+        {"id": "a", "text": "Run the touch calibration tool"},
+        {"id": "b", "text": "Lower the display's refresh rate", "explanation": "Refresh rate changes how often the picture updates, not where taps land."},
+        {"id": "c", "text": "Replace the touch screen assembly", "explanation": "The offset is the same everywhere and the glass is undamaged, so try a free software fix first."},
+        {"id": "d", "text": "Lower the mouse pointer speed", "explanation": "Pointer speed changes a mouse or touchpad, not where a finger tap lands."}
+      ],
+      "answer": "a",
+      "explanation": "A steady offset across the whole screen means that touch positions do not line up with the picture. Calibration lines them up again."
+    },
+    {
+      "id": "220-1201-5.4-007",
+      "objective": "5.4",
+      "type": "single-answer-choice",
+      "prompt": "A user's battery-powered stylus has stopped writing on their tablet. Finger touch works, and a colleague's identical stylus writes well on the same tablet. What is the most likely cause?",
+      "options": [
+        {"id": "a", "text": "The stylus needs charging"},
+        {"id": "b", "text": "The tablet does not support this stylus", "explanation": "An identical stylus works on this tablet, so the model is supported."},
+        {"id": "c", "text": "The tablet needs a system update", "explanation": "The colleague's stylus works with the tablet's current software."},
+        {"id": "d", "text": "The tablet's digitizer has failed", "explanation": "Finger touch and the colleague's stylus both work, so the digitizer is fine."}
+      ],
+      "answer": "a",
+      "explanation": "The tablet works with another stylus of the same model, so the fault is in the user's own stylus. A flat battery is the most common reason."
+    },
+    {
+      "id": "220-1201-5.4-008",
+      "objective": "5.4",
+      "type": "single-answer-choice",
+      "prompt": "A phone fell into a sink of water and turned itself off. The user has dried the outside with a towel. What should they do next?",
+      "options": [
+        {"id": "a", "text": "Heat it with a hair dryer on its hottest setting", "explanation": "High heat can harm the battery and seals, and can push water deeper inside."},
+        {"id": "b", "text": "Charge it for an hour so that it dries from inside", "explanation": "Charging a wet phone can cause a short and speed up corrosion."},
+        {"id": "c", "text": "Leave it off and take it to a repair technician"},
+        {"id": "d", "text": "Turn it on straight away and back up its data", "explanation": "Power flowing through wet circuits can cause a short and destroy the data too."}
+      ],
+      "answer": "c",
+      "explanation": "Water does most harm when power runs through it. Keep the phone off until a technician can open, clean and dry it."
+    },
+    {
+      "id": "220-1201-5.4-009",
+      "objective": "5.4",
+      "type": "single-answer-choice",
+      "prompt": "After a flight, a user's phone cannot make calls, use mobile data or join the office Wi-Fi. Colleagues with the same carrier have no trouble. What should the user check first?",
+      "options": [
+        {"id": "a", "text": "The saved Wi-Fi password", "explanation": "A wrong Wi-Fi password would not stop calls and mobile data."},
+        {"id": "b", "text": "Airplane mode"},
+        {"id": "c", "text": "The SIM card's position", "explanation": "A loose SIM card would stop calls and mobile data, but not Wi-Fi."},
+        {"id": "d", "text": "The mobile APN settings", "explanation": "APN settings affect mobile data only, not calls and Wi-Fi."}
+      ],
+      "answer": "b",
+      "explanation": "Every radio stopped at once, right after a flight. Airplane mode turns them all off with one switch."
+    },
+    {
+      "id": "220-1201-5.4-010",
+      "objective": "5.4",
+      "type": "multiple-answer-choice",
+      "prompt": "A phone on a sunny car dashboard shows a high temperature warning. It is in a thick case, charging, and running a map app. Which TWO actions will help it to cool down safely?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "Put it in a freezer for a few minutes", "explanation": "Sudden cold can make water condense inside the phone and damage it."},
+        {"id": "b", "text": "Swap to a higher-wattage car charger", "explanation": "Faster charging makes more heat, not less."},
+        {"id": "c", "text": "Turn its screen brightness up to full", "explanation": "A brighter screen uses more power and makes more heat."},
+        {"id": "d", "text": "Move it out of direct sunlight"},
+        {"id": "e", "text": "Unplug it and take off the case"}
+      ],
+      "answer": ["d", "e"],
+      "explanation": "Sunlight and charging both add heat, and a thick case traps it. Removing these sources lets the phone cool at a safe rate."
+    },
+    {
+      "id": "220-1201-5.4-011",
+      "objective": "5.4",
+      "type": "multiple-answer-choice",
+      "prompt": "A three-year-old phone is slow to open every app, even offline. Its storage is 98% full, it has not been restarted for months, and it is a year behind on updates. Battery health is good. Which THREE actions should the user take?",
+      "choose": 3,
+      "options": [
+        {"id": "a", "text": "Replace the battery", "explanation": "Battery health is good, so a new battery would not speed up the phone."},
+        {"id": "b", "text": "Replace the SIM card", "explanation": "The SIM card connects the phone to the carrier. It does not affect how fast apps open."},
+        {"id": "c", "text": "Recalibrate the touch screen", "explanation": "The problem is slow apps, not taps that land in the wrong place."},
+        {"id": "d", "text": "Restart the phone"},
+        {"id": "e", "text": "Delete unused apps and files"},
+        {"id": "f", "text": "Install the system updates"}
+      ],
+      "answer": ["d", "e", "f"],
+      "explanation": "A restart clears memory, free storage gives the system room to work, and updates bring performance fixes. The evidence in this case points to all three."
+    },
+    {
+      "id": "220-1201-5.4-012",
+      "objective": "5.4",
+      "type": "matching",
+      "prompt": "A repair shop checks five faulty phones. Match each part to the symptom that shows it has failed.",
+      "options": [
+        {"id": "a", "text": "Charging port"},
+        {"id": "b", "text": "Earpiece speaker"},
+        {"id": "c", "text": "Display panel"},
+        {"id": "d", "text": "Wi-Fi antenna"},
+        {"id": "e", "text": "Battery"}
+      ],
+      "targets": [
+        {"id": "1", "text": "Callers cannot be heard in normal calls, but can be heard on loudspeaker"},
+        {"id": "2", "text": "Black blotches and coloured lines spread out from one corner"},
+        {"id": "3", "text": "No cable charges the phone, but a wireless charger does"},
+        {"id": "4", "text": "The phone turns off at 30% and shows a maximum capacity of 68%"},
+        {"id": "5", "text": "Signal is weak even beside the access point, but Bluetooth and calls are fine"}
+      ],
+      "answer": [
+        {"target": "1", "option": "b"},
+        {"target": "2", "option": "c"},
+        {"target": "3", "option": "a"},
+        {"target": "4", "option": "e"},
+        {"target": "5", "option": "d"}
+      ],
+      "explanation": "If only the loudspeaker works, the earpiece speaker has failed. A broken display panel shows blotches and lines. If only wireless charging works, the port is at fault. Early shutdown with low capacity means a worn battery, and weak signal at close range suggests an antenna fault."
+    },
+    {
+      "id": "220-1201-5.4-013",
+      "objective": "5.4",
+      "type": "matching",
+      "prompt": "Match each cause to the phone or tablet problem it explains.",
+      "options": [
+        {"id": "a", "text": "MDM policy"},
+        {"id": "b", "text": "Rotation lock"},
+        {"id": "c", "text": "Wrong APN settings"},
+        {"id": "d", "text": "Battery saver mode"},
+        {"id": "e", "text": "Location permission turned off"}
+      ],
+      "targets": [
+        {"id": "1", "text": "New mail only arrives when the user opens the app or plugs the phone in"},
+        {"id": "2", "text": "A company phone refuses to install a game that installs on personal phones"},
+        {"id": "3", "text": "A map app opens and loads streets, but cannot show where the user is"},
+        {"id": "4", "text": "Calls work with a new carrier's SIM card, but mobile data does not"},
+        {"id": "5", "text": "The picture does not turn when the user holds the tablet on its side"}
+      ],
+      "answer": [
+        {"target": "1", "option": "d"},
+        {"target": "2", "option": "a"},
+        {"target": "3", "option": "e"},
+        {"target": "4", "option": "c"},
+        {"target": "5", "option": "b"}
+      ],
+      "explanation": "Battery saver limits background sync, and an MDM policy can block apps on managed devices. Maps need location permission to find the user, mobile data needs the carrier's correct APN, and rotation lock keeps the screen in one position."
+    },
+    {
+      "id": "220-1201-5.4-014",
+      "objective": "5.4",
+      "type": "matching",
+      "prompt": "Users report problems with touch, pens and pointers. Match each cause to its symptom.",
+      "options": [
+        {"id": "a", "text": "Worn stylus nib"},
+        {"id": "b", "text": "Faulty pointing stick"},
+        {"id": "c", "text": "Incompatible stylus"},
+        {"id": "d", "text": "Water on the screen"},
+        {"id": "e", "text": "Thick screen protector"}
+      ],
+      "targets": [
+        {"id": "1", "text": "A laptop's pointer creeps on its own, but stops when the stick is turned off"},
+        {"id": "2", "text": "Random taps appear in the rain, then stop once the user wipes the glass"},
+        {"id": "3", "text": "Light touches have been ignored since a cover was stuck to the glass"},
+        {"id": "4", "text": "A new, charged pen never writes on this tablet, but works on another model"},
+        {"id": "5", "text": "A pen that worked well now skips and scratches, and its tip is flat"}
+      ],
+      "answer": [
+        {"target": "1", "option": "b"},
+        {"target": "2", "option": "d"},
+        {"target": "3", "option": "e"},
+        {"target": "4", "option": "c"},
+        {"target": "5", "option": "a"}
+      ],
+      "explanation": "A faulty pointing stick can cause cursor drift. Water conducts like a finger and causes false taps, while a thick protector makes touch less sensitive. Active pens only work with devices that support them, and their nibs wear down with use."
+    },
+    {
+      "id": "220-1201-5.4-015",
+      "objective": "5.4",
+      "type": "ordering",
+      "prompt": "A technician is replacing the internal battery in a phone. Put the steps in order, from first to last.",
+      "items": [
+        {"id": "a", "text": "Open the phone's case"},
+        {"id": "b", "text": "Close the case and test charging"},
+        {"id": "c", "text": "Fit the new battery and plug it in"},
+        {"id": "d", "text": "Unplug the old battery's connector"},
+        {"id": "e", "text": "Lift the old battery out"},
+        {"id": "f", "text": "Turn the phone off"}
+      ],
+      "answer": ["f", "a", "d", "e", "c", "b"],
+      "explanation": "Turn the power off before opening the case. Disconnect the old battery before lifting it out, so that its cable does not tear, and only then is there room for the new one. Test once the phone is back together."
+    }
+  ]
+}

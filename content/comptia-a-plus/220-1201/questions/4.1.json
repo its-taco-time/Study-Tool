@@ -56,6 +56,233 @@
       ],
       "answer": "c",
       "explanation": "Virtual machines running at the same time each use their own share of the host's RAM. Three virtual machines at 8 GB plus 8 GB for the host is 32 GB."
+    },
+    {
+      "id": "220-1201-4.1-005",
+      "objective": "4.1",
+      "type": "single-answer-choice",
+      "prompt": "A developer wants to pack a web application with its libraries so that it runs the same way on many Linux servers. Each copy must start within seconds and share the host's kernel. What should the developer use?",
+      "options": [
+        {"id": "a", "text": "Type 1 hypervisors", "explanation": "A Type 1 hypervisor runs full virtual machines. Each one has its own kernel and takes longer to start."},
+        {"id": "b", "text": "Type 2 hypervisors", "explanation": "A Type 2 hypervisor also runs full virtual machines, on top of a desktop operating system. Each has its own kernel."},
+        {"id": "c", "text": "Containers"},
+        {"id": "d", "text": "Virtual desktops", "explanation": "A virtual desktop gives a user a full operating system to work in. It is not a way to package one application."}
+      ],
+      "answer": "c",
+      "explanation": "A container holds an application and its libraries but uses the kernel of the host. This makes it small, quick to start and easy to move between servers."
+    },
+    {
+      "id": "220-1201-4.1-006",
+      "objective": "4.1",
+      "type": "single-answer-choice",
+      "prompt": "A user has a Windows 11 laptop for daily work. They also want to run one Linux virtual machine in a window, next to their normal applications. What should a technician install?",
+      "options": [
+        {"id": "a", "text": "A thin client application for Windows", "explanation": "A thin client connects to a desktop on another computer. It does not run a virtual machine on the laptop."},
+        {"id": "b", "text": "A Type 1 hypervisor in place of Windows", "explanation": "This would remove the Windows installation that the user needs for daily work."},
+        {"id": "c", "text": "A Type 2 hypervisor on Windows"},
+        {"id": "d", "text": "A second SSD with Linux for dual booting", "explanation": "With dual boot, only one operating system runs at a time, so Linux could not run in a window."}
+      ],
+      "answer": "c",
+      "explanation": "A Type 2 hypervisor installs like any other application on the existing operating system. It suits a user who wants a virtual machine next to their normal work."
+    },
+    {
+      "id": "220-1201-4.1-007",
+      "objective": "4.1",
+      "type": "single-answer-choice",
+      "prompt": "A clinic wants its staff to work from thin clients that show full Windows desktops. By law, the desktops and the patient data must stay on the clinic's own servers. Which solution fits?",
+      "options": [
+        {"id": "a", "text": "On-premises virtual desktop infrastructure (VDI)"},
+        {"id": "b", "text": "Web applications supplied by a software company", "explanation": "The software company would hold the data, and staff would not get full Windows desktops."},
+        {"id": "c", "text": "A Type 2 hypervisor installed on each thin client", "explanation": "A thin client has too little power and storage to run virtual machines by itself, and patient data would leave the servers."},
+        {"id": "d", "text": "Virtual desktops rented from a public cloud provider", "explanation": "The desktops and data would sit in the provider's data centres, not on the clinic's own servers."}
+      ],
+      "answer": "a",
+      "explanation": "VDI runs each user's desktop as a virtual machine on central servers. With an on-premises system, those servers belong to the clinic and stay under its control."
+    },
+    {
+      "id": "220-1201-4.1-008",
+      "objective": "4.1",
+      "type": "single-answer-choice",
+      "prompt": "A company takes on 200 temporary staff for three months. Each person needs a managed Windows desktop that they can open from their own computer. The company has no spare servers and does not want to buy any. What should it choose?",
+      "options": [
+        {"id": "a", "text": "A hypervisor on each own computer", "explanation": "The company would have to set up and manage virtual machines on 200 computers that it does not own."},
+        {"id": "b", "text": "A container for each staff member", "explanation": "Containers package applications for servers. They do not give a user a full Windows desktop."},
+        {"id": "c", "text": "On-premises virtual desktops", "explanation": "The company would have to buy servers for 200 desktops, which it does not want to do."},
+        {"id": "d", "text": "Cloud-hosted virtual desktops"}
+      ],
+      "answer": "d",
+      "explanation": "A cloud provider runs the desktops on its own hardware and charges for the time they are used. The company can add 200 desktops quickly and stop paying after three months."
+    },
+    {
+      "id": "220-1201-4.1-009",
+      "objective": "4.1",
+      "type": "single-answer-choice",
+      "prompt": "A user needs two versions of the same program on one PC, but installing one version breaks the other. The PC does not have enough free RAM to run a second operating system. What is the best solution?",
+      "options": [
+        {"id": "a", "text": "Use application virtualisation for one of the versions"},
+        {"id": "b", "text": "Install the two versions in different folders", "explanation": "The versions already conflict when they are installed together. Shared settings and system files can clash whatever the folder is."},
+        {"id": "c", "text": "Run one of the versions inside a new virtual machine", "explanation": "A virtual machine needs its own operating system, and the PC does not have enough RAM for that."},
+        {"id": "d", "text": "Connect the PC to a much faster network link", "explanation": "The network has no effect on a conflict between two programs on the same PC."}
+      ],
+      "answer": "a",
+      "explanation": "Application virtualisation runs a program in its own isolated space, away from the settings and files of other programs. It does not need a second operating system."
+    },
+    {
+      "id": "220-1201-4.1-010",
+      "objective": "4.1",
+      "type": "single-answer-choice",
+      "prompt": "A technician creates four virtual machines on a 1 TB drive. Each has a dynamically expanding virtual disk with a limit of 500 GB. After some months, all four machines pause at the same moment with storage errors. What is the most likely cause?",
+      "options": [
+        {"id": "a", "text": "The guest operating systems have run out of virtual memory", "explanation": "A lack of memory in a guest slows down that guest. It would not pause all four with storage errors."},
+        {"id": "b", "text": "The virtual disks have grown and filled the host's drive"},
+        {"id": "c", "text": "The hypervisor has turned off virtualisation in the firmware", "explanation": "A hypervisor does not change this setting, and without it the machines would not start at all."},
+        {"id": "d", "text": "The virtual network adapters have lost their connection", "explanation": "A network fault would stop the machines from communicating. It would not cause storage errors."}
+      ],
+      "answer": "b",
+      "explanation": "A dynamically expanding disk starts small and grows as the guest saves data. Four disks with a limit of 500 GB can need 2 TB, which is more than the drive can hold."
+    },
+    {
+      "id": "220-1201-4.1-011",
+      "objective": "4.1",
+      "type": "single-answer-choice",
+      "prompt": "A technician applies security updates to a host computer every month. A scan shows that the Windows virtual machine running on it is missing two years of updates. What should the technician do?",
+      "options": [
+        {"id": "a", "text": "Install the updates inside the virtual machine as well"},
+        {"id": "b", "text": "Restart the host so that the updates reach the guest", "explanation": "Updates on the host never pass to a guest, however many times the host is restarted."},
+        {"id": "c", "text": "Ignore the result, because the host protects the guest", "explanation": "The guest has its own operating system with its own weaknesses. An attacker can still target it."},
+        {"id": "d", "text": "Give the virtual machine more RAM and processor cores", "explanation": "More resources may make the guest faster, but they do not fix its security weaknesses."}
+      ],
+      "answer": "a",
+      "explanation": "A guest operating system is separate from the host. It needs its own updates and security software, just like a physical computer."
+    },
+    {
+      "id": "220-1201-4.1-012",
+      "objective": "4.1",
+      "type": "single-answer-choice",
+      "prompt": "A company worries about VM escape, where an attacker breaks out of a guest and reaches the host. Which action does most to reduce this risk?",
+      "options": [
+        {"id": "a", "text": "Give each guest its own static IP address", "explanation": "An IP address identifies a guest on the network. It does not strengthen the barrier between guest and host."},
+        {"id": "b", "text": "Keep the hypervisor software up to date"},
+        {"id": "c", "text": "Store each guest on a fixed-size virtual disk", "explanation": "The type of virtual disk affects space and speed, not the separation between guest and host."},
+        {"id": "d", "text": "Take a snapshot of every guest each day", "explanation": "A snapshot helps to restore a guest later. It does not stop an attacker from reaching the host."}
+      ],
+      "answer": "b",
+      "explanation": "The hypervisor keeps guests apart from the host. VM escape attacks use weaknesses in the hypervisor, so updates that fix those weaknesses are the best defence."
+    },
+    {
+      "id": "220-1201-4.1-013",
+      "objective": "4.1",
+      "type": "multiple-answer-choice",
+      "prompt": "Five virtual machines run slowly on a host. CPU use is 20%, half of the RAM is free, and the only drive, an old hard disk, is busy 100% of the time. Which TWO changes should help the most?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "Upgrade the host to a faster network card", "explanation": "Nothing points to the network. The drive is the part that is fully busy."},
+        {"id": "b", "text": "Install more memory in the host computer", "explanation": "Half of the memory is already free, so more would stay unused."},
+        {"id": "c", "text": "Spread the virtual disks over several drives"},
+        {"id": "d", "text": "Assign more virtual CPUs to each machine", "explanation": "CPU use is only 20%, so the machines are not short of processing power."},
+        {"id": "e", "text": "Move the virtual disks to an NVMe SSD"}
+      ],
+      "answer": ["c", "e"],
+      "explanation": "All five machines wait for the same slow drive. A faster drive, or several drives that share the work, removes that bottleneck."
+    },
+    {
+      "id": "220-1201-4.1-014",
+      "objective": "4.1",
+      "type": "multiple-answer-choice",
+      "prompt": "A web developer has one Windows PC. They want to use virtual machines to test a website on Linux and on an older version of Windows. Which TWO things do they need?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "Enough free disk space for each guest system"},
+        {"id": "b", "text": "A separate network card for each guest system", "explanation": "The hypervisor gives each guest a virtual network adapter, and all of them can share one physical card."},
+        {"id": "c", "text": "An installation image for each guest system"},
+        {"id": "d", "text": "A separate monitor and keyboard for each guest", "explanation": "Guests run in windows on the host and share its monitor and keyboard."},
+        {"id": "e", "text": "A separate physical drive for each guest system", "explanation": "Virtual disks are files, so several guests can share one physical drive."}
+      ],
+      "answer": ["a", "c"],
+      "explanation": "Each guest needs its own operating system, installed from an image, and space for its virtual disk. The hypervisor shares the rest of the PC's hardware between the guests."
+    },
+    {
+      "id": "220-1201-4.1-015",
+      "objective": "4.1",
+      "type": "matching",
+      "prompt": "Match each virtualisation term to its description.",
+      "options": [
+        {"id": "a", "text": "Guest"},
+        {"id": "b", "text": "Snapshot"},
+        {"id": "c", "text": "Container image"},
+        {"id": "d", "text": "Host"},
+        {"id": "e", "text": "Hypervisor"}
+      ],
+      "targets": [
+        {"id": "1", "text": "The physical computer that provides the CPU, RAM and storage"},
+        {"id": "2", "text": "A saved state of a virtual machine at one point in time"},
+        {"id": "3", "text": "The software that creates and runs virtual machines"},
+        {"id": "4", "text": "A package used to start copies of one application"},
+        {"id": "5", "text": "An operating system that runs inside a virtual machine"}
+      ],
+      "answer": [
+        {"target": "1", "option": "d"},
+        {"target": "2", "option": "b"},
+        {"target": "3", "option": "e"},
+        {"target": "4", "option": "c"},
+        {"target": "5", "option": "a"}
+      ],
+      "explanation": "The hypervisor shares the hardware of the host between the guests. A snapshot records the state of one virtual machine, and a container image is a template for an application rather than a full computer."
+    },
+    {
+      "id": "220-1201-4.1-016",
+      "objective": "4.1",
+      "type": "matching",
+      "prompt": "Match each virtual network setting to the result for a virtual machine.",
+      "options": [
+        {"id": "a", "text": "Adapter disconnected"},
+        {"id": "b", "text": "Host-only"},
+        {"id": "c", "text": "NAT"},
+        {"id": "d", "text": "Bridged"}
+      ],
+      "targets": [
+        {"id": "1", "text": "Can talk to the host, but not to the LAN or the internet"},
+        {"id": "2", "text": "Reaches the internet by sharing the IP address of the host"},
+        {"id": "3", "text": "Has no network link at all, not even to the host"},
+        {"id": "4", "text": "Joins the office LAN as its own device, with an address from the LAN"}
+      ],
+      "answer": [
+        {"target": "1", "option": "b"},
+        {"target": "2", "option": "c"},
+        {"target": "3", "option": "a"},
+        {"target": "4", "option": "d"}
+      ],
+      "explanation": "A bridged machine appears on the LAN like a physical PC, and a NAT machine hides behind the address of the host. Host-only limits traffic to the host, and a disconnected adapter stops all traffic."
+    },
+    {
+      "id": "220-1201-4.1-017",
+      "objective": "4.1",
+      "type": "ordering",
+      "prompt": "A user runs a Linux application in a virtual machine on a Windows PC with a Type 2 hypervisor. Put the layers in order from the bottom (closest to the hardware) to the top.",
+      "items": [
+        {"id": "a", "text": "Windows host operating system"},
+        {"id": "b", "text": "Linux guest operating system"},
+        {"id": "c", "text": "Linux application"},
+        {"id": "d", "text": "Type 2 hypervisor"},
+        {"id": "e", "text": "Physical hardware"}
+      ],
+      "answer": ["e", "a", "d", "b", "c"],
+      "explanation": "A Type 2 hypervisor is an application, so it needs the host operating system beneath it. The guest operating system runs on the hypervisor, and the application runs on the guest."
+    },
+    {
+      "id": "220-1201-4.1-018",
+      "objective": "4.1",
+      "type": "ordering",
+      "prompt": "A technician wants to open a suspicious file safely in a new virtual machine and then return the machine to a clean state. Put the steps in order, from first to last.",
+      "items": [
+        {"id": "a", "text": "Install the guest operating system"},
+        {"id": "b", "text": "Take a snapshot of the clean guest"},
+        {"id": "c", "text": "Open the suspicious file in the guest"},
+        {"id": "d", "text": "Go back to the snapshot"},
+        {"id": "e", "text": "Create an empty virtual machine"}
+      ],
+      "answer": ["e", "a", "b", "c", "d"],
+      "explanation": "The snapshot must be taken after the operating system is installed but before the file is opened. Going back to it removes any changes that the file made to the guest."
     }
   ]
 }

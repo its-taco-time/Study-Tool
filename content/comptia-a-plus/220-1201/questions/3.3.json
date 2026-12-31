@@ -56,6 +56,89 @@
       ],
       "answer": ["a", "c"],
       "explanation": "Each DDR generation has its notch in a different place, so a module from another generation cannot be pushed into the slot. Lining up the notch with the key in the slot also stops the module going in backwards."
+    },
+    {
+      "id": "220-1201-3.3-005",
+      "objective": "3.3",
+      "type": "single-answer-choice",
+      "prompt": "A desktop PC has one 3200 MT/s DDR4 module. A user adds a second DDR4 module rated at 2666 MT/s, and the PC starts normally. At what speed will the memory most likely run?",
+      "options": [
+        {"id": "a", "text": "Both modules at 3200 MT/s", "explanation": "The slower module is not rated for this speed, so the board does not choose it."},
+        {"id": "b", "text": "Both modules at 2666 MT/s"},
+        {"id": "c", "text": "Each module at its own rated speed", "explanation": "The memory controller runs all the modules at one shared speed."},
+        {"id": "d", "text": "Both modules at 5866 MT/s", "explanation": "The speeds of two modules do not add together."}
+      ],
+      "answer": "b",
+      "explanation": "All the modules run at one speed that every module can support. This is normally the speed of the slowest module."
+    },
+    {
+      "id": "220-1201-3.3-006",
+      "objective": "3.3",
+      "type": "single-answer-choice",
+      "prompt": "A workstation motherboard supports quad-channel memory. What is the smallest number of matching modules that uses all the channels?",
+      "options": [
+        {"id": "a", "text": "8", "explanation": "Eight modules put two on each channel. This works, but it is more than the smallest number."},
+        {"id": "b", "text": "4"},
+        {"id": "c", "text": "3", "explanation": "Three modules leave one channel empty."},
+        {"id": "d", "text": "2", "explanation": "Two modules fill only two channels, which gives dual-channel mode."}
+      ],
+      "answer": "b",
+      "explanation": "Each channel needs at least one module. Four channels need four matching modules, placed in the slots that the manual shows."
+    },
+    {
+      "id": "220-1201-3.3-007",
+      "objective": "3.3",
+      "type": "single-answer-choice",
+      "prompt": "A technician looks at two DDR4 DIMMs of the same capacity. One has eight memory chips and the other has nine identical memory chips. What does the ninth chip most likely show?",
+      "options": [
+        {"id": "a", "text": "The module is dual-channel", "explanation": "Dual-channel mode comes from how modules are placed on the motherboard, not from a chip on the module."},
+        {"id": "b", "text": "The module is a DDR5 type", "explanation": "The number of chips does not show the DDR generation, and the module is known to be DDR4."},
+        {"id": "c", "text": "The module is for laptops", "explanation": "Laptop modules are shorter SODIMMs. Both of these modules are DIMMs."},
+        {"id": "d", "text": "The module supports ECC"}
+      ],
+      "answer": "d",
+      "explanation": "ECC memory must store extra check bits. On a DDR4 module with eight data chips, a ninth chip holds these bits."
+    },
+    {
+      "id": "220-1201-3.3-008",
+      "objective": "3.3",
+      "type": "multiple-answer-choice",
+      "prompt": "A desktop motherboard has four full-size slots for non-ECC DDR5, with a limit of 48 GB per slot. A user wants 64 GB in total, running in dual-channel mode. Which TWO sets of non-ECC memory would work?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "Four 16 GB DDR5 DIMMs"},
+        {"id": "b", "text": "Two 32 GB DDR5 DIMMs"},
+        {"id": "c", "text": "Two 32 GB DDR5 SODIMMs", "explanation": "SODIMMs are too short for full-size desktop slots."},
+        {"id": "d", "text": "Two 32 GB DDR4 DIMMs", "explanation": "DDR4 modules do not fit in DDR5 slots."},
+        {"id": "e", "text": "One 64 GB DDR5 DIMM", "explanation": "One module cannot use two channels, and this one is over the limit for each slot."}
+      ],
+      "answer": ["a", "b"],
+      "explanation": "Both sets give 64 GB, match the slot type and stay under the limit for each slot. An even number of matching modules can fill both channels equally."
+    },
+    {
+      "id": "220-1201-3.3-009",
+      "objective": "3.3",
+      "type": "matching",
+      "prompt": "Match each memory type to its standard voltage and the number of pins on its desktop module.",
+      "options": [
+        {"id": "a", "text": "DDR4"},
+        {"id": "b", "text": "DDR5"},
+        {"id": "c", "text": "DDR3"},
+        {"id": "d", "text": "DDR2"}
+      ],
+      "targets": [
+        {"id": "1", "text": "1.8 V, 240 pins"},
+        {"id": "2", "text": "1.2 V, 288 pins"},
+        {"id": "3", "text": "1.5 V, 240 pins"},
+        {"id": "4", "text": "1.1 V, 288 pins"}
+      ],
+      "answer": [
+        {"target": "1", "option": "d"},
+        {"target": "2", "option": "a"},
+        {"target": "3", "option": "c"},
+        {"target": "4", "option": "b"}
+      ],
+      "explanation": "The standard voltage falls with each generation, from 1.8 V for DDR2 to 1.1 V for DDR5. DDR2 and DDR3 DIMMs have 240 pins, and DDR4 and DDR5 DIMMs have 288."
     }
   ]
 }

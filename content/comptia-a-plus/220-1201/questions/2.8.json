@@ -69,6 +69,66 @@
       ],
       "answer": "d",
       "explanation": "A loopback plug connects the port's transmit pins to its receive pins, so the port receives what it sends. This shows whether the port works."
+    },
+    {
+      "id": "220-1201-2.8-006",
+      "objective": "2.8",
+      "type": "single-answer-choice",
+      "prompt": "A technician makes a patch cable, but the PC gets no link with it. Which tool shows whether each wire goes to the correct pin at the other end?",
+      "options": [
+        {"id": "a", "text": "Network tap", "explanation": "A network tap copies traffic for monitoring. It does not check wiring."},
+        {"id": "b", "text": "Cable tester"},
+        {"id": "c", "text": "Toner probe", "explanation": "A toner probe finds where a cable runs. It does not check the order of its wires."},
+        {"id": "d", "text": "Loopback plug", "explanation": "A loopback plug tests a network port. It does not check the wires in a cable."}
+      ],
+      "answer": "b",
+      "explanation": "A cable tester sends a signal down each wire in turn. It shows breaks, short circuits and wires on the wrong pins."
+    },
+    {
+      "id": "220-1201-2.8-007",
+      "objective": "2.8",
+      "type": "ordering",
+      "prompt": "A technician adds an RJ45 plug to one end of an Ethernet cable. Put the steps in order, from first to last.",
+      "items": [
+        {"id": "a", "text": "Strip the outer jacket from the end"},
+        {"id": "b", "text": "Crimp the plug onto the cable"},
+        {"id": "c", "text": "Test the finished cable"},
+        {"id": "d", "text": "Untwist the pairs and line up the wires"},
+        {"id": "e", "text": "Push the even wires fully into the plug"},
+        {"id": "f", "text": "Cut the lined-up wires to an even length"}
+      ],
+      "answer": ["a", "d", "f", "e", "b", "c"],
+      "explanation": "The jacket must come off before the wires can be lined up in T568A or T568B order. Trimmed, even wires reach the end of the plug, the crimper then fixes them in place, and a test checks the result."
+    },
+    {
+      "id": "220-1201-2.8-008",
+      "objective": "2.8",
+      "type": "single-answer-choice",
+      "prompt": "A security analyst wants a monitoring PC to get a copy of all traffic on the cable between a router and a switch. The switch has no settings that can be changed. Which tool should they add to the link?",
+      "options": [
+        {"id": "a", "text": "Network tap"},
+        {"id": "b", "text": "Cable tester", "explanation": "A cable tester checks the wires in a cable. It does not copy live traffic."},
+        {"id": "c", "text": "Loopback plug", "explanation": "A loopback plug sends a port's own signals back to it. It cannot sit in a live link."},
+        {"id": "d", "text": "Toner probe", "explanation": "A toner probe helps to find a cable. It cannot capture traffic."}
+      ],
+      "answer": "a",
+      "explanation": "A network tap sits in the link and sends a copy of the traffic to a monitoring device, without any change to the switch."
+    },
+    {
+      "id": "220-1201-2.8-009",
+      "objective": "2.8",
+      "type": "multiple-answer-choice",
+      "prompt": "A technician runs solid Ethernet cable from a patch panel to a wall jack. Both ends attach to terminals that cut into the wires. Which TWO tools does the technician need to attach the cable?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "Network tap", "explanation": "A network tap copies traffic on a working link. It does not attach cable."},
+        {"id": "b", "text": "Cable stripper"},
+        {"id": "c", "text": "Punchdown tool"},
+        {"id": "d", "text": "Crimper", "explanation": "A crimper attaches plugs such as RJ45. Neither end of this cable gets a plug."},
+        {"id": "e", "text": "Loopback plug", "explanation": "A loopback plug tests a network port. It does not attach cable."}
+      ],
+      "answer": ["b", "c"],
+      "explanation": "The cable stripper removes the outer jacket without damage to the wires. The punchdown tool then pushes each wire into its terminal on the panel and the jack."
     }
   ]
 }

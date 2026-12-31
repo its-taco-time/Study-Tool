@@ -1,0 +1,250 @@
+{
+  "questions": [
+    {
+      "id": "220-1201-5.6-001",
+      "objective": "5.6",
+      "type": "single-answer-choice",
+      "prompt": "A laser printer puts a thin black line down the same place on every page, including the test page from its own menu. Scans sent to email look clean. What is the most likely cause?",
+      "options": [
+        {"id": "a", "text": "A worn paper pickup roller", "explanation": "A worn pickup roller causes feeding problems, not a line on the page."},
+        {"id": "b", "text": "A scratched imaging drum"},
+        {"id": "c", "text": "A dirty flatbed scanner glass", "explanation": "The scans look clean, and test pages do not use the scanner."},
+        {"id": "d", "text": "An incorrect printer driver", "explanation": "The printer's own test page does not use the PC's driver, and it shows the line too."}
+      ],
+      "answer": "b",
+      "explanation": "A scratch on the drum marks each page in the same place as the drum turns. It affects all prints, whatever their source."
+    },
+    {
+      "id": "220-1201-5.6-002",
+      "objective": "5.6",
+      "type": "single-answer-choice",
+      "prompt": "After a PC was replaced, its print jobs come out as pages of random symbols. Other PCs print well to the same printer. What is the best fix?",
+      "options": [
+        {"id": "a", "text": "Clean the fuser and rollers in the printer", "explanation": "The printer works for other PCs, so its hardware is not the cause."},
+        {"id": "b", "text": "Replace the toner cartridge in the printer", "explanation": "Other PCs print well, so the toner is fine."},
+        {"id": "c", "text": "Reload the paper tray with a heavier paper", "explanation": "Paper weight can affect feeding, but it does not turn text into symbols."},
+        {"id": "d", "text": "Install the correct printer driver on the PC"}
+      ],
+      "answer": "d",
+      "explanation": "The wrong driver sends data in a language that the printer cannot read, so it prints symbols. Only the new PC is affected, so the fix belongs there."
+    },
+    {
+      "id": "220-1201-5.6-003",
+      "objective": "5.6",
+      "type": "single-answer-choice",
+      "prompt": "Pages from a laser printer show a faint second copy of the letterhead lower down the same page. The toner does not smudge. What is the most likely cause?",
+      "options": [
+        {"id": "a", "text": "A driver that is set to print two copies", "explanation": "This would print extra pages, not a faint second image on the same page."},
+        {"id": "b", "text": "A drum that is not being fully cleaned"},
+        {"id": "c", "text": "A separation pad that is badly worn", "explanation": "A worn separation pad lets several sheets feed at once. It does not repeat an image."},
+        {"id": "d", "text": "A paper tray that is loaded with too many sheets", "explanation": "An overfilled tray causes jams and misfeeds, not repeated images."}
+      ],
+      "answer": "b",
+      "explanation": "This is ghosting. Part of the last image stays on the drum and prints again on the drum's next turn."
+    },
+    {
+      "id": "220-1201-5.6-004",
+      "objective": "5.6",
+      "type": "single-answer-choice",
+      "prompt": "Receipts from the thermal printer on one till are faint. The same paper rolls give dark receipts on the next till. What should a technician try first?",
+      "options": [
+        {"id": "a", "text": "Refill the toner cartridge", "explanation": "Thermal printers use heat and special paper, not toner."},
+        {"id": "b", "text": "Clean the printhead"},
+        {"id": "c", "text": "Load rolls of plain paper", "explanation": "Plain paper does not darken with heat, so receipts would come out blank."},
+        {"id": "d", "text": "Replace the ink ribbon", "explanation": "Receipt printers that use heat-sensitive paper have no ribbon."}
+      ],
+      "answer": "b",
+      "explanation": "The paper works in another printer, so it is not at fault. Dirt on the printhead's heating element stops heat from reaching the paper and makes print faint."
+    },
+    {
+      "id": "220-1201-5.6-005",
+      "objective": "5.6",
+      "type": "single-answer-choice",
+      "prompt": "A printer jams often, from every tray, since the office opened paper that was kept in a damp basement. The sheets feel wavy. The rollers are new and the paper path is clear. What is the best fix?",
+      "options": [
+        {"id": "a", "text": "Update the printer's firmware", "explanation": "The jams began with the damp paper, not with a software change."},
+        {"id": "b", "text": "Load fresh, dry paper"},
+        {"id": "c", "text": "Lower the print resolution", "explanation": "Resolution changes image detail, not the way paper moves."},
+        {"id": "d", "text": "Replace the pickup rollers", "explanation": "The rollers are already new, and every tray jams."}
+      ],
+      "answer": "b",
+      "explanation": "Damp paper curls and sticks together, so it jams. Paper should be kept sealed in a dry place."
+    },
+    {
+      "id": "220-1201-5.6-006",
+      "objective": "5.6",
+      "type": "single-answer-choice",
+      "prompt": "A print server shows one job stuck on 'Deleting', with twenty more waiting behind it. The printer is ready and prints its own test page. Sending new jobs only makes the list longer. What should the technician do?",
+      "options": [
+        {"id": "a", "text": "Restart the print spooler service on the server"},
+        {"id": "b", "text": "Ask each of the users to send their print jobs again", "explanation": "New jobs join the back of the same stuck queue."},
+        {"id": "c", "text": "Reset the printer to its factory default settings", "explanation": "The printer is ready and working. The fault is in the server's queue."},
+        {"id": "d", "text": "Replace the network cable at the back of the printer", "explanation": "The first job is stuck in the server's own queue, and nothing suggests a broken link."}
+      ],
+      "answer": "a",
+      "explanation": "The spooler manages the queue. Restarting it, and clearing the stuck job's files if needed, lets the waiting jobs print."
+    },
+    {
+      "id": "220-1201-5.6-007",
+      "objective": "5.6",
+      "type": "single-answer-choice",
+      "prompt": "A technician fits an extra paper tray to an office printer. The printer's own screen lists the tray and can copy from it, but PCs do not offer it as a paper source. What is the best fix?",
+      "options": [
+        {"id": "a", "text": "Give the printer a new static IP address", "explanation": "The PCs can already reach the printer. They only lack the tray option."},
+        {"id": "b", "text": "Fit a new set of pickup rollers to the tray", "explanation": "The tray already feeds paper for copies, so its rollers work."},
+        {"id": "c", "text": "Add the tray in the driver's device settings"},
+        {"id": "d", "text": "Push the tray in again until it clicks into place", "explanation": "The printer already detects the tray and copies from it."}
+      ],
+      "answer": "c",
+      "explanation": "The hardware works, but the driver on the PCs does not know that the tray exists. Turning it on in the driver adds it to the list of paper sources."
+    },
+    {
+      "id": "220-1201-5.6-008",
+      "objective": "5.6",
+      "type": "single-answer-choice",
+      "prompt": "A printer often reports no paper in tray 1, although the tray is full. The roller can be heard slipping on the top sheet. The same paper feeds well from tray 2. What should the technician do?",
+      "options": [
+        {"id": "a", "text": "Replace the tray 1 pickup roller"},
+        {"id": "b", "text": "Replace the paper in both trays", "explanation": "The same paper feeds well from tray 2."},
+        {"id": "c", "text": "Replace the printer's fuser unit", "explanation": "The fuser bonds toner to paper later in the process. The paper never gets that far."},
+        {"id": "d", "text": "Replace the laser printer's drum", "explanation": "The drum forms the image. It does not pull paper from the tray."}
+      ],
+      "answer": "a",
+      "explanation": "A worn, smooth roller cannot grip the paper, so it slips. Only tray 1 fails, so its own roller is the cause."
+    },
+    {
+      "id": "220-1201-5.6-009",
+      "objective": "5.6",
+      "type": "single-answer-choice",
+      "prompt": "A company replaces its router, and its network changes from 192.168.1.x to 192.168.10.x. All PCs can browse the web, but none can print. The printer's screen shows a static address of 192.168.1.50. What is the best fix?",
+      "options": [
+        {"id": "a", "text": "Replace the printer's built-in network card", "explanation": "Nothing shows a hardware fault. The trouble began with the address change."},
+        {"id": "b", "text": "Change the PCs back to 192.168.1.x addresses", "explanation": "The PCs would then lose the internet, because the new router uses the new range."},
+        {"id": "c", "text": "Reinstall the printer driver on every one of the PCs", "explanation": "A new driver would still not reach a printer that is on the wrong subnet."},
+        {"id": "d", "text": "Give the printer an address in the new range"}
+      ],
+      "answer": "d",
+      "explanation": "The printer kept its old static address, so it is no longer on the same subnet as the PCs. It needs an address that fits the new network."
+    },
+    {
+      "id": "220-1201-5.6-010",
+      "objective": "5.6",
+      "type": "multiple-answer-choice",
+      "prompt": "A laser printer often pulls two or three sheets from the tray at once. The paper is the correct size. Which TWO are the most likely causes?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "Sheets that are stuck together"},
+        {"id": "b", "text": "A fuser that is not hot enough", "explanation": "A cool fuser leaves toner that rubs off. It does not affect the tray."},
+        {"id": "c", "text": "A toner cartridge that is low", "explanation": "Low toner makes print faded. It does not affect how sheets feed."},
+        {"id": "d", "text": "A worn separation pad"},
+        {"id": "e", "text": "A driver that is out of date", "explanation": "The driver turns documents into print data. It does not separate sheets."}
+      ],
+      "answer": ["a", "d"],
+      "explanation": "The separation pad holds back all but the top sheet, so a worn pad lets extra sheets through. Sheets that cling together also feed as one, so fan the paper before loading it."
+    },
+    {
+      "id": "220-1201-5.6-011",
+      "objective": "5.6",
+      "type": "multiple-answer-choice",
+      "prompt": "Random toner specks have appeared on every laser print since a cartridge was changed. There is loose toner inside the printer, and some leaks out when the cartridge is moved. Which TWO actions should the technician take?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "Replace the tray's pickup rollers", "explanation": "Pickup rollers move paper from the tray. They are not the source of the loose toner."},
+        {"id": "b", "text": "Clean the inside with a toner vacuum"},
+        {"id": "c", "text": "Reinstall the driver on each PC", "explanation": "The driver is not involved. Loose toner inside the printer is making the marks."},
+        {"id": "d", "text": "Replace the leaking cartridge"},
+        {"id": "e", "text": "Set the printer to print on one side", "explanation": "The loose toner would still mark the single printed side."}
+      ],
+      "answer": ["b", "d"],
+      "explanation": "The leak must stop and the spilled toner must go, or the specks will return. A toner vacuum has a fine filter that an ordinary vacuum cleaner lacks."
+    },
+    {
+      "id": "220-1201-5.6-012",
+      "objective": "5.6",
+      "type": "multiple-answer-choice",
+      "prompt": "A printer jams on most pages since staff cleared a jam and refilled its tray in a hurry. Sheets now go in crooked and the paper stack is above the fill line. Which THREE actions should the technician take?",
+      "choose": 3,
+      "options": [
+        {"id": "a", "text": "Look for torn paper left in the path"},
+        {"id": "b", "text": "Restart the print spooler on the print server", "explanation": "The spooler manages waiting jobs. It cannot fix paper that is loaded badly."},
+        {"id": "c", "text": "Raise the print quality to its best setting", "explanation": "Print quality changes the image, not the way the paper moves."},
+        {"id": "d", "text": "Take out sheets down to the fill line"},
+        {"id": "e", "text": "Change the default page orientation", "explanation": "Orientation turns the image on the page. It does not change how sheets feed."},
+        {"id": "f", "text": "Set the paper guides to fit the paper"}
+      ],
+      "answer": ["a", "d", "f"],
+      "explanation": "Loose guides let sheets go in crooked, and too much paper presses against the rollers. Scraps left from the first jam can catch every new sheet."
+    },
+    {
+      "id": "220-1201-5.6-013",
+      "objective": "5.6",
+      "type": "matching",
+      "prompt": "A print room reports five faults. Match each part to the fault it causes.",
+      "options": [
+        {"id": "a", "text": "Drive gear"},
+        {"id": "b", "text": "Staple cartridge"},
+        {"id": "c", "text": "Hole punch waste box"},
+        {"id": "d", "text": "Inkjet printhead"},
+        {"id": "e", "text": "Fuser"}
+      ],
+      "targets": [
+        {"id": "1", "text": "Laser-printed text wipes off the page with a finger"},
+        {"id": "2", "text": "A grinding noise is heard whenever the motor turns, with no paper in the path"},
+        {"id": "3", "text": "Finished sets come out with bent staples or none, but the print is fine"},
+        {"id": "4", "text": "Small paper circles spill out, and the holes are only partly cut"},
+        {"id": "5", "text": "Thin white gaps run across every photo, although the ink tanks are full"}
+      ],
+      "answer": [
+        {"target": "1", "option": "e"},
+        {"target": "2", "option": "a"},
+        {"target": "3", "option": "b"},
+        {"target": "4", "option": "c"},
+        {"target": "5", "option": "d"}
+      ],
+      "explanation": "A fuser that is too cool does not melt toner onto the paper. Worn gears grind, and jammed staples or a full punch waste box spoil finishing. Blocked nozzles in an inkjet printhead leave white gaps."
+    },
+    {
+      "id": "220-1201-5.6-014",
+      "objective": "5.6",
+      "type": "matching",
+      "prompt": "The printer hardware is fine, but settings on users' PCs are wrong. Match each setting to the problem it causes.",
+      "options": [
+        {"id": "a", "text": "Use Printer Offline"},
+        {"id": "b", "text": "Page orientation"},
+        {"id": "c", "text": "Paper size"},
+        {"id": "d", "text": "Toner save mode"},
+        {"id": "e", "text": "Paper type"}
+      ],
+      "targets": [
+        {"id": "1", "text": "A wide table loses its right-hand columns on an upright page"},
+        {"id": "2", "text": "All text comes out pale, although the toner cartridge is new"},
+        {"id": "3", "text": "Toner flakes off thick card, but plain paper prints perfectly"},
+        {"id": "4", "text": "The printer stops and asks for Letter paper, but its tray holds A4"},
+        {"id": "5", "text": "Jobs from one PC wait in its queue, while other PCs print to the same printer"}
+      ],
+      "answer": [
+        {"target": "1", "option": "b"},
+        {"target": "2", "option": "d"},
+        {"target": "3", "option": "e"},
+        {"target": "4", "option": "c"},
+        {"target": "5", "option": "a"}
+      ],
+      "explanation": "Wide pages need landscape orientation, and toner save mode prints lighter. The paper type tells the printer how much heat thick card needs. The size must match the paper in the tray, and offline mode holds jobs on that PC."
+    },
+    {
+      "id": "220-1201-5.6-015",
+      "objective": "5.6",
+      "type": "ordering",
+      "prompt": "A technician follows the paper path of a laser printer to find a jam. Put these places in order, from where a sheet starts to where it finishes.",
+      "items": [
+        {"id": "a", "text": "Fuser"},
+        {"id": "b", "text": "Transfer roller under the drum"},
+        {"id": "c", "text": "Output tray"},
+        {"id": "d", "text": "Registration rollers"},
+        {"id": "e", "text": "Pickup roller at the paper tray"}
+      ],
+      "answer": ["e", "d", "b", "a", "c"],
+      "explanation": "The pickup roller takes a sheet from the tray, and the registration rollers line it up. The transfer roller moves the toner image onto it, the fuser melts the toner into it, and then it leaves through the output tray."
+    }
+  ]
+}

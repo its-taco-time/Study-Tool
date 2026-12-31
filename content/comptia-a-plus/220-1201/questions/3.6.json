@@ -1,0 +1,133 @@
+{
+  "questions": [
+    {
+      "id": "220-1201-3.6-001",
+      "objective": "3.6",
+      "type": "single-answer-choice",
+      "prompt": "A user moves from the USA to the UK and brings a desktop PC. The power supply has a small voltage switch on the back, set to 115 V. What must the user do before they plug the PC in?",
+      "options": [
+        {"id": "a", "text": "Replace the power supply with a higher-wattage one", "explanation": "Wattage is how much power the unit can deliver. It has nothing to do with the input voltage setting."},
+        {"id": "b", "text": "Unplug the 24-pin cable from the motherboard", "explanation": "This cable carries the low DC output voltages. Removing it does not protect the power supply from the wrong input voltage."},
+        {"id": "c", "text": "Move the switch to the 230 V setting"},
+        {"id": "d", "text": "Leave the switch alone and use a plug adapter", "explanation": "A plug adapter changes only the shape of the plug. The 230 V supply would still reach a power supply set for 115 V and could destroy it."}
+      ],
+      "answer": "c",
+      "explanation": "UK mains power is about 230 V AC, roughly twice the US voltage. A power supply set for 115 V can fail at once if it receives 230 V."
+    },
+    {
+      "id": "220-1201-3.6-002",
+      "objective": "3.6",
+      "type": "single-answer-choice",
+      "prompt": "A technician works out that a new PC will draw 480 W at full load. The customer wants the power supply rating to be at least 20% above that load, at the lowest cost. Which power supply should the technician choose?",
+      "options": [
+        {"id": "a", "text": "600 W"},
+        {"id": "b", "text": "500 W", "explanation": "This is only about 4% above the load, so it does not meet the 20% target."},
+        {"id": "c", "text": "550 W", "explanation": "This is about 15% above the load, so it falls just short of the 20% target."},
+        {"id": "d", "text": "850 W", "explanation": "This meets the target, but it costs more than a smaller unit that also meets it."}
+      ],
+      "answer": "a",
+      "explanation": "The load of 480 W plus 20% is 576 W. A 600 W unit is the smallest one offered that covers this."
+    },
+    {
+      "id": "220-1201-3.6-003",
+      "objective": "3.6",
+      "type": "single-answer-choice",
+      "prompt": "A user is building a PC in a very small case. They want to attach only the power cables they need, so that spare cables do not block the airflow. Which type of power supply should they buy?",
+      "options": [
+        {"id": "a", "text": "A fully modular power supply"},
+        {"id": "b", "text": "A power supply with a higher wattage", "explanation": "A higher wattage gives more power, and often comes with more cables rather than fewer."},
+        {"id": "c", "text": "A redundant power supply", "explanation": "A redundant supply has a second unit in case one fails. It does not reduce the number of cables."},
+        {"id": "d", "text": "A power supply with a Gold rating", "explanation": "An efficiency rating shows how little energy the unit wastes. It says nothing about detachable cables."}
+      ],
+      "answer": "a",
+      "explanation": "Every cable on a fully modular power supply can be detached. The user connects only the cables the PC needs, which leaves more space for air to move."
+    },
+    {
+      "id": "220-1201-3.6-004",
+      "objective": "3.6",
+      "type": "single-answer-choice",
+      "prompt": "A file server goes offline because the power supply inside it fails. The mains supply to the room was working the whole time. Which change would keep the server running if this happens again?",
+      "options": [
+        {"id": "a", "text": "Fit redundant power supplies in the server"},
+        {"id": "b", "text": "Fit one power supply with a modular cable design", "explanation": "Detachable cables make a build tidier. The server would still stop when its only power supply fails."},
+        {"id": "c", "text": "Fit one power supply with a much higher wattage", "explanation": "A single unit is still a single point of failure, whatever its wattage."},
+        {"id": "d", "text": "Connect the server to a battery backup unit (UPS)", "explanation": "A UPS helps when the mains power fails. It cannot replace a failed power supply inside the server."}
+      ],
+      "answer": "a",
+      "explanation": "With redundant power supplies, a second unit carries the load when one fails. Many servers also let a technician swap the failed unit while the server runs."
+    },
+    {
+      "id": "220-1201-3.6-005",
+      "objective": "3.6",
+      "type": "single-answer-choice",
+      "prompt": "A technician is fitting a new power supply to an old motherboard that has a 20-pin main power socket. The new power supply has a 20+4 pin main connector. What should the technician do?",
+      "options": [
+        {"id": "a", "text": "Plug the 20-pin part into the board and the 4-pin part into a SATA drive", "explanation": "SATA drives use a flat 15-pin power connector. The 4-pin part does not fit it."},
+        {"id": "b", "text": "Plug in the 20-pin part and leave the 4-pin part unused"},
+        {"id": "c", "text": "Plug the 20-pin part into the board and the 4-pin part into the CPU socket", "explanation": "The 4-pin part of the main connector is wired differently from a CPU power connector, so this could damage the board."},
+        {"id": "d", "text": "Return the power supply and buy one that has a fixed 24-pin connector", "explanation": "A fixed 24-pin plug is a worse match for a 20-pin socket. The split connector is made for this case."}
+      ],
+      "answer": "b",
+      "explanation": "The 4-pin section comes away from the 20-pin section. This lets one power supply work with older 20-pin boards and newer 24-pin boards."
+    },
+    {
+      "id": "220-1201-3.6-006",
+      "objective": "3.6",
+      "type": "multiple-answer-choice",
+      "prompt": "A company replaces its old PC power supplies with models that have the same wattage but a higher efficiency rating. Which TWO results should it expect?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "Faster start-up of the operating system", "explanation": "Start-up time depends mainly on the drive, CPU and firmware. The efficiency rating does not change it."},
+        {"id": "b", "text": "Less electricity drawn from the wall socket"},
+        {"id": "c", "text": "Less heat from each power supply"},
+        {"id": "d", "text": "More power for extra graphics cards", "explanation": "The wattage rating sets how much power the unit can deliver, and it has not changed."},
+        {"id": "e", "text": "A higher voltage on the motherboard rails", "explanation": "Output voltages are fixed by the standard at 3.3 V, 5 V and 12 V, whatever the efficiency."}
+      ],
+      "answer": ["b", "c"],
+      "explanation": "A power supply loses some energy as heat when it changes AC to DC. A more efficient unit loses less, so it draws less from the wall and stays cooler."
+    },
+    {
+      "id": "220-1201-3.6-007",
+      "objective": "3.6",
+      "type": "matching",
+      "prompt": "Match each voltage to where it is used.",
+      "options": [
+        {"id": "a", "text": "3.3 V DC"},
+        {"id": "b", "text": "120 V AC"},
+        {"id": "c", "text": "5 V DC"},
+        {"id": "d", "text": "230 V AC"},
+        {"id": "e", "text": "12 V DC"}
+      ],
+      "targets": [
+        {"id": "1", "text": "Supplies a USB 2.0 port"},
+        {"id": "2", "text": "Supplies the CPU and graphics card power connectors"},
+        {"id": "3", "text": "Enters a power supply from a wall socket in the USA"},
+        {"id": "4", "text": "Enters a power supply from a wall socket in the UK"},
+        {"id": "5", "text": "Supplies an M.2 SSD through its motherboard slot"}
+      ],
+      "answer": [
+        {"target": "1", "option": "c"},
+        {"target": "2", "option": "e"},
+        {"target": "3", "option": "b"},
+        {"target": "4", "option": "d"},
+        {"target": "5", "option": "a"}
+      ],
+      "explanation": "Wall sockets give AC: about 120 V in the USA and 230 V in the UK. The power supply changes this to DC, with 12 V for the CPU and graphics card, 5 V for USB ports and 3.3 V for M.2 slots."
+    },
+    {
+      "id": "220-1201-3.6-008",
+      "objective": "3.6",
+      "type": "ordering",
+      "prompt": "A technician compares power supplies by their 80 PLUS efficiency ratings. Put the ratings in order from the least efficient to the most efficient.",
+      "items": [
+        {"id": "a", "text": "80 PLUS Silver"},
+        {"id": "b", "text": "80 PLUS Gold"},
+        {"id": "c", "text": "80 PLUS Titanium"},
+        {"id": "d", "text": "80 PLUS Platinum"},
+        {"id": "e", "text": "80 PLUS Bronze"}
+      ],
+      "answer": ["e", "a", "b", "d", "c"],
+      "explanation": "The ratings rise from Bronze through Silver, Gold and Platinum to Titanium. A higher rating means the unit wastes less energy as heat."
+    }
+  ]
+}

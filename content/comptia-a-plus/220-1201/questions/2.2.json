@@ -68,6 +68,90 @@
       ],
       "answer": "a",
       "explanation": "Lower frequencies lose less strength over distance and through walls. 2.4 GHz reaches further, and 5 GHz is faster at short range."
+    },
+    {
+      "id": "220-1201-2.2-006",
+      "objective": "2.2",
+      "type": "matching",
+      "prompt": "Match each wireless term to its description.",
+      "options": [
+        {"id": "a", "text": "RFID"},
+        {"id": "b", "text": "SSID"},
+        {"id": "c", "text": "DFS"},
+        {"id": "d", "text": "Bluetooth"}
+      ],
+      "targets": [
+        {"id": "1", "text": "Identifies stock from tags that can work without a battery"},
+        {"id": "2", "text": "Makes an access point leave a 5 GHz channel when it detects radar"},
+        {"id": "3", "text": "Pairs a phone with a headset over a few metres"},
+        {"id": "4", "text": "Names a wireless network so that users can find it"}
+      ],
+      "answer": [
+        {"target": "1", "option": "a"},
+        {"target": "2", "option": "c"},
+        {"target": "3", "option": "d"},
+        {"target": "4", "option": "b"}
+      ],
+      "explanation": "RFID readers can power passive tags, so the tags need no battery. DFS (dynamic frequency selection) protects radar on shared 5 GHz channels. Bluetooth links nearby personal devices, and an SSID is the name of a Wi-Fi network."
+    },
+    {
+      "id": "220-1201-2.2-007",
+      "objective": "2.2",
+      "type": "multiple-answer-choice",
+      "prompt": "Users in a break room report slow Wi-Fi on the 2.4 GHz band at lunchtime. Which TWO items could cause radio interference on this band?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "A contactless card reader", "explanation": "Contactless card readers use NFC at 13.56 MHz, far from the 2.4 GHz band."},
+        {"id": "b", "text": "An infrared TV remote control", "explanation": "An infrared remote control uses light, not radio waves."},
+        {"id": "c", "text": "A Bluetooth speaker"},
+        {"id": "d", "text": "A microwave oven"},
+        {"id": "e", "text": "A desk phone on Ethernet cable", "explanation": "A wired phone sends its data over the cable, not by radio."}
+      ],
+      "answer": ["c", "d"],
+      "explanation": "Microwave ovens leak some energy at about 2.4 GHz, and Bluetooth uses the same 2.4 GHz band as Wi-Fi. Both can interfere with it."
+    },
+    {
+      "id": "220-1201-2.2-008",
+      "objective": "2.2",
+      "type": "ordering",
+      "prompt": "Put these Wi-Fi standards in order of maximum data rate, from slowest to fastest.",
+      "items": [
+        {"id": "a", "text": "802.11ac (Wi-Fi 5)"},
+        {"id": "b", "text": "802.11b"},
+        {"id": "c", "text": "802.11n (Wi-Fi 4)"},
+        {"id": "d", "text": "802.11be (Wi-Fi 7)"},
+        {"id": "e", "text": "802.11g"}
+      ],
+      "answer": ["b", "e", "c", "a", "d"],
+      "explanation": "The maximum is 11 Mbps for 802.11b, 54 Mbps for 802.11g and 600 Mbps for 802.11n. 802.11ac reaches several Gbps, and 802.11be is faster again."
+    },
+    {
+      "id": "220-1201-2.2-009",
+      "objective": "2.2",
+      "type": "single-answer-choice",
+      "prompt": "A UK office has an access point on channel 13 of the 2.4 GHz band. Visitors' laptops, set to follow US radio rules, can see nearby networks but not this one. What should the technician do?",
+      "options": [
+        {"id": "a", "text": "Set the channel width to 40 MHz", "explanation": "A wider channel does not make the laptops use a channel that their region setting leaves out."},
+        {"id": "b", "text": "Increase the transmit power of the access point", "explanation": "The laptops do not use this channel under US rules, so a stronger signal on it does not help."},
+        {"id": "c", "text": "Move the access point to channel 1"},
+        {"id": "d", "text": "Give the network a shorter SSID", "explanation": "The laptops miss the network because of its channel, not because of its name."}
+      ],
+      "answer": "c",
+      "explanation": "Each country's regulations decide which channels devices use. US devices normally use only channels 1 to 11 in the 2.4 GHz band, so channel 1 works for everyone."
+    },
+    {
+      "id": "220-1201-2.2-010",
+      "objective": "2.2",
+      "type": "single-answer-choice",
+      "prompt": "An administrator turns off the 2.4 GHz radio on every access point and leaves the 5 GHz radio on. Which device can no longer connect?",
+      "options": [
+        {"id": "a", "text": "A tablet with 802.11ac", "explanation": "802.11ac works in the 5 GHz band, so the tablet still connects."},
+        {"id": "b", "text": "A laptop with dual-band 802.11n", "explanation": "Dual-band 802.11n can use the 5 GHz band as well as 2.4 GHz."},
+        {"id": "c", "text": "A label printer with 802.11g"},
+        {"id": "d", "text": "A scanner with 802.11a", "explanation": "802.11a is an old standard, but it works in the 5 GHz band."}
+      ],
+      "answer": "c",
+      "explanation": "802.11g works only in the 2.4 GHz band, so the printer has no radio signal to join."
     }
   ]
 }

@@ -156,7 +156,13 @@ function Answering({ question, onSubmit }: { question: MatchingQuestion; onSubmi
                       !picked && <span className="text-sm text-muted-foreground">Drop an option here</span>
                     )}
                     {picked !== undefined && picked !== placedId && (
-                      <Button type="button" variant="outline" onClick={() => place(picked, target.id)}>
+                      <Button
+                        type="button"
+                        variant="outline"
+                        // Long target text wraps, so the button stays on a phone's screen.
+                        className="h-auto min-h-9 max-w-full shrink py-1.5 text-left whitespace-normal"
+                        onClick={() => place(picked, target.id)}
+                      >
                         Place {optionText(picked)} on {target.text}
                       </Button>
                     )}

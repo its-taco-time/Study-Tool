@@ -57,6 +57,136 @@
       ],
       "answer": ["a", "b"],
       "explanation": "SATA connects hard disk drives and 2.5-inch SSDs with a data cable. M.2 is a slot on the motherboard that holds small SSDs directly, using SATA or NVMe."
+    },
+    {
+      "id": "220-1201-3.2-005",
+      "objective": "3.2",
+      "type": "single-answer-choice",
+      "prompt": "A technician must run network cable through the space above a false ceiling. The building's ventilation system uses this space to move air. Which cable should they use?",
+      "options": [
+        {"id": "a", "text": "Plenum-rated UTP cable"},
+        {"id": "b", "text": "Direct burial UTP cable", "explanation": "This cable is made to resist water and soil. It is not made to limit smoke and flame."},
+        {"id": "c", "text": "PVC-jacketed UTP cable", "explanation": "A standard PVC jacket gives off thick, toxic smoke in a fire, which the ventilation would spread."},
+        {"id": "d", "text": "PVC-jacketed STP cable", "explanation": "Shielding reduces interference, but this jacket still makes toxic smoke in a fire."}
+      ],
+      "answer": "a",
+      "explanation": "A plenum is a space that carries air for ventilation. Plenum-rated cable has a jacket that resists flame and makes little smoke."
+    },
+    {
+      "id": "220-1201-3.2-006",
+      "objective": "3.2",
+      "type": "single-answer-choice",
+      "prompt": "A Cat 6 cable must run underground from an office to a gatehouse 60 metres away. It will lie in the soil with no conduit. Which feature matters most?",
+      "options": [
+        {"id": "a", "text": "Plenum rating", "explanation": "A plenum rating is about fire and smoke in air spaces. It does not protect against wet soil."},
+        {"id": "b", "text": "Stranded copper cores", "explanation": "Stranded cores make a patch cable flexible. They do not protect it from water."},
+        {"id": "c", "text": "Snagless connector boots", "explanation": "These boots protect the clip on an RJ45 plug. They do not protect the cable in the ground."},
+        {"id": "d", "text": "Direct burial rating"}
+      ],
+      "answer": "d",
+      "explanation": "Direct burial cable has a tough, waterproof jacket, often with gel inside, so it can lie in soil without conduit."
+    },
+    {
+      "id": "220-1201-3.2-007",
+      "objective": "3.2",
+      "type": "single-answer-choice",
+      "prompt": "A new office needs copper cable runs of up to 90 metres that carry 10 Gbps Ethernet. Which is the lowest cable category that supports this?",
+      "options": [
+        {"id": "a", "text": "Cat 6a"},
+        {"id": "b", "text": "Cat 6", "explanation": "Cat 6 can carry 10 Gbps, but only over shorter runs of up to about 55 metres."},
+        {"id": "c", "text": "Cat 5e", "explanation": "Cat 5e is made for 1 Gbps at up to 100 metres."},
+        {"id": "d", "text": "Cat 8", "explanation": "Cat 8 is a higher category, made for 25 or 40 Gbps over short runs of about 30 metres."}
+      ],
+      "answer": "a",
+      "explanation": "Cat 6a carries 10 Gbps over the full 100 metres that copper Ethernet allows."
+    },
+    {
+      "id": "220-1201-3.2-008",
+      "objective": "3.2",
+      "type": "single-answer-choice",
+      "prompt": "A wall socket is wired to T568B. A technician must now wire the other end of the cable at the patch panel, for a normal straight-through link. Which wiring should they use?",
+      "options": [
+        {"id": "a", "text": "T568A", "explanation": "Using T568A on one end and T568B on the other swaps two pairs and makes a crossover cable."},
+        {"id": "b", "text": "T568B"},
+        {"id": "c", "text": "RG-6", "explanation": "RG-6 is a type of coaxial cable, not a wiring order for twisted pair."},
+        {"id": "d", "text": "RS-232", "explanation": "RS-232 is a serial communication standard, not a way to wire Ethernet cable."}
+      ],
+      "answer": "b",
+      "explanation": "A straight-through cable has the same wiring order at both ends. One end is T568B, so the other end must be T568B too."
+    },
+    {
+      "id": "220-1201-3.2-009",
+      "objective": "3.2",
+      "type": "single-answer-choice",
+      "prompt": "A user connects a laptop to a monitor with a USB-C to HDMI adapter. The monitor shows no signal. The adapter and monitor work with a different laptop, and the first laptop's USB-C port charges a phone and reads flash drives. What is the most likely cause?",
+      "options": [
+        {"id": "a", "text": "The laptop's USB-C port is damaged and has no data link", "explanation": "The port reads flash drives, so its data link works."},
+        {"id": "b", "text": "The laptop's USB-C port does not support video output"},
+        {"id": "c", "text": "The adapter needs a USB-A plug to carry a video signal", "explanation": "The adapter already sends video through USB-C on the other laptop."},
+        {"id": "d", "text": "The monitor's HDMI input accepts only an analog signal", "explanation": "HDMI is digital, and this monitor shows a picture from the other laptop."}
+      ],
+      "answer": "b",
+      "explanation": "USB-C is the shape of the connector. It does not promise video. This kind of adapter needs a port that supports DisplayPort Alternate Mode, and not every laptop port has it."
+    },
+    {
+      "id": "220-1201-3.2-010",
+      "objective": "3.2",
+      "type": "multiple-answer-choice",
+      "prompt": "A technician opens a box of fibre patch leads. Which TWO connector types could be on the ends?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "LC"},
+        {"id": "b", "text": "DB9", "explanation": "DB9 is a copper connector for serial links."},
+        {"id": "c", "text": "RJ11", "explanation": "RJ11 is a copper connector for telephone lines."},
+        {"id": "d", "text": "F type", "explanation": "F-type connectors screw onto coaxial cable, not fibre."},
+        {"id": "e", "text": "SC"}
+      ],
+      "answer": ["a", "e"],
+      "explanation": "LC is a small fibre connector with a clip, common on network transceivers. SC is a larger, square fibre connector that pushes in. ST is a third fibre type, with a twist lock."
+    },
+    {
+      "id": "220-1201-3.2-011",
+      "objective": "3.2",
+      "type": "matching",
+      "prompt": "Match each connector to its use.",
+      "options": [
+        {"id": "a", "text": "DisplayPort"},
+        {"id": "b", "text": "DB9"},
+        {"id": "c", "text": "Molex"},
+        {"id": "d", "text": "eSATA"},
+        {"id": "e", "text": "Punchdown block"},
+        {"id": "f", "text": "RJ11"}
+      ],
+      "targets": [
+        {"id": "1", "text": "Carries serial data, for example to the console port of older equipment"},
+        {"id": "2", "text": "Gives power to older internal drives and some case fans"},
+        {"id": "3", "text": "Joins many twisted pair wires in a wiring closet without plugs"},
+        {"id": "4", "text": "Connects a telephone or a DSL modem to the phone line"},
+        {"id": "5", "text": "Connects an external drive using the same technology as internal drives"}
+      ],
+      "answer": [
+        {"target": "1", "option": "b"},
+        {"target": "2", "option": "c"},
+        {"target": "3", "option": "e"},
+        {"target": "4", "option": "f"},
+        {"target": "5", "option": "d"}
+      ],
+      "explanation": "Molex is a 4-pin power connector. DB9 is used for RS-232 serial links. eSATA takes SATA outside the case. RJ11 is the small telephone plug. A punchdown block, such as a 110 block, holds bare wires in metal slots."
+    },
+    {
+      "id": "220-1201-3.2-012",
+      "objective": "3.2",
+      "type": "ordering",
+      "prompt": "Put these connection standards in order of maximum data speed, from slowest to fastest.",
+      "items": [
+        {"id": "a", "text": "Thunderbolt 4"},
+        {"id": "b", "text": "USB 3.2 Gen 2x2"},
+        {"id": "c", "text": "USB 2.0"},
+        {"id": "d", "text": "USB 3.2 Gen 2"},
+        {"id": "e", "text": "USB 3.0"}
+      ],
+      "answer": ["c", "e", "d", "b", "a"],
+      "explanation": "USB 2.0 runs at 480 Mbps and USB 3.0 at 5 Gbps. USB 3.2 Gen 2 runs at 10 Gbps, and Gen 2x2 uses two lanes to reach 20 Gbps. Thunderbolt 4 runs at 40 Gbps."
     }
   ]
 }
