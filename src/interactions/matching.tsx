@@ -12,7 +12,7 @@ import { cn } from 'cn'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import type { Matching, MatchingEntry } from '@/content/questions'
-import type { InteractionType } from './interactionType'
+import type { AnsweringProps, InteractionType } from './interactionType'
 import { useDragSensors } from './useDragSensors'
 
 /** Where the learner placed options: target id → option id. */
@@ -30,8 +30,8 @@ export const matching: InteractionType<Matching, Placements> = {
 const OPTIONS_ZONE = 'options'
 const targetZone = (targetId: string) => `target:${targetId}`
 
-function Answering({ question, onSubmit }: { question: Matching; onSubmit: (answer: Placements) => void }) {
-  const [placements, setPlacements] = useState<Placements>({})
+function Answering({ question, initialAnswer, onChange, onSubmit }: AnsweringProps<Matching, Placements>) {
+  const [placements, setPlacements] = useState<Placements>(initialAnswer ?? {})
   /** The option picked to place by tap, click or keyboard. */
   const [picked, setPicked] = useState<string>()
   /** The option being dragged. */
@@ -43,7 +43,8 @@ function Answering({ question, onSubmit }: { question: Matching; onSubmit: (answ
   const targetText = (id: string) => question.targets.find((target) => target.id === id)?.text ?? id
   const placedOn = (optionId: string) => Object.keys(placements).find((targetId) => placements[targetId] === optionId)
   const unplaced = question.options.filter((option) => placedOn(option.id) === undefined)
-  const canSubmit = question.targets.every((target) => placements[target.id] !== undefined)
+  const isComplete = (answer: Placements) => question.targets.every((target) => answer[target.id] !== undefined)
+  const canSubmit = isComplete(placements)
 
   /** Puts the option on the target, or back with the unplaced options if no target is given. */
   function place(optionId: string, targetId?: string) {
@@ -53,6 +54,7 @@ function Answering({ question, onSubmit }: { question: Matching; onSubmit: (answ
     // Whatever was on the target goes back with the unplaced options.
     if (targetId !== undefined) next[targetId] = optionId
     setPlacements(next)
+    onChange?.(next, isComplete(next))
     setPicked(undefined)
   }
 

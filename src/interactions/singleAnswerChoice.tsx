@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import type { SingleAnswerChoice } from '@/content/questions'
-import type { InteractionType } from './interactionType'
+import type { AnsweringProps, InteractionType } from './interactionType'
 
 /** The id of the option the learner chose. */
 type OptionId = string
@@ -15,8 +15,8 @@ export const singleAnswerChoice: InteractionType<SingleAnswerChoice, OptionId> =
   score: (question, answer) => (answer === question.answer ? 1 : 0),
 }
 
-function Answering({ question, onSubmit }: { question: SingleAnswerChoice; onSubmit: (answer: OptionId) => void }) {
-  const [chosen, setChosen] = useState<OptionId>()
+function Answering({ question, initialAnswer, onChange, onSubmit }: AnsweringProps<SingleAnswerChoice, OptionId>) {
+  const [chosen, setChosen] = useState(initialAnswer)
 
   return (
     <form
@@ -38,7 +38,10 @@ function Answering({ question, onSubmit }: { question: SingleAnswerChoice; onSub
               name={question.id}
               value={option.id}
               checked={chosen === option.id}
-              onChange={() => setChosen(option.id)}
+              onChange={() => {
+                setChosen(option.id)
+                onChange?.(option.id, true)
+              }}
               className="size-4 accent-primary"
             />
             <span>{option.text}</span>

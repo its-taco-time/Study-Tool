@@ -1,4 +1,5 @@
-import { useEffect, useEffectEvent, useState } from 'react'
+import { Fragment, useEffect, useEffectEvent, useRef, useState } from 'react'
+import { FlagIcon } from 'lucide-react'
 import { Link } from 'react-router'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -121,7 +122,13 @@ function names(domains: Domain[]) {
   return domains.map((domain) => domain.name).join(', ')
 }
 
-/** The Questions in turn, with no feedback, against the clock. */
+/** What the learner has given so far for one Question. */
+interface AnswerSoFar extends MockExamAnswer {
+  /** False while the answer is only part-way, such as one of "Choose 2". It then counts as unanswered. */
+  complete: boolean
+}
+
+/** The Questions in any order, with no feedback, against the clock. A review screen comes before submitting. */
 function MockExamQuestions({
   questions,
   timeLimitMinutes,
@@ -132,12 +139,25 @@ function MockExamQuestions({
   onFinish: (answers: MockExamAnswer[], timedOut: boolean) => void
 }) {
   const [position, setPosition] = useState(0)
-  const [answers, setAnswers] = useState<MockExamAnswer[]>([])
+  const [reviewing, setReviewing] = useState(false)
+  /** By Question id. */
+  const [answers, setAnswers] = useState<Record<string, AnswerSoFar>>({})
+  /** The ids of the Questions Marked for Review. */
+  const [marked, setMarked] = useState<ReadonlySet<string>>(new Set())
   const [deadline] = useState(() => Date.now() + timeLimitMinutes * 60_000)
   const [now, setNow] = useState(() => Date.now())
 
+  const isAnswered = (question: Question) => answers[question.id]?.complete ?? false
+
+  function finish(timedOut: boolean) {
+    onFinish(
+      questions.filter(isAnswered).map((question) => answers[question.id]!),
+      timedOut,
+    )
+  }
+
   const tick = useEffectEvent(() => {
-    if (Date.now() >= deadline) onFinish(answers, true)
+    if (Date.now() >= deadline) finish(true)
     else setNow(Date.now())
   })
   useEffect(() => {
@@ -145,13 +165,43 @@ function MockExamQuestions({
     return () => clearInterval(ticking)
   }, [])
 
-  function submit(question: Question, answer: unknown) {
-    // Ticks can come late, such as when the phone was asleep, so an answer can arrive after time ran out.
-    if (Date.now() >= deadline) return onFinish(answers, true)
-    const updated = [...answers, { question, answer, answeredAt: new Date().toISOString() }]
-    if (position + 1 === questions.length) return onFinish(updated, false)
-    setAnswers(updated)
-    setPosition(position + 1)
+  /** Ticks can come late, such as when the phone was asleep, so the learner can act after time ran out. */
+  function finishIfTimeRanOut() {
+    const ranOut = Date.now() >= deadline
+    if (ranOut) finish(true)
+    return ranOut
+  }
+
+  function keep(question: Question, answer: unknown, complete: boolean) {
+    if (finishIfTimeRanOut()) return
+    setAnswers({ ...answers, [question.id]: { question, answer, complete, answeredAt: new Date().toISOString() } })
+  }
+
+  function submitAnswer(question: Question, answer: unknown) {
+    if (finishIfTimeRanOut()) return
+    // Every change is kept as it is made. Only an answer the learner never changed, such as an order that was right from the start, is new here.
+    if (!isAnswered(question)) keep(question, answer, true)
+    if (position + 1 === questions.length) setReviewing(true)
+    else setPosition(position + 1)
+  }
+
+  function submitMockExam() {
+    if (!finishIfTimeRanOut()) finish(false)
+  }
+
+  function toggleMark({ id }: Question) {
+    const next = new Set(marked)
+    if (!next.delete(id)) next.add(id)
+    setMarked(next)
+  }
+
+  // The control that changed the view is often gone or far down the page, so focus and scroll go back to the top.
+  const heading = useRef<HTMLHeadingElement>(null)
+  useEffect(() => heading.current?.focus(), [position, reviewing])
+
+  function goTo(next: number) {
+    setPosition(next)
+    setReviewing(false)
   }
 
   const question = questions[position]!
@@ -161,22 +211,167 @@ function MockExamQuestions({
     <Card>
       <CardContent className="flex flex-col gap-4">
         <div className="flex items-center justify-between gap-4 text-sm text-muted-foreground">
-          <p>
-            Question {position + 1} of {questions.length}
-          </p>
+          <h2 ref={heading} tabIndex={-1} className="outline-none">
+            {reviewing ? 'Review' : `Question ${position + 1} of ${questions.length}`}
+          </h2>
           <p role="timer" aria-label="Time left" className="font-medium tabular-nums text-foreground">
             {clock(deadline - now)}
           </p>
         </div>
-        <p className="font-medium">{question.prompt}</p>
-        <Answering
-          // A new Question starts with a clean answer form.
-          key={question.id}
-          question={question}
-          onSubmit={(answer) => submit(question, answer)}
+        {reviewing ? (
+          // The keys keep one view's buttons from turning into the other's under a double click.
+          <Fragment key="review">
+            <ReviewList
+              title="Unanswered"
+              none="You answered every Question."
+              questions={questions}
+              includes={(each) => !isAnswered(each)}
+              onOpen={goTo}
+            />
+            <ReviewList
+              title="Marked for Review"
+              none="No Questions are Marked for Review."
+              questions={questions}
+              includes={(each) => marked.has(each.id)}
+              onOpen={goTo}
+            />
+            <div className="flex flex-wrap gap-2 border-t pt-4">
+              <Button size="lg" onClick={submitMockExam}>
+                Submit Mock Exam
+              </Button>
+              <Button variant="outline" size="lg" onClick={() => goTo(position)}>
+                Back to Question {position + 1}
+              </Button>
+            </div>
+          </Fragment>
+        ) : (
+          <Fragment key="question">
+            <p className="font-medium">{question.prompt}</p>
+            <Answering
+              // Each Question has its own answer form, which starts with what the learner gave before.
+              key={question.id}
+              question={question}
+              initialAnswer={answers[question.id]?.answer}
+              onChange={(answer, complete) => keep(question, answer, complete)}
+              onSubmit={(answer) => submitAnswer(question, answer)}
+            />
+            <div className="flex flex-wrap gap-2 border-t pt-4">
+              <Button variant="outline" size="lg" disabled={position === 0} onClick={() => goTo(position - 1)}>
+                Previous
+              </Button>
+              <Button
+                variant="outline"
+                size="lg"
+                disabled={position + 1 === questions.length}
+                onClick={() => goTo(position + 1)}
+              >
+                Next
+              </Button>
+              <Button
+                variant="outline"
+                size="lg"
+                className="aria-pressed:border-primary aria-pressed:bg-muted"
+                aria-pressed={marked.has(question.id)}
+                onClick={() => toggleMark(question)}
+              >
+                <FlagIcon className={marked.has(question.id) ? 'fill-current' : ''} />
+                Mark for Review
+              </Button>
+              <Button variant="outline" size="lg" onClick={() => setReviewing(true)}>
+                Review answers
+              </Button>
+            </div>
+          </Fragment>
+        )}
+        <QuestionNavigation
+          questions={questions}
+          current={reviewing ? undefined : position}
+          isAnswered={isAnswered}
+          isMarked={(each) => marked.has(each.id)}
+          onOpen={goTo}
         />
       </CardContent>
     </Card>
+  )
+}
+
+/** Every Question by number, showing which are answered and which are Marked for Review. Each one opens. */
+function QuestionNavigation({
+  questions,
+  current,
+  isAnswered,
+  isMarked,
+  onOpen,
+}: {
+  questions: Question[]
+  /** The position of the Question on screen, if there is one. */
+  current: number | undefined
+  isAnswered: (question: Question) => boolean
+  isMarked: (question: Question) => boolean
+  onOpen: (position: number) => void
+}) {
+  return (
+    <nav aria-label="Questions" className="grid grid-cols-[repeat(auto-fill,minmax(2.75rem,1fr))] gap-2">
+      {questions.map((question, position) => {
+        const answered = isAnswered(question)
+        const marked = isMarked(question)
+        return (
+          <Button
+            key={question.id}
+            variant={answered ? 'secondary' : 'outline'}
+            size="lg"
+            className="tabular-nums aria-[current]:border-primary"
+            aria-label={`Question ${position + 1}, ${answered ? 'answered' : 'unanswered'}${marked ? ', Marked for Review' : ''}`}
+            aria-current={position === current ? 'step' : undefined}
+            onClick={() => onOpen(position)}
+          >
+            {position + 1}
+            {marked && <FlagIcon className="size-3 fill-current" />}
+          </Button>
+        )
+      })}
+    </nav>
+  )
+}
+
+/** The Questions that `includes` picks, by their number in the Mock Exam. Each one opens. */
+function ReviewList({
+  title,
+  none,
+  questions,
+  includes,
+  onOpen,
+}: {
+  title: string
+  /** What to say when there are no such Questions. */
+  none: string
+  questions: Question[]
+  includes: (question: Question) => boolean
+  onOpen: (position: number) => void
+}) {
+  const listed = questions.flatMap((question, position) => (includes(question) ? [{ question, position }] : []))
+
+  return (
+    <section aria-label={title} className="flex flex-col gap-2">
+      <h2 className="font-heading font-medium">
+        {title} ({listed.length})
+      </h2>
+      {listed.length === 0 && <p className="text-sm text-muted-foreground">{none}</p>}
+      <ul className="flex flex-col gap-1">
+        {listed.map(({ question, position }) => (
+          <li key={question.id}>
+            <Button
+              variant="outline"
+              className="h-auto min-h-9 w-full justify-start gap-2 py-1.5 text-left whitespace-normal"
+              onClick={() => onOpen(position)}
+            >
+              <span className="tabular-nums">{position + 1}.</span>
+              <span className="line-clamp-2">{question.prompt}</span>
+            </Button>
+          </li>
+        ))}
+      </ul>
+    </section>
   )
 }
 
