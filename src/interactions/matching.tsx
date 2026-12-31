@@ -11,7 +11,7 @@ import { XIcon } from 'lucide-react'
 import { cn } from 'cn'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import type { MatchingEntry, MatchingQuestion } from '@/content/questions'
+import type { Matching, MatchingEntry } from '@/content/questions'
 import type { AnsweringProps, InteractionType } from './interactionType'
 import { useDragSensors } from './useDragSensors'
 
@@ -19,9 +19,10 @@ import { useDragSensors } from './useDragSensors'
 type Placements = Record<string, string>
 
 /** Matching: options placed on targets, with one Part per pair in the answer key. */
-export const matching: InteractionType<MatchingQuestion, Placements> = {
+export const matching: InteractionType<Matching, Placements> = {
   Answering,
   Feedback,
+  isComplete,
   parts: (question) => question.answer.length,
   score: (question, answer) => question.answer.filter((pair) => answer[pair.target] === pair.option).length,
 }
@@ -30,7 +31,11 @@ export const matching: InteractionType<MatchingQuestion, Placements> = {
 const OPTIONS_ZONE = 'options'
 const targetZone = (targetId: string) => `target:${targetId}`
 
-function Answering({ question, initialAnswer, onChange, onSubmit }: AnsweringProps<MatchingQuestion, Placements>) {
+function isComplete(question: Matching, answer: Placements) {
+  return question.targets.every((target) => answer[target.id] !== undefined)
+}
+
+function Answering({ question, initialAnswer, onChange, onSubmit }: AnsweringProps<Matching, Placements>) {
   const [placements, setPlacements] = useState<Placements>(initialAnswer ?? {})
   /** The option picked to place by tap, click or keyboard. */
   const [picked, setPicked] = useState<string>()
@@ -43,8 +48,7 @@ function Answering({ question, initialAnswer, onChange, onSubmit }: AnsweringPro
   const targetText = (id: string) => question.targets.find((target) => target.id === id)?.text ?? id
   const placedOn = (optionId: string) => Object.keys(placements).find((targetId) => placements[targetId] === optionId)
   const unplaced = question.options.filter((option) => placedOn(option.id) === undefined)
-  const isComplete = (answer: Placements) => question.targets.every((target) => answer[target.id] !== undefined)
-  const canSubmit = isComplete(placements)
+  const canSubmit = isComplete(question, placements)
 
   /** Puts the option on the target, or back with the unplaced options if no target is given. */
   function place(optionId: string, targetId?: string) {
@@ -54,7 +58,7 @@ function Answering({ question, initialAnswer, onChange, onSubmit }: AnsweringPro
     // Whatever was on the target goes back with the unplaced options.
     if (targetId !== undefined) next[targetId] = optionId
     setPlacements(next)
-    onChange?.(next, isComplete(next))
+    onChange?.(next, isComplete(question, next))
     setPicked(undefined)
   }
 
@@ -231,7 +235,7 @@ function Chip({ className, ...props }: React.ComponentProps<'button'>) {
   )
 }
 
-function Feedback({ question, answer }: { question: MatchingQuestion; answer?: Placements }) {
+function Feedback({ question, answer }: { question: Matching; answer?: Placements }) {
   const optionText = (id: string | undefined) => question.options.find((option) => option.id === id)?.text ?? 'Nothing'
 
   return (

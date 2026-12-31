@@ -7,15 +7,16 @@
 
 import type { ExamFile } from './library'
 import type {
+  Interaction,
+  Matching,
   MatchingPair,
-  MatchingQuestion,
-  MultipleAnswerChoiceQuestion,
-  OrderingQuestion,
+  MultipleAnswerChoice,
+  Ordering,
   Question,
-  SingleAnswerChoiceQuestion,
+  SingleAnswerChoice,
 } from './questions'
 
-const INTERACTION_TYPES: Question['type'][] = ['single-answer-choice', 'multiple-answer-choice', 'matching', 'ordering']
+const INTERACTION_TYPES: Interaction['type'][] = ['single-answer-choice', 'multiple-answer-choice', 'matching', 'ordering']
 
 export interface ContentProblem {
   /** The content file, as given to the check. */
@@ -93,7 +94,7 @@ export function checkQuestionBank(files: Record<string, string>): ContentProblem
   return problems
 }
 
-/** Checks that a Question has every field its Interaction Type needs, of the right kind. */
+/** Checks that a Question has every field its form needs, of the right kind. */
 function checkShape(question: unknown): string[] {
   if (!isRecord(question)) return ['must be an object']
   const problems: string[] = []
@@ -103,7 +104,42 @@ function checkShape(question: unknown): string[] {
   if (!isText(question.prompt)) problems.push('needs a prompt')
   if (!isText(question.explanation)) problems.push('needs an explanation')
 
-  if (!INTERACTION_TYPES.includes(question.type as Question['type'])) {
+  if (question.type === 'performance-based') problems.push(...checkTasksShape(question.tasks))
+  else problems.push(...checkInteractionShape(question))
+
+  return problems
+}
+
+/** Checks that there are Tasks, each with an ID, a prompt and every field its Interaction Type needs. */
+function checkTasksShape(tasks: unknown): string[] {
+  if (!Array.isArray(tasks) || tasks.length === 0) return ['needs a list of one or more Tasks']
+  const problems: string[] = []
+  const ids = new Set<string>()
+
+  tasks.forEach((task: unknown, index) => {
+    if (!isRecord(task)) {
+      problems.push(`Task #${index + 1}: must be an object`)
+      return
+    }
+    const taskProblems: string[] = []
+    if (!isText(task.id)) taskProblems.push('needs an ID')
+    else if (ids.has(task.id)) problems.push(`has more than one Task with ID ${task.id}`)
+    else ids.add(task.id)
+    if (!isText(task.prompt)) taskProblems.push('needs a prompt')
+    taskProblems.push(...checkInteractionShape(task))
+
+    const name = isText(task.id) ? task.id : `#${index + 1}`
+    problems.push(...taskProblems.map((rule) => `Task ${name}: ${rule}`))
+  })
+
+  return problems
+}
+
+/** Checks the fields that one Interaction Type needs, in a Question or a Task. */
+function checkInteractionShape(question: Record<string, unknown>): string[] {
+  const problems: string[] = []
+
+  if (!INTERACTION_TYPES.includes(question.type as Interaction['type'])) {
     problems.push(`has unknown Interaction Type ${JSON.stringify(question.type)}`)
     return problems
   }
@@ -152,14 +188,23 @@ function checkRules(question: Question, exam: ExamFile, fileObjective: string): 
     problems.push(`refers to Objective ${question.objective}, so it belongs in questions/${question.objective}.json`)
   }
 
-  if (question.type === 'matching') problems.push(...checkPairs(question))
-  else if (question.type === 'ordering') problems.push(...checkOrder(question))
-  else problems.push(...checkChoiceAnswerKey(question))
+  if (question.type === 'performance-based') {
+    for (const task of question.tasks) problems.push(...checkAnswerKey(task).map((rule) => `Task ${task.id}: ${rule}`))
+  } else {
+    problems.push(...checkAnswerKey(question))
+  }
 
   return problems
 }
 
-function checkChoiceAnswerKey(question: SingleAnswerChoiceQuestion | MultipleAnswerChoiceQuestion): string[] {
+/** Checks the answer key of a well-shaped Question or Task. */
+function checkAnswerKey(question: Interaction): string[] {
+  if (question.type === 'matching') return checkPairs(question)
+  if (question.type === 'ordering') return checkOrder(question)
+  return checkChoiceAnswerKey(question)
+}
+
+function checkChoiceAnswerKey(question: SingleAnswerChoice | MultipleAnswerChoice): string[] {
   const problems: string[] = []
   const correct = new Set(typeof question.answer === 'string' ? [question.answer] : question.answer)
   const optionIds = new Set(question.options.map((option) => option.id))
@@ -184,7 +229,7 @@ function checkChoiceAnswerKey(question: SingleAnswerChoiceQuestion | MultipleAns
 }
 
 /** Each target needs exactly one pair, and each option can be in one pair at most. */
-function checkPairs(question: MatchingQuestion): string[] {
+function checkPairs(question: Matching): string[] {
   const problems: string[] = []
   const optionIds = new Set(question.options.map((option) => option.id))
   const targetIds = new Set(question.targets.map((target) => target.id))
@@ -211,7 +256,7 @@ function checkPairs(question: MatchingQuestion): string[] {
 }
 
 /** The answer key needs every item exactly once, in an order the learner does not start with. */
-function checkOrder(question: OrderingQuestion): string[] {
+function checkOrder(question: Ordering): string[] {
   const problems: string[] = []
   const itemIds = question.items.map((item) => item.id)
 

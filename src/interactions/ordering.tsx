@@ -9,7 +9,7 @@ import { ArrowDownIcon, ArrowUpIcon } from 'lucide-react'
 import { cn } from 'cn'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import type { OrderingQuestion } from '@/content/questions'
+import type { Ordering } from '@/content/questions'
 import type { AnsweringProps, InteractionType } from './interactionType'
 import { useDragSensors } from './useDragSensors'
 
@@ -17,14 +17,16 @@ import { useDragSensors } from './useDragSensors'
 type ItemIds = string[]
 
 /** Ordering: items put in sequence, with one Part per item, correct only in its exact position. */
-export const ordering: InteractionType<OrderingQuestion, ItemIds> = {
+export const ordering: InteractionType<Ordering, ItemIds> = {
   Answering,
   Feedback,
+  // The items are in some order from the start.
+  isComplete: () => true,
   parts: (question) => question.answer.length,
   score: (question, answer) => question.answer.filter((id, position) => answer[position] === id).length,
 }
 
-function Answering({ question, initialAnswer, onChange, onSubmit }: AnsweringProps<OrderingQuestion, ItemIds>) {
+function Answering({ question, initialAnswer, onChange, onSubmit }: AnsweringProps<Ordering, ItemIds>) {
   const [order, setOrder] = useState<ItemIds>(initialAnswer ?? question.items.map((item) => item.id))
 
   /** What a screen reader says after a button moves an item. */
@@ -160,7 +162,7 @@ function MoveButton({
   )
 }
 
-function Feedback({ question, answer }: { question: OrderingQuestion; answer?: ItemIds }) {
+function Feedback({ question, answer }: { question: Ordering; answer?: ItemIds }) {
   const itemText = (id: string | undefined) => question.items.find((item) => item.id === id)?.text ?? 'Nothing'
 
   return (

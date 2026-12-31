@@ -1,8 +1,8 @@
 import type { ComponentType } from 'react'
-import type { Question } from '@/content/questions'
+import type { Interaction, PerformanceBasedQuestion } from '@/content/questions'
 
 /** How a screen gives a Question to its answer controls, and hears back from them. */
-export interface AnsweringProps<Q extends Question, Answer> {
+export interface AnsweringProps<Q extends Interaction | PerformanceBasedQuestion, Answer> {
   question: Q
   /** What the controls start with, such as an answer the learner gave earlier and may change. */
   initialAnswer?: Answer
@@ -15,9 +15,12 @@ export interface AnsweringProps<Q extends Question, Answer> {
  * One Interaction Type, self-contained: how it renders, how it captures an
  * answer, how it splits into Parts and how it scores.
  *
+ * A Performance-Based Question is not an Interaction Type, but it is presented the same
+ * way, so that a screen need not know which kind of Question it shows.
+ *
  * `Answer` is what the learner gave, in the form this Interaction Type captures it.
  */
-export interface InteractionType<Q extends Question, Answer> {
+export interface InteractionType<Q extends Interaction | PerformanceBasedQuestion, Answer> {
   /** Shows the Question's answer controls, which report each change and the submitted answer. */
   Answering: ComponentType<AnsweringProps<Q, Answer>>
   /**
@@ -25,6 +28,8 @@ export interface InteractionType<Q extends Question, Answer> {
    * Without an answer, for a Question left unanswered, it shows only the answer key.
    */
   Feedback: ComponentType<{ question: Q; answer?: Answer }>
+  /** Whether an answer could be submitted, rather than being only part-way. */
+  isComplete: (question: Q, answer: Answer) => boolean
   /** The number of Parts, which is also the Points available. */
   parts: (question: Q) => number
   /** The Points earned: one for each Part answered correctly. */

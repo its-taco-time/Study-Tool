@@ -1,28 +1,32 @@
 import { useState } from 'react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import type { MultipleAnswerChoiceQuestion } from '@/content/questions'
+import type { MultipleAnswerChoice } from '@/content/questions'
 import type { AnsweringProps, InteractionType } from './interactionType'
 
 /** The ids of the options the learner chose. */
 type OptionIds = string[]
 
 /** Multiple-answer choice: "Choose N", with one Part per correct option. */
-export const multipleAnswerChoice: InteractionType<MultipleAnswerChoiceQuestion, OptionIds> = {
+export const multipleAnswerChoice: InteractionType<MultipleAnswerChoice, OptionIds> = {
   Answering,
   Feedback,
+  isComplete,
   parts: (question) => question.answer.length,
   score: (question, answer) => answer.filter((id) => question.answer.includes(id)).length,
 }
 
-function Answering({ question, initialAnswer, onChange, onSubmit }: AnsweringProps<MultipleAnswerChoiceQuestion, OptionIds>) {
+function isComplete(question: MultipleAnswerChoice, answer: OptionIds) {
+  return answer.length === question.choose
+}
+
+function Answering({ question, initialAnswer, onChange, onSubmit }: AnsweringProps<MultipleAnswerChoice, OptionIds>) {
   const [chosen, setChosen] = useState<OptionIds>(initialAnswer ?? [])
-  const isComplete = (answer: OptionIds) => answer.length === question.choose
-  const canSubmit = isComplete(chosen)
+  const canSubmit = isComplete(question, chosen)
 
   function choose(next: OptionIds) {
     setChosen(next)
-    onChange?.(next, isComplete(next))
+    onChange?.(next, isComplete(question, next))
   }
 
   return (
@@ -61,7 +65,7 @@ function Answering({ question, initialAnswer, onChange, onSubmit }: AnsweringPro
   )
 }
 
-function Feedback({ question, answer = [] }: { question: MultipleAnswerChoiceQuestion; answer?: OptionIds }) {
+function Feedback({ question, answer = [] }: { question: MultipleAnswerChoice; answer?: OptionIds }) {
   return (
     <ul className="flex flex-col gap-2" aria-label="Options">
       {question.options.map((option) => {

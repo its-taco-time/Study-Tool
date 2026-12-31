@@ -10,7 +10,7 @@ export interface Attempt {
   /** Globally unique. */
   id: string
   questionId: string
-  /** What the learner gave, in the form the Question's Interaction Type captures it. */
+  /** What the learner gave, in the form the Question's Interaction Type captures it: for a Performance-Based Question, by Task id. */
   answer: unknown
   pointsEarned: number
   pointsAvailable: number
