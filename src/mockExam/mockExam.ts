@@ -50,11 +50,20 @@ export interface MockExamAnswer {
   answeredAt: string
 }
 
+/** What the learner has given so far for one Question. */
+export interface AnswerSoFar extends MockExamAnswer {
+  /** False while the answer is only part-way, such as one of "Choose 2". It then counts as unanswered. */
+  complete: boolean
+}
+
 /** How far the learner is in a Mock Exam. */
 export interface MockExamProgress {
   /** The index of the Question the learner is on. */
   position: number
-  answers: MockExamAnswer[]
+  /** At most one for each Question. */
+  answers: AnswerSoFar[]
+  /** The ids of the Questions Marked for Review. */
+  marked: string[]
   /** How long the Mock Exam has been open in the foreground, in milliseconds. */
   timeUsed: number
 }
@@ -67,7 +76,7 @@ export interface MockExamSession {
 }
 
 export function newMockExam(exam: Exam, sessionId: string): MockExamSession {
-  return { sessionId, questions: drawMockExam(exam), progress: { position: 0, answers: [], timeUsed: 0 } }
+  return { sessionId, questions: drawMockExam(exam), progress: { position: 0, answers: [], marked: [], timeUsed: 0 } }
 }
 
 /** An unfinished Mock Exam, matched to the Library's content. */
@@ -92,7 +101,12 @@ export function resumableMockExam(library: Library, saved: UnfinishedMockExam): 
     questions: saved.questionIds.map((id) => byId.get(id)!),
     progress: {
       position: saved.position,
-      answers: saved.answers.map(({ questionId, ...given }) => ({ question: byId.get(questionId)!, ...given })),
+      answers: saved.answers.map(({ questionId, complete = true, ...given }) => ({
+        question: byId.get(questionId)!,
+        complete,
+        ...given,
+      })),
+      marked: saved.marked ?? [],
       timeUsed: saved.timeUsed,
     },
   }
