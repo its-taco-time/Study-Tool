@@ -86,8 +86,65 @@ export interface Ordering extends InteractionBase {
   answer: string[]
 }
 
+interface ConfigFieldBase {
+  /** Unique within its form; the answer key refers to it. */
+  id: string
+  /** The setting's name, such as "Security mode". */
+  label: string
+}
+
+/** A setting the learner types. */
+export interface ConfigTextField extends ConfigFieldBase {
+  type: 'text'
+  /** What the field holds at the start. Without it, the field starts empty. */
+  initial?: string
+}
+
+/** A setting the learner picks from a list. */
+export interface ConfigDropdownField extends ConfigFieldBase {
+  type: 'dropdown'
+  options: ConfigDropdownOption[]
+  /** The id of the option chosen at the start. Without it, none is. */
+  initial?: string
+}
+
+export interface ConfigDropdownOption {
+  /** Unique within its field; the answer key refers to it. */
+  id: string
+  text: string
+}
+
+/** A setting the learner turns on or off. */
+export interface ConfigToggleField extends ConfigFieldBase {
+  type: 'toggle'
+  /** Whether the setting is on at the start. Without it, the setting is off. */
+  initial?: boolean
+}
+
+export type ConfigField = ConfigTextField | ConfigDropdownField | ConfigToggleField
+
+/** The correct value of one scored field in a simulated config form's answer key. */
+export interface ConfigSetting {
+  /** The id of a field. */
+  field: string
+  /**
+   * For a text field, the exact text, though spaces around it do not count. For a dropdown, the id of an option.
+   * For a toggle, whether it is on.
+   */
+  value: string | boolean
+}
+
+export interface SimulatedConfigForm extends InteractionBase {
+  type: 'simulated-config-form'
+  /** The heading of the simulated screen, such as "Wireless settings". */
+  title: string
+  fields: ConfigField[]
+  /** The scored fields. Each is one Part. A field that is not listed is on the screen but earns no Point. */
+  answer: ConfigSetting[]
+}
+
 /** Anything answered through one Interaction Type. */
-export type Interaction = SingleAnswerChoice | MultipleAnswerChoice | Matching | Ordering
+export type Interaction = SingleAnswerChoice | MultipleAnswerChoice | Matching | Ordering | SimulatedConfigForm
 
 /** One step of a Performance-Based Question. Its id is unique within its Question; Attempts refer to it. */
 export type Task = Interaction

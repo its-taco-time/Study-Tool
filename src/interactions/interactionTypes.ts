@@ -3,6 +3,7 @@ import type { InteractionType } from './interactionType'
 import { matching } from './matching'
 import { multipleAnswerChoice } from './multipleAnswerChoice'
 import { ordering } from './ordering'
+import { simulatedConfigForm } from './simulatedConfigForm'
 import { singleAnswerChoice } from './singleAnswerChoice'
 
 type InteractionOfType<T extends Interaction['type']> = Extract<Interaction, { type: T }>
@@ -16,4 +17,5 @@ export const interactionTypes: { [T in Interaction['type']]: InteractionType<Int
   'multiple-answer-choice': multipleAnswerChoice,
   matching,
   ordering,
+  'simulated-config-form': simulatedConfigForm,
 }
