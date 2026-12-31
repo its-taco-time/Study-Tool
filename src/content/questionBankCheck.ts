@@ -5,6 +5,7 @@
  * Keep this module free of browser and Vite APIs: the build runs it from vite.config.ts.
  */
 
+import { initialValue, isCorrect } from './configSettings'
 import type { ExamFile } from './library'
 import type {
   ConfigField,
@@ -342,7 +343,7 @@ function checkSettings(question: SimulatedConfigForm): string[] {
   for (const id of repeated) problems.push(`field ${id} is in the answer key more than once`)
 
   // Submitted as it is first shown, the form would earn every Point.
-  if (problems.length === 0 && question.answer.every(({ field, value }) => startsWith(fields.get(field)!, value))) {
+  if (problems.length === 0 && question.answer.every((setting) => isCorrect(setting, initialValue(fields.get(setting.field)!)))) {
     problems.push('starts with every scored field already correct')
   }
 
@@ -354,12 +355,6 @@ function valueMismatch(field: ConfigField, value: unknown): string | undefined {
   if (field.type === 'toggle') return typeof value === 'boolean' ? undefined : 'is not true or false'
   if (field.type === 'text') return typeof value === 'string' ? undefined : 'is not text'
   return field.options.some((option) => option.id === value) ? undefined : 'is not one of its options'
-}
-
-/** Whether a field holds a value before the learner changes anything. Spaces around text do not count. */
-function startsWith(field: ConfigField, value: ConfigSetting['value']): boolean {
-  if (field.type === 'toggle') return (field.initial ?? false) === value
-  return field.initial?.trim() === String(value).trim()
 }
 
 /** Checks a list of options, targets or items: each needs an ID and text, and IDs must not repeat. */

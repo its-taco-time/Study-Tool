@@ -273,3 +273,21 @@ test('the review of an unanswered config form shows only the answer key', async 
   expect(setting('Guest access').getByText('Correct answer: Off')).toBeInTheDocument()
   expect(feedback.queryByText(/Your answer/)).not.toBeInTheDocument()
 })
+
+test('feedback makes sense when an update has added a scored field since the learner answered', async () => {
+  const { user, unmount } = await startPractice()
+  await submit(user)
+  unmount()
+
+  const updated: Question = {
+    ...wirelessQuestion,
+    fields: [...wirelessForm.fields, { id: 'remote', type: 'toggle', label: 'Remote management' }],
+    answer: [...wirelessForm.answer, { field: 'remote', value: false }],
+  }
+  const reopened = renderApp({ library: libraryWith(updated) })
+  await reopened.user.click(await screen.findByRole('button', { name: /Resume/ }))
+
+  expect(await screen.findByText('Remote management')).toBeInTheDocument()
+  expect(setting('Remote management').getByText('Your answer: Nothing')).toBeInTheDocument()
+  expect(setting('Remote management').getByText('Correct answer: Off')).toBeInTheDocument()
+})

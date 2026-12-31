@@ -2,11 +2,9 @@ import { useId, useState } from 'react'
 import { cn } from 'cn'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import type { ConfigField, ConfigSetting, SimulatedConfigForm } from '@/content/questions'
+import { initialValue, isCorrect, type FieldValue } from '@/content/configSettings'
+import type { ConfigField, SimulatedConfigForm } from '@/content/questions'
 import type { AnsweringProps, InteractionType } from './interactionType'
-
-/** What a field holds: typed text, the id of a dropdown's option, or whether a toggle is on. */
-type FieldValue = ConfigSetting['value']
 
 /** What every field on the form holds, by field id. */
 type FieldValues = Record<string, FieldValue>
@@ -15,23 +13,10 @@ type FieldValues = Record<string, FieldValue>
 export const simulatedConfigForm: InteractionType<SimulatedConfigForm, FieldValues> = {
   Answering,
   Feedback,
-  // Like a real settings screen, the form holds some settings from the start and can be saved at any time.
+  // Like a real settings screen, the form can be saved at any time, even with fields left empty.
   isComplete: () => true,
   parts: (question) => question.answer.length,
   score: (question, answer) => question.answer.filter((setting) => isCorrect(setting, answer[setting.field])).length,
-}
-
-function isCorrect(setting: ConfigSetting, given: FieldValue | undefined) {
-  return normalised(given) === normalised(setting.value)
-}
-
-/** Spaces around typed text do not count: a phone's keyboard often adds one. */
-function normalised(value: FieldValue | undefined) {
-  return typeof value === 'string' ? value.trim() : value
-}
-
-function initialValue(field: ConfigField): FieldValue {
-  return field.initial ?? (field.type === 'toggle' ? false : '')
 }
 
 function Answering({ question, initialAnswer, onChange, onSubmit }: AnsweringProps<SimulatedConfigForm, FieldValues>) {
@@ -180,9 +165,11 @@ function FieldControl({
 
 /** A field's value in words. */
 function valueText(field: ConfigField, value: FieldValue | undefined) {
+  // An older Attempt holds nothing for a field added to the form since.
+  if (value === undefined) return 'Nothing'
   if (field.type === 'toggle') return value === true ? 'On' : 'Off'
   const text =
-    field.type === 'dropdown' ? field.options.find((option) => option.id === value)?.text : String(value ?? '').trim()
+    field.type === 'dropdown' ? field.options.find((option) => option.id === value)?.text : String(value).trim()
   return text || 'Nothing'
 }
 
