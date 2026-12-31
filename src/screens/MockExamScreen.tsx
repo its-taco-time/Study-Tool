@@ -1,18 +1,29 @@
-import { useEffect, useEffectEvent, useState } from 'react'
+import { useEffect, useEffectEvent, useRef, useState } from 'react'
+import { useLocation, useNavigate } from 'react-router'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import type { Certification, Domain, Exam } from '@/content/library'
 import type { Question } from '@/content/questions'
 import { useRouteContent } from '@/content/useLibrary'
 import { interactionTypeFor, scoreAnswer } from '@/interactions'
-import { type MockExamAnswer, drawMockExam, planMockExam, scoreMockExam } from '@/mockExam/mockExam'
-import { type LearnerStore, type ScoredQuestion, newId } from '@/storage/learnerStore'
+import {
+  type MockExamAnswer,
+  type MockExamProgress,
+  type MockExamSession,
+  newMockExam,
+  planMockExam,
+  scoreMockExam,
+} from '@/mockExam/mockExam'
+import { clock, newStopwatch } from '@/mockExam/stopwatch'
+import { useUnfinishedMockExam } from '@/mockExam/useUnfinishedMockExam'
+import { type ScoredQuestion, newId } from '@/storage/learnerStore'
 import { useLearnerStore } from '@/storage/useLearnerStore'
 import { MockExamHistory } from './MockExamHistory'
 import { MockExamOutcome } from './MockExamOutcome'
 import { NotFoundScreen } from './NotFoundScreen'
 import { PageHeader } from './PageHeader'
 import { paths } from './paths'
+import { type MockExamLinkState, UnfinishedMockExamCard } from './UnfinishedMockExamCard'
 
 /** A Mock Exam for one Exam: what to expect, then its Questions with no feedback, then the result. */
 export function MockExamScreen() {
@@ -43,60 +54,89 @@ interface FinishedMockExam {
 
 function MockExam({ certification, exam }: { certification: Certification; exam: Exam }) {
   const store = useLearnerStore()
-  const [questions, setQuestions] = useState<Question[]>()
+  const navigate = useNavigate()
+  const location = useLocation()
+  const { loading, unfinished, discard } = useUnfinishedMockExam()
+  const [started, setStarted] = useState<MockExamSession>()
   const [finished, setFinished] = useState<FinishedMockExam>()
   const [saveFailed, setSaveFailed] = useState(false)
-  const [historyFailed, setHistoryFailed] = useState(false)
 
-  if (!questions) {
+  // The learner chose to resume, on the offer here or the one that led here.
+  const resumeAtOnce = (location.state as MockExamLinkState | null)?.resume
+  const resumed = unfinished && unfinished.exam === exam && unfinished.sessionId === resumeAtOnce ? unfinished : undefined
+  const session = started ?? resumed
+
+  // The browser keeps a link's state across a reload, so it is cleared once used: a
+  // reload then offers the Mock Exam again, instead of starting the clock unasked.
+  useEffect(() => {
+    if (!resumed || started) return
+    setStarted(resumed)
+    void navigate(location.pathname, { replace: true, state: null })
+  }, [resumed, started, navigate, location.pathname])
+
+  if (finished) {
+    return <MockExamOutcome exam={exam} doneTo={paths.exam(certification, exam)} {...finished} saveFailed={saveFailed} />
+  }
+  if (!session) {
+    if (loading) return <p className="text-muted-foreground">Loading…</p>
     return (
       <>
-        <MockExamIntroduction exam={exam} onStart={() => setQuestions(drawMockExam(exam))} />
+        {unfinished ? (
+          <UnfinishedMockExamCard unfinished={unfinished} onDiscard={discard} />
+        ) : (
+          <MockExamIntroduction exam={exam} onStart={() => setStarted(newMockExam(exam, newId()))} />
+        )}
         <MockExamHistory certification={certification} exam={exam} />
       </>
     )
   }
-  if (finished) {
-    return (
-      <MockExamOutcome
-        exam={exam}
-        doneTo={paths.exam(certification, exam)}
-        {...finished}
-        saveFailed={saveFailed}
-        historyFailed={historyFailed}
-      />
-    )
+
+  const { sessionId, questions } = session
+
+  /** Saves how far the learner is, so the Mock Exam can be resumed if the app is closed. */
+  function save({ position, answers, timeUsed }: MockExamProgress) {
+    store
+      .saveMockExam({
+        sessionId,
+        certificationId: certification.id,
+        examCode: exam.code,
+        questionIds: questions.map((question) => question.id),
+        answers: answers.map(({ question, ...given }) => ({ questionId: question.id, ...given })),
+        position,
+        timeUsed,
+      })
+      .catch((error: unknown) => console.error('Could not save the Mock Exam', error))
   }
 
-  function finish(asked: Question[], answers: MockExamAnswer[], timedOut: boolean) {
-    const scored = scoreMockExam(exam, asked, answers)
-    const sessionId = newId()
+  /** Records the result, and an Attempt for each answered Question. An unanswered one is not an Attempt, so it does not affect progress. */
+  function finish(answers: MockExamAnswer[], timedOut: boolean) {
+    const scored = scoreMockExam(exam, questions, answers)
     setFinished({ questions: scored, timedOut })
-    store.recordMockExam({ sessionId, examCode: exam.code, questions: scored, timedOut }).catch((error: unknown) => {
-      console.error('Could not record the Mock Exam', error)
-      setHistoryFailed(true)
-    })
-    recordAttempts(store, sessionId, answers).catch((error: unknown) => {
-      console.error('Could not record the Attempts', error)
-      setSaveFailed(true)
-    })
+    store
+      .submitMockExam(
+        { sessionId, examCode: exam.code, questions: scored, timedOut },
+        answers.map(({ question, answer, answeredAt }) => ({
+          questionId: question.id,
+          answer,
+          answeredAt,
+          ...scoreAnswer(question, answer),
+          sessionId,
+        })),
+      )
+      .catch((error: unknown) => {
+        console.error('Could not record the Mock Exam', error)
+        setSaveFailed(true)
+      })
   }
 
   return (
     <MockExamQuestions
       questions={questions}
-      timeLimitMinutes={exam.timeLimitMinutes}
-      onFinish={(answers, timedOut) => finish(questions, answers, timedOut)}
+      progressAtStart={session.progress}
+      timeLimit={exam.timeLimitMinutes * 60_000}
+      onProgress={save}
+      onFinish={finish}
     />
-  )
-}
-
-/** Records an Attempt for each answered Question. An unanswered one is not an Attempt, so it does not affect progress. */
-async function recordAttempts(store: LearnerStore, sessionId: string, answers: MockExamAnswer[]) {
-  await Promise.all(
-    answers.map(({ question, answer, answeredAt }) =>
-      store.recordAttempt({ questionId: question.id, answer, answeredAt, ...scoreAnswer(question, answer), sessionId }),
-    ),
   )
 }
 
@@ -137,37 +177,78 @@ function names(domains: Domain[]) {
   return domains.map((domain) => domain.name).join(', ')
 }
 
+/** How often the time used is saved, in milliseconds, in case the app is killed without warning. */
+const SAVE_EVERY = 10_000
+
 /** The Questions in turn, with no feedback, against the clock. */
 function MockExamQuestions({
   questions,
-  timeLimitMinutes,
+  progressAtStart,
+  timeLimit,
+  onProgress,
   onFinish,
 }: {
   questions: Question[]
-  timeLimitMinutes: number
+  progressAtStart: MockExamProgress
+  /** In milliseconds. */
+  timeLimit: number
+  /** Called whenever there is progress to save, until the Mock Exam finishes. */
+  onProgress: (progress: MockExamProgress) => void
   onFinish: (answers: MockExamAnswer[], timedOut: boolean) => void
 }) {
-  const [position, setPosition] = useState(0)
-  const [answers, setAnswers] = useState<MockExamAnswer[]>([])
-  const [deadline] = useState(() => Date.now() + timeLimitMinutes * 60_000)
-  const [now, setNow] = useState(() => Date.now())
+  const [position, setPosition] = useState(progressAtStart.position)
+  const [answers, setAnswers] = useState(progressAtStart.answers)
+  const [timeUsed, setTimeUsed] = useState(progressAtStart.timeUsed)
+  const [stopwatch] = useState(() => newStopwatch(progressAtStart.timeUsed))
+  const over = useRef(false)
+  const timeUsedAtLastSave = useRef(progressAtStart.timeUsed)
 
+  function save(progress: Omit<MockExamProgress, 'timeUsed'>) {
+    // Closing this screen saves too, which must not bring back a Mock Exam that is over.
+    if (over.current) return
+    timeUsedAtLastSave.current = stopwatch.used()
+    onProgress({ ...progress, timeUsed: timeUsedAtLastSave.current })
+  }
+
+  function finish(finalAnswers: MockExamAnswer[], timedOut: boolean) {
+    over.current = true
+    onFinish(finalAnswers, timedOut)
+  }
+
+  const saveNow = useEffectEvent(() => save({ position, answers }))
   const tick = useEffectEvent(() => {
-    if (Date.now() >= deadline) onFinish(answers, true)
-    else setNow(Date.now())
+    const used = stopwatch.used()
+    if (used >= timeLimit) return finish(answers, true)
+    setTimeUsed(used)
+    if (used - timeUsedAtLastSave.current >= SAVE_EVERY) save({ position, answers })
   })
+
+  // The clock runs only while the app is in the foreground and this screen is open.
   useEffect(() => {
+    const pause = () => {
+      stopwatch.stop()
+      saveNow()
+    }
+    const followVisibility = () => (document.visibilityState === 'visible' ? stopwatch.start() : pause())
+    followVisibility()
+    saveNow()
+    document.addEventListener('visibilitychange', followVisibility)
     const ticking = setInterval(() => tick(), 1000)
-    return () => clearInterval(ticking)
-  }, [])
+    return () => {
+      document.removeEventListener('visibilitychange', followVisibility)
+      clearInterval(ticking)
+      pause()
+    }
+  }, [stopwatch])
 
   function submit(question: Question, answer: unknown) {
-    // Ticks can come late, such as when the phone was asleep, so an answer can arrive after time ran out.
-    if (Date.now() >= deadline) return onFinish(answers, true)
+    // Ticks can come late, so an answer can arrive after time ran out.
+    if (stopwatch.used() >= timeLimit) return finish(answers, true)
     const updated = [...answers, { question, answer, answeredAt: new Date().toISOString() }]
-    if (position + 1 === questions.length) return onFinish(updated, false)
+    if (position + 1 === questions.length) return finish(updated, false)
     setAnswers(updated)
     setPosition(position + 1)
+    save({ position: position + 1, answers: updated })
   }
 
   const question = questions[position]!
@@ -181,7 +262,7 @@ function MockExamQuestions({
             Question {position + 1} of {questions.length}
           </p>
           <p role="timer" aria-label="Time left" className="font-medium tabular-nums text-foreground">
-            {clock(deadline - now)}
+            {clock(timeLimit - timeUsed)}
           </p>
         </div>
         <p className="font-medium">{question.prompt}</p>
@@ -194,10 +275,4 @@ function MockExamQuestions({
       </CardContent>
     </Card>
   )
-}
-
-/** Time left as minutes and seconds, such as "89:05". */
-function clock(milliseconds: number) {
-  const seconds = Math.max(0, Math.ceil(milliseconds / 1000))
-  return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`
 }

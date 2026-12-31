@@ -15,10 +15,8 @@ interface MockExamOutcomeProps {
   /** Every Question of the Mock Exam, in the order asked. */
   questions: ScoredQuestion[]
   timedOut: boolean
-  /** Some answers could not be recorded as Attempts. */
+  /** The result and its Attempts could not be recorded. */
   saveFailed?: boolean
-  /** The result could not be kept for the learner's past results. */
-  historyFailed?: boolean
   /** Where "Done" leads. */
   doneTo: string
 }
@@ -41,7 +39,6 @@ function MockExamSummary({
   questions,
   timedOut,
   saveFailed,
-  historyFailed,
 }: MockExamOutcomeProps) {
   const { pointsEarned, pointsAvailable, unanswered, scaledScore, passed } = mockExamResult(exam, questions)
 
@@ -77,12 +74,8 @@ function MockExamSummary({
           )}
           {saveFailed && (
             <p role="alert" className="text-sm text-destructive">
-              Some of your answers could not be saved on this device, so they do not count towards your progress.
-            </p>
-          )}
-          {historyFailed && (
-            <p role="alert" className="text-sm text-destructive">
-              This result could not be saved on this device, so it will not appear in your past results.
+              This Mock Exam could not be saved on this device, so it does not count towards your progress or appear in your
+              past results.
             </p>
           )}
           <Button asChild size="lg" className="self-start">
