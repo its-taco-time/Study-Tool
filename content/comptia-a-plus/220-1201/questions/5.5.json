@@ -259,7 +259,7 @@
             {"id": "a", "text": "The PC is using the main switch's address", "explanation": "Windows chooses 169.254 addresses itself. They do not come from a switch."},
             {"id": "b", "text": "The PC cannot turn website names into addresses", "explanation": "That is a DNS fault. It does not change the PC's own address."},
             {"id": "c", "text": "The PC got no answer from a DHCP server"},
-            {"id": "d", "text": "The PC has the same address as another PC", "explanation": "The PC would then show an address conflict, not a 169.254 address."}
+            {"id": "d", "text": "The PC has the same address as another PC", "explanation": "An address clash affects the PCs that share the address. It would not stop three PCs at once while the others work."}
           ],
           "answer": "c"
         },

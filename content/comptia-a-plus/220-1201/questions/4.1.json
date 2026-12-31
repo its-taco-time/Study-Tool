@@ -329,12 +329,12 @@
         {
           "id": "slow-guest",
           "type": "single-answer-choice",
-          "prompt": "Later, the web server's virtual machine becomes slow. It uses 98% of its own RAM. The host has 12 GB of RAM free, and its CPU and storage are not busy. What should the administrator do?",
+          "prompt": "Later, the web server's virtual machine becomes slow. It uses 98% of its own RAM. The host still has RAM free, and its CPU and storage are not busy. What should the administrator do?",
           "options": [
             {"id": "a", "text": "Move the web server to a faster drive", "explanation": "The storage is not busy. More RAM deals with the cause."},
             {"id": "b", "text": "Give the web server more CPU cores", "explanation": "The machine is short of RAM, not CPU time."},
             {"id": "c", "text": "Give the web server more of the host's RAM"},
-            {"id": "d", "text": "Buy more RAM for the host", "explanation": "The host already has 12 GB free, so this costs money for no gain."}
+            {"id": "d", "text": "Buy more RAM for the host", "explanation": "The host still has RAM free, so this costs money for no gain."}
           ],
           "answer": "c"
         }

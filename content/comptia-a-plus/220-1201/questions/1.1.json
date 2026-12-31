@@ -286,7 +286,7 @@
           "answer": ["d", "e", "c", "b", "a"]
         }
       ],
-      "explanation": "A swollen lithium battery can catch fire, so nobody should use, charge, press or open it, and it needs proper recycling. An NVMe SSD is the fastest drive that this laptop can take. Cloning needs both drives connected, and the old drive should be erased only after the new one is proved to work."
+      "explanation": "A swollen lithium battery can catch fire, so nobody should charge, press or pierce it. The user should stop using the laptop, and the battery needs proper recycling. An NVMe SSD is the fastest drive that this laptop can take. Cloning needs both drives connected, and the old drive should be erased only after the new one is proved to work."
     }
   ]
 }
