@@ -119,8 +119,45 @@ export interface Hotspot extends InteractionBase {
   regions: HotspotRegion[]
 }
 
+/** The command line that a simulated terminal imitates. It decides how commands are compared and how errors read. */
+export type TerminalShell = 'windows' | 'linux'
+
+/** A command that the simulated terminal knows. */
+export interface TerminalCommand {
+  /** Unique within its Question; the answer key refers to it. */
+  id: string
+  /** Every way to type the command, the usual one first. Spacing never matters, nor does case in a Windows shell. */
+  accepts: string[]
+  /** What the terminal prints, with line breaks. It is empty for a command that prints nothing. */
+  output: string
+}
+
+/** A required command, or a result that any one of several commands gives. */
+export interface TerminalGoal {
+  /** Unique within its Question. */
+  id: string
+  /** What the learner had to do, in words. It is shown only in the feedback. */
+  text: string
+  /** The ids of the commands that reach the goal. Running any one of them is enough. */
+  commands: string[]
+}
+
+export interface SimulatedTerminal extends InteractionBase {
+  type: 'simulated-terminal'
+  shell: TerminalShell
+  /** What the terminal shows before each command, such as "C:\\>". */
+  shellPrompt: string
+  /**
+   * The script. Real commands that a learner may well try belong here too, even if they reach no
+   * goal: the terminal says that a program missing from the script does not exist.
+   */
+  commands: TerminalCommand[]
+  /** What the learner has to do, in any order. Each goal is one Part. */
+  answer: TerminalGoal[]
+}
+
 /** Anything answered through one Interaction Type. */
-export type Interaction = SingleAnswerChoice | MultipleAnswerChoice | Matching | Ordering | Hotspot
+export type Interaction = SingleAnswerChoice | MultipleAnswerChoice | Matching | Ordering | Hotspot | SimulatedTerminal
 
 /** One step of a Performance-Based Question. Its id is unique within its Question; Attempts refer to it. */
 export type Task = Interaction

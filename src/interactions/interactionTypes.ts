@@ -4,6 +4,7 @@ import { hotspot } from './hotspot'
 import { matching } from './matching'
 import { multipleAnswerChoice } from './multipleAnswerChoice'
 import { ordering } from './ordering'
+import { simulatedTerminal } from './simulatedTerminal'
 import { singleAnswerChoice } from './singleAnswerChoice'
 
 type InteractionOfType<T extends Interaction['type']> = Extract<Interaction, { type: T }>
@@ -18,4 +19,5 @@ export const interactionTypes: { [T in Interaction['type']]: InteractionType<Int
   matching,
   ordering,
   hotspot,
+  'simulated-terminal': simulatedTerminal,
 }
