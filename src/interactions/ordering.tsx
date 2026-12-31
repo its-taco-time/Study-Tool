@@ -10,7 +10,7 @@ import { cn } from 'cn'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import type { OrderingQuestion } from '@/content/questions'
-import type { InteractionType } from './interactionType'
+import type { AnsweringProps, InteractionType } from './interactionType'
 import { useDragSensors } from './useDragSensors'
 
 /** The ids of all the items, in the order the learner put them. */
@@ -24,8 +24,8 @@ export const ordering: InteractionType<OrderingQuestion, ItemIds> = {
   score: (question, answer) => question.answer.filter((id, position) => answer[position] === id).length,
 }
 
-function Answering({ question, onSubmit }: { question: OrderingQuestion; onSubmit: (answer: ItemIds) => void }) {
-  const [order, setOrder] = useState<ItemIds>(question.items.map((item) => item.id))
+function Answering({ question, initialAnswer, onChange, onSubmit }: AnsweringProps<OrderingQuestion, ItemIds>) {
+  const [order, setOrder] = useState<ItemIds>(initialAnswer ?? question.items.map((item) => item.id))
 
   /** What a screen reader says after a button moves an item. */
   const [moved, setMoved] = useState('')
@@ -46,6 +46,7 @@ function Answering({ question, onSubmit }: { question: OrderingQuestion; onSubmi
     const next = order.filter((other) => other !== id)
     next.splice(to, 0, id)
     setOrder(next)
+    onChange?.(next, true)
   }
 
   const announcements: Announcements = {

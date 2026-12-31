@@ -61,6 +61,7 @@ async function takeMockExam(user: User, { wrong = [] as string[] } = {}) {
     await user.click(screen.getByRole('radio', { name: wrong.includes(name) ? 'Wrong' : 'Right' }))
     await user.click(screen.getByRole('button', { name: 'Submit answer' }))
   }
+  await user.click(screen.getByRole('button', { name: 'Submit Mock Exam' }))
   await screen.findByRole('region', { name: 'Mock Exam result' })
   return order
 }
@@ -125,6 +126,38 @@ test('the learner can Report a Question from the review', async () => {
   expect(report).toHaveTextContent(`${order[2]}?`)
   expect(report).toHaveTextContent('Two options are right')
   expect(others).toHaveLength(0)
+})
+
+test('the review keeps the order asked and the final answers after skipping, changing an answer and resuming', async () => {
+  const goTo = (user: User, number: number) =>
+    user.click(screen.getByRole('button', { name: new RegExp(`^Question ${number},`) }))
+  const submit = async (user: User, option: string) => {
+    await user.click(screen.getByRole('radio', { name: option }))
+    await user.click(screen.getByRole('button', { name: 'Submit answer' }))
+  }
+  const first = renderApp({ library: choices() })
+  await openMockExam(first.user)
+  await first.user.click(await screen.findByRole('button', { name: 'Start Mock Exam' }))
+  await goTo(first.user, 4)
+  await submit(first.user, 'Right')
+  await goTo(first.user, 1)
+  await submit(first.user, 'Right')
+  first.unmount()
+
+  const { user } = renderApp({ library: choices() })
+  await user.click(await screen.findByRole('button', { name: 'Resume' }))
+  await goTo(user, 1)
+  await submit(user, 'Wrong')
+  await goTo(user, 3)
+  await submit(user, 'Right')
+  await submit(user, 'Right')
+  await user.click(await screen.findByRole('button', { name: 'Submit Mock Exam' }))
+
+  expect(await screen.findByRole('region', { name: 'Mock Exam result' })).toHaveTextContent('2 of 4 Points')
+  const [one, two, three, four] = await openReview(user)
+  expect(within(one!).getByText('Wrong').parentElement).toHaveTextContent('Your answer')
+  expect(within(two!).getAllByText('Not answered').length).toBeGreaterThan(0)
+  for (const right of [three, four]) expect(within(right!).getByText('Right').parentElement).toHaveTextContent('Your answer')
 })
 
 describe('when time runs out', () => {

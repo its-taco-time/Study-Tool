@@ -107,7 +107,10 @@ export interface UnfinishedMockExam {
   examCode: string
   /** The Mock Exam's Questions, in the order they are asked. */
   questionIds: string[]
-  answers: Pick<Attempt, 'questionId' | 'answer' | 'answeredAt'>[]
+  /** `complete` is false for a part-way answer, and missing in a copy saved before those were kept. */
+  answers: (Pick<Attempt, 'questionId' | 'answer' | 'answeredAt'> & { complete?: boolean })[]
+  /** The IDs of the Questions Marked for Review. Missing in a copy saved before there were marks. */
+  marked?: string[]
   /** The index in `questionIds` of the Question the learner is on. */
   position: number
   /** How long the Mock Exam has been open in the foreground, in milliseconds. */

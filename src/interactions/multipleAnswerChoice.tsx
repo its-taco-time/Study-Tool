@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import type { MultipleAnswerChoiceQuestion } from '@/content/questions'
-import type { InteractionType } from './interactionType'
+import type { AnsweringProps, InteractionType } from './interactionType'
 
 /** The ids of the options the learner chose. */
 type OptionIds = string[]
@@ -15,15 +15,15 @@ export const multipleAnswerChoice: InteractionType<MultipleAnswerChoiceQuestion,
   score: (question, answer) => answer.filter((id) => question.answer.includes(id)).length,
 }
 
-function Answering({
-  question,
-  onSubmit,
-}: {
-  question: MultipleAnswerChoiceQuestion
-  onSubmit: (answer: OptionIds) => void
-}) {
-  const [chosen, setChosen] = useState<OptionIds>([])
-  const canSubmit = chosen.length === question.choose
+function Answering({ question, initialAnswer, onChange, onSubmit }: AnsweringProps<MultipleAnswerChoiceQuestion, OptionIds>) {
+  const [chosen, setChosen] = useState<OptionIds>(initialAnswer ?? [])
+  const isComplete = (answer: OptionIds) => answer.length === question.choose
+  const canSubmit = isComplete(chosen)
+
+  function choose(next: OptionIds) {
+    setChosen(next)
+    onChange?.(next, isComplete(next))
+  }
 
   return (
     <form
@@ -46,7 +46,7 @@ function Answering({
               value={option.id}
               checked={chosen.includes(option.id)}
               onChange={(event) =>
-                setChosen(event.target.checked ? [...chosen, option.id] : chosen.filter((id) => id !== option.id))
+                choose(event.target.checked ? [...chosen, option.id] : chosen.filter((id) => id !== option.id))
               }
               className="size-4 accent-primary"
             />
