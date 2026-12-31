@@ -1,5 +1,6 @@
 import type { Interaction } from '@/content/questions'
 import type { InteractionType } from './interactionType'
+import { hotspot } from './hotspot'
 import { matching } from './matching'
 import { multipleAnswerChoice } from './multipleAnswerChoice'
 import { ordering } from './ordering'
@@ -17,5 +18,6 @@ export const interactionTypes: { [T in Interaction['type']]: InteractionType<Int
   'multiple-answer-choice': multipleAnswerChoice,
   matching,
   ordering,
+  hotspot,
   'simulated-terminal': simulatedTerminal,
 }

@@ -7,6 +7,8 @@
 
 import type { ExamFile } from './library'
 import type {
+  Hotspot,
+  HotspotRegion,
   Interaction,
   Matching,
   MatchingPair,
@@ -25,6 +27,7 @@ const INTERACTION_TYPES: Interaction['type'][] = [
   'multiple-answer-choice',
   'matching',
   'ordering',
+  'hotspot',
   'simulated-terminal',
 ]
 
@@ -97,7 +100,8 @@ export function checkQuestionBank(files: Record<string, string>): ContentProblem
       }
       const question = raw as Question
 
-      for (const rule of checkRules(question, exam, fileObjective)) addProblem(rule, questionId)
+      const imageText = (src: string) => files[`${match[1]}${src}`]
+      for (const rule of checkRules(question, exam, fileObjective, imageText)) addProblem(rule, questionId)
     })
   }
 
@@ -163,6 +167,18 @@ function checkInteractionShape(question: Record<string, unknown>): string[] {
     return problems
   }
 
+  if (question.type === 'hotspot') {
+    if (!isImage(question.image)) {
+      problems.push('needs an image with a file, a description, and a width and height in whole numbers')
+    }
+    const regions = question.regions
+    if (!Array.isArray(regions) || regions.length === 0 || !regions.every(isRegion)) {
+      problems.push('needs a list of regions, each with an ID, text, and a position and size in whole numbers')
+    } else {
+      problems.push(...checkUniqueIds(regions, 'region'))
+    }
+    return problems
+  }
   if (question.type === 'simulated-terminal') return checkTerminalShape(question)
 
   problems.push(...checkEntries(question.options, 'option'))
@@ -189,8 +205,11 @@ function checkInteractionShape(question: Record<string, unknown>): string[] {
   return problems
 }
 
+/** The raw text of an image file, by its path from the Exam's folder. Undefined if there is no such file. */
+type ImageText = (src: string) => string | undefined
+
 /** Checks a well-shaped Question, from the file for `fileObjective`, against the content rules. */
-function checkRules(question: Question, exam: ExamFile, fileObjective: string): string[] {
+function checkRules(question: Question, exam: ExamFile, fileObjective: string, imageText: ImageText): string[] {
   const problems: string[] = []
 
   const objectives = exam.domains.flatMap((domain) => domain.objectives.map((objective) => objective.number))
@@ -201,18 +220,19 @@ function checkRules(question: Question, exam: ExamFile, fileObjective: string): 
   }
 
   if (question.type === 'performance-based') {
-    for (const task of question.tasks) problems.push(...checkAnswerKey(task).map((rule) => `Task ${task.id}: ${rule}`))
+    for (const task of question.tasks) problems.push(...checkAnswerKey(task, imageText).map((rule) => `Task ${task.id}: ${rule}`))
   } else {
-    problems.push(...checkAnswerKey(question))
+    problems.push(...checkAnswerKey(question, imageText))
   }
 
   return problems
 }
 
 /** Checks the answer key of a well-shaped Question or Task. */
-function checkAnswerKey(question: Interaction): string[] {
+function checkAnswerKey(question: Interaction, imageText: ImageText): string[] {
   if (question.type === 'matching') return checkPairs(question)
   if (question.type === 'ordering') return checkOrder(question)
+  if (question.type === 'hotspot') return [...checkImageFile(question, imageText), ...checkRegions(question)]
   if (question.type === 'simulated-terminal') return checkTerminalScript(question)
   return checkChoiceAnswerKey(question)
 }
@@ -305,12 +325,12 @@ function checkTerminalShape(question: Record<string, unknown>): string[] {
   if (!Array.isArray(commands) || commands.length === 0 || !commands.every(isCommand)) {
     problems.push('needs a list of commands, each with an ID, one or more ways to type it, and its output')
   } else {
-    problems.push(...repeatedIds(commands).map((id) => `has more than one command with ID ${id}`))
+    problems.push(...checkUniqueIds(commands, 'command'))
   }
   if (!Array.isArray(answer) || answer.length === 0 || !answer.every(isGoal)) {
     problems.push('needs an answer key listing goals, each with an ID, text and one or more commands')
   } else {
-    problems.push(...repeatedIds(answer).map((id) => `has more than one goal with ID ${id}`))
+    problems.push(...checkUniqueIds(answer, 'goal'))
   }
 
   return problems
@@ -346,9 +366,42 @@ function checkTerminalScript(question: SimulatedTerminal): string[] {
   return problems
 }
 
-function repeatedIds(entries: { id: string }[]): string[] {
-  const ids = entries.map((entry) => entry.id)
-  return [...new Set(ids.filter((id, index) => ids.indexOf(id) !== index))]
+/** The image must be there, and be the size that the regions are measured against. */
+function checkImageFile({ image }: Hotspot, imageText: ImageText): string[] {
+  const text = imageText(image.src)
+  if (text === undefined) return [`refers to image ${image.src}, which does not exist`]
+  if (!image.src.endsWith('.svg')) return [`refers to image ${image.src}, which is not an SVG file`]
+  const svgTag = /<svg\b[^>]*>/.exec(text)?.[0] ?? ''
+  const viewBox = /\sviewBox=["']([^"']*)["']/.exec(svgTag)?.[1]
+  const expected = `0 0 ${image.width} ${image.height}`
+  if (viewBox?.trim() !== expected) {
+    return [`says image ${image.src} is ${image.width} by ${image.height}, but its viewBox is not "${expected}"`]
+  }
+  // These could give the image another shape, which moves the drawing away from the regions.
+  if (/\s(width|height|preserveAspectRatio)=/.test(svgTag)) {
+    return [`refers to image ${image.src}, whose <svg> tag must have no width, height or preserveAspectRatio`]
+  }
+  return []
+}
+
+/** Regions must be inside the image. If two overlapped, one mark would find both. */
+function checkRegions({ image, regions }: Hotspot): string[] {
+  const problems: string[] = []
+  for (const { id, x, y, width, height } of regions) {
+    if (x < 0 || y < 0 || x + width > image.width || y + height > image.height) {
+      problems.push(`region ${id} is not inside the image`)
+    }
+  }
+  regions.forEach((region, index) => {
+    for (const other of regions.slice(index + 1)) {
+      if (overlap(region, other)) problems.push(`regions ${region.id} and ${other.id} overlap`)
+    }
+  })
+  return problems
+}
+
+function overlap(a: HotspotRegion, b: HotspotRegion) {
+  return a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height
 }
 
 /** Checks a list of options, targets or items: each needs an ID and text, and IDs must not repeat. */
@@ -357,7 +410,17 @@ function checkEntries(entries: unknown, kind: 'option' | 'target' | 'item'): str
   if (!Array.isArray(entries) || entries.length < fewest || !entries.every(isEntry)) {
     return [`needs a list of ${kind}s, each with an ID and text`]
   }
-  return repeatedIds(entries).map((id) => `has more than one ${kind} with ID ${id}`)
+  return checkUniqueIds(entries, kind)
+}
+
+function checkUniqueIds(entries: { id: string }[], kind: string): string[] {
+  const problems: string[] = []
+  const ids = new Set<string>()
+  for (const entry of entries) {
+    if (ids.has(entry.id)) problems.push(`has more than one ${kind} with ID ${entry.id}`)
+    ids.add(entry.id)
+  }
+  return problems
 }
 
 function readExam(files: Record<string, string>, path: string): ExamFile | undefined {
@@ -386,6 +449,26 @@ function isEntry(value: unknown): value is { id: string; text: string } {
 
 function isPair(value: unknown): value is MatchingPair {
   return isRecord(value) && isText(value.target) && isText(value.option)
+}
+
+function isImage(value: unknown): value is Hotspot['image'] {
+  return isRecord(value) && isText(value.src) && isText(value.alt) && isSize(value.width) && isSize(value.height)
+}
+
+function isRegion(value: unknown): value is HotspotRegion {
+  return (
+    isRecord(value) &&
+    Number.isInteger(value.x) &&
+    Number.isInteger(value.y) &&
+    isSize(value.width) &&
+    isSize(value.height) &&
+    isEntry(value)
+  )
+}
+
+/** A whole number above zero. */
+function isSize(value: unknown): value is number {
+  return Number.isInteger(value) && (value as number) > 0
 }
 
 /** The output may be empty, because some commands print nothing. */
