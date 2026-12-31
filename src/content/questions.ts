@@ -86,8 +86,41 @@ export interface Ordering extends InteractionBase {
   answer: string[]
 }
 
+/** The image in a hotspot Question. */
+export interface HotspotImage {
+  /**
+   * The image file. A content file gives its path from the Exam's folder, such as
+   * "images/motherboard.svg". In the Library, it is the address the app loads the image from.
+   */
+  src: string
+  /** Describes the image, without giving the answer away. */
+  alt: string
+  /** The size that regions are measured against, which is the size in the SVG's viewBox. */
+  width: number
+  height: number
+}
+
+/** A rectangle on the image, in whole units of the image's size, measured from its top left. */
+export interface HotspotRegion {
+  /** Unique within its Question. */
+  id: string
+  /** What is there, such as "CPU socket". The learner sees it only after answering. */
+  text: string
+  x: number
+  y: number
+  width: number
+  height: number
+}
+
+export interface Hotspot extends InteractionBase {
+  type: 'hotspot'
+  image: HotspotImage
+  /** The correct places, which are the answer key. The learner marks one place for each. Each region is one Part. */
+  regions: HotspotRegion[]
+}
+
 /** Anything answered through one Interaction Type. */
-export type Interaction = SingleAnswerChoice | MultipleAnswerChoice | Matching | Ordering
+export type Interaction = SingleAnswerChoice | MultipleAnswerChoice | Matching | Ordering | Hotspot
 
 /** One step of a Performance-Based Question. Its id is unique within its Question; Attempts refer to it. */
 export type Task = Interaction
