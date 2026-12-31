@@ -482,3 +482,14 @@ test('checks the image and regions of a hotspot Task', () => {
     `${QUESTIONS_1_1}: Question exm-100-1.1-007: Task find: region sprocket is not inside the image`,
   ])
 })
+
+test.each(['width="100" height="100"', 'preserveAspectRatio="none"'])(
+  'rejects a hotspot image whose %s could move the drawing away from its regions',
+  (attributes) => {
+    const files = contentWith({ [QUESTIONS_1_1]: { questions: [hotspot()] } })
+    files[WIDGET_IMAGE] = WIDGET_SVG.replace('<svg', `<svg ${attributes}`)
+    expect(messages(files)).toEqual([
+      `${QUESTIONS_1_1}: Question exm-100-1.1-008: refers to image images/widget.svg, whose <svg> tag must have no width, height or preserveAspectRatio`,
+    ])
+  },
+)

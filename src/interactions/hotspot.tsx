@@ -46,6 +46,11 @@ function onImage(image: HotspotImage, x: number, y: number): Mark {
   return { x: clamp(x, image.width), y: clamp(y, image.height) }
 }
 
+/** Whether two marks are too close together to be meant as two: under 2% of the image apart. */
+function isSamePlace(image: HotspotImage, a: Mark, b: Mark) {
+  return Math.hypot(a.x - b.x, a.y - b.y) < 0.02 * Math.max(image.width, image.height)
+}
+
 function Answering({ question, initialAnswer, onChange, onSubmit }: AnsweringProps<Hotspot, Mark[]>) {
   const { image, regions } = question
   const [marks, setMarks] = useState<Mark[]>(initialAnswer ?? [])
@@ -62,12 +67,14 @@ function Answering({ question, initialAnswer, onChange, onSubmit }: AnsweringPro
     setCrosshair(mark)
     // A lone mark moves to the new place. With more, the learner chooses which one to remove.
     if (regions.length === 1) change([mark])
-    else if (marks.length < regions.length) change([...marks, mark])
+    // A double-click, or Enter held down, must not use up a second mark on the same place.
+    else if (marks.length < regions.length && !marks.some((other) => isSamePlace(image, mark, other))) change([...marks, mark])
   }
 
   function moveCrosshair(event: KeyboardEvent) {
     const direction = ARROWS[event.key]
-    if (!direction) return
+    // With these keys held, an arrow is a browser shortcut, such as Alt+Left to go back.
+    if (!direction || event.altKey || event.ctrlKey || event.metaKey) return
     // The page must not scroll.
     event.preventDefault()
     const step = (size: number) => (event.shiftKey ? 1 : Math.max(1, Math.round(size * 0.02)))

@@ -303,10 +303,15 @@ function checkImageFile({ image }: Hotspot, imageText: ImageText): string[] {
   const text = imageText(image.src)
   if (text === undefined) return [`refers to image ${image.src}, which does not exist`]
   if (!image.src.endsWith('.svg')) return [`refers to image ${image.src}, which is not an SVG file`]
-  const viewBox = /<svg\b[^>]*\sviewBox=["']([^"']*)["']/.exec(text)?.[1]
+  const svgTag = /<svg\b[^>]*>/.exec(text)?.[0] ?? ''
+  const viewBox = /\sviewBox=["']([^"']*)["']/.exec(svgTag)?.[1]
   const expected = `0 0 ${image.width} ${image.height}`
   if (viewBox?.trim() !== expected) {
     return [`says image ${image.src} is ${image.width} by ${image.height}, but its viewBox is not "${expected}"`]
+  }
+  // These could give the image another shape, which moves the drawing away from the regions.
+  if (/\s(width|height|preserveAspectRatio)=/.test(svgTag)) {
+    return [`refers to image ${image.src}, whose <svg> tag must have no width, height or preserveAspectRatio`]
   }
   return []
 }

@@ -174,7 +174,7 @@ test('learner marks a place with the keyboard alone', async () => {
   const { user } = await startPractice(findSprocket)
 
   picture().focus()
-  // The pointer starts in the middle, at (100, 50). Each arrow press moves it by 2% of the image.
+  // The crosshair starts in the middle, at (100, 50). Each arrow press moves it by 2% of the image.
   await user.keyboard('{ArrowLeft>15/}{ArrowUp>5/}{Enter}')
   await user.click(submitButton())
 
@@ -209,4 +209,39 @@ test('the Mock Exam review of an unanswered hotspot shows the correct place', as
 
   expect(within(feedback()).getByText('Sprocket')).toBeInTheDocument()
   expect(within(feedback()).queryByText('Not found')).not.toBeInTheDocument()
+})
+
+test('a double-click places one mark, not two', async () => {
+  const { user } = await startPractice(findBoth)
+
+  await press(user, ON_SPROCKET, '[MouseLeft][MouseLeft]')
+  expect(screen.getByRole('status')).toHaveTextContent('1 of 2 places marked')
+})
+
+test('arrow keys with Alt are left to the browser', async () => {
+  const { user } = await startPractice(findSprocket)
+
+  picture().focus()
+  await user.keyboard('{ArrowUp>5/}{Alt>}{ArrowLeft>15/}{/Alt}{Enter}')
+  await user.click(submitButton())
+  expect(within(feedback()).getByText('0 of 1 Point')).toBeInTheDocument()
+})
+
+test('a resumed Mock Exam keeps the marks and scores them', async () => {
+  const { user, unmount } = renderApp({ library: libraryWith(findBoth) })
+  await user.click(await screen.findByRole('link', { name: /Hotspot Certification/ }))
+  await user.click(await screen.findByRole('link', { name: /Hotspot Subject/ }))
+  await user.click(await screen.findByRole('link', { name: 'Mock Exam' }))
+  await user.click(await screen.findByRole('button', { name: 'Start Mock Exam' }))
+  await press(user, ON_SPROCKET)
+  unmount()
+
+  const reopened = renderApp({ library: libraryWith(findBoth) })
+  await reopened.user.click(await screen.findByRole('button', { name: /Resume/ }))
+  expect(await screen.findByText('1 of 2 places marked')).toBeInTheDocument()
+  await press(reopened.user, ON_FLANGE)
+  await reopened.user.click(screen.getByRole('button', { name: 'Review answers' }))
+  await reopened.user.click(screen.getByRole('button', { name: 'Submit Mock Exam' }))
+
+  expect(await screen.findByRole('region', { name: 'Mock Exam result' })).toHaveTextContent('2 of 2 Points')
 })
