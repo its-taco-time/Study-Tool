@@ -156,6 +156,76 @@
       ],
       "answer": ["b", "e", "c", "a", "d"],
       "explanation": "Secured print holds the job until its owner is at the printer and proves who they are. This way, private pages do not lie in the tray for others to read."
+    },
+    {
+      "id": "220-1201-3.7-011",
+      "objective": "3.7",
+      "type": "performance-based",
+      "prompt": "A law firm with 20 staff buys a multifunction laser printer. It will join the wired network. Confidential pages must not lie in the output tray. Staff must be able to scan to a shared folder on the file server. The firm wants to use less paper and to know who printed each document.",
+      "tasks": [
+        {
+          "id": "set-up",
+          "type": "ordering",
+          "prompt": "Put the set-up steps in order, from first to last.",
+          "items": [
+            {"id": "a", "text": "Remove the packing tape and locks from the printer"},
+            {"id": "b", "text": "Set a fixed IP address on the printer's screen"},
+            {"id": "c", "text": "Print a test page from the PC"},
+            {"id": "d", "text": "Plug the printer in and turn it on"},
+            {"id": "e", "text": "Add the printer to a PC by its IP address"}
+          ],
+          "answer": ["a", "d", "b", "e", "c"]
+        },
+        {
+          "id": "settings",
+          "type": "matching",
+          "prompt": "Match each printer setting to the need it meets. One setting is not needed.",
+          "options": [
+            {"id": "a", "text": "SMB folder and account"},
+            {"id": "b", "text": "Audit log"},
+            {"id": "c", "text": "SMTP server address"},
+            {"id": "d", "text": "Duplex printing"},
+            {"id": "e", "text": "Badge release"}
+          ],
+          "targets": [
+            {"id": "1", "text": "Use less paper for long documents."},
+            {"id": "2", "text": "Save scans in the shared folder on the server."},
+            {"id": "3", "text": "Print a job only when its owner is standing at the printer."},
+            {"id": "4", "text": "Show who printed a document, and when."}
+          ],
+          "answer": [
+            {"target": "1", "option": "d"},
+            {"target": "2", "option": "a"},
+            {"target": "3", "option": "e"},
+            {"target": "4", "option": "b"}
+          ]
+        },
+        {
+          "id": "scan-error",
+          "type": "single-answer-choice",
+          "prompt": "Scans to the shared folder fail with the message 'Access denied'. The printer can reach the server, and the user name and password on the printer are correct. What should the technician do?",
+          "options": [
+            {"id": "a", "text": "Give the printer a different IP address", "explanation": "The printer already reaches the server, so its address works."},
+            {"id": "b", "text": "Turn off the sign-in at the printer's screen", "explanation": "The server refuses the scan, not the printer. This would also remove security."},
+            {"id": "c", "text": "Install a PostScript driver on each PC", "explanation": "The printer sends scans to the server itself. No PC driver is used."},
+            {"id": "d", "text": "Give the printer's account write permission"}
+          ],
+          "answer": "d"
+        },
+        {
+          "id": "scan-line",
+          "type": "single-answer-choice",
+          "prompt": "Every page that is scanned from the document feeder has a thin black line down it. Scans from the flat glass are clean, and so are prints. What should the technician do?",
+          "options": [
+            {"id": "a", "text": "Clean the narrow glass strip under the feeder"},
+            {"id": "b", "text": "Clean the large flat glass under the lid", "explanation": "Scans from the flat glass are clean, so the dirt is not there."},
+            {"id": "c", "text": "Lower the scan resolution in the settings", "explanation": "The line comes from dirt. A lower resolution would still show it."},
+            {"id": "d", "text": "Replace the printer's imaging drum", "explanation": "A bad drum marks prints, and the prints are clean."}
+          ],
+          "answer": "a"
+        }
+      ],
+      "explanation": "The printer needs power and a network address before PCs can use it. Badge release, the audit log, duplex and the scan folder each meet one of the firm's needs. 'Access denied' is a permissions problem, not a network problem. The feeder scans through its own narrow strip of glass, so dirt there marks only pages from the feeder."
     }
   ]
 }

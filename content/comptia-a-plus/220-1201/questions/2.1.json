@@ -184,6 +184,80 @@
       ],
       "answer": "c",
       "explanation": "NetBIOS over TCP/IP uses ports 137 (names), 138 (datagrams) and 139 (sessions)."
+    },
+    {
+      "id": "220-1201-2.1-013",
+      "objective": "2.1",
+      "type": "performance-based",
+      "prompt": "A company puts its servers behind a new firewall. The firewall blocks all inbound traffic until a rule allows it. The company has a public website that uses HTTPS, a mail server, its own public DNS server and a Windows accounts server. Administrators work from home on some days.",
+      "tasks": [
+        {
+          "id": "rules",
+          "type": "matching",
+          "prompt": "Match each port to the traffic it must allow. One port is not needed.",
+          "options": [
+            {"id": "a", "text": "TCP 3389"},
+            {"id": "b", "text": "TCP 23"},
+            {"id": "c", "text": "TCP 25"},
+            {"id": "d", "text": "TCP 443"},
+            {"id": "e", "text": "TCP and UDP 53"},
+            {"id": "f", "text": "TCP 22"}
+          ],
+          "targets": [
+            {"id": "1", "text": "Computers on the internet look up the company's host names."},
+            {"id": "2", "text": "Other companies' mail servers deliver email."},
+            {"id": "3", "text": "Administrators use an encrypted command line on the web server."},
+            {"id": "4", "text": "Administrators see the desktop of the accounts server."},
+            {"id": "5", "text": "Visitors open the public website."}
+          ],
+          "answer": [
+            {"target": "1", "option": "e"},
+            {"target": "2", "option": "c"},
+            {"target": "3", "option": "f"},
+            {"target": "4", "option": "a"},
+            {"target": "5", "option": "d"}
+          ]
+        },
+        {
+          "id": "old-links",
+          "type": "single-answer-choice",
+          "prompt": "A partner's website still links to the company's site with an address that starts with http://. Visitors who click it get no answer. The partner cannot change the link. What is the best fix?",
+          "options": [
+            {"id": "a", "text": "Allow TCP 80 and turn off HTTPS on the site", "explanation": "The link would work, but nobody's traffic would be encrypted."},
+            {"id": "b", "text": "Allow UDP 80 and redirect visitors to HTTPS", "explanation": "A link that starts with http:// opens a connection to TCP 80, not UDP 80."},
+            {"id": "c", "text": "Allow TCP 80 and redirect visitors to HTTPS"},
+            {"id": "d", "text": "Allow TCP 8080 and redirect visitors to HTTPS", "explanation": "The link has no port number, so browsers use port 80 and not 8080."}
+          ],
+          "answer": "c"
+        },
+        {
+          "id": "calls",
+          "type": "single-answer-choice",
+          "prompt": "The company adds internet voice calls. The sound must keep flowing, even when a packet is lost. Which transport should carry the sound?",
+          "options": [
+            {"id": "a", "text": "TCP, because it sets up a connection first", "explanation": "The connection does not help here. TCP still stops to resend lost packets."},
+            {"id": "b", "text": "TCP, because it resends each lost packet", "explanation": "A packet that is sent again arrives too late to be heard, and it holds up the sound."},
+            {"id": "c", "text": "UDP, because it does not wait to resend lost packets"},
+            {"id": "d", "text": "UDP, because it confirms that each packet arrived", "explanation": "UDP does not confirm delivery."}
+          ],
+          "answer": "c"
+        },
+        {
+          "id": "limit-access",
+          "type": "multiple-answer-choice",
+          "prompt": "An auditor says that two of the inbound rules should not be open to the whole internet, and should work only through the company's VPN. Which TWO rules are they?",
+          "choose": 2,
+          "options": [
+            {"id": "a", "text": "The rule for incoming email", "explanation": "Mail servers from any company must be able to deliver email."},
+            {"id": "b", "text": "The rule for the accounts server's desktop"},
+            {"id": "c", "text": "The rule for the public DNS server", "explanation": "Computers anywhere must be able to look up the company's names."},
+            {"id": "d", "text": "The rule for the administrators' command line"},
+            {"id": "e", "text": "The rule for the public website", "explanation": "Any visitor must be able to open the website."}
+          ],
+          "answer": ["b", "d"]
+        }
+      ],
+      "explanation": "Each service listens on a known port, so each rule opens only the port that its service needs. Port 80 is still useful when it only sends visitors to HTTPS. Live calls use UDP because a packet that is sent again arrives too late. Administration services are not for the public, so the internet must not reach them directly."
     }
   ]
 }

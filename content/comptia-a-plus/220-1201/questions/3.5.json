@@ -237,6 +237,77 @@
       ],
       "answer": ["d", "a", "c", "b"],
       "explanation": "Mini-ITX is 170 x 170 mm. microATX is up to 244 x 244 mm, ATX is 305 x 244 mm, and E-ATX is wider than ATX, at up to 305 x 330 mm."
+    },
+    {
+      "id": "220-1201-3.5-015",
+      "objective": "3.5",
+      "type": "performance-based",
+      "prompt": "A technician builds a PC for 3D design. The parts are a motherboard with four memory slots (A1, A2, B1 and B2), two 16 GB DDR5 modules, a graphics card with an 8-pin power socket, a 2.5-inch SATA SSD and a modular power supply. Slots A1 and A2 are on channel A, and B1 and B2 are on channel B. The manual says: 'With two modules, use the second slot of each channel.'",
+      "tasks": [
+        {
+          "id": "memory-slots",
+          "type": "single-answer-choice",
+          "prompt": "Which slots should the two memory modules go in?",
+          "options": [
+            {"id": "a", "text": "B1 and B2", "explanation": "Both slots are on channel B, so the memory would run in single channel."},
+            {"id": "b", "text": "A2 and B2"},
+            {"id": "c", "text": "A1 and A2", "explanation": "Both slots are on channel A, so the memory would run in single channel."},
+            {"id": "d", "text": "A1 and B1", "explanation": "These are on two channels, but they are the first slot of each, not the second."}
+          ],
+          "answer": "b"
+        },
+        {
+          "id": "power-leads",
+          "type": "matching",
+          "prompt": "Match each power supply lead to what it powers. One lead is not needed.",
+          "options": [
+            {"id": "a", "text": "24-pin ATX lead"},
+            {"id": "b", "text": "4-pin Molex lead"},
+            {"id": "c", "text": "8-pin EPS (CPU) lead"},
+            {"id": "d", "text": "8-pin PCIe lead"},
+            {"id": "e", "text": "SATA power lead"}
+          ],
+          "targets": [
+            {"id": "1", "text": "The socket on the motherboard next to the processor"},
+            {"id": "2", "text": "The motherboard's main power socket"},
+            {"id": "3", "text": "The 2.5-inch SSD"},
+            {"id": "4", "text": "The graphics card"}
+          ],
+          "answer": [
+            {"target": "1", "option": "c"},
+            {"target": "2", "option": "a"},
+            {"target": "3", "option": "e"},
+            {"target": "4", "option": "d"}
+          ]
+        },
+        {
+          "id": "no-picture",
+          "type": "single-answer-choice",
+          "prompt": "At the first start, the fans spin but there is no picture. The motherboard's memory warning light, marked DRAM, is still on after 20 minutes. What should the technician try first?",
+          "options": [
+            {"id": "a", "text": "Fit a power supply with more wattage", "explanation": "The light points to the memory, not to the power supply."},
+            {"id": "b", "text": "Install the latest graphics driver", "explanation": "The PC has not finished its first hardware test, so no driver is in use yet."},
+            {"id": "c", "text": "Take out the memory modules and fit them again"},
+            {"id": "d", "text": "Move the monitor cable to another port", "explanation": "The PC would still stop at the memory test, whatever the port."}
+          ],
+          "answer": "c"
+        },
+        {
+          "id": "uefi",
+          "type": "multiple-answer-choice",
+          "prompt": "The designer will run virtual machines and use Windows drive encryption that unlocks by itself at startup. Which TWO features must be turned on in UEFI?",
+          "choose": 2,
+          "options": [
+            {"id": "a", "text": "CPU virtualisation support"},
+            {"id": "b", "text": "Wake on LAN", "explanation": "This starts the PC over the network. The designer does not need it."},
+            {"id": "c", "text": "USB drive as first boot device", "explanation": "The PC starts from its SSD, so this is not needed."},
+            {"id": "d", "text": "TPM"},
+            {"id": "e", "text": "Power-on password", "explanation": "The user would have to type it at each start. It does not unlock drive encryption."}
+          ],
+          "answer": ["a", "d"]
+        }
+      ],
+      "explanation": "Two modules run in dual channel when each is on its own channel, and the manual names the slots to use. Each power lead has its own shape and job. The memory light points to the memory, so reseating the modules is the quickest first step. UEFI holds the settings for CPU virtualisation and the TPM."
     }
   ]
 }

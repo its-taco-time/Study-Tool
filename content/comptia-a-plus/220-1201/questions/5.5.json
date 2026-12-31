@@ -244,6 +244,67 @@
       ],
       "answer": ["b", "d", "c", "a"],
       "explanation": "Loopback tests the PC's own network software. The gateway is the edge of the local network, the provider's router is the next hop beyond it, and the website is at the far end. The first target that fails shows roughly where the fault is."
+    },
+    {
+      "id": "220-1201-5.5-016",
+      "objective": "5.5",
+      "type": "performance-based",
+      "prompt": "This morning, three sales PCs cannot open websites or the file server. All the other PCs in the office work. The three PCs connect to a small unmanaged switch under a desk, and one cable joins that switch to port 8 on the main switch. One sales PC shows the address 169.254.10.5. A PC in another room was turned on for the first time today and got the address 192.168.4.31 as normal.",
+      "tasks": [
+        {
+          "id": "address",
+          "type": "single-answer-choice",
+          "prompt": "What does the address 169.254.10.5 show?",
+          "options": [
+            {"id": "a", "text": "The PC is using the main switch's address", "explanation": "Windows chooses 169.254 addresses itself. They do not come from a switch."},
+            {"id": "b", "text": "The PC cannot turn website names into addresses", "explanation": "That is a DNS fault. It does not change the PC's own address."},
+            {"id": "c", "text": "The PC got no answer from a DHCP server"},
+            {"id": "d", "text": "The PC has the same address as another PC", "explanation": "An address clash affects the PCs that share the address. It would not stop three PCs at once while the others work."}
+          ],
+          "answer": "c"
+        },
+        {
+          "id": "ruled-out",
+          "type": "multiple-answer-choice",
+          "prompt": "Which TWO causes do the facts already rule out?",
+          "choose": 2,
+          "options": [
+            {"id": "a", "text": "The DHCP server has stopped"},
+            {"id": "b", "text": "The office internet line is down"},
+            {"id": "c", "text": "The small switch has failed", "explanation": "All three PCs use this switch, so it could be the cause."},
+            {"id": "d", "text": "Port 8 on the main switch has failed", "explanation": "All three PCs depend on this port, so it could be the cause."},
+            {"id": "e", "text": "The cable to the main switch is broken", "explanation": "All three PCs depend on this cable, so it could be the cause."}
+          ],
+          "answer": ["a", "b"]
+        },
+        {
+          "id": "find-fault",
+          "type": "single-answer-choice",
+          "prompt": "The small switch has power, and the lights for the three PCs are on. The light for the cable to the main switch is off. A new cable makes no difference. When the technician moves the cable from port 8 to port 9, the light comes on and the PCs work. What was the fault?",
+          "options": [
+            {"id": "a", "text": "The small switch under the desk", "explanation": "The same small switch works when its cable is in port 9."},
+            {"id": "b", "text": "The network cards in the three PCs", "explanation": "Their lights were on, and three cards rarely fail on the same day."},
+            {"id": "c", "text": "Port 8 on the main switch"},
+            {"id": "d", "text": "The old cable between the switches", "explanation": "The new cable also gave no link on port 8."}
+          ],
+          "answer": "c"
+        },
+        {
+          "id": "one-slow-pc",
+          "type": "multiple-answer-choice",
+          "prompt": "The next day, one sales PC copies files from the server at 11 MB/s. The other two sales PCs get 110 MB/s, through the same switches. All have gigabit network cards. Which TWO things could cause this?",
+          "choose": 2,
+          "options": [
+            {"id": "a", "text": "A 100 Mbps limit on the office internet line", "explanation": "Copies from the office server do not use the internet line."},
+            {"id": "b", "text": "A slow hard drive in the file server", "explanation": "The other two PCs get 110 MB/s from the same server."},
+            {"id": "c", "text": "A speed setting of 100 Mbps on that PC's network card"},
+            {"id": "d", "text": "A broken wire pair in that PC's network cable"},
+            {"id": "e", "text": "A 100 Mbps port between the two switches", "explanation": "The other two PCs use the same link and get 110 MB/s."}
+          ],
+          "answer": ["c", "d"]
+        }
+      ],
+      "explanation": "An address that starts with 169.254 means that DHCP gave no answer. Another PC got an address and works, so the DHCP server and the internet line are good. The fault is in the path that only the sales PCs share. The same cable and small switch work on port 9, so port 8 is the fault. A slow link on just one PC points to that PC's own cable or settings."
     }
   ]
 }

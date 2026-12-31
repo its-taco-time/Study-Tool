@@ -155,6 +155,76 @@
       ],
       "answer": ["d", "e", "a", "c", "f", "b"],
       "explanation": "The power must be off, and the fuser must be cool before anyone touches it. The counter is reset last because the printer must be running again to open its menu."
+    },
+    {
+      "id": "220-1201-3.8-010",
+      "objective": "3.8",
+      "type": "performance-based",
+      "prompt": "A busy office has a black-and-white laser printer. Its screen says 'Maintenance required'. Its toner cartridge and drum are new, and the paper is dry and in good condition. Staff report several faults with prints and with paper feeding. The technician has the maker's maintenance kit.",
+      "tasks": [
+        {
+          "id": "worn-parts",
+          "type": "matching",
+          "prompt": "Match each worn part to the fault it causes.",
+          "options": [
+            {"id": "a", "text": "Transfer roller"},
+            {"id": "b", "text": "Pickup roller"},
+            {"id": "c", "text": "Fuser"},
+            {"id": "d", "text": "Separation pad"}
+          ],
+          "targets": [
+            {"id": "1", "text": "Toner rubs off the page when someone touches it."},
+            {"id": "2", "text": "Large areas print pale, although the image on the drum is dark."},
+            {"id": "3", "text": "Two or three sheets often feed together."},
+            {"id": "4", "text": "The printer often reports no paper, although the tray is full."}
+          ],
+          "answer": [
+            {"target": "1", "option": "c"},
+            {"target": "2", "option": "a"},
+            {"target": "3", "option": "d"},
+            {"target": "4", "option": "b"}
+          ]
+        },
+        {
+          "id": "clean",
+          "type": "multiple-answer-choice",
+          "prompt": "There is loose toner inside the printer. Which TWO things should the technician do while they clean it?",
+          "choose": 2,
+          "options": [
+            {"id": "a", "text": "Use a vacuum that is made for toner"},
+            {"id": "b", "text": "Rub the drum with a dry paper towel", "explanation": "This can scratch the drum and leave marks on every page."},
+            {"id": "c", "text": "Wipe the parts with a cloth and hot water", "explanation": "Heat melts toner, so hot water makes it stick to the parts."},
+            {"id": "d", "text": "Blow the toner out with compressed air", "explanation": "This spreads fine powder through the printer and the room."},
+            {"id": "e", "text": "Keep the drum covered, away from bright light"}
+          ],
+          "answer": ["a", "e"]
+        },
+        {
+          "id": "labels",
+          "type": "single-answer-choice",
+          "prompt": "The kit is fitted. Plain paper now prints well, but print on thick label sheets smudges. What should the technician do?",
+          "options": [
+            {"id": "a", "text": "Print the labels on both sides", "explanation": "This does not fix the smudging, and a second pass can make labels peel off."},
+            {"id": "b", "text": "Set the paper type to labels"},
+            {"id": "c", "text": "Turn on the toner save mode", "explanation": "This makes the print paler. It does not make toner stick to thick sheets."},
+            {"id": "d", "text": "Fit another new toner cartridge", "explanation": "The toner is new, and it prints well on plain paper."}
+          ],
+          "answer": "b"
+        },
+        {
+          "id": "message",
+          "type": "single-answer-choice",
+          "prompt": "All the parts from the kit are fitted and all prints are good, but the screen still says 'Maintenance required'. What should the technician do?",
+          "options": [
+            {"id": "a", "text": "Reset the maintenance counter"},
+            {"id": "b", "text": "Order a second maintenance kit", "explanation": "The parts are new and the prints are good, so another kit is wasted."},
+            {"id": "c", "text": "Remove the drum and fit it again", "explanation": "The prints are good, so the drum is fitted correctly."},
+            {"id": "d", "text": "Install the printer driver again", "explanation": "The message comes from the printer itself, not from a PC."}
+          ],
+          "answer": "a"
+        }
+      ],
+      "explanation": "Each part of a laser printer has its own job, so the symptom shows which part has worn out. Thick media need the right paper type setting, which slows the paper or adds heat. Toner is a fine powder that needs a special vacuum, and light damages the drum. The printer cannot tell that parts are new, so the counter must be reset."
     }
   ]
 }
