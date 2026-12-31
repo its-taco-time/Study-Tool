@@ -107,3 +107,91 @@ test('discarding an unfinished session starts fresh and keeps the Attempts alrea
     expect.objectContaining({ questionId: 'exm-100-1.1-001', pointsEarned: 1 }),
   ])
 })
+
+/** Closes Practice on the whole Exam at its second Question, reopens the app, resumes, and moves on to the third. */
+async function resumeAndReachThirdQuestion() {
+  const first = renderApp()
+  await first.user.click(await screen.findByRole('link', { name: /Example Certification/ }))
+  await first.user.click(await screen.findByRole('link', { name: /Example Exam One/ }))
+  await first.user.click(await screen.findByRole('link', { name: 'Practise the whole Exam' }))
+  await answer(first.user, 'It widgets')
+  await first.user.click(screen.getByRole('button', { name: 'Next Question' }))
+  first.unmount()
+
+  const second = renderApp()
+  await second.user.click(within(await resumeOffer()).getByRole('button', { name: 'Resume' }))
+  await answer(second.user, 'The sprocket')
+  await second.user.click(screen.getByRole('button', { name: 'Next Question' }))
+  await screen.findByText('Question 3 of 4')
+  return second
+}
+
+test('reloading a resumed session keeps the latest Question, so no Attempt is repeated', async () => {
+  const resumed = await resumeAndReachThirdQuestion()
+  resumed.unmount()
+
+  const { user } = renderApp({ reload: true })
+  expect(await screen.findByText('Question 3 of 4')).toBeInTheDocument()
+  // The session is already on screen, so there is nothing to offer.
+  expect(screen.queryByRole('region', { name: 'Unfinished Practice' })).not.toBeInTheDocument()
+  await user.click(screen.getByRole('checkbox', { name: 'A spanner' }))
+  await user.click(screen.getByRole('checkbox', { name: 'A screwdriver' }))
+  await user.click(screen.getByRole('button', { name: 'Submit answer' }))
+  await screen.findByRole('region', { name: 'Feedback' })
+
+  const attempts = await openLearnerStore().attempts()
+  expect(attempts.map((attempt) => attempt.questionId)).toEqual(['exm-100-1.1-001', 'exm-100-1.1-002', 'exm-100-1.2-001'])
+  expect(new Set(attempts.map((attempt) => attempt.sessionId)).size).toBe(1)
+})
+
+test('going Back from a resumed session offers it again from the latest Question', async () => {
+  const { user } = await resumeAndReachThirdQuestion()
+
+  window.history.back()
+  const offer = await resumeOffer()
+  expect(within(offer).getByText(/Question 3 of 4/)).toBeInTheDocument()
+  await user.click(within(offer).getByRole('button', { name: 'Resume' }))
+  expect(await screen.findByText('Question 3 of 4')).toBeInTheDocument()
+})
+
+test('going Back then Forward returns to a resumed session at the latest Question', async () => {
+  await resumeAndReachThirdQuestion()
+
+  window.history.back()
+  await screen.findByRole('heading', { name: 'Certifications' })
+  window.history.forward()
+  expect(await screen.findByText('Question 3 of 4')).toBeInTheDocument()
+})
+
+test('a resumed session that the learner ended does not open again after a reload', async () => {
+  const resumed = await resumeAndReachThirdQuestion()
+  await resumed.user.click(screen.getByRole('button', { name: 'End Practice' }))
+  await screen.findByText('2 Questions answered')
+  resumed.unmount()
+
+  const { user } = renderApp({ reload: true })
+  // A new session starts, with the Questions not answered yet first.
+  expect(await screen.findByText('Question 1 of 4')).toBeInTheDocument()
+  expect(screen.getByText('Which tools are needed to install a widget?')).toBeInTheDocument()
+  expect(screen.queryByRole('region', { name: 'Unfinished Practice' })).not.toBeInTheDocument()
+  await user.click(screen.getByRole('button', { name: 'End Practice' }))
+  expect(await screen.findByText('0 Questions answered')).toBeInTheDocument()
+})
+
+test('an offered session can still be resumed after answering a Question of a new one below it', async () => {
+  const first = renderApp()
+  await startPracticeOnObjective1_1(first.user)
+  await answer(first.user, 'It widgets')
+  await first.user.click(screen.getByRole('button', { name: 'Next Question' }))
+  first.unmount()
+
+  // The reload starts a new session, and offers the one it cut short.
+  const second = renderApp({ reload: true })
+  await resumeOffer()
+  await answer(second.user, 'The sprocket')
+  await second.user.click(within(await resumeOffer()).getByRole('button', { name: 'Resume' }))
+  expect(await screen.findByText('Question 2 of 2')).toBeInTheDocument()
+  await answer(second.user, 'The sprocket')
+  await second.user.click(screen.getByRole('button', { name: 'Finish Practice' }))
+  expect(await screen.findByText('2 Questions answered')).toBeInTheDocument()
+})
