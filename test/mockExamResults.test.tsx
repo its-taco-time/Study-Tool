@@ -243,6 +243,27 @@ describe('past results', () => {
     expect(within(items[order.indexOf('Gadget one')]!).getByText('Wrong').parentElement).toHaveTextContent('Your answer')
   })
 
+  test('say so when a Question was corrected later and the answer would now score differently', async () => {
+    const first = renderApp({ library: choices() })
+    await openMockExam(first.user)
+    await takeMockExam(first.user, { wrong: ['Gadget one'] })
+    first.unmount()
+
+    const corrected: Question = { ...(choice('Gadget one') as Extract<Question, { type: 'single-answer-choice' }>), answer: 'wrong' }
+    const { user } = renderApp({
+      library: libraryOf([choice('Widget one'), choice('Widget two')], [corrected, choice('Gadget two')]),
+    })
+    await openMockExam(user)
+    await user.click(within((await pastResults())[0]!).getByRole('link'))
+    expect(await screen.findByRole('region', { name: 'Mock Exam result' })).toHaveTextContent('3 of 4 Points')
+
+    for (const item of await openReview(user)) {
+      const note = within(item).queryByText(/This Question was corrected after this Mock Exam/)
+      if (item.textContent!.includes('Gadget one')) expect(note).toBeInTheDocument()
+      else expect(note).not.toBeInTheDocument()
+    }
+  })
+
   test('keep their Points when a Question has left the Question Bank', async () => {
     const first = renderApp({ library: choices() })
     await openMockExam(first.user)

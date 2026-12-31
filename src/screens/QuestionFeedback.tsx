@@ -59,6 +59,6 @@ function Verdict({ scored }: { scored: Scored }) {
   )
 }
 
-export function pointsText({ pointsEarned, pointsAvailable }: Scored) {
+export function pointsText({ pointsEarned, pointsAvailable }: Pick<Scored, 'pointsEarned' | 'pointsAvailable'>) {
   return `${pointsEarned} of ${pointsAvailable} Point${pointsAvailable === 1 ? '' : 's'}`
 }

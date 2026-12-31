@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import { type Exam, findQuestion } from '@/content/library'
 import { useLibrary } from '@/content/useLibrary'
+import { scoreAnswer } from '@/interactions'
 import { mockExamResult, mockExamResultByDomain, percentage } from '@/mockExam/mockExam'
 import type { ScoredQuestion } from '@/storage/learnerStore'
 import { pointsText, QuestionFeedback } from './QuestionFeedback'
@@ -58,7 +59,7 @@ function MockExamSummary({
             </Badge>
             <span className="text-2xl font-medium tabular-nums">{percentage(pointsEarned, pointsAvailable)}</span>
             <span className="text-sm text-muted-foreground tabular-nums">
-              {pointsEarned} of {pointsAvailable} Points
+              {pointsText({ pointsEarned, pointsAvailable })}
             </span>
           </div>
           <div className="flex flex-col gap-1">
@@ -114,7 +115,7 @@ function DomainBreakdown({ exam, questions }: Pick<MockExamOutcomeProps, 'exam' 
                 <th scope="row" className="py-2 pr-3 font-normal">
                   {domain.number} {domain.name}
                 </th>
-                <td className="py-2 pr-3">
+                <td className="py-2 pr-3 whitespace-nowrap">
                   {pointsEarned} of {pointsAvailable}
                 </td>
                 <td className="py-2 text-right">{percentage(pointsEarned, pointsAvailable)}</td>
@@ -160,6 +161,11 @@ function ReviewedQuestion({ scored, number }: { scored: ScoredQuestion; number: 
     )
   }
 
+  // The Question Bank may have changed since an earlier Mock Exam was scored.
+  const correctedSince =
+    scored.answer !== undefined &&
+    pointsText(scoreAnswer(found.question, scored.answer.value)) !== pointsText(scored)
+
   return (
     <Card size="sm">
       <CardContent>
@@ -171,7 +177,12 @@ function ReviewedQuestion({ scored, number }: { scored: ScoredQuestion; number: 
             </span>
           </summary>
           {opened && (
-            <div className="pt-4">
+            <div className="flex flex-col gap-4 pt-4">
+              {correctedSince && (
+                <p role="note" className="rounded-lg border p-3 text-sm">
+                  This Question was corrected after this Mock Exam. It is shown as it is now, but your Points stay as they were.
+                </p>
+              )}
               <QuestionFeedback question={found.question} objective={found.objective} scored={scored} />
             </div>
           )}
