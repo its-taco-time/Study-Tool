@@ -64,6 +64,37 @@ export interface UnfinishedPractice {
   answer?: { value: unknown }
 }
 
+/** One Question of a finished Mock Exam, as it was scored then. */
+export interface ScoredQuestion {
+  questionId: string
+  /** The official number of the Domain the Question came from. */
+  domainNumber: string
+  /** The learner's answer. Missing if the Question was left unanswered. */
+  answer?: { value: unknown }
+  pointsEarned: number
+  pointsAvailable: number
+}
+
+/** A finished Mock Exam, kept as history. Never changed once recorded. */
+export interface MockExamRecord {
+  /** Globally unique. */
+  id: string
+  /** The Mock Exam's session ID, shared by its Attempts. */
+  sessionId: string
+  examCode: string
+  /** Every Question, in the order asked. The score is worked out from these. */
+  questions: ScoredQuestion[]
+  /** The Mock Exam was submitted because time ran out. */
+  timedOut: boolean
+  /** When the Mock Exam ended, as an ISO 8601 time in UTC. */
+  finishedAt: string
+  /** The device the Mock Exam was taken on. */
+  deviceId: string
+}
+
+/** What the app supplies to record a Mock Exam; the store adds the ID, time and device. */
+export type NewMockExamRecord = Pick<MockExamRecord, 'sessionId' | 'examCode' | 'questions' | 'timedOut'>
+
 /**
  * Where the learner is in a Mock Exam that has not finished, saved as they go so that
  * it survives the app being closed. Its answers become Attempts only when it is
@@ -104,15 +135,17 @@ export interface LearnerStore {
   /** The Mock Exam the learner has not submitted or discarded, if any. */
   unfinishedMockExam(): Promise<UnfinishedMockExam | undefined>
   /**
-   * Records a finished Mock Exam's Attempts and removes its unfinished copy. Both
-   * happen or neither does, so answers are never lost or recorded twice.
+   * Records a finished Mock Exam and its Attempts, and removes its unfinished copy. All
+   * of it happens or none does, so answers are never lost or recorded twice.
    */
-  submitMockExam(sessionId: string, attempts: NewAttempt[]): Promise<void>
+  submitMockExam(mockExam: NewMockExamRecord, attempts: NewAttempt[]): Promise<void>
+  /** Every finished Mock Exam, oldest first. */
+  mockExams(): Promise<MockExamRecord[]>
   /** Throws a Mock Exam away, with its answers. */
   discardMockExam(sessionId: string): Promise<void>
 }
 
-const DATABASE_VERSION = 4
+const DATABASE_VERSION = 5
 const ATTEMPTS = 'attempts'
 const REPORTS = 'reports'
 /** At most one record: the unfinished Practice session. */
@@ -120,6 +153,8 @@ const PRACTICE = 'practice'
 /** At most one record: the unfinished Mock Exam. */
 const MOCK_EXAM = 'mockExam'
 const UNFINISHED = 'unfinished'
+/** The finished Mock Exams. */
+const MOCK_EXAMS = 'mockExams'
 /** Facts about this device, keyed by name. */
 const DEVICE = 'device'
 const DEVICE_ID = 'deviceId'
@@ -211,17 +246,25 @@ export function openLearnerStore(name = 'study-tool'): LearnerStore {
       return unfinished<UnfinishedMockExam>((await ready).db, MOCK_EXAM)
     },
 
-    async submitMockExam(sessionId, newAttempts) {
+    async submitMockExam(newMockExam, newAttempts) {
       const { db, deviceId } = await ready
-      const transaction = db.transaction([ATTEMPTS, MOCK_EXAM], 'readwrite')
+      const transaction = db.transaction([ATTEMPTS, MOCK_EXAMS, MOCK_EXAM], 'readwrite')
       const attempts = transaction.objectStore(ATTEMPTS)
       for (const newAttempt of newAttempts) attempts.add(attemptFrom(newAttempt, deviceId))
-      await deleteUnfinished(transaction, MOCK_EXAM, sessionId)
+      const mockExam: MockExamRecord = { ...newMockExam, id: newId(), finishedAt: new Date().toISOString(), deviceId }
+      transaction.objectStore(MOCK_EXAMS).add(mockExam)
+      await deleteUnfinished(transaction, MOCK_EXAM, newMockExam.sessionId)
       askForPersistenceOnce()
     },
 
     async discardMockExam(sessionId) {
       await endUnfinished((await ready).db, MOCK_EXAM, sessionId)
+    },
+
+    async mockExams() {
+      const { db } = await ready
+      const all = await request<MockExamRecord[]>(db.transaction(MOCK_EXAMS).objectStore(MOCK_EXAMS).getAll())
+      return all.sort((a, b) => a.finishedAt.localeCompare(b.finishedAt))
     },
   }
 }
@@ -273,6 +316,7 @@ function openDatabase(name: string): Promise<IDBDatabase> {
     if (event.oldVersion < 2) db.createObjectStore(REPORTS, { keyPath: 'id' })
     if (event.oldVersion < 3) db.createObjectStore(PRACTICE)
     if (event.oldVersion < 4) db.createObjectStore(MOCK_EXAM)
+    if (event.oldVersion < 5) db.createObjectStore(MOCK_EXAMS, { keyPath: 'id' })
   }
   return request(opening)
 }

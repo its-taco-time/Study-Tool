@@ -20,8 +20,11 @@ export interface AnsweringProps<Q extends Question, Answer> {
 export interface InteractionType<Q extends Question, Answer> {
   /** Shows the Question's answer controls, which report each change and the submitted answer. */
   Answering: ComponentType<AnsweringProps<Q, Answer>>
-  /** Shows the given answer against the answer key, with why each wrong choice is wrong. */
-  Feedback: ComponentType<{ question: Q; answer: Answer }>
+  /**
+   * Shows the given answer against the answer key, with why each wrong choice is wrong.
+   * Without an answer, for a Question left unanswered, it shows only the answer key.
+   */
+  Feedback: ComponentType<{ question: Q; answer?: Answer }>
   /** The number of Parts, which is also the Points available. */
   parts: (question: Q) => number
   /** The Points earned: one for each Part answered correctly. */

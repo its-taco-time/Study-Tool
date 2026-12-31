@@ -61,7 +61,7 @@ function Answering({ question, initialAnswer, onChange, onSubmit }: AnsweringPro
   )
 }
 
-function Feedback({ question, answer }: { question: MultipleAnswerChoiceQuestion; answer: OptionIds }) {
+function Feedback({ question, answer = [] }: { question: MultipleAnswerChoiceQuestion; answer?: OptionIds }) {
   return (
     <ul className="flex flex-col gap-2" aria-label="Options">
       {question.options.map((option) => {
