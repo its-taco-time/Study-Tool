@@ -116,6 +116,38 @@ function hotspot(overrides: Record<string, unknown> = {}) {
   }
 }
 
+const configFields = [
+  { id: 'name', type: 'text', label: 'Widget name', initial: 'widget' },
+  {
+    id: 'speed',
+    type: 'dropdown',
+    label: 'Speed',
+    options: [
+      { id: 'slow', text: 'Slow' },
+      { id: 'fast', text: 'Fast' },
+    ],
+    initial: 'slow',
+  },
+  { id: 'lock', type: 'toggle', label: 'Lock', initial: false },
+]
+
+function configForm(overrides: Record<string, unknown> = {}) {
+  return {
+    id: 'exm-100-1.1-010',
+    objective: '1.1',
+    type: 'simulated-config-form',
+    prompt: 'Set the widget to run fast and lock it.',
+    title: 'Widget settings',
+    fields: configFields,
+    answer: [
+      { field: 'speed', value: 'fast' },
+      { field: 'lock', value: true },
+    ],
+    explanation: 'A fast widget must be locked.',
+    ...overrides,
+  }
+}
+
 function region(overrides: Record<string, unknown> = {}) {
   return { id: 'sprocket', text: 'Sprocket', x: 0, y: 20, width: 40, height: 40, ...overrides }
 }
@@ -139,6 +171,7 @@ function performanceBased(overrides: Record<string, unknown> = {}) {
       task(ordering({ id: 'fit' })),
       task(hotspot({ id: 'find' })),
       task(simulatedTerminal({ id: 'restart' })),
+      task(configForm({ id: 'set-up' })),
     ],
     explanation: 'The sprocket had worn out.',
     ...overrides,
@@ -164,7 +197,7 @@ function messages(files: Record<string, string>): string[] {
 
 test('accepts well-formed Questions of every supported Interaction Type', () => {
   const files = contentWith({
-    [QUESTIONS_1_1]: { questions: [singleAnswer(), multipleAnswer(), matching(), ordering(), hotspot()] },
+    [QUESTIONS_1_1]: { questions: [singleAnswer(), multipleAnswer(), matching(), ordering(), hotspot(), configForm()] },
   })
   expect(checkQuestionBank(files)).toEqual([])
 })
@@ -588,3 +621,102 @@ test.each(['width="100" height="100"', 'preserveAspectRatio="none"'])(
     ])
   },
 )
+
+test('accepts a config form with typed answers, and fields with nothing set or scored', () => {
+  const fields = [
+    { id: 'name', type: 'text', label: 'Widget name' },
+    { id: 'speed', type: 'dropdown', label: 'Speed', options: configFields[1]!.options },
+    { id: 'lock', type: 'toggle', label: 'Lock' },
+  ]
+  const files = contentWith({
+    [QUESTIONS_1_1]: { questions: [configForm({ fields, answer: [{ field: 'name', value: 'Whirly' }] })] },
+  })
+  expect(messages(files)).toEqual([])
+})
+
+const NEEDS_FIELDS = 'needs a list of fields, each with an ID, a label and a type of text, dropdown or toggle'
+const NEEDS_SETTINGS = 'needs an answer key listing settings, each with a field and its correct value'
+
+test.each([
+  ['a title', configForm({ title: undefined }), [`needs a title`]],
+  ['fields', configForm({ fields: undefined }), [NEEDS_FIELDS]],
+  ['any fields', configForm({ fields: [] }), [NEEDS_FIELDS]],
+  ['a label on every field', configForm({ fields: [{ id: 'lock', type: 'toggle' }] }), [NEEDS_FIELDS]],
+  ['known field types', configForm({ fields: [{ id: 'lock', type: 'slider', label: 'Lock' }] }), [NEEDS_FIELDS]],
+  ['unique field IDs', configForm({ fields: [...configFields, configFields[2]] }), ['has more than one field with ID lock']],
+  [
+    'options in a dropdown',
+    configForm({ fields: [{ id: 'speed', type: 'dropdown', label: 'Speed' }] }),
+    ['field speed: needs a list of options, each with an ID and text'],
+  ],
+  [
+    'starting values that suit their fields',
+    configForm({
+      fields: [
+        { ...configFields[0], initial: 7 },
+        { ...configFields[1], initial: 'medium' },
+        { ...configFields[2], initial: 'off' },
+      ],
+    }),
+    [
+      'field name: starts with 7, which is not text',
+      'field speed: starts with "medium", which is not one of its options',
+      'field lock: starts with "off", which is not true or false',
+    ],
+  ],
+  ['an answer key', configForm({ answer: undefined }), [NEEDS_SETTINGS]],
+  ['any scored fields', configForm({ answer: [] }), [NEEDS_SETTINGS]],
+  ['a value for every scored field', configForm({ answer: [{ field: 'lock' }] }), [NEEDS_SETTINGS]],
+  [
+    'an answer key that refers to fields on the form',
+    configForm({ answer: [{ field: 'colour', value: 'red' }] }),
+    ['answer key refers to field colour, which does not exist'],
+  ],
+  [
+    'each field once at most in the answer key',
+    configForm({
+      answer: [
+        { field: 'speed', value: 'fast' },
+        { field: 'speed', value: 'slow' },
+      ],
+    }),
+    ['field speed is in the answer key more than once'],
+  ],
+  [
+    'correct values that suit their fields',
+    configForm({
+      answer: [
+        { field: 'name', value: true },
+        { field: 'speed', value: 'medium' },
+        { field: 'lock', value: 'on' },
+      ],
+    }),
+    [
+      'answer key gives field name the value true, which is not text',
+      'answer key gives field speed the value "medium", which is not one of its options',
+      'answer key gives field lock the value "on", which is not true or false',
+    ],
+  ],
+  [
+    'anything to change',
+    configForm({
+      answer: [
+        { field: 'name', value: 'widget' },
+        { field: 'speed', value: 'slow' },
+        { field: 'lock', value: false },
+      ],
+    }),
+    ['starts with every scored field already correct'],
+  ],
+])('rejects a config form without %s', (_, question, expected) => {
+  const files = contentWith({ [QUESTIONS_1_1]: { questions: [question] } })
+  expect(messages(files)).toEqual(expected.map((rule) => `${QUESTIONS_1_1}: Question exm-100-1.1-010: ${rule}`))
+})
+
+test('names the Task when a config form in it is broken', () => {
+  const tasks = [task(configForm({ id: 'set-up', answer: [{ field: 'colour', value: 'red' }] }))]
+  const files = contentWith({ [QUESTIONS_1_1]: { questions: [performanceBased({ tasks })] } })
+  expect(messages(files)).toEqual([
+    `${QUESTIONS_1_1}: Question exm-100-1.1-007: Task set-up: answer key refers to field colour, which does not exist`,
+  ])
+})

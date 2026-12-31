@@ -5,8 +5,11 @@
  * Keep this module free of browser and Vite APIs: the build runs it from vite.config.ts.
  */
 
+import { initialValue, isCorrect } from './configSettings.ts'
 import type { ExamFile } from './library'
 import type {
+  ConfigField,
+  ConfigSetting,
   Hotspot,
   HotspotRegion,
   Interaction,
@@ -15,6 +18,7 @@ import type {
   MultipleAnswerChoice,
   Ordering,
   Question,
+  SimulatedConfigForm,
   SimulatedTerminal,
   SingleAnswerChoice,
   TerminalCommand,
@@ -29,6 +33,7 @@ const INTERACTION_TYPES: Interaction['type'][] = [
   'ordering',
   'hotspot',
   'simulated-terminal',
+  'simulated-config-form',
 ]
 
 export interface ContentProblem {
@@ -181,6 +186,16 @@ function checkInteractionShape(question: Record<string, unknown>): string[] {
   }
   if (question.type === 'simulated-terminal') return checkTerminalShape(question)
 
+  if (question.type === 'simulated-config-form') {
+    if (!isText(question.title)) problems.push('needs a title')
+    problems.push(...checkFieldsShape(question.fields))
+    const answer = question.answer
+    if (!Array.isArray(answer) || answer.length === 0 || !answer.every(isSetting)) {
+      problems.push('needs an answer key listing settings, each with a field and its correct value')
+    }
+    return problems
+  }
+
   problems.push(...checkEntries(question.options, 'option'))
 
   if (question.type === 'single-answer-choice') {
@@ -234,6 +249,7 @@ function checkAnswerKey(question: Interaction, imageText: ImageText): string[] {
   if (question.type === 'ordering') return checkOrder(question)
   if (question.type === 'hotspot') return [...checkImageFile(question, imageText), ...checkRegions(question)]
   if (question.type === 'simulated-terminal') return checkTerminalScript(question)
+  if (question.type === 'simulated-config-form') return checkSettings(question)
   return checkChoiceAnswerKey(question)
 }
 
@@ -404,6 +420,61 @@ function overlap(a: HotspotRegion, b: HotspotRegion) {
   return a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height
 }
 
+/** Checks a config form's fields: each needs an ID, a label and a type, and a dropdown needs options. */
+function checkFieldsShape(fields: unknown): string[] {
+  if (!Array.isArray(fields) || fields.length === 0 || !fields.every(isField)) {
+    return ['needs a list of fields, each with an ID, a label and a type of text, dropdown or toggle']
+  }
+  const problems = checkUniqueIds(fields, 'field')
+  for (const field of fields) {
+    if (field.type === 'dropdown') {
+      problems.push(...checkEntries(field.options, 'option').map((rule) => `field ${field.id}: ${rule}`))
+    }
+  }
+  return problems
+}
+
+/** Every value must suit its field, and the answer key needs each scored field once, with something to change. */
+function checkSettings(question: SimulatedConfigForm): string[] {
+  const problems: string[] = []
+  const fields = new Map(question.fields.map((field) => [field.id, field]))
+
+  for (const field of question.fields) {
+    if (field.initial === undefined) continue
+    const mismatch = valueMismatch(field, field.initial)
+    if (mismatch) problems.push(`field ${field.id}: starts with ${JSON.stringify(field.initial)}, which ${mismatch}`)
+  }
+
+  const scored = new Set<string>()
+  const repeated = new Set<string>()
+  for (const { field: id, value } of question.answer) {
+    if (scored.has(id)) repeated.add(id)
+    scored.add(id)
+    const field = fields.get(id)
+    if (!field) {
+      problems.push(`answer key refers to field ${id}, which does not exist`)
+      continue
+    }
+    const mismatch = valueMismatch(field, value)
+    if (mismatch) problems.push(`answer key gives field ${id} the value ${JSON.stringify(value)}, which ${mismatch}`)
+  }
+  for (const id of repeated) problems.push(`field ${id} is in the answer key more than once`)
+
+  // Submitted as it is first shown, the form would earn every Point.
+  if (problems.length === 0 && question.answer.every((setting) => isCorrect(setting, initialValue(fields.get(setting.field)!)))) {
+    problems.push('starts with every scored field already correct')
+  }
+
+  return problems
+}
+
+/** Why a field cannot hold a value, or undefined if it can. */
+function valueMismatch(field: ConfigField, value: unknown): string | undefined {
+  if (field.type === 'toggle') return typeof value === 'boolean' ? undefined : 'is not true or false'
+  if (field.type === 'text') return typeof value === 'string' ? undefined : 'is not text'
+  return field.options.some((option) => option.id === value) ? undefined : 'is not one of its options'
+}
+
 /** Checks a list of options, targets or items: each needs an ID and text, and IDs must not repeat. */
 function checkEntries(entries: unknown, kind: 'option' | 'target' | 'item'): string[] {
   const fewest = kind === 'target' ? 1 : 2
@@ -482,4 +553,17 @@ function isGoal(value: unknown): value is TerminalGoal {
 
 function isTextList(value: unknown): value is string[] {
   return Array.isArray(value) && value.length > 0 && value.every(isText)
+}
+
+function isField(value: unknown): value is ConfigField {
+  return (
+    isRecord(value) &&
+    isText(value.id) &&
+    isText(value.label) &&
+    (value.type === 'text' || value.type === 'dropdown' || value.type === 'toggle')
+  )
+}
+
+function isSetting(value: unknown): value is ConfigSetting {
+  return isRecord(value) && isText(value.field) && (isText(value.value) || typeof value.value === 'boolean')
 }

@@ -4,6 +4,7 @@ import { hotspot } from './hotspot'
 import { matching } from './matching'
 import { multipleAnswerChoice } from './multipleAnswerChoice'
 import { ordering } from './ordering'
+import { simulatedConfigForm } from './simulatedConfigForm'
 import { simulatedTerminal } from './simulatedTerminal'
 import { singleAnswerChoice } from './singleAnswerChoice'
 
@@ -20,4 +21,5 @@ export const interactionTypes: { [T in Interaction['type']]: InteractionType<Int
   ordering,
   hotspot,
   'simulated-terminal': simulatedTerminal,
+  'simulated-config-form': simulatedConfigForm,
 }
