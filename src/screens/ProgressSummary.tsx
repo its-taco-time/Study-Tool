@@ -1,4 +1,5 @@
 import type { Progress } from '@/progress/progress'
+import { percent } from './percent'
 
 /** Mastery and Coverage as the learner reads them. Shows nothing for content with no Questions. */
 export function ProgressSummary({ progress }: { progress: Progress }) {
@@ -10,8 +11,4 @@ export function ProgressSummary({ progress }: { progress: Progress }) {
       <span>Coverage {percent(progress.coverage)}</span>
     </span>
   )
-}
-
-function percent(share: number) {
-  return `${Math.round(share * 100)}%`
 }
