@@ -535,6 +535,64 @@
         {"id": "g2", "text": "Clear the DNS addresses that the PC has stored", "commands": ["fl"]}
       ],
       "explanation": "nslookup asks the DNS server directly, so it shows the new address. The PC still uses the old address from its own store, which is called the DNS cache. ipconfig /flushdns empties the cache, and the PC then asks the DNS server again. /release and /renew change the IP address of the PC, not its stored names."
+    },
+    {
+      "id": "220-1201-5.5-025",
+      "objective": "5.5",
+      "type": "single-answer-choice",
+      "prompt": "A VoIP call sounds choppy although a speed test shows plenty of bandwidth. Pings show delay swinging between 20 ms and 200 ms. Which measure describes this problem?",
+      "options": [
+        {"id": "a", "text": "Packet size", "explanation": "Packet size does not describe changes in delay."},
+        {"id": "b", "text": "Latency", "explanation": "Latency is the delay itself. The trouble here is how much it varies."},
+        {"id": "c", "text": "Throughput", "explanation": "Throughput is the amount of data moved, which the test shows is fine."},
+        {"id": "d", "text": "Jitter"}
+      ],
+      "answer": "d",
+      "explanation": "Jitter is variation in delay between packets, and it breaks up voice."
+    },
+    {
+      "id": "220-1201-5.5-026",
+      "objective": "5.5",
+      "type": "single-answer-choice",
+      "prompt": "A switch port's light keeps going off and on, and its log shows the link going up and down every few seconds. Only one PC is on that port. What should the technician try first?",
+      "options": [
+        {"id": "a", "text": "Disable and re-enable the switch port", "explanation": "This resets the port but leaves a faulty cable in place."},
+        {"id": "b", "text": "Swap the patch cable"},
+        {"id": "c", "text": "Set the port to 10 Mbps half duplex", "explanation": "Forcing a low speed may hide the fault and does not fix it."},
+        {"id": "d", "text": "Update the PC's network adapter driver", "explanation": "A driver can be checked later, after the cheaper physical cause."}
+      ],
+      "answer": "b",
+      "explanation": "A port that flaps usually has a poor cable or connector."
+    },
+    {
+      "id": "220-1201-5.5-027",
+      "objective": "5.5",
+      "type": "single-answer-choice",
+      "prompt": "Laptops lose Wi-Fi in one corner of an office only while a microwave oven in the kitchen next door is running. The access point uses 2.4 GHz. What is the best fix?",
+      "options": [
+        {"id": "a", "text": "Change from channel 1 to channel 6", "explanation": "Microwave ovens disturb a wide part of the 2.4 GHz band."},
+        {"id": "b", "text": "Move clients to the 5 GHz band"},
+        {"id": "c", "text": "Increase the DHCP lease time", "explanation": "Addressing has nothing to do with radio noise."},
+        {"id": "d", "text": "Hide the network name", "explanation": "Hiding the SSID does not reduce interference."}
+      ],
+      "answer": "b",
+      "explanation": "Microwaves emit noise near 2.45 GHz. The 5 GHz band is unaffected."
+    },
+    {
+      "id": "220-1201-5.5-028",
+      "objective": "5.5",
+      "type": "multiple-answer-choice",
+      "prompt": "A user's laptop connects to the office Wi-Fi but shows 'authentication failed' after the company changed the wireless password last night. Other users who typed the new password are fine. Which TWO steps should fix it?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "Join again using the new password"},
+        {"id": "b", "text": "Renew the laptop's IP address with ipconfig", "explanation": "The laptop is rejected before it gets an address."},
+        {"id": "c", "text": "Update the wireless adapter's driver", "explanation": "The adapter worked until the password changed."},
+        {"id": "d", "text": "Change the laptop's security type to WPA2", "explanation": "Only the password changed, so the security type should stay as it is."},
+        {"id": "e", "text": "Forget the saved network on the laptop"}
+      ],
+      "answer": ["a", "e"],
+      "explanation": "The laptop is still sending the old saved password."
     }
   ]
 }

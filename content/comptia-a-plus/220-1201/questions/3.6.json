@@ -226,6 +226,34 @@
         {"id": "b", "text": "SATA power connector", "x": 10, "y": 310, "width": 320, "height": 290}
       ],
       "explanation": "A PCIe power connector is often split into 6 pins and 2 pins, so that it fits both 6-pin and 8-pin cards. The connector that splits into 4 and 4 looks similar, but it is for the CPU. A SATA drive uses the flat, wide SATA power connector. The four-pin Molex connector is for older drives and fans."
+    },
+    {
+      "id": "220-1201-3.6-015",
+      "objective": "3.6",
+      "type": "single-answer-choice",
+      "prompt": "A PC's parts draw about 420 W at full load. The user plans to change the graphics card for one that draws 150 W more. Which power supply is the most sensible choice?",
+      "options": [
+        {"id": "a", "text": "450 W", "explanation": "This covers little more than the present load."},
+        {"id": "b", "text": "550 W", "explanation": "This is below the new peak of about 570 W."},
+        {"id": "c", "text": "1200 W", "explanation": "This is far more than needed and costs more for no benefit."},
+        {"id": "d", "text": "650 W"}
+      ],
+      "answer": "d",
+      "explanation": "The new peak is about 570 W, so 650 W covers it with headroom without being hugely oversized."
+    },
+    {
+      "id": "220-1201-3.6-016",
+      "objective": "3.6",
+      "type": "single-answer-choice",
+      "prompt": "A desktop PC from a country with 230 V mains is moved to one with 120 V. Its power supply has a red voltage switch set to 230. What happens if it is used without changing anything?",
+      "options": [
+        {"id": "a", "text": "The supply will be destroyed by too much voltage", "explanation": "The switch is set higher than the mains, so the input is too low, not too high."},
+        {"id": "b", "text": "The supply will convert the voltage automatically", "explanation": "A manual switch shows the supply does not adjust itself."},
+        {"id": "c", "text": "The 12 V output will rise and damage the drives", "explanation": "Too little input does not raise the outputs."},
+        {"id": "d", "text": "It is likely not to start or to run unreliably"}
+      ],
+      "answer": "d",
+      "explanation": "A supply set to 230 V gets too little voltage from 120 V mains. The switch should be moved to 115 before use."
     }
   ]
 }

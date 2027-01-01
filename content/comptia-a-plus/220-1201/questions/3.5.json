@@ -464,6 +464,62 @@
           ]
         }
       ]
+    },
+    {
+      "id": "220-1201-3.5-021",
+      "objective": "3.5",
+      "type": "single-answer-choice",
+      "prompt": "A technician installs Windows 11 on a recent PC, but setup says the PC does not meet the requirements. The CPU is supported, and there is enough RAM and disk space. Which UEFI settings should be checked first?",
+      "options": [
+        {"id": "a", "text": "CSM (legacy boot) and boot order", "explanation": "Turning on legacy boot works against Secure Boot, and boot order is not checked."},
+        {"id": "b", "text": "Virtualisation and XMP", "explanation": "Neither is a requirement that setup checks."},
+        {"id": "c", "text": "TPM and Secure Boot"},
+        {"id": "d", "text": "A UEFI password and drive encryption", "explanation": "Neither is required to install Windows 11."}
+      ],
+      "answer": "c",
+      "explanation": "Windows 11 requires TPM 2.0 and Secure Boot capability, both of which may be turned off in the UEFI."
+    },
+    {
+      "id": "220-1201-3.5-022",
+      "objective": "3.5",
+      "type": "single-answer-choice",
+      "prompt": "A user's virtual machine software reports that hardware virtualisation is not available. The CPU's specification says it supports it. What should the technician do?",
+      "options": [
+        {"id": "a", "text": "Enable Secure Boot in the UEFI", "explanation": "Secure Boot checks boot software and does not provide virtualisation."},
+        {"id": "b", "text": "Enable virtualisation in the UEFI"},
+        {"id": "c", "text": "Enable the TPM in the UEFI", "explanation": "A TPM stores keys and does not provide CPU virtualisation."},
+        {"id": "d", "text": "Enable XMP for the memory", "explanation": "XMP sets memory speed only."}
+      ],
+      "answer": "b",
+      "explanation": "CPU virtualisation support such as Intel VT-x or AMD-V can be switched off in firmware."
+    },
+    {
+      "id": "220-1201-3.5-023",
+      "objective": "3.5",
+      "type": "single-answer-choice",
+      "prompt": "After a technician fits a new CPU cooler, the PC shuts down within a minute of starting. The fans spin. What should the technician check first?",
+      "options": [
+        {"id": "a", "text": "The pump or fan header used for the cooler's lights", "explanation": "Lighting has no effect on cooling."},
+        {"id": "b", "text": "The memory's seating in its slots", "explanation": "Loose memory stops the PC starting, and does not cause a timed shutdown."},
+        {"id": "c", "text": "The cooler's contact with the CPU"},
+        {"id": "d", "text": "The fan curve in the UEFI", "explanation": "A gentle fan curve would not overheat an idle CPU within a minute."}
+      ],
+      "answer": "c",
+      "explanation": "A cooler that sits unevenly, or has no paste, lets the CPU overheat quickly and trip thermal protection."
+    },
+    {
+      "id": "220-1201-3.5-024",
+      "objective": "3.5",
+      "type": "single-answer-choice",
+      "prompt": "A CPU from one maker physically will not fit the socket of a motherboard from a build that used the other maker's CPU. What is the only sound solution?",
+      "options": [
+        {"id": "a", "text": "Use a board with a matching socket"},
+        {"id": "b", "text": "Update the UEFI so that it accepts the CPU", "explanation": "Firmware cannot change the physical socket."},
+        {"id": "c", "text": "Use a newer board from the other CPU maker", "explanation": "A newer board for the other maker still has the wrong socket."},
+        {"id": "d", "text": "Use a multisocket server board instead", "explanation": "Such boards still take only the CPUs their sockets are made for."}
+      ],
+      "answer": "a",
+      "explanation": "Intel and AMD sockets are not compatible, so the board must match the CPU."
     }
   ]
 }

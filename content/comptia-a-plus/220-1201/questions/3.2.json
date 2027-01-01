@@ -275,6 +275,48 @@
           ]
         }
       ]
+    },
+    {
+      "id": "220-1201-3.2-017",
+      "objective": "3.2",
+      "type": "single-answer-choice",
+      "prompt": "A network link must run 250 m between two buildings, through an area with large electric motors. Which cable should be used?",
+      "options": [
+        {"id": "a", "text": "Shielded Cat 6a copper", "explanation": "Copper Ethernet is limited to 100 m."},
+        {"id": "b", "text": "Fibre optic"},
+        {"id": "c", "text": "Plenum-rated Cat 6 copper", "explanation": "A plenum jacket is about fire safety, and the 100 m limit still applies."},
+        {"id": "d", "text": "Direct burial Cat 6 copper", "explanation": "The rating protects against soil and water but keeps the 100 m limit."}
+      ],
+      "answer": "b",
+      "explanation": "Fibre carries light, so motors do not interfere with it, and it runs far beyond 100 m."
+    },
+    {
+      "id": "220-1201-3.2-018",
+      "objective": "3.2",
+      "type": "single-answer-choice",
+      "prompt": "A new cable must run through the space above a suspended ceiling that also returns air to the air-conditioning system. Which property must the cable jacket have?",
+      "options": [
+        {"id": "a", "text": "Foil shielding", "explanation": "Shielding reduces interference and says nothing about how the jacket burns."},
+        {"id": "b", "text": "Direct burial rating", "explanation": "This protects against moisture and soil, not fire and smoke in air spaces."},
+        {"id": "c", "text": "UV resistance", "explanation": "This protects against sunlight outdoors."},
+        {"id": "d", "text": "Plenum rating"}
+      ],
+      "answer": "d",
+      "explanation": "Air-handling spaces need plenum-rated cable, which resists fire and gives off less toxic smoke."
+    },
+    {
+      "id": "220-1201-3.2-019",
+      "objective": "3.2",
+      "type": "single-answer-choice",
+      "prompt": "A 10 m run must carry 10 Gbps Ethernet to a server. The cupboard already holds Cat 5e, Cat 6 and Cat 6a cable. Which is the lowest category that supports this distance?",
+      "options": [
+        {"id": "a", "text": "Cat 6a", "explanation": "This works, but it is a higher category than a 10 m run needs."},
+        {"id": "b", "text": "Cat 5e", "explanation": "Cat 5e is rated for 1 Gbps, not 10 Gbps."},
+        {"id": "c", "text": "None of the cables held", "explanation": "Cat 6 supports 10 Gbps over short runs."},
+        {"id": "d", "text": "Cat 6"}
+      ],
+      "answer": "d",
+      "explanation": "Cat 6 carries 10 Gbps up to about 55 m. Cat 6a is needed for the full 100 m."
     }
   ]
 }

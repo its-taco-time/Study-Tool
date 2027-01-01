@@ -347,6 +347,34 @@
           ]
         }
       ]
+    },
+    {
+      "id": "220-1201-3.7-016",
+      "objective": "3.7",
+      "type": "single-answer-choice",
+      "prompt": "A design office's printer produces slightly different layouts and colours from what is shown on screen. Accuracy of complex graphics matters most. Which driver language should the technician choose, given the printer supports both?",
+      "options": [
+        {"id": "a", "text": "PostScript"},
+        {"id": "b", "text": "PCL 6", "explanation": "PCL suits everyday office pages, but its output can vary more between printers."},
+        {"id": "c", "text": "PCL 5", "explanation": "This older PCL version handles complex graphics less well."},
+        {"id": "d", "text": "A generic text-only driver", "explanation": "This drops graphics and colour."}
+      ],
+      "answer": "a",
+      "explanation": "PostScript describes pages independently of the device, which suits precise graphics work."
+    },
+    {
+      "id": "220-1201-3.7-017",
+      "objective": "3.7",
+      "type": "single-answer-choice",
+      "prompt": "Confidential payroll pages are being left on a shared office printer. Staff carry ID badges. Which feature should be turned on?",
+      "options": [
+        {"id": "a", "text": "Require a domain sign-in on each PC", "explanation": "This controls who can print, but pages still come out with no one there."},
+        {"id": "b", "text": "Turn on audit logging of print jobs", "explanation": "Logs show who printed but do not stop pages lying in the tray."},
+        {"id": "c", "text": "Secured print with badge release"},
+        {"id": "d", "text": "Restrict colour printing by user", "explanation": "This limits colour use and does not hold jobs."}
+      ],
+      "answer": "c",
+      "explanation": "The job is held until the user badges at the printer, so pages come out only when they are there."
     }
   ]
 }

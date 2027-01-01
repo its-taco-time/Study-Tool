@@ -388,6 +388,62 @@
           ]
         }
       ]
+    },
+    {
+      "id": "220-1201-5.3-023",
+      "objective": "5.3",
+      "type": "single-answer-choice",
+      "prompt": "A projector turns itself off after ten minutes and restarts only after a pause. The room is warm and the projector is on a shelf in a tight corner. What is the most likely cause?",
+      "options": [
+        {"id": "a", "text": "The video cable is too long for the signal", "explanation": "A weak signal causes picture faults, not a shutdown."},
+        {"id": "b", "text": "The lamp has burnt out and needs replacing", "explanation": "A burnt-out lamp would not light again after a pause."},
+        {"id": "c", "text": "It is overheating because airflow is blocked"},
+        {"id": "d", "text": "The laptop is sending an unsupported resolution", "explanation": "A wrong resolution distorts the picture and does not power off the projector."}
+      ],
+      "answer": "c",
+      "explanation": "Projectors shut down to protect themselves from heat. Check vents, filters and space around the unit."
+    },
+    {
+      "id": "220-1201-5.3-024",
+      "objective": "5.3",
+      "type": "single-answer-choice",
+      "prompt": "A monitor shows a faint copy of a taskbar and logo even on a plain grey screen, after months of showing the same dashboard. An external test on another PC shows the same. What is it?",
+      "options": [
+        {"id": "a", "text": "A stuck pixel", "explanation": "A stuck pixel is a single dot of one colour, not a shaped image."},
+        {"id": "b", "text": "A failing backlight", "explanation": "A backlight fault dims the screen rather than leaving a shape."},
+        {"id": "c", "text": "Image burn-in"},
+        {"id": "d", "text": "A faulty graphics card", "explanation": "The mark follows the monitor to another PC."}
+      ],
+      "answer": "c",
+      "explanation": "A static image left for a very long time can leave a lasting ghost, especially on OLED panels."
+    },
+    {
+      "id": "220-1201-5.3-025",
+      "objective": "5.3",
+      "type": "single-answer-choice",
+      "prompt": "A monitor has a purple tint, and gently moving the cable at the back of the PC makes the colours return to normal. The connector is VGA. What is the most likely fault?",
+      "options": [
+        {"id": "a", "text": "A loose or damaged cable or pin"},
+        {"id": "b", "text": "A low refresh rate set in the system", "explanation": "This causes flicker, not one missing colour."},
+        {"id": "c", "text": "A failing backlight inside the monitor", "explanation": "A backlight fault changes brightness and does not react to the cable."},
+        {"id": "d", "text": "A faulty graphics driver on the PC", "explanation": "A driver fault would not change when the cable is touched."}
+      ],
+      "answer": "a",
+      "explanation": "VGA carries each colour on its own wire, so a poor contact can remove one colour."
+    },
+    {
+      "id": "220-1201-5.3-026",
+      "objective": "5.3",
+      "type": "single-answer-choice",
+      "prompt": "A laptop shows no picture on a meeting-room display, though the display is on the right input and the cable works with another laptop. What should the technician try first?",
+      "options": [
+        {"id": "a", "text": "Press the display output key to extend or mirror"},
+        {"id": "b", "text": "Update the laptop's graphics driver", "explanation": "A driver is a later step if the output setting is right."},
+        {"id": "c", "text": "Change the display's refresh rate", "explanation": "The laptop may not be sending to the display at all, so check that first."},
+        {"id": "d", "text": "Restart the display and swap its input", "explanation": "The display is already on the right input."}
+      ],
+      "answer": "a",
+      "explanation": "The laptop may be set to use only its own screen. The display switch key or Windows+P changes this."
     }
   ]
 }
