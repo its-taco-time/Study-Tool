@@ -1,0 +1,288 @@
+{
+  "questions": [
+    {
+      "id": "N10-009-3.4-001",
+      "objective": "3.4",
+      "type": "single-answer-choice",
+      "prompt": "The DHCP server is in VLAN 10. Clients in VLAN 20 get no address, but clients in VLAN 10 do. What should the administrator configure on the gateway of VLAN 20?",
+      "options": [
+        {"id": "a", "text": "An exclusion range for VLAN 20", "explanation": "An exclusion stops the server from giving some addresses. It does not carry requests."},
+        {"id": "b", "text": "A longer lease time for VLAN 20", "explanation": "The clients get no lease, so its length does not matter."},
+        {"id": "c", "text": "A DHCP reservation for every client", "explanation": "The requests from VLAN 20 still do not reach the server."},
+        {"id": "d", "text": "A DHCP relay, or IP helper address"}
+      ],
+      "answer": "d",
+      "explanation": "A DHCP request is a broadcast, and routers do not forward broadcasts. A relay sends the request to the server as a unicast packet."
+    },
+    {
+      "id": "N10-009-3.4-002",
+      "objective": "3.4",
+      "type": "single-answer-choice",
+      "prompt": "The scope is 10.1.1.1 to 10.1.1.254. Routers and servers have static addresses from 10.1.1.1 to 10.1.1.20. What should the administrator add so that clients never get these 20 addresses?",
+      "options": [
+        {"id": "a", "text": "A relay agent", "explanation": "A relay carries requests between subnets."},
+        {"id": "b", "text": "A shorter lease time", "explanation": "A short lease does not stop the server from giving these addresses."},
+        {"id": "c", "text": "A DHCP option", "explanation": "An option gives clients extra settings, such as the DNS server."},
+        {"id": "d", "text": "An exclusion range"}
+      ],
+      "answer": "d",
+      "explanation": "An exclusion tells the DHCP server not to give out certain addresses in the scope."
+    },
+    {
+      "id": "N10-009-3.4-003",
+      "objective": "3.4",
+      "type": "single-answer-choice",
+      "prompt": "How does an IPv6 host make its own address with SLAAC?",
+      "options": [
+        {"id": "a", "text": "It takes an unused address from a shared list on the switch", "explanation": "Switches do not keep such a list."},
+        {"id": "b", "text": "It joins the router's prefix to its own interface ID"},
+        {"id": "c", "text": "It copies its IPv4 address and adds zeros in front of it", "explanation": "SLAAC does not use the IPv4 address."},
+        {"id": "d", "text": "It asks a DHCPv6 server to choose the full address for it", "explanation": "This describes stateful DHCPv6, not SLAAC."}
+      ],
+      "answer": "b",
+      "explanation": "With stateless address autoconfiguration, a router advertises the network prefix. The host adds an interface ID that it makes itself."
+    },
+    {
+      "id": "N10-009-3.4-004",
+      "objective": "3.4",
+      "type": "matching",
+      "prompt": "Match each DNS record type to what it holds.",
+      "options": [
+        {"id": "a", "text": "AAAA"},
+        {"id": "b", "text": "TXT"},
+        {"id": "c", "text": "CNAME"},
+        {"id": "d", "text": "NS"},
+        {"id": "e", "text": "PTR"}
+      ],
+      "targets": [
+        {"id": "1", "text": "The host name for an IP address"},
+        {"id": "2", "text": "The name servers that are responsible for a zone"},
+        {"id": "3", "text": "The IPv6 address of a host"},
+        {"id": "4", "text": "An alias that points to another name"},
+        {"id": "5", "text": "Free text, often used to prove who owns a domain"}
+      ],
+      "answer": [
+        {"target": "1", "option": "e"},
+        {"target": "2", "option": "d"},
+        {"target": "3", "option": "a"},
+        {"target": "4", "option": "c"},
+        {"target": "5", "option": "b"}
+      ],
+      "explanation": "PTR records are for reverse lookups, and NS records name the servers of a zone. AAAA records hold IPv6 addresses, CNAME records are aliases, and TXT records hold text."
+    },
+    {
+      "id": "N10-009-3.4-005",
+      "objective": "3.4",
+      "type": "single-answer-choice",
+      "prompt": "An administrator wants clients to check that DNS answers are genuine and unchanged. Encryption of the queries is not required. Which technology fits?",
+      "options": [
+        {"id": "a", "text": "A reverse lookup zone", "explanation": "A reverse zone finds a name from an address. It does not prove that answers are genuine."},
+        {"id": "b", "text": "DNS over HTTPS", "explanation": "DoH encrypts the query to the resolver. It does not sign the zone's records."},
+        {"id": "c", "text": "DNSSEC"},
+        {"id": "d", "text": "DNS over TLS", "explanation": "DoT encrypts the query to the resolver. It does not sign the zone's records."}
+      ],
+      "answer": "c",
+      "explanation": "DNSSEC adds digital signatures to DNS records. A resolver can check them and refuse false answers."
+    },
+    {
+      "id": "N10-009-3.4-006",
+      "objective": "3.4",
+      "type": "single-answer-choice",
+      "prompt": "Which port does DNS over TLS (DoT) use?",
+      "options": [
+        {"id": "a", "text": "636", "explanation": "Port 636 is for LDAPS."},
+        {"id": "b", "text": "53", "explanation": "Port 53 is for normal DNS without encryption."},
+        {"id": "c", "text": "853"},
+        {"id": "d", "text": "443", "explanation": "Port 443 is for DNS over HTTPS."}
+      ],
+      "answer": "c",
+      "explanation": "DoT uses its own port, TCP 853. This makes it easy to see and filter, while DoH mixes with other HTTPS traffic on port 443."
+    },
+    {
+      "id": "N10-009-3.4-007",
+      "objective": "3.4",
+      "type": "single-answer-choice",
+      "prompt": "A factory control system needs clocks that agree to within a microsecond. Which protocol should the engineer use?",
+      "options": [
+        {"id": "a", "text": "SNTP", "explanation": "SNTP is a simpler form of NTP and is less accurate."},
+        {"id": "b", "text": "PTP"},
+        {"id": "c", "text": "NTP", "explanation": "NTP normally gives an accuracy of milliseconds, which is not enough here."},
+        {"id": "d", "text": "NTS", "explanation": "NTS adds security to NTP. It does not make it this accurate."}
+      ],
+      "answer": "b",
+      "explanation": "The Precision Time Protocol can keep clocks within a microsecond, often with hardware support. NTP is enough for normal office systems."
+    },
+    {
+      "id": "N10-009-3.4-008",
+      "objective": "3.4",
+      "type": "single-answer-choice",
+      "prompt": "What is the role of a secondary DNS server?",
+      "options": [
+        {"id": "a", "text": "It changes public addresses to private addresses", "explanation": "This describes NAT."},
+        {"id": "b", "text": "It is the only server where the zone can be edited", "explanation": "This describes the primary server."},
+        {"id": "c", "text": "It holds a read-only copy of a zone"},
+        {"id": "d", "text": "It gives IP addresses to clients when DHCP fails", "explanation": "DNS servers do not give addresses to clients."}
+      ],
+      "answer": "c",
+      "explanation": "A secondary server copies the zone from the primary server in a zone transfer. It answers queries and gives redundancy."
+    },
+    {
+      "id": "N10-009-3.4-009",
+      "objective": "3.4",
+      "type": "single-answer-choice",
+      "prompt": "A PC opens intranet.example.com at an old address. The DNS server gives the correct address, and other PCs work. The PC's DNS cache is empty. What should the technician check on the PC?",
+      "options": [
+        {"id": "a", "text": "The DHCP lease time", "explanation": "The lease time does not change the result for one name."},
+        {"id": "b", "text": "The hosts file"},
+        {"id": "c", "text": "The subnet mask", "explanation": "The mask does not decide which address belongs to a name."},
+        {"id": "d", "text": "The default gateway", "explanation": "A wrong gateway would affect all remote sites, not one name."}
+      ],
+      "answer": "b",
+      "explanation": "A PC can use an entry in its hosts file before it asks DNS. An old entry there sends the PC to the wrong address."
+    },
+    {
+      "id": "N10-009-3.4-010",
+      "objective": "3.4",
+      "type": "multiple-answer-choice",
+      "prompt": "Which TWO settings can a DHCP server send to clients as scope options?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "The DNS server address"},
+        {"id": "b", "text": "The MAC address", "explanation": "The network card has its own MAC address."},
+        {"id": "c", "text": "The switch port speed", "explanation": "The PC and the switch negotiate the speed."},
+        {"id": "d", "text": "The default gateway"},
+        {"id": "e", "text": "The user's password", "explanation": "DHCP does not handle user accounts."}
+      ],
+      "answer": ["a", "d"],
+      "explanation": "DHCP gives an address and mask, and options add other settings. The router and DNS server are the most common options."
+    },
+    {
+      "id": "N10-009-3.4-011",
+      "objective": "3.4",
+      "type": "single-answer-choice",
+      "prompt": "A resolver gives a client the address of a website from its cache. What type of answer is this?",
+      "options": [
+        {"id": "a", "text": "Authoritative", "explanation": "An authoritative answer comes from a server that holds the zone."},
+        {"id": "b", "text": "Recursive", "explanation": "Recursive describes a type of query, not the source of an answer."},
+        {"id": "c", "text": "Reverse", "explanation": "A reverse lookup gives a name for an address."},
+        {"id": "d", "text": "Non-authoritative"}
+      ],
+      "answer": "d",
+      "explanation": "Only a server that holds the zone gives an authoritative answer. An answer from a cache is non-authoritative, but it is usually correct."
+    },
+    {
+      "id": "N10-009-3.4-012",
+      "objective": "3.4",
+      "type": "ordering",
+      "prompt": "A user's PC asks its resolver for www.example.com, and no cache has the answer. Put the steps in order, from first to last.",
+      "items": [
+        {"id": "a", "text": "The resolver asks a .com server"},
+        {"id": "b", "text": "The resolver sends the address to the PC"},
+        {"id": "c", "text": "The resolver asks a root server"},
+        {"id": "d", "text": "The PC sends a recursive query to the resolver"},
+        {"id": "e", "text": "The resolver asks the example.com name server"}
+      ],
+      "answer": ["d", "c", "a", "e", "b"],
+      "explanation": "The root server points to the .com servers, and a .com server points to the name server for example.com. That server gives the address, and the resolver passes it to the PC."
+    },
+    {
+      "id": "N10-009-3.4-013",
+      "objective": "3.4",
+      "type": "single-answer-choice",
+      "prompt": "A printer must always get the same address, but the address must be managed on the DHCP server. Which value does the administrator need from the printer?",
+      "options": [
+        {"id": "a", "text": "Its MAC address"},
+        {"id": "b", "text": "Its host name", "explanation": "Names can change, and a reservation normally uses the hardware address."},
+        {"id": "c", "text": "Its subnet mask", "explanation": "The mask comes from the scope, not from the printer."},
+        {"id": "d", "text": "Its serial number", "explanation": "DHCP does not use the serial number."}
+      ],
+      "answer": "a",
+      "explanation": "A DHCP reservation links an IP address to a MAC address. The server then always gives this address to the printer."
+    },
+    {
+      "id": "N10-009-3.4-014",
+      "objective": "3.4",
+      "type": "single-answer-choice",
+      "prompt": "A mail server at another company rejects email because it cannot find a name for the sender's IP address. Which zone must have a new record?",
+      "options": [
+        {"id": "a", "text": "The root zone", "explanation": "The root zone lists the top-level domains, not hosts."},
+        {"id": "b", "text": "The forward lookup zone", "explanation": "A forward zone finds an address from a name."},
+        {"id": "c", "text": "The reverse lookup zone"},
+        {"id": "d", "text": "The DHCP scope", "explanation": "A scope holds addresses for clients. It is not a DNS zone."}
+      ],
+      "answer": "c",
+      "explanation": "A reverse lookup finds a name from an IP address. It needs a PTR record in the reverse zone."
+    },
+    {
+      "id": "N10-009-3.4-015",
+      "objective": "3.4",
+      "type": "performance-based",
+      "prompt": "An engineer adds a new VLAN for clients. It needs addresses and name resolution.",
+      "explanation": "The router option gives clients their gateway, and the scope range limits the addresses. A DHCP request is a broadcast, so the router needs a relay to send it to a server in another VLAN. AAAA records hold IPv6 addresses, and NS records name the servers for a domain. Without a type, dig asks only for the IPv4 address.",
+      "tasks": [
+        {
+          "id": "task-1",
+          "type": "simulated-config-form",
+          "prompt": "The DHCP server must serve VLAN 20, which uses 10.20.0.0/24. The gateway is 10.20.0.1, and the DNS server is 10.0.0.53. Clients may get only the addresses from .50 to .250. Set up the scope.",
+          "title": "DHCP scope: VLAN 20",
+          "fields": [
+            {"id": "start", "label": "First address", "type": "text"},
+            {"id": "end", "label": "Last address", "type": "text"},
+            {"id": "mask", "label": "Subnet mask", "type": "dropdown", "options": [{"id": "a", "text": "255.0.0.0"}, {"id": "b", "text": "255.255.0.0"}, {"id": "c", "text": "255.255.255.0"}]},
+            {"id": "gw", "label": "Router option", "type": "text"},
+            {"id": "dns", "label": "DNS option", "type": "text"}
+          ],
+          "answer": [
+            {"field": "start", "value": "10.20.0.50"},
+            {"field": "end", "value": "10.20.0.250"},
+            {"field": "mask", "value": "c"},
+            {"field": "gw", "value": "10.20.0.1"},
+            {"field": "dns", "value": "10.0.0.53"}
+          ]
+        },
+        {
+          "id": "task-2",
+          "type": "simulated-config-form",
+          "prompt": "The DHCP server is 10.0.0.10, in another VLAN. Clients in VLAN 20 get no answer from it. Correct the router interface for VLAN 20.",
+          "title": "Router interface: VLAN 20",
+          "fields": [
+            {"id": "ip", "label": "IP address", "type": "text", "initial": "10.20.0.1"},
+            {"id": "mask", "label": "Subnet mask", "type": "dropdown", "options": [{"id": "a", "text": "255.255.0.0"}, {"id": "b", "text": "255.255.255.0"}], "initial": "b"},
+            {"id": "relay", "label": "DHCP relay", "type": "toggle", "initial": false},
+            {"id": "helper", "label": "Relay to (IP helper)", "type": "text"}
+          ],
+          "answer": [
+            {"field": "ip", "value": "10.20.0.1"},
+            {"field": "mask", "value": "b"},
+            {"field": "relay", "value": true},
+            {"field": "helper", "value": "10.0.0.10"}
+          ]
+        },
+        {
+          "id": "task-3",
+          "type": "simulated-terminal",
+          "prompt": "Clients now have addresses. Use dig on a Linux PC to show two things for example.com: the IPv6 address, and the name servers for the domain. Type each command in full on one line.",
+          "shell": "linux",
+          "shellPrompt": "user@pc20:~$ ",
+          "commands": [
+            {"id": "aaaa", "accepts": ["dig example.com AAAA", "dig AAAA example.com", "dig example.com aaaa", "dig aaaa example.com", "dig -t AAAA example.com", "dig -t aaaa example.com", "dig @10.0.0.53 example.com AAAA", "dig example.com -t AAAA", "dig @10.0.0.53 AAAA example.com", "dig example.com -t aaaa", "dig example.com AAAA +noall +answer"], "output": ";; ANSWER SECTION:\nexample.com.    3600    IN    AAAA    2001:db8:80::10\n\n;; SERVER: 10.0.0.53#53(10.0.0.53) (UDP)"},
+            {"id": "ns", "accepts": ["dig example.com NS", "dig NS example.com", "dig example.com ns", "dig ns example.com", "dig -t NS example.com", "dig -t ns example.com", "dig @10.0.0.53 example.com NS", "dig example.com -t NS", "dig @10.0.0.53 NS example.com", "dig example.com -t ns", "dig example.com NS +noall +answer"], "output": ";; ANSWER SECTION:\nexample.com.    3600    IN    NS    ns1.example.com.\nexample.com.    3600    IN    NS    ns2.example.com.\n\n;; SERVER: 10.0.0.53#53(10.0.0.53) (UDP)"},
+            {"id": "a", "accepts": ["dig example.com", "dig example.com A", "dig A example.com", "dig -t A example.com"], "output": ";; ANSWER SECTION:\nexample.com.    3600    IN    A    203.0.113.80\n\n;; SERVER: 10.0.0.53#53(10.0.0.53) (UDP)"},
+            {"id": "aaaas", "accepts": ["dig example.com AAAA +short", "dig +short example.com AAAA", "dig +short AAAA example.com", "dig AAAA example.com +short", "dig example.com aaaa +short", "dig +short example.com aaaa", "dig +short aaaa example.com", "dig aaaa example.com +short"], "output": "2001:db8:80::10"},
+            {"id": "nss", "accepts": ["dig example.com NS +short", "dig +short example.com NS", "dig +short NS example.com", "dig NS example.com +short", "dig example.com ns +short", "dig +short example.com ns", "dig +short ns example.com", "dig ns example.com +short"], "output": "ns1.example.com.\nns2.example.com."},
+            {"id": "as", "accepts": ["dig example.com +short", "dig +short example.com"], "output": "203.0.113.80"},
+            {"id": "any", "accepts": ["dig example.com ANY", "dig ANY example.com", "dig example.com any", "dig any example.com"], "output": ";; ANSWER SECTION:\nexample.com.    3600    IN    HINFO    \"RFC8482\" \"\"\n\n;; SERVER: 10.0.0.53#53(10.0.0.53) (UDP)"},
+            {"id": "nsl", "accepts": ["nslookup example.com"], "output": "Server:         10.0.0.53\nAddress:        10.0.0.53#53\n\nNon-authoritative answer:\nName:   example.com\nAddress: 203.0.113.80\nName:   example.com\nAddress: 2001:db8:80::10"},
+            {"id": "host", "accepts": ["host example.com"], "output": "example.com has address 203.0.113.80\nexample.com has IPv6 address 2001:db8:80::10"},
+            {"id": "ip", "accepts": ["ip addr", "ip a", "ip address", "ip addr show"], "output": "2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500\n    link/ether 00:00:5e:00:53:3c\n    inet 10.20.0.50/24 brd 10.20.0.255 scope global dynamic eth0"},
+            {"id": "ping", "accepts": ["ping example.com", "ping -c 4 example.com"], "output": "PING example.com (203.0.113.80) 56(84) bytes of data.\n64 bytes from 203.0.113.80: icmp_seq=1 ttl=54 time=12.1 ms\n64 bytes from 203.0.113.80: icmp_seq=2 ttl=54 time=12.0 ms"}
+          ],
+          "answer": [
+            {"id": "g1", "text": "Use dig to show the IPv6 address (AAAA record)", "commands": ["aaaa", "aaaas"]},
+            {"id": "g2", "text": "Use dig to show the name servers (NS records)", "commands": ["ns", "nss"]}
+          ]
+        }
+      ]
+    }
+  ]
+}

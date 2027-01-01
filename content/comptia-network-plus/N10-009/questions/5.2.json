@@ -1,0 +1,299 @@
+{
+  "questions": [
+    {
+      "id": "N10-009-5.2-001",
+      "objective": "5.2",
+      "type": "matching",
+      "prompt": "Match each interface counter or status to its likely meaning.",
+      "options": [
+        {"id": "a", "text": "Runts"},
+        {"id": "b", "text": "Administratively down"},
+        {"id": "c", "text": "Error disabled"},
+        {"id": "d", "text": "CRC errors"},
+        {"id": "e", "text": "Giants"}
+      ],
+      "targets": [
+        {"id": "1", "text": "Frames arrive damaged, often because of a bad cable"},
+        {"id": "2", "text": "Frames are smaller than 64 bytes"},
+        {"id": "3", "text": "Frames are larger than the allowed maximum"},
+        {"id": "4", "text": "Someone turned the port off with a command"},
+        {"id": "5", "text": "The switch turned the port off after a violation"}
+      ],
+      "answer": [
+        {"target": "1", "option": "d"},
+        {"target": "2", "option": "a"},
+        {"target": "3", "option": "e"},
+        {"target": "4", "option": "b"},
+        {"target": "5", "option": "c"}
+      ],
+      "explanation": "CRC errors show damaged frames, runts are too small and giants are too large. Administratively down means a person used the shutdown command. Error disabled means that the switch shut the port to protect itself."
+    },
+    {
+      "id": "N10-009-5.2-002",
+      "objective": "5.2",
+      "type": "single-answer-choice",
+      "prompt": "A technician joins two sites with a new pair of fibres. Both modules are correct, but there is no link light. Light leaves each transmitter. What should the technician check first?",
+      "options": [
+        {"id": "a", "text": "Whether the two switch ports have the same VLAN number", "explanation": "A wrong VLAN does not stop the link light."},
+        {"id": "b", "text": "Whether the fibre is near a fluorescent light", "explanation": "Electrical noise does not affect fibre."},
+        {"id": "c", "text": "Whether the switches have the same host name", "explanation": "Host names do not affect the link."},
+        {"id": "d", "text": "Whether transmit and receive are crossed at one end"}
+      ],
+      "answer": "d",
+      "explanation": "Each transmitter must connect to the receiver at the other end. If transmit goes to transmit, no light reaches the receivers. Swap the two fibres at one end."
+    },
+    {
+      "id": "N10-009-5.2-003",
+      "objective": "5.2",
+      "type": "single-answer-choice",
+      "prompt": "A PoE switch has a power budget of 370 W. Access points use 30 W each. Twelve work well, but the thirteenth gets no power. What is the cause?",
+      "options": [
+        {"id": "a", "text": "The total power is more than the switch can supply"},
+        {"id": "b", "text": "The access point needs a crossover cable to start", "explanation": "PoE ports do not need a crossover cable."},
+        {"id": "c", "text": "The cable is above the limit for multimode fibre", "explanation": "PoE uses copper cable, not fibre."},
+        {"id": "d", "text": "The thirteenth port is in the wrong VLAN for power", "explanation": "A VLAN does not control power."}
+      ],
+      "answer": "a",
+      "explanation": "Twelve access points use 360 W. One more needs 390 W, which is over the 370 W budget. A larger power supply or an injector solves it."
+    },
+    {
+      "id": "N10-009-5.2-004",
+      "objective": "5.2",
+      "type": "single-answer-choice",
+      "prompt": "A camera needs 60 W. The switch port supports 802.3at, and the camera does not start. What is the reason?",
+      "options": [
+        {"id": "a", "text": "The camera needs a fibre connection", "explanation": "PoE runs on copper cable, and fibre carries no power."},
+        {"id": "b", "text": "The switch port has the wrong MTU", "explanation": "The MTU does not control power."},
+        {"id": "c", "text": "The PoE standard gives too little power"},
+        {"id": "d", "text": "The PoE standard gives it too much power", "explanation": "The switch and device agree on the power. 802.3at gives up to 30 W at the port, not too much."}
+      ],
+      "answer": "c",
+      "explanation": "802.3at (PoE+) gives up to 30 W at the port. A 60 W device needs 802.3bt."
+    },
+    {
+      "id": "N10-009-5.2-005",
+      "objective": "5.2",
+      "type": "single-answer-choice",
+      "prompt": "A network cable runs beside the motor of a lift. The link works at night but has many errors when the lift is in use. What is the best fix?",
+      "options": [
+        {"id": "a", "text": "Put the switch port into a different VLAN", "explanation": "A VLAN does not change electrical noise."},
+        {"id": "b", "text": "Use an unshielded cable of the same length", "explanation": "This cable gives no better protection from the motor."},
+        {"id": "c", "text": "Set the ports at both ends to half duplex", "explanation": "Half duplex does not stop the noise and makes the link slower."},
+        {"id": "d", "text": "Use shielded cable or move the cable away"}
+      ],
+      "answer": "d",
+      "explanation": "The motor makes electromagnetic interference while it runs. Shielded cable, more distance or fibre keeps the noise out."
+    },
+    {
+      "id": "N10-009-5.2-006",
+      "objective": "5.2",
+      "type": "single-answer-choice",
+      "prompt": "A new 1 Gbps copper link runs for 140 metres with no switch between. It drops often. What is the cause?",
+      "options": [
+        {"id": "a", "text": "A duplex mismatch, because the link is copper", "explanation": "Copper does not cause a duplex mismatch."},
+        {"id": "b", "text": "Crosstalk, because the cable has four pairs", "explanation": "All such cables have four pairs. The evidence points to length."},
+        {"id": "c", "text": "Attenuation, because the cable is too long"},
+        {"id": "d", "text": "An STP loop, because there is only one link", "explanation": "One link cannot form a loop."}
+      ],
+      "answer": "c",
+      "explanation": "A signal gets weaker with distance. Twisted-pair Ethernet has a limit of 100 metres."
+    },
+    {
+      "id": "N10-009-5.2-007",
+      "objective": "5.2",
+      "type": "single-answer-choice",
+      "prompt": "A technician connects a single-mode SFP module at one end and a multimode SFP module at the other. The link does not come up. What should the technician do?",
+      "options": [
+        {"id": "a", "text": "Use modules of the same type, with matching fibre"},
+        {"id": "b", "text": "Set a higher MTU at both of the switch ports", "explanation": "The MTU does not affect whether a link comes up."},
+        {"id": "c", "text": "Increase the power budget of the PoE switch", "explanation": "Fibre links do not use PoE."},
+        {"id": "d", "text": "Use a longer single-mode cable between the two modules", "explanation": "A longer cable does not fix a mismatch."}
+      ],
+      "answer": "a",
+      "explanation": "The two modules use different wavelengths and fibre types. Both ends and the cable must match."
+    },
+    {
+      "id": "N10-009-5.2-008",
+      "objective": "5.2",
+      "type": "single-answer-choice",
+      "prompt": "A cable tester shows that part of one pair's signal appears on the other pairs near the plug. The plug has a long section of untwisted wire. What is the fault?",
+      "options": [
+        {"id": "a", "text": "Attenuation", "explanation": "Attenuation is loss of signal over distance."},
+        {"id": "b", "text": "Near-end crosstalk"},
+        {"id": "c", "text": "An open circuit", "explanation": "An open circuit is a broken wire with no connection."},
+        {"id": "d", "text": "Jitter", "explanation": "Jitter is a change in packet delay, not a cable test result."}
+      ],
+      "answer": "b",
+      "explanation": "The twists in each pair reduce crosstalk. Too much untwisted wire at the plug lets the signal leak into other pairs. Make the end again with the twists close to the plug."
+    },
+    {
+      "id": "N10-009-5.2-009",
+      "objective": "5.2",
+      "type": "single-answer-choice",
+      "prompt": "A switch port shows the status \"error disabled\" after a user connected a small home switch. The port uses port security. What should the technician do?",
+      "options": [
+        {"id": "a", "text": "Replace the patch cable, then wait for the port", "explanation": "The cable is not the cause. The port was shut by a security rule."},
+        {"id": "b", "text": "Remove the extra switch, then reset the port"},
+        {"id": "c", "text": "Turn off port security on all the switch's ports", "explanation": "This removes protection from every port and does not reset this one."},
+        {"id": "d", "text": "Change the port to the native VLAN of the trunk", "explanation": "The VLAN is not the cause."}
+      ],
+      "answer": "b",
+      "explanation": "Port security saw more MAC addresses than it allows and closed the port. Remove the cause first, or the port will close again."
+    },
+    {
+      "id": "N10-009-5.2-010",
+      "objective": "5.2",
+      "type": "multiple-answer-choice",
+      "prompt": "A switch port's CRC error counter goes up quickly. Which TWO causes are likely?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "A wrong DNS server address", "explanation": "This affects names, not damaged frames."},
+        {"id": "b", "text": "A full DHCP address pool", "explanation": "This affects addressing, not damaged frames."},
+        {"id": "c", "text": "A damaged patch cable"},
+        {"id": "d", "text": "A missing default gateway", "explanation": "This is a layer 3 setting. It does not damage frames."},
+        {"id": "e", "text": "Interference near the cable"}
+      ],
+      "answer": ["c", "e"],
+      "explanation": "A CRC error means that the frame changed on its way. Bad cables, bad connectors, faulty ports and noise are common causes."
+    },
+    {
+      "id": "N10-009-5.2-011",
+      "objective": "5.2",
+      "type": "single-answer-choice",
+      "prompt": "An interface shows \"administratively down\". What should the technician do to use this port?",
+      "options": [
+        {"id": "a", "text": "Shorten the cable to less than 100 metres in length", "explanation": "The status shows a setting, not a cable fault."},
+        {"id": "b", "text": "Wait for spanning tree to reach the forwarding state", "explanation": "Spanning tree does not start on a port that is turned off."},
+        {"id": "c", "text": "Replace the SFP module with one from another maker", "explanation": "The status shows a setting, not a faulty module."},
+        {"id": "d", "text": "Enable the port with a command such as no shutdown"}
+      ],
+      "answer": "d",
+      "explanation": "Administratively down means that an administrator turned the port off. Before you enable it, check why it was closed."
+    },
+    {
+      "id": "N10-009-5.2-012",
+      "objective": "5.2",
+      "type": "single-answer-choice",
+      "prompt": "The receive power on a 10 km fibre link was -8 dBm last month and is now -24 dBm. The module needs at least -20 dBm. What should the technician check first?",
+      "options": [
+        {"id": "a", "text": "The subnet mask on both of the routers", "explanation": "A mask does not change light levels."},
+        {"id": "b", "text": "The length of the cable since last month", "explanation": "The length did not change."},
+        {"id": "c", "text": "Dirty or bent fibre connections on the path"},
+        {"id": "d", "text": "The VLAN list on each end of the trunk", "explanation": "VLANs do not change light levels."}
+      ],
+      "answer": "c",
+      "explanation": "The light level fell, so something now blocks or loses light. Dirty connectors, tight bends and damage are the usual causes."
+    },
+    {
+      "id": "N10-009-5.2-013",
+      "objective": "5.2",
+      "type": "single-answer-choice",
+      "prompt": "A port in an LACP group shows \"suspended\" on one switch. The other ports in the group work. What is the most likely cause?",
+      "options": [
+        {"id": "a", "text": "Its settings do not match those of the other ports"},
+        {"id": "b", "text": "It has received an IP address from the DHCP server", "explanation": "Member ports are layer 2 ports and do not ask for addresses."},
+        {"id": "c", "text": "Its MAC address is the same as the router's address", "explanation": "This does not normally suspend a member port."},
+        {"id": "d", "text": "It has a lower serial number than the other ports", "explanation": "Ports do not have a serial number that LACP compares."}
+      ],
+      "answer": "a",
+      "explanation": "All ports in a group need the same speed, duplex and VLAN settings, and the other side must also use LACP. The switch suspends a port that does not match."
+    },
+    {
+      "id": "N10-009-5.2-014",
+      "objective": "5.2",
+      "type": "single-answer-choice",
+      "prompt": "A PC with a 10 Gbps card connects to a 10 Gbps switch port through 90 metres of Cat 5e. The link works only at a lower speed or has errors. What is the right fix?",
+      "options": [
+        {"id": "a", "text": "Replace the cable with Cat 6a"},
+        {"id": "b", "text": "Replace the RJ45 plugs at both ends", "explanation": "New plugs do not raise the rating of the cable."},
+        {"id": "c", "text": "Set the switch port to 100 Mbps", "explanation": "This makes the link slower, so it does not give 10 Gbps."},
+        {"id": "d", "text": "Replace the cable with Cat 6", "explanation": "Cat 6 supports 10 Gbps only up to about 55 metres, and this run is 90 metres."}
+      ],
+      "answer": "a",
+      "explanation": "Cat 5e is rated for 1 Gbps. Cat 6a supports 10 Gbps for the full 100 metres."
+    },
+    {
+      "id": "N10-009-5.2-015",
+      "objective": "5.2",
+      "type": "single-answer-choice",
+      "prompt": "The output drops counter on a switch port keeps rising. What does this usually mean?",
+      "options": [
+        {"id": "a", "text": "An administrator turned the port off", "explanation": "A port that is off sends no frames."},
+        {"id": "b", "text": "Frames arrive that are smaller than 64 bytes", "explanation": "These are runts."},
+        {"id": "c", "text": "The port has more to send than it can carry"},
+        {"id": "d", "text": "The cable changes some bits in each of the frames", "explanation": "Damaged bits increase the CRC counter, not output drops."}
+      ],
+      "answer": "c",
+      "explanation": "When the output queue is full, the switch drops frames. This shows congestion, so the fix is more bandwidth or QoS."
+    },
+    {
+      "id": "N10-009-5.2-016",
+      "objective": "5.2",
+      "type": "performance-based",
+      "prompt": "A technician checks an access switch after several users report faults.",
+      "explanation": "CRC errors point to damaged frames, often from a bad cable. Port security shuts a port after a violation, and \"administratively down\" shows a manual shutdown. Sixteen phones at 15 W use the full 240 W, so one more needs its own power. Both modules and the fibre must be of the same type.",
+      "tasks": [
+        {
+          "id": "task-1",
+          "type": "matching",
+          "prompt": "Match each port's evidence to the most likely cause. One cause is not needed.",
+          "options": [
+            {"id": "a", "text": "Wrong DNS server"},
+            {"id": "b", "text": "PoE budget used up"},
+            {"id": "c", "text": "Port security violation"},
+            {"id": "d", "text": "Turned off by an administrator"},
+            {"id": "e", "text": "Damaged cable"}
+          ],
+          "targets": [
+            {"id": "1", "text": "Port 1: up, and CRC errors rise each minute"},
+            {"id": "2", "text": "Port 2: error disabled after a user connected a small switch"},
+            {"id": "3", "text": "Port 3: administratively down"},
+            {"id": "4", "text": "Port 4: link down, and the phone has no power since more phones were added"}
+          ],
+          "answer": [
+            {"target": "1", "option": "e"},
+            {"target": "2", "option": "c"},
+            {"target": "3", "option": "d"},
+            {"target": "4", "option": "b"}
+          ]
+        },
+        {
+          "id": "task-2",
+          "type": "single-answer-choice",
+          "prompt": "Port 1 has a 10-metre patch cable that runs under a chair. What should the technician do first?",
+          "options": [
+            {"id": "a", "text": "Turn off the counter for CRC errors on it", "explanation": "This hides the fault and does not fix it."},
+            {"id": "b", "text": "Move the PC to another VLAN", "explanation": "The VLAN does not damage frames."},
+            {"id": "c", "text": "Set the port to error disabled", "explanation": "This would stop the PC from working."},
+            {"id": "d", "text": "Replace the cable and watch the counter"}
+          ],
+          "answer": "d"
+        },
+        {
+          "id": "task-3",
+          "type": "single-answer-choice",
+          "prompt": "The switch can supply 240 W by PoE. Sixteen phones use 15 W each. How can the technician give power to one more phone without a new switch?",
+          "options": [
+            {"id": "a", "text": "Use a shorter patch cable for that phone", "explanation": "A shorter cable does not raise the power budget."},
+            {"id": "b", "text": "Use a PoE injector for that phone"},
+            {"id": "c", "text": "Use a crossover cable for that phone", "explanation": "A crossover cable does not give more power."},
+            {"id": "d", "text": "Use the native VLAN for that phone", "explanation": "A VLAN has no effect on power."}
+          ],
+          "answer": "b"
+        },
+        {
+          "id": "task-4",
+          "type": "single-answer-choice",
+          "prompt": "Port 24 uses a multimode module and orange multimode cable. The other end has a single-mode module. The link is down. What is the best fix?",
+          "options": [
+            {"id": "a", "text": "Turn on PoE at both ends of the fibre link", "explanation": "Fibre does not carry PoE."},
+            {"id": "b", "text": "Put both of the ports in the same VLAN", "explanation": "A VLAN does not bring up a link with mismatched modules."},
+            {"id": "c", "text": "Fit a matching multimode module at the other end"},
+            {"id": "d", "text": "Shut down port 24 and enable it again", "explanation": "A restart does not fix mismatched modules."}
+          ],
+          "answer": "c"
+        }
+      ]
+    }
+  ]
+}

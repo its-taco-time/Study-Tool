@@ -1,0 +1,116 @@
+{
+  "questions": [
+    {
+      "id": "N10-009-1.8-001",
+      "objective": "1.8",
+      "type": "matching",
+      "prompt": "Match each technology to its description.",
+      "options": [
+        {"id": "a", "text": "SASE"},
+        {"id": "b", "text": "NAT64"},
+        {"id": "c", "text": "SD-WAN"},
+        {"id": "d", "text": "VXLAN"},
+        {"id": "e", "text": "Infrastructure as code"}
+      ],
+      "targets": [
+        {"id": "1", "text": "Central control of links between sites, over any type of connection"},
+        {"id": "2", "text": "Carries layer 2 frames across a layer 3 network"},
+        {"id": "3", "text": "Delivers WAN and security functions together from the cloud"},
+        {"id": "4", "text": "Defines network settings in files that tools can apply"}
+      ],
+      "answer": [
+        {"target": "1", "option": "c"},
+        {"target": "2", "option": "d"},
+        {"target": "3", "option": "a"},
+        {"target": "4", "option": "e"}
+      ],
+      "explanation": "SD-WAN controls site links centrally, and VXLAN wraps layer 2 frames in UDP packets. SASE joins networking and security in a cloud service. Infrastructure as code keeps settings in files. NAT64, which is not needed, joins IPv6 clients to IPv4 servers."
+    },
+    {
+      "id": "N10-009-1.8-002",
+      "objective": "1.8",
+      "type": "single-answer-choice",
+      "prompt": "A company's servers have both an IPv4 address and an IPv6 address on the same network card. Which method of IPv6 change is this?",
+      "options": [
+        {"id": "a", "text": "Tunnelling", "explanation": "Tunnelling carries IPv6 packets inside IPv4 packets, or the reverse."},
+        {"id": "b", "text": "Dual stack"},
+        {"id": "c", "text": "APIPA", "explanation": "APIPA is an IPv4 method for hosts that get no DHCP answer."},
+        {"id": "d", "text": "NAT64", "explanation": "NAT64 translates between IPv6 clients and IPv4 servers."}
+      ],
+      "answer": "b",
+      "explanation": "A dual-stack host runs IPv4 and IPv6 at the same time. It uses the version that the other host supports."
+    },
+    {
+      "id": "N10-009-1.8-003",
+      "objective": "1.8",
+      "type": "single-answer-choice",
+      "prompt": "Clients on a network have only IPv6 addresses. They must open a website that has only an IPv4 address. What does the network need?",
+      "options": [
+        {"id": "a", "text": "A longer IPv6 prefix for the clients", "explanation": "The prefix length does not change the IP version of the website."},
+        {"id": "b", "text": "A DHCPv6 reservation for the website", "explanation": "The website is not on this network, and a reservation does not translate addresses."},
+        {"id": "c", "text": "Dual stack on the clients only", "explanation": "The network gives the clients no IPv4 service, so a dual-stack client still has no IPv4 path."},
+        {"id": "d", "text": "NAT64"}
+      ],
+      "answer": "d",
+      "explanation": "NAT64 translates packets between IPv6 and IPv4. IPv6-only clients can then reach IPv4-only servers."
+    },
+    {
+      "id": "N10-009-1.8-004",
+      "objective": "1.8",
+      "type": "single-answer-choice",
+      "prompt": "In software-defined networking, what is the main change from a traditional network?",
+      "options": [
+        {"id": "a", "text": "Control of the devices moves to a central controller"},
+        {"id": "b", "text": "All physical switches and cables are removed from the site", "explanation": "SDN still needs devices and links to carry the data."},
+        {"id": "c", "text": "Each user must set the path of their own network traffic", "explanation": "The controller sets the policy, not the users."},
+        {"id": "d", "text": "Each switch makes all of its decisions by itself", "explanation": "This describes a traditional network."}
+      ],
+      "answer": "a",
+      "explanation": "SDN separates the control plane from the data plane. A central controller decides, and the devices forward the traffic."
+    },
+    {
+      "id": "N10-009-1.8-005",
+      "objective": "1.8",
+      "type": "single-answer-choice",
+      "prompt": "A new branch router arrives from the supplier. A member of staff plugs it in, and it downloads its full configuration by itself. Which SD-WAN feature is this?",
+      "options": [
+        {"id": "a", "text": "Zero-touch provisioning"},
+        {"id": "b", "text": "Micro-segmentation", "explanation": "Micro-segmentation divides a network into small protected zones."},
+        {"id": "c", "text": "Transport independence", "explanation": "Transport independence means that any type of link can be used."},
+        {"id": "d", "text": "Application awareness", "explanation": "Application awareness chooses a path by the type of application."}
+      ],
+      "answer": "a",
+      "explanation": "With zero-touch provisioning, a device contacts a central service and gets its settings. No engineer has to visit the site."
+    },
+    {
+      "id": "N10-009-1.8-006",
+      "objective": "1.8",
+      "type": "single-answer-choice",
+      "prompt": "An automation tool reports that one switch no longer matches the configuration in the repository. An engineer changed it by hand last week. What is this condition called?",
+      "options": [
+        {"id": "a", "text": "A dynamic inventory", "explanation": "A dynamic inventory is an automatic list of the devices to manage."},
+        {"id": "b", "text": "Configuration drift"},
+        {"id": "c", "text": "Address exhaustion", "explanation": "Address exhaustion means that there are no free IP addresses."},
+        {"id": "d", "text": "A merge conflict", "explanation": "A merge conflict occurs when two people change the same lines in source control."}
+      ],
+      "answer": "b",
+      "explanation": "Configuration drift is a difference between the real settings and the approved settings. Regular automated checks find it and can correct it."
+    },
+    {
+      "id": "N10-009-1.8-007",
+      "objective": "1.8",
+      "type": "multiple-answer-choice",
+      "prompt": "Which TWO actions follow zero trust principles?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "Give each user only the access that their job needs"},
+        {"id": "b", "text": "Trust all devices inside the office network", "explanation": "Zero trust does not trust a device because of its location."},
+        {"id": "c", "text": "Give all staff the same access to make support simple", "explanation": "This breaks the rule of least privilege."},
+        {"id": "d", "text": "Check each user and device at every request"},
+        {"id": "e", "text": "Ask for a password only at the first login of the month", "explanation": "Zero trust checks again and again, not once."}
+      ],
+      "answer": ["a", "d"],
+      "explanation": "Zero trust means that nothing is trusted by default. Policy checks every request, and each user gets the least access possible."
+    }
+  ]
+}

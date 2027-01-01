@@ -1,0 +1,254 @@
+{
+  "questions": [
+    {
+      "id": "N10-009-1.4-001",
+      "objective": "1.4",
+      "type": "matching",
+      "prompt": "Match each protocol to its default port.",
+      "options": [
+        {"id": "a", "text": "TFTP"},
+        {"id": "b", "text": "LDAPS"},
+        {"id": "c", "text": "NTP"},
+        {"id": "d", "text": "Syslog"},
+        {"id": "e", "text": "SNMP traps"}
+      ],
+      "targets": [
+        {"id": "1", "text": "UDP 162"},
+        {"id": "2", "text": "TCP 636"},
+        {"id": "3", "text": "UDP 514"},
+        {"id": "4", "text": "UDP 69"},
+        {"id": "5", "text": "UDP 123"}
+      ],
+      "answer": [
+        {"target": "1", "option": "e"},
+        {"target": "2", "option": "b"},
+        {"target": "3", "option": "d"},
+        {"target": "4", "option": "a"},
+        {"target": "5", "option": "c"}
+      ],
+      "explanation": "SNMP traps go to UDP 162, LDAPS uses TCP 636, syslog uses UDP 514, TFTP uses UDP 69 and NTP uses UDP 123."
+    },
+    {
+      "id": "N10-009-1.4-002",
+      "objective": "1.4",
+      "type": "single-answer-choice",
+      "prompt": "Phones in a new office cannot register with the voice server. The firewall log shows that it drops encrypted SIP traffic. Which port should the administrator allow?",
+      "options": [
+        {"id": "a", "text": "5061"},
+        {"id": "b", "text": "3389", "explanation": "Port 3389 is for Remote Desktop Protocol."},
+        {"id": "c", "text": "1433", "explanation": "Port 1433 is the default for Microsoft SQL Server."},
+        {"id": "d", "text": "5060", "explanation": "Port 5060 is for SIP without encryption."}
+      ],
+      "answer": "a",
+      "explanation": "SIP uses port 5060 without encryption and port 5061 with TLS encryption."
+    },
+    {
+      "id": "N10-009-1.4-003",
+      "objective": "1.4",
+      "type": "single-answer-choice",
+      "prompt": "An application server in one subnet must reach a Microsoft SQL Server database in another. Which default TCP port must the firewall between them allow?",
+      "options": [
+        {"id": "a", "text": "1433"},
+        {"id": "b", "text": "3306", "explanation": "Port 3306 is the default for MySQL."},
+        {"id": "c", "text": "445", "explanation": "Port 445 is for SMB file sharing."},
+        {"id": "d", "text": "1521", "explanation": "Port 1521 is the usual default for Oracle databases."}
+      ],
+      "answer": "a",
+      "explanation": "Microsoft SQL Server listens on TCP port 1433 by default."
+    },
+    {
+      "id": "N10-009-1.4-004",
+      "objective": "1.4",
+      "type": "single-answer-choice",
+      "prompt": "Ten servers around the world announce the same IP address. Each user's request goes to the nearest one. Which type of traffic is this?",
+      "options": [
+        {"id": "a", "text": "Anycast"},
+        {"id": "b", "text": "Broadcast", "explanation": "Broadcast goes to every host in the local network."},
+        {"id": "c", "text": "Multicast", "explanation": "Multicast goes to every member of a group, not only to the nearest one."},
+        {"id": "d", "text": "Unicast", "explanation": "Unicast goes to one host that alone owns the address."}
+      ],
+      "answer": "a",
+      "explanation": "With anycast, many hosts share one address, and routing sends each packet to the nearest host. Large DNS services use it."
+    },
+    {
+      "id": "N10-009-1.4-005",
+      "objective": "1.4",
+      "type": "single-answer-choice",
+      "prompt": "A lecture video goes to 60 PCs on a LAN. The server sends one copy, and only the PCs that joined the group receive it. Which type of traffic is this?",
+      "options": [
+        {"id": "a", "text": "Unicast", "explanation": "Unicast would need a separate copy for each of the 60 PCs."},
+        {"id": "b", "text": "Broadcast", "explanation": "Broadcast would reach every host in the subnet, including hosts that did not join."},
+        {"id": "c", "text": "Anycast", "explanation": "Anycast delivers to one host only, the nearest."},
+        {"id": "d", "text": "Multicast"}
+      ],
+      "answer": "d",
+      "explanation": "Multicast sends one stream to a group of hosts that asked for it. This uses less bandwidth than one copy for each host."
+    },
+    {
+      "id": "N10-009-1.4-006",
+      "objective": "1.4",
+      "type": "matching",
+      "prompt": "Match each IPSec or tunnelling protocol to its role.",
+      "options": [
+        {"id": "a", "text": "AH"},
+        {"id": "b", "text": "IKE"},
+        {"id": "c", "text": "ESP"},
+        {"id": "d", "text": "GRE"}
+      ],
+      "targets": [
+        {"id": "1", "text": "Encrypts the packet contents and can also check who sent them"},
+        {"id": "2", "text": "Proves the sender and integrity of a packet, but does not encrypt it"},
+        {"id": "3", "text": "Agrees on keys and security settings before data flows"},
+        {"id": "4", "text": "Wraps many kinds of traffic in a tunnel with no encryption of its own"}
+      ],
+      "answer": [
+        {"target": "1", "option": "c"},
+        {"target": "2", "option": "a"},
+        {"target": "3", "option": "b"},
+        {"target": "4", "option": "d"}
+      ],
+      "explanation": "ESP encrypts, AH only authenticates, and IKE exchanges keys and settings. GRE is a simple tunnel with no encryption, so it is often combined with IPSec."
+    },
+    {
+      "id": "N10-009-1.4-007",
+      "objective": "1.4",
+      "type": "single-answer-choice",
+      "prompt": "An administrator must send router configuration files to a server. The security policy requires an encrypted transfer that uses the same port as SSH. Which protocol fits?",
+      "options": [
+        {"id": "a", "text": "FTP", "explanation": "FTP sends passwords and files as plain text on ports 20 and 21."},
+        {"id": "b", "text": "TFTP", "explanation": "TFTP uses UDP 69, with no encryption and no login."},
+        {"id": "c", "text": "SFTP"},
+        {"id": "d", "text": "SMB", "explanation": "SMB uses TCP 445, not the SSH port."}
+      ],
+      "answer": "c",
+      "explanation": "SFTP runs inside SSH on TCP port 22, so the login and the files are encrypted."
+    },
+    {
+      "id": "N10-009-1.4-008",
+      "objective": "1.4",
+      "type": "ordering",
+      "prompt": "Put these protocols in order of their default port number, from lowest to highest.",
+      "items": [
+        {"id": "a", "text": "LDAP"},
+        {"id": "b", "text": "DNS"},
+        {"id": "c", "text": "SMB"},
+        {"id": "d", "text": "RDP"},
+        {"id": "e", "text": "HTTP"},
+        {"id": "f", "text": "Telnet"}
+      ],
+      "answer": ["f", "b", "e", "a", "c", "d"],
+      "explanation": "Telnet uses port 23, DNS 53, HTTP 80, LDAP 389, SMB 445 and RDP 3389."
+    },
+    {
+      "id": "N10-009-1.4-009",
+      "objective": "1.4",
+      "type": "multiple-answer-choice",
+      "prompt": "Which TWO facts are true of TCP but not of UDP?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "It uses port numbers to identify applications", "explanation": "Both TCP and UDP use port numbers."},
+        {"id": "b", "text": "It sends data in packets that routers can forward", "explanation": "Both TCP and UDP travel inside IP packets."},
+        {"id": "c", "text": "It numbers data so that the receiver can put it in order"},
+        {"id": "d", "text": "It sets up a connection before it sends data"},
+        {"id": "e", "text": "It is the usual choice for live voice streams", "explanation": "Live voice normally uses UDP, because late packets are useless."}
+      ],
+      "answer": ["c", "d"],
+      "explanation": "TCP starts with a three-way handshake and uses sequence numbers and acknowledgements. UDP has none of these."
+    },
+    {
+      "id": "N10-009-1.4-010",
+      "objective": "1.4",
+      "type": "single-answer-choice",
+      "prompt": "A mail client sends outgoing mail to the company's mail server with authentication and STARTTLS. Which port does the client normally use?",
+      "options": [
+        {"id": "a", "text": "25", "explanation": "Port 25 is mainly for mail transfer between servers."},
+        {"id": "b", "text": "993", "explanation": "Port 993 is for IMAP over TLS, which reads mail."},
+        {"id": "c", "text": "587"},
+        {"id": "d", "text": "143", "explanation": "Port 143 is for IMAP, which reads mail."}
+      ],
+      "answer": "c",
+      "explanation": "Mail clients submit messages on TCP port 587, and STARTTLS then encrypts the connection. Port 25 is for server-to-server mail."
+    },
+    {
+      "id": "N10-009-1.4-011",
+      "objective": "1.4",
+      "type": "single-answer-choice",
+      "prompt": "Which protocol does the ping command use to test whether a host responds?",
+      "options": [
+        {"id": "a", "text": "UDP", "explanation": "Ping does not use UDP ports for its echo messages."},
+        {"id": "b", "text": "IKE", "explanation": "IKE exchanges keys for IPSec."},
+        {"id": "c", "text": "ICMP"},
+        {"id": "d", "text": "GRE", "explanation": "GRE makes tunnels between networks."}
+      ],
+      "answer": "c",
+      "explanation": "Ping sends ICMP echo requests and waits for ICMP echo replies. ICMP has no port numbers."
+    },
+    {
+      "id": "N10-009-1.4-012",
+      "objective": "1.4",
+      "type": "performance-based",
+      "prompt": "A network engineer writes rules for a new firewall. It blocks all traffic that no rule allows.",
+      "explanation": "Syslog uses UDP 514, LDAPS uses TCP 636, SQL Server uses TCP 1433 and SNMP queries use UDP 161. SFTP runs inside SSH on TCP port 22. A rule with one source address keeps everyone else out. SIP uses port 5061 when TLS protects it.",
+      "tasks": [
+        {
+          "id": "task-1",
+          "type": "matching",
+          "prompt": "Match each port to the traffic that the firewall must allow. One port is not needed.",
+          "options": [
+            {"id": "a", "text": "UDP 514"},
+            {"id": "b", "text": "TCP 1433"},
+            {"id": "c", "text": "UDP 161"},
+            {"id": "d", "text": "UDP 69"},
+            {"id": "e", "text": "TCP 636"}
+          ],
+          "targets": [
+            {"id": "1", "text": "Network devices send log messages to the log server."},
+            {"id": "2", "text": "The web app looks up users in the directory over TLS."},
+            {"id": "3", "text": "The web app reads the Microsoft SQL Server database."},
+            {"id": "4", "text": "The monitoring server asks switches for their counters."}
+          ],
+          "answer": [
+            {"target": "1", "option": "a"},
+            {"target": "2", "option": "e"},
+            {"target": "3", "option": "b"},
+            {"target": "4", "option": "c"}
+          ]
+        },
+        {
+          "id": "task-2",
+          "type": "simulated-config-form",
+          "prompt": "A partner company must upload files to the file server 198.51.100.30 over an encrypted connection that uses SSH. The partner always connects from 203.0.113.50. Nobody else may connect. Set up the rule.",
+          "title": "New inbound rule",
+          "fields": [
+            {"id": "act", "label": "Action", "type": "dropdown", "options": [{"id": "a", "text": "Allow"}, {"id": "b", "text": "Deny"}], "initial": "b"},
+            {"id": "svc", "label": "Service", "type": "dropdown", "options": [{"id": "a", "text": "FTP"}, {"id": "b", "text": "SFTP"}, {"id": "c", "text": "TFTP"}, {"id": "d", "text": "Telnet"}]},
+            {"id": "proto", "label": "Protocol", "type": "dropdown", "options": [{"id": "a", "text": "TCP"}, {"id": "b", "text": "UDP"}], "initial": "b"},
+            {"id": "port", "label": "Destination port", "type": "text"},
+            {"id": "src", "label": "Source address", "type": "text", "initial": "any"},
+            {"id": "dst", "label": "Destination address", "type": "text"}
+          ],
+          "answer": [
+            {"field": "act", "value": "a"},
+            {"field": "svc", "value": "b"},
+            {"field": "proto", "value": "a"},
+            {"field": "port", "value": "22"},
+            {"field": "src", "value": "203.0.113.50"},
+            {"field": "dst", "value": "198.51.100.30"}
+          ]
+        },
+        {
+          "id": "task-3",
+          "type": "single-answer-choice",
+          "prompt": "Internet phones can register, but the log shows that their sign-in details cross the network with no encryption. They use SIP. Which change fixes this?",
+          "options": [
+            {"id": "a", "text": "Use SIP over TLS on port 5061"},
+            {"id": "b", "text": "Use SIP without TLS on port 5060", "explanation": "This is the setting that sends the details with no encryption."},
+            {"id": "c", "text": "Use SNMP version 2c on port 161", "explanation": "SNMP manages devices. It does not connect phones."},
+            {"id": "d", "text": "Use LDAP without TLS on port 389", "explanation": "LDAP looks up users. It does not connect phones."}
+          ],
+          "answer": "a"
+        }
+      ]
+    }
+  ]
+}

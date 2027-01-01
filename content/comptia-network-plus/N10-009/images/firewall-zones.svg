@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" font-family="Arial, Helvetica, sans-serif">
+<rect x="0" y="0" width="1000" height="700" rx="0" fill="#fbfcfd" stroke="#fbfcfd" stroke-width="2"/>
+<line x1="500" y1="110" x2="500" y2="290" stroke="#555" stroke-width="5"/>
+<line x1="390" y1="340" x2="270" y2="340" stroke="#555" stroke-width="5"/>
+<line x1="610" y1="340" x2="730" y2="340" stroke="#555" stroke-width="5"/>
+<rect x="370" y="30" width="260" height="80" rx="8" fill="#f5d0cc" stroke="#34506e" stroke-width="2"/><text x="500.0" y="77.0" font-size="22" fill="#222" text-anchor="middle" font-weight="bold">Internet</text>
+<rect x="390" y="290" width="220" height="100" rx="8" fill="#f6dfc0" stroke="#34506e" stroke-width="2"/><text x="500.0" y="347.0" font-size="22" fill="#222" text-anchor="middle" font-weight="bold">Firewall</text>
+<rect x="30" y="210" width="0" height="0" rx="3" fill="#fff" stroke="#333" stroke-width="2"/><rect x="30" y="200" width="240" height="450" rx="10" fill="#fdf3d0" stroke="#555" stroke-width="2"/><text x="150" y="240" font-size="24" fill="#222" text-anchor="middle" font-weight="bold">Zone 1</text>
+<rect x="730" y="210" width="0" height="0" rx="3" fill="#fff" stroke="#333" stroke-width="2"/><rect x="730" y="200" width="240" height="450" rx="10" fill="#d9efd9" stroke="#555" stroke-width="2"/><text x="850" y="240" font-size="24" fill="#222" text-anchor="middle" font-weight="bold">Zone 2</text>
+<rect x="50" y="300" width="200" height="75" rx="8" fill="#fff" stroke="#34506e" stroke-width="2"/><text x="150.0" y="344.5" font-size="22" fill="#222" text-anchor="middle" font-weight="bold">Mail gateway</text>
+<rect x="50" y="400" width="200" height="75" rx="8" fill="#fff" stroke="#34506e" stroke-width="2"/><text x="150.0" y="444.5" font-size="22" fill="#222" text-anchor="middle" font-weight="bold">Public DNS</text>
+<rect x="50" y="500" width="200" height="75" rx="8" fill="#fff" stroke="#888" stroke-width="2"/>
+<text x="150" y="545" font-size="20" fill="#666" text-anchor="middle" font-weight="normal">Free place</text>
+<rect x="750" y="300" width="200" height="75" rx="8" fill="#fff" stroke="#34506e" stroke-width="2"/><text x="850.0" y="344.5" font-size="22" fill="#222" text-anchor="middle" font-weight="bold">Database</text>
+<rect x="750" y="400" width="200" height="75" rx="8" fill="#fff" stroke="#34506e" stroke-width="2"/><text x="850.0" y="444.5" font-size="22" fill="#222" text-anchor="middle" font-weight="bold">Staff PCs</text>
+<rect x="750" y="500" width="200" height="75" rx="8" fill="#fff" stroke="#888" stroke-width="2"/>
+<text x="850" y="545" font-size="20" fill="#666" text-anchor="middle" font-weight="normal">Free place</text>
+</svg>

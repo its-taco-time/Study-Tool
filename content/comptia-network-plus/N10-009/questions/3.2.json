@@ -1,0 +1,256 @@
+{
+  "questions": [
+    {
+      "id": "N10-009-3.2-001",
+      "objective": "3.2",
+      "type": "single-answer-choice",
+      "prompt": "An administrator wants each switch to tell the management system at once when a link goes down. The switch must not wait to be asked. What should the administrator configure?",
+      "options": [
+        {"id": "a", "text": "SNMP traps"},
+        {"id": "b", "text": "A larger MIB", "explanation": "A MIB defines the values that can be read. It does not send messages."},
+        {"id": "c", "text": "A port mirror", "explanation": "A port mirror copies traffic. It does not report events."},
+        {"id": "d", "text": "SNMP polling", "explanation": "With polling, the management system asks at set times. The switch does not start the message."}
+      ],
+      "answer": "a",
+      "explanation": "A trap is a message that a device sends by itself when an event occurs. Polling would find the event only at the next request."
+    },
+    {
+      "id": "N10-009-3.2-002",
+      "objective": "3.2",
+      "type": "single-answer-choice",
+      "prompt": "A security audit says that SNMP messages must be encrypted and must use a user name and password. Which version is needed?",
+      "options": [
+        {"id": "a", "text": "SNMPv3"},
+        {"id": "b", "text": "SNMPv1", "explanation": "SNMPv1 sends community strings as plain text."},
+        {"id": "c", "text": "SNMPv2c with a longer community string", "explanation": "A longer string is still sent as plain text."},
+        {"id": "d", "text": "SNMPv2c", "explanation": "SNMPv2c still uses plain-text community strings."}
+      ],
+      "answer": "a",
+      "explanation": "SNMPv3 adds user authentication and encryption. Earlier versions use only a community string, which anyone who captures the traffic can read."
+    },
+    {
+      "id": "N10-009-3.2-003",
+      "objective": "3.2",
+      "type": "matching",
+      "prompt": "Match each monitoring method to the information that it gives.",
+      "options": [
+        {"id": "a", "text": "Packet capture"},
+        {"id": "b", "text": "Flow data"},
+        {"id": "c", "text": "Syslog"},
+        {"id": "d", "text": "SNMP"}
+      ],
+      "targets": [
+        {"id": "1", "text": "Who talked to whom, for how long and how much data"},
+        {"id": "2", "text": "The full contents of each packet, for deep study"},
+        {"id": "3", "text": "Counters and status values read from a device"},
+        {"id": "4", "text": "Event messages that devices send to a central server"}
+      ],
+      "answer": [
+        {"target": "1", "option": "b"},
+        {"target": "2", "option": "a"},
+        {"target": "3", "option": "d"},
+        {"target": "4", "option": "c"}
+      ],
+      "explanation": "Flow data gives a summary of conversations, and a packet capture keeps the packets. SNMP reads values from devices, and syslog collects event messages."
+    },
+    {
+      "id": "N10-009-3.2-004",
+      "objective": "3.2",
+      "type": "single-answer-choice",
+      "prompt": "An analyst must send a copy of all traffic from switch port 5 to a monitoring PC on port 24. What should the analyst configure?",
+      "options": [
+        {"id": "a", "text": "Port address translation", "explanation": "PAT shares one public address between hosts."},
+        {"id": "b", "text": "Port security", "explanation": "Port security limits which MAC addresses can use a port."},
+        {"id": "c", "text": "Link aggregation", "explanation": "Link aggregation joins ports for more bandwidth."},
+        {"id": "d", "text": "Port mirroring"}
+      ],
+      "answer": "d",
+      "explanation": "Port mirroring, also called SPAN, copies the frames from one port to another. The monitoring PC can then capture them."
+    },
+    {
+      "id": "N10-009-3.2-005",
+      "objective": "3.2",
+      "type": "single-answer-choice",
+      "prompt": "An administrator wants an alert when network use is not normal. What must they have first?",
+      "options": [
+        {"id": "a", "text": "A full mesh between all of the switches", "explanation": "The topology does not show what is normal."},
+        {"id": "b", "text": "A baseline of normal performance"},
+        {"id": "c", "text": "A list of the staff who use the network most", "explanation": "Names alone do not show normal values."},
+        {"id": "d", "text": "A second internet provider for the office", "explanation": "A second link gives redundancy, not a reference point."}
+      ],
+      "answer": "b",
+      "explanation": "A baseline records normal values over time. A tool can then compare new values with it and report an anomaly."
+    },
+    {
+      "id": "N10-009-3.2-006",
+      "objective": "3.2",
+      "type": "single-answer-choice",
+      "prompt": "A company wants one system that collects logs from firewalls, servers and switches, finds links between events and raises security alerts. What does it need?",
+      "options": [
+        {"id": "a", "text": "A SIEM"},
+        {"id": "b", "text": "A MIB", "explanation": "A MIB is a list of values that SNMP can read from a device."},
+        {"id": "c", "text": "A syslog collector", "explanation": "A collector stores messages but does not analyse the links between events."},
+        {"id": "d", "text": "A packet sniffer", "explanation": "A sniffer captures traffic from a link. It does not join logs from many systems."}
+      ],
+      "answer": "a",
+      "explanation": "A SIEM joins logs from many sources and analyses them together. It can find an attack that no single log shows."
+    },
+    {
+      "id": "N10-009-3.2-007",
+      "objective": "3.2",
+      "type": "ordering",
+      "prompt": "Put these syslog severity levels in order, from most severe to least severe.",
+      "items": [
+        {"id": "a", "text": "Emergency"},
+        {"id": "b", "text": "Informational"},
+        {"id": "c", "text": "Debug"},
+        {"id": "d", "text": "Error"},
+        {"id": "e", "text": "Critical"},
+        {"id": "f", "text": "Warning"}
+      ],
+      "answer": ["a", "e", "d", "f", "b", "c"],
+      "explanation": "Syslog severity runs from 0 to 7, and 0 is the most severe. These levels are 0, 2, 3, 4, 6 and 7."
+    },
+    {
+      "id": "N10-009-3.2-008",
+      "objective": "3.2",
+      "type": "multiple-answer-choice",
+      "prompt": "An administrator uses SNMPv2c to read values from switches. Which TWO steps make this safer?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "Use the community string public on all of the switches", "explanation": "This is the well-known default, so attackers try it first."},
+        {"id": "b", "text": "Give the management server read-write access", "explanation": "Write access lets an attacker change settings. Reading does not need it."},
+        {"id": "c", "text": "Open UDP port 161 to the internet on the firewall", "explanation": "This lets anyone try to read the switches."},
+        {"id": "d", "text": "Allow SNMP only from the management server's address"},
+        {"id": "e", "text": "Change the community string from its default value"}
+      ],
+      "answer": ["d", "e"],
+      "explanation": "SNMPv2c has no encryption, so limit who can use it. A secret string and a source filter reduce the risk, but SNMPv3 is better."
+    },
+    {
+      "id": "N10-009-3.2-009",
+      "objective": "3.2",
+      "type": "single-answer-choice",
+      "prompt": "A monitoring tool scans the network each night and adds any new device to its list. What is this function?",
+      "options": [
+        {"id": "a", "text": "Configuration monitoring", "explanation": "This finds changes in device settings, not new devices."},
+        {"id": "b", "text": "Availability monitoring", "explanation": "This checks if known devices are up."},
+        {"id": "c", "text": "Ad hoc network discovery", "explanation": "Ad hoc discovery runs only when a person starts it."},
+        {"id": "d", "text": "Scheduled network discovery"}
+      ],
+      "answer": "d",
+      "explanation": "Discovery finds the devices on a network. Because it runs each night at a set time, it is scheduled."
+    },
+    {
+      "id": "N10-009-3.2-010",
+      "objective": "3.2",
+      "type": "single-answer-choice",
+      "prompt": "Users complain of a slow WAN link each afternoon. The administrator must find which applications and hosts use the most bandwidth, without storing full packets. Which source is best?",
+      "options": [
+        {"id": "a", "text": "NetFlow records from the router"},
+        {"id": "b", "text": "SNMP traffic counters for the router's WAN port", "explanation": "The counters give the total only, not each host or application."},
+        {"id": "c", "text": "Syslog messages from the router", "explanation": "Syslog reports events, not the traffic of each host."},
+        {"id": "d", "text": "The router's configuration backup", "explanation": "The backup holds settings, not traffic."}
+      ],
+      "answer": "a",
+      "explanation": "Flow records show source, destination, port and amount of data. They name the top users without storing packet contents."
+    },
+    {
+      "id": "N10-009-3.2-011",
+      "objective": "3.2",
+      "type": "single-answer-choice",
+      "prompt": "What does a MIB give to an SNMP management system?",
+      "options": [
+        {"id": "a", "text": "A central store for the log messages of all devices", "explanation": "This describes a syslog server."},
+        {"id": "b", "text": "A structured list of values that a device can report"},
+        {"id": "c", "text": "A copy of the packets that pass through a switch", "explanation": "This describes port mirroring."},
+        {"id": "d", "text": "A secret key that encrypts the management traffic", "explanation": "Encryption keys belong to SNMPv3 security, not to the MIB."}
+      ],
+      "answer": "b",
+      "explanation": "A management information base defines the objects on a device, each with an identifier (OID). The manager uses it to know what it can ask for."
+    },
+    {
+      "id": "N10-009-3.2-012",
+      "objective": "3.2",
+      "type": "single-answer-choice",
+      "prompt": "A team wants its monitoring system to open a ticket in the help desk system by itself when a router fails. Which feature joins the two systems?",
+      "options": [
+        {"id": "a", "text": "Port mirroring", "explanation": "Port mirroring copies traffic between switch ports."},
+        {"id": "b", "text": "API integration"},
+        {"id": "c", "text": "Flow data export", "explanation": "Flow export sends traffic summaries. It does not create tickets."},
+        {"id": "d", "text": "Community strings", "explanation": "A community string gives SNMP access. It does not join a help desk system."}
+      ],
+      "answer": "b",
+      "explanation": "An API lets one program send requests to another. The monitoring system can use it to create tickets."
+    },
+    {
+      "id": "N10-009-3.2-013",
+      "objective": "3.2",
+      "type": "performance-based",
+      "prompt": "An engineer adds a new switch to the monitoring system.",
+      "explanation": "SNMPv3 with authentication and encryption protects the messages, and traps go to UDP port 162. Syslog uses UDP port 514. Lower severity numbers are more severe, so level 4 sends levels 0 to 4. NTP keeps the clocks the same. A baseline shows what is normal, so alerts mean something.",
+      "tasks": [
+        {
+          "id": "task-1",
+          "type": "simulated-config-form",
+          "prompt": "Set up SNMP on the switch. Messages must be encrypted and must prove who sent them. The switch must send its event messages to the monitoring server, 10.0.5.20, on the standard trap port.",
+          "title": "SNMP settings",
+          "fields": [
+            {"id": "ver", "label": "Version", "type": "dropdown", "options": [{"id": "a", "text": "v1"}, {"id": "b", "text": "v2c"}, {"id": "c", "text": "v3"}], "initial": "b"},
+            {"id": "lvl", "label": "Security level", "type": "dropdown", "options": [{"id": "a", "text": "No authentication, no encryption"}, {"id": "b", "text": "Authentication only"}, {"id": "c", "text": "Authentication and encryption"}], "initial": "a"},
+            {"id": "ip", "label": "Trap receiver", "type": "text"},
+            {"id": "port", "label": "Trap port", "type": "dropdown", "options": [{"id": "a", "text": "161"}, {"id": "b", "text": "162"}, {"id": "c", "text": "514"}, {"id": "d", "text": "623"}], "initial": "a"}
+          ],
+          "answer": [
+            {"field": "ver", "value": "c"},
+            {"field": "lvl", "value": "c"},
+            {"field": "ip", "value": "10.0.5.20"},
+            {"field": "port", "value": "b"}
+          ]
+        },
+        {
+          "id": "task-2",
+          "type": "simulated-config-form",
+          "prompt": "Set up logging. Messages go to the syslog server, 10.0.5.30, on the default UDP port. The server must get warnings and everything more severe, but not less severe messages.",
+          "title": "Syslog settings",
+          "fields": [
+            {"id": "on", "label": "Remote logging", "type": "toggle", "initial": false},
+            {"id": "ip", "label": "Server address", "type": "text"},
+            {"id": "port", "label": "Port", "type": "text"},
+            {"id": "lvl", "label": "Lowest severity to send", "type": "dropdown", "options": [{"id": "a", "text": "0 Emergency"}, {"id": "b", "text": "3 Error"}, {"id": "c", "text": "4 Warning"}, {"id": "d", "text": "6 Informational"}, {"id": "e", "text": "7 Debug"}], "initial": "e"}
+          ],
+          "answer": [
+            {"field": "on", "value": true},
+            {"field": "ip", "value": "10.0.5.30"},
+            {"field": "port", "value": "514"},
+            {"field": "lvl", "value": "c"}
+          ]
+        },
+        {
+          "id": "task-3",
+          "type": "single-answer-choice",
+          "prompt": "The log server shows that the switch's events happened 11 minutes before the same events on the firewall. Both devices use the same time zone. What should the engineer do?",
+          "options": [
+            {"id": "a", "text": "Raise the syslog severity level on both of the devices", "explanation": "The severity does not change the time of a message."},
+            {"id": "b", "text": "Change the trap port to match the syslog port", "explanation": "Traps and syslog are separate, and the port does not change the time."},
+            {"id": "c", "text": "Set both devices to use the same NTP server"},
+            {"id": "d", "text": "Use a different SNMP user name on each device", "explanation": "The user name does not change the time."}
+          ],
+          "answer": "c"
+        },
+        {
+          "id": "task-4",
+          "type": "single-answer-choice",
+          "prompt": "The monitoring server now raises an alert each time the WAN link goes above 50%. The team finds that 60% is normal each morning. What should they do?",
+          "options": [
+            {"id": "a", "text": "Set the alert from a baseline of normal use"},
+            {"id": "b", "text": "Turn off all of the alerts for the WAN link", "explanation": "Nobody would then see a real problem."},
+            {"id": "c", "text": "Set the alert to 10% so that it is sooner", "explanation": "This would give many more false alerts."},
+            {"id": "d", "text": "Replace the WAN link with a faster one", "explanation": "Use of 60% is normal here and is not a fault."}
+          ],
+          "answer": "a"
+        }
+      ]
+    }
+  ]
+}

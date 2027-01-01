@@ -1,0 +1,190 @@
+{
+  "questions": [
+    {
+      "id": "N10-009-5.1-001",
+      "objective": "5.1",
+      "type": "ordering",
+      "prompt": "Put the first steps of the CompTIA troubleshooting methodology in order, from first to last.",
+      "items": [
+        {"id": "a", "text": "Implement the solution or escalate"},
+        {"id": "b", "text": "Identify the problem"},
+        {"id": "c", "text": "Establish a theory of probable cause"},
+        {"id": "d", "text": "Establish a plan of action"},
+        {"id": "e", "text": "Test the theory to determine the cause"}
+      ],
+      "answer": ["b", "c", "e", "d", "a"],
+      "explanation": "The technician collects facts first, then makes and tests a theory. A plan comes before the change. Checking full functionality and documentation follow."
+    },
+    {
+      "id": "N10-009-5.1-002",
+      "objective": "5.1",
+      "type": "single-answer-choice",
+      "prompt": "A technician tests a theory, and the test shows that it is wrong. What should the technician do next?",
+      "options": [
+        {"id": "a", "text": "Document the lessons learned", "explanation": "Documentation of the outcome comes at the end, when the problem is solved."},
+        {"id": "b", "text": "Verify full system functionality", "explanation": "The fault is still there, so there is nothing to verify yet."},
+        {"id": "c", "text": "Implement the planned solution", "explanation": "There is no proven cause, so a fix would be a guess."},
+        {"id": "d", "text": "Make a new theory or escalate"}
+      ],
+      "answer": "d",
+      "explanation": "If a test does not confirm the theory, go back and establish another one. If no theory remains, escalate to a person with more knowledge."
+    },
+    {
+      "id": "N10-009-5.1-003",
+      "objective": "5.1",
+      "type": "single-answer-choice",
+      "prompt": "A user says, \"The network is down.\" What should the technician do first?",
+      "options": [
+        {"id": "a", "text": "Escalate the call to the network provider", "explanation": "The technician does not yet know where the fault is."},
+        {"id": "b", "text": "Ask the user what does not work and when it started"},
+        {"id": "c", "text": "Replace the network cable at the user's desk", "explanation": "This is a fix with no theory or test."},
+        {"id": "d", "text": "Restart the main switch to clear a possible fault", "explanation": "This affects other users, and there is no evidence yet."}
+      ],
+      "answer": "b",
+      "explanation": "The first step is to identify the problem. Questions about the symptoms and recent changes give the facts."
+    },
+    {
+      "id": "N10-009-5.1-004",
+      "objective": "5.1",
+      "type": "single-answer-choice",
+      "prompt": "A technician has fixed a routing fault. Users can work again. What should the technician do before they write the final record?",
+      "options": [
+        {"id": "a", "text": "Ask the users to describe the symptoms again", "explanation": "This belongs to the first step, before the repair."},
+        {"id": "b", "text": "Verify full functionality and prevent a repeat"},
+        {"id": "c", "text": "Establish a theory of probable cause for the fault", "explanation": "The cause is already known and fixed."},
+        {"id": "d", "text": "Undo the change and see if the fault returns", "explanation": "This would stop the users' work again for no benefit."}
+      ],
+      "answer": "b",
+      "explanation": "After the fix, the technician checks that everything works and adds preventive measures if possible. The findings are then documented."
+    },
+    {
+      "id": "N10-009-5.1-005",
+      "objective": "5.1",
+      "type": "single-answer-choice",
+      "prompt": "A technician checks the cable first, then the switch port, then the IP address, and then the application. Which approach is this?",
+      "options": [
+        {"id": "a", "text": "Divide and conquer", "explanation": "This starts in the middle, often at layer 3, and then goes up or down."},
+        {"id": "b", "text": "Question the obvious", "explanation": "This is a check of simple causes. It is not an order through the layers."},
+        {"id": "c", "text": "Bottom-to-top OSI"},
+        {"id": "d", "text": "Top-to-bottom OSI", "explanation": "This starts with the application and ends with the cable."}
+      ],
+      "answer": "c",
+      "explanation": "The technician starts at layer 1 and moves up to layer 7. This is useful when a physical fault is likely."
+    },
+    {
+      "id": "N10-009-5.1-006",
+      "objective": "5.1",
+      "type": "single-answer-choice",
+      "prompt": "A user cannot open a web app. The technician first pings the server, and it replies. The technician now checks only the upper layers. Which approach is this?",
+      "options": [
+        {"id": "a", "text": "Divide and conquer"},
+        {"id": "b", "text": "Duplicating the problem", "explanation": "This means making the fault happen again."},
+        {"id": "c", "text": "Bottom-to-top OSI", "explanation": "This would start with the cable, not with a ping at layer 3."},
+        {"id": "d", "text": "Top-to-bottom OSI", "explanation": "This would start with the application, not with a ping at layer 3."}
+      ],
+      "answer": "a",
+      "explanation": "The technician started in the middle, at layer 3. The good ping shows that the lower layers work, so half of the possible causes are gone."
+    },
+    {
+      "id": "N10-009-5.1-007",
+      "objective": "5.1",
+      "type": "multiple-answer-choice",
+      "prompt": "A network fault started this morning. Which TWO actions belong to the step \"identify the problem\"?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "Record the outcome and lessons learned", "explanation": "This belongs to the documentation step."},
+        {"id": "b", "text": "Write a plan that lists the side effects", "explanation": "This belongs to the plan of action step."},
+        {"id": "c", "text": "Install the new switch configuration", "explanation": "This belongs to the implementation step."},
+        {"id": "d", "text": "Try to make the fault happen again"},
+        {"id": "e", "text": "Find out what changed since yesterday"}
+      ],
+      "answer": ["d", "e"],
+      "explanation": "To identify the problem, collect information, ask users, look for changes and duplicate the fault if possible."
+    },
+    {
+      "id": "N10-009-5.1-008",
+      "objective": "5.1",
+      "type": "single-answer-choice",
+      "prompt": "A user reports slow Wi-Fi, a broken printer and a missing shared folder. How should the technician handle these?",
+      "options": [
+        {"id": "a", "text": "By escalating all three at once", "explanation": "The technician has not yet looked at any of them."},
+        {"id": "b", "text": "As one fault with one cause", "explanation": "Nothing shows that the three are linked, so this can hide the real causes."},
+        {"id": "c", "text": "By fixing all three at the same time", "explanation": "The technician would not know which change fixed which fault."},
+        {"id": "d", "text": "As separate problems, one at a time"}
+      ],
+      "answer": "d",
+      "explanation": "The methodology says to approach multiple problems individually. Each then gets its own theory and test."
+    },
+    {
+      "id": "N10-009-5.1-009",
+      "objective": "5.1",
+      "type": "single-answer-choice",
+      "prompt": "A technician knows the cause of a fault. The fix needs a restart of the core switch. What comes next?",
+      "options": [
+        {"id": "a", "text": "Record the lessons learned and close the ticket", "explanation": "The fault is not fixed yet."},
+        {"id": "b", "text": "Plan the work and identify its possible effects"},
+        {"id": "c", "text": "Restart the switch now, because the cause is known", "explanation": "Many users would lose the network without warning."},
+        {"id": "d", "text": "Gather information about the symptoms from users", "explanation": "This step is complete, because the cause is known."}
+      ],
+      "answer": "b",
+      "explanation": "A plan of action comes before the change. It covers who is affected, when to do the work and how to go back if it fails."
+    },
+    {
+      "id": "N10-009-5.1-010",
+      "objective": "5.1",
+      "type": "performance-based",
+      "prompt": "This morning, nobody on the first floor of an office can reach the network. All the other floors work normally.",
+      "explanation": "The method starts with facts, and recent changes are the best clue. A theory must be tested before anything is changed. Then come the plan, the fix, the full check and the record. A standard configuration stops the same mistake on the next switch.",
+      "tasks": [
+        {
+          "id": "task-1",
+          "type": "single-answer-choice",
+          "prompt": "What should the technician do first?",
+          "options": [
+            {"id": "a", "text": "Replace the switch that serves the first floor", "explanation": "There is no theory and no test yet."},
+            {"id": "b", "text": "Ask what changed in the network since yesterday"},
+            {"id": "c", "text": "Write a record of the fault for the knowledge base", "explanation": "The record is complete only after the fault is fixed."},
+            {"id": "d", "text": "Restart the DHCP server and ask users to wait", "explanation": "This is a fix with no evidence, and it can affect other floors."}
+          ],
+          "answer": "b"
+        },
+        {
+          "id": "task-2",
+          "type": "single-answer-choice",
+          "prompt": "A colleague replaced the first-floor switch last night. The technician thinks that the new switch's uplink is in the wrong VLAN. What is the next step?",
+          "options": [
+            {"id": "a", "text": "Change the VLAN of the uplink port at once", "explanation": "Test the theory first. A change with no check can make things worse."},
+            {"id": "b", "text": "Tell the users that the fault is now fixed", "explanation": "Nothing has been fixed yet."},
+            {"id": "c", "text": "Check the VLAN settings on the uplink port"},
+            {"id": "d", "text": "Order a new switch of the earlier model", "explanation": "There is no evidence that the switch itself is faulty."}
+          ],
+          "answer": "c"
+        },
+        {
+          "id": "task-3",
+          "type": "ordering",
+          "prompt": "The theory is right. Put the remaining steps in order, from first to last.",
+          "items": [
+            {"id": "a", "text": "Record the cause, the fix and the lessons"},
+            {"id": "b", "text": "Plan the change and its possible effects"},
+            {"id": "c", "text": "Check that all first-floor users can work"},
+            {"id": "d", "text": "Correct the VLAN on the uplink port"}
+          ],
+          "answer": ["b", "d", "c", "a"]
+        },
+        {
+          "id": "task-4",
+          "type": "single-answer-choice",
+          "prompt": "Which preventive measure fits this fault best?",
+          "options": [
+            {"id": "a", "text": "Use a checked standard configuration for each new switch"},
+            {"id": "b", "text": "Ask users to restart their PCs at the start of each day", "explanation": "The PCs did not cause the fault."},
+            {"id": "c", "text": "Buy a faster internet connection for the first floor", "explanation": "The internet speed did not cause the fault."},
+            {"id": "d", "text": "Give each of the first-floor PCs a static IP address", "explanation": "This adds work and does not stop a wrong VLAN."}
+          ],
+          "answer": "a"
+        }
+      ]
+    }
+  ]
+}

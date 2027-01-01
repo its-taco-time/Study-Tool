@@ -1,0 +1,222 @@
+{
+  "questions": [
+    {
+      "id": "N10-009-3.3-001",
+      "objective": "3.3",
+      "type": "matching",
+      "prompt": "Match each recovery measure to its meaning.",
+      "options": [
+        {"id": "a", "text": "MTBF"},
+        {"id": "b", "text": "MTTR"},
+        {"id": "c", "text": "RTO"},
+        {"id": "d", "text": "RPO"}
+      ],
+      "targets": [
+        {"id": "1", "text": "The most data, measured in time, that the company can lose"},
+        {"id": "2", "text": "The longest time that a service can be down after a disaster"},
+        {"id": "3", "text": "The average time to repair a failed item"},
+        {"id": "4", "text": "The average time that an item works between failures"}
+      ],
+      "answer": [
+        {"target": "1", "option": "d"},
+        {"target": "2", "option": "c"},
+        {"target": "3", "option": "b"},
+        {"target": "4", "option": "a"}
+      ],
+      "explanation": "RPO is about data loss, and RTO is about time to restore the service. MTTR is the average repair time, and MTBF shows how reliable an item is."
+    },
+    {
+      "id": "N10-009-3.3-002",
+      "objective": "3.3",
+      "type": "single-answer-choice",
+      "prompt": "A company can lose no more than 15 minutes of data. Which backup plan meets this recovery point objective?",
+      "options": [
+        {"id": "a", "text": "Copy data to another site every 30 minutes", "explanation": "The company could lose up to 30 minutes of data."},
+        {"id": "b", "text": "Copy all of the data every night to another site", "explanation": "The company could lose up to a full day of data."},
+        {"id": "c", "text": "Copy data to another site every 10 minutes"},
+        {"id": "d", "text": "Keep spare servers that can start in 15 minutes", "explanation": "This helps the recovery time, not the amount of data lost."}
+      ],
+      "answer": "c",
+      "explanation": "RPO sets the longest time between copies. Copies every 10 minutes keep the loss below 15 minutes."
+    },
+    {
+      "id": "N10-009-3.3-003",
+      "objective": "3.3",
+      "type": "single-answer-choice",
+      "prompt": "A company needs a second site that can take over in minutes, with running equipment and up-to-date data. Cost is less important. Which site should it choose?",
+      "options": [
+        {"id": "a", "text": "Cold site", "explanation": "A cold site has space and power but no ready equipment."},
+        {"id": "b", "text": "Branch office", "explanation": "A normal branch is not set up to take over."},
+        {"id": "c", "text": "Hot site"},
+        {"id": "d", "text": "Warm site", "explanation": "A warm site has equipment but needs time to restore recent data."}
+      ],
+      "answer": "c",
+      "explanation": "A hot site is a working copy of the main site. It costs the most but gives the shortest recovery time."
+    },
+    {
+      "id": "N10-009-3.3-004",
+      "objective": "3.3",
+      "type": "single-answer-choice",
+      "prompt": "Two firewalls work as a pair. One handles all of the traffic, and the other waits and takes over if the first one fails. What is this design called?",
+      "options": [
+        {"id": "a", "text": "Active-passive"},
+        {"id": "b", "text": "Active-active", "explanation": "In this design, both firewalls handle traffic at the same time."},
+        {"id": "c", "text": "Cold site", "explanation": "A cold site is a recovery location, not a pair of devices."},
+        {"id": "d", "text": "Round robin", "explanation": "Round robin is a way to share requests in turn."}
+      ],
+      "answer": "a",
+      "explanation": "In an active-passive pair, one device is on standby. It is simple, but the standby device does no work until a failure."
+    },
+    {
+      "id": "N10-009-3.3-005",
+      "objective": "3.3",
+      "type": "single-answer-choice",
+      "prompt": "Managers and engineers sit together and talk through what each person would do if the data centre flooded. No system is changed. What type of test is this?",
+      "options": [
+        {"id": "a", "text": "A validation test", "explanation": "A validation test proves that real systems recover as planned."},
+        {"id": "b", "text": "A tabletop exercise"},
+        {"id": "c", "text": "A failover to the hot site", "explanation": "A failover moves real services."},
+        {"id": "d", "text": "A backup restore test", "explanation": "A restore test puts real data back."}
+      ],
+      "answer": "b",
+      "explanation": "A tabletop exercise is a discussion of a made-up disaster. It finds gaps in the plan at low cost and with no risk."
+    },
+    {
+      "id": "N10-009-3.3-006",
+      "objective": "3.3",
+      "type": "single-answer-choice",
+      "prompt": "A switch model fails on average once every 200,000 hours. Which measure does this value describe?",
+      "options": [
+        {"id": "a", "text": "RTO", "explanation": "RTO is a target time to restore a service."},
+        {"id": "b", "text": "RPO", "explanation": "RPO is the largest acceptable loss of data."},
+        {"id": "c", "text": "MTBF"},
+        {"id": "d", "text": "MTTR", "explanation": "MTTR is the average time to repair, not the time between failures."}
+      ],
+      "answer": "c",
+      "explanation": "Mean time between failures shows how reliable equipment is. A higher value is better."
+    },
+    {
+      "id": "N10-009-3.3-007",
+      "objective": "3.3",
+      "type": "multiple-answer-choice",
+      "prompt": "An e-commerce company must restore sales within 1 hour after a disaster (RTO) and can lose 5 minutes of orders (RPO). Which TWO choices does it need?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "A hot site with equipment that is ready to run"},
+        {"id": "b", "text": "Backup tapes that go to a store once each week", "explanation": "The company could lose a week of orders."},
+        {"id": "c", "text": "Replication of the order data every few minutes"},
+        {"id": "d", "text": "A cold site that has space, power and cooling only", "explanation": "Equipment would take days to install."},
+        {"id": "e", "text": "A contract to buy new servers within three days", "explanation": "Three days is far longer than the 1-hour RTO."}
+      ],
+      "answer": ["a", "c"],
+      "explanation": "A short RTO needs a site that is ready at once. A short RPO needs frequent copies of the data."
+    },
+    {
+      "id": "N10-009-3.3-008",
+      "objective": "3.3",
+      "type": "single-answer-choice",
+      "prompt": "What is the main benefit of an active-active pair of load balancers, compared with an active-passive pair?",
+      "options": [
+        {"id": "a", "text": "The pair needs no configuration or monitoring at all", "explanation": "Both designs need configuration and monitoring."},
+        {"id": "b", "text": "The pair keeps working when both of the devices fail", "explanation": "No pair survives the loss of both devices."},
+        {"id": "c", "text": "Both devices carry traffic, so no capacity stands idle"},
+        {"id": "d", "text": "One device can be switched off at night to save power", "explanation": "This describes saving power, not the purpose of active-active."}
+      ],
+      "answer": "c",
+      "explanation": "In active-active, both devices work at the same time. Each must still have enough capacity to carry the full load if the other fails."
+    },
+    {
+      "id": "N10-009-3.3-009",
+      "objective": "3.3",
+      "type": "single-answer-choice",
+      "prompt": "A team wrote a recovery plan two years ago and never used it. Managers want proof that the systems really restore in the target time. What should the team do?",
+      "options": [
+        {"id": "a", "text": "Increase the recovery time target in the plan", "explanation": "A new target does not prove anything."},
+        {"id": "b", "text": "Buy a second copy of the backup software", "explanation": "Software alone does not show that recovery works."},
+        {"id": "c", "text": "Hold a meeting to read the plan aloud from start to end", "explanation": "Reading the plan gives no proof that the systems restore."},
+        {"id": "d", "text": "Run a validation test that restores the systems"}
+      ],
+      "answer": "d",
+      "explanation": "Only a real test shows that backups work and how long recovery takes. The team can then correct the plan."
+    },
+    {
+      "id": "N10-009-3.3-010",
+      "objective": "3.3",
+      "type": "single-answer-choice",
+      "prompt": "A router fails at 09:00. Repairs over the last year took 2, 4 and 6 hours. What is the mean time to repair (MTTR)?",
+      "options": [
+        {"id": "a", "text": "4 hours"},
+        {"id": "b", "text": "12 hours", "explanation": "This is the total of the three repairs, not the average."},
+        {"id": "c", "text": "6 hours", "explanation": "This is the longest repair, not the average."},
+        {"id": "d", "text": "2 hours", "explanation": "This is the shortest repair, not the average."}
+      ],
+      "answer": "a",
+      "explanation": "MTTR is the total repair time divided by the number of repairs: (2 + 4 + 6) / 3 = 4 hours."
+    },
+    {
+      "id": "N10-009-3.3-011",
+      "objective": "3.3",
+      "type": "performance-based",
+      "prompt": "A company writes a disaster recovery plan for its order system.",
+      "explanation": "RTO is the time to restore the service, RPO is the acceptable data loss, and MTTR is the average repair time. Copies every 20 minutes stay within the 30-minute RPO. A warm site has equipment but needs current data, and 3 hours is within the RTO. A discussion changes nothing, an isolated restore touches no live system, and a real failover affects users.",
+      "tasks": [
+        {
+          "id": "task-1",
+          "type": "matching",
+          "prompt": "Match each measure to the value in the plan. One measure is not needed.",
+          "options": [
+            {"id": "a", "text": "MTTR"},
+            {"id": "b", "text": "MTBF"},
+            {"id": "c", "text": "RTO"},
+            {"id": "d", "text": "RPO"}
+          ],
+          "targets": [
+            {"id": "1", "text": "The order system must be back within 4 hours"},
+            {"id": "2", "text": "The company can lose at most 30 minutes of orders"},
+            {"id": "3", "text": "Last year, repairs to the system took 90 minutes on average"}
+          ],
+          "answer": [
+            {"target": "1", "option": "c"},
+            {"target": "2", "option": "d"},
+            {"target": "3", "option": "a"}
+          ]
+        },
+        {
+          "id": "task-2",
+          "type": "single-answer-choice",
+          "prompt": "Which copy schedule meets the plan at the lowest cost?",
+          "options": [
+            {"id": "a", "text": "Copy the orders to the second site every night", "explanation": "Up to a day of orders could be lost."},
+            {"id": "b", "text": "Copy the orders to the second site every 20 minutes"},
+            {"id": "c", "text": "Copy the orders to the second site every 2 hours", "explanation": "Up to two hours of orders could be lost."},
+            {"id": "d", "text": "Copy each order at once to three other countries", "explanation": "This meets the limit but costs far more than is needed."}
+          ],
+          "answer": "b"
+        },
+        {
+          "id": "task-3",
+          "type": "single-answer-choice",
+          "prompt": "The second site has racks, network links and servers, but staff must load the latest data before work can start. This takes 3 hours. What type of site is it?",
+          "options": [
+            {"id": "a", "text": "Hot site", "explanation": "A hot site already runs with current data."},
+            {"id": "b", "text": "Warm site"},
+            {"id": "c", "text": "Cold site", "explanation": "A cold site has no servers ready."},
+            {"id": "d", "text": "Jump site", "explanation": "There is no such type of recovery site. A jump box is for secure access."}
+          ],
+          "answer": "b"
+        },
+        {
+          "id": "task-4",
+          "type": "ordering",
+          "prompt": "The company now tests the plan for the first time. Put these tests in order, from the least to the most risk for live services.",
+          "items": [
+            {"id": "a", "text": "Restore the data to an isolated test server"},
+            {"id": "b", "text": "Read and discuss the plan at a table"},
+            {"id": "c", "text": "Move live services to the second site"}
+          ],
+          "answer": ["b", "a", "c"]
+        }
+      ]
+    }
+  ]
+}

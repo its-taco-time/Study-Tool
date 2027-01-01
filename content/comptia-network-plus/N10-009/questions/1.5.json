@@ -1,0 +1,146 @@
+{
+  "questions": [
+    {
+      "id": "N10-009-1.5-001",
+      "objective": "1.5",
+      "type": "matching",
+      "prompt": "Match each connector to its usual use.",
+      "options": [
+        {"id": "a", "text": "RJ11"},
+        {"id": "b", "text": "LC"},
+        {"id": "c", "text": "MPO"},
+        {"id": "d", "text": "F-type"},
+        {"id": "e", "text": "ST"}
+      ],
+      "targets": [
+        {"id": "1", "text": "Small fibre connector, often used in pairs in SFP modules"},
+        {"id": "2", "text": "Joins many fibres, such as 12, in one plug"},
+        {"id": "3", "text": "Screws on to coaxial cable for cable internet"},
+        {"id": "4", "text": "Small plug for a telephone line"},
+        {"id": "5", "text": "Round fibre connector with a push-and-twist lock"}
+      ],
+      "answer": [
+        {"target": "1", "option": "b"},
+        {"target": "2", "option": "c"},
+        {"target": "3", "option": "d"},
+        {"target": "4", "option": "a"},
+        {"target": "5", "option": "e"}
+      ],
+      "explanation": "LC is a small fibre connector, MPO holds many fibres, and ST locks with a twist. F-type is for coaxial cable, and RJ11 is for telephone lines."
+    },
+    {
+      "id": "N10-009-1.5-002",
+      "objective": "1.5",
+      "type": "single-answer-choice",
+      "prompt": "Two buildings are 8 km apart. The link between them must run at 10 Gbps. Which cable should the engineer choose?",
+      "options": [
+        {"id": "a", "text": "Cat 6a copper cable", "explanation": "Cat 6a reaches 100 metres at 10 Gbps."},
+        {"id": "b", "text": "Multimode fibre", "explanation": "Multimode reaches only a few hundred metres at 10 Gbps."},
+        {"id": "c", "text": "Twinaxial copper cable", "explanation": "Twinaxial cable reaches only a few metres at this speed."},
+        {"id": "d", "text": "Single-mode fibre"}
+      ],
+      "answer": "d",
+      "explanation": "Single-mode fibre has a very small core and uses laser light, so it can carry 10 Gbps for many kilometres."
+    },
+    {
+      "id": "N10-009-1.5-003",
+      "objective": "1.5",
+      "type": "single-answer-choice",
+      "prompt": "Cables must run through the space above a ceiling that also carries air for the building. What type of cable do fire rules usually require there?",
+      "options": [
+        {"id": "a", "text": "Direct-burial cable", "explanation": "This cable is made to resist water and soil outdoors."},
+        {"id": "b", "text": "Shielded cable with a PVC jacket", "explanation": "Shielding stops interference. A PVC jacket gives off toxic smoke when it burns."},
+        {"id": "c", "text": "Plenum-rated cable"},
+        {"id": "d", "text": "Riser-rated cable", "explanation": "Riser cable is for vertical shafts between floors, not for air-handling spaces."}
+      ],
+      "answer": "c",
+      "explanation": "Plenum cable has a jacket that resists fire and gives off less smoke. This matters in spaces where air moves through the building."
+    },
+    {
+      "id": "N10-009-1.5-004",
+      "objective": "1.5",
+      "type": "single-answer-choice",
+      "prompt": "An engineer must join a server to a switch in the same rack at 10 Gbps, at the lowest cost. Both have SFP+ ports. The distance is 2 metres. What is the best choice?",
+      "options": [
+        {"id": "a", "text": "Two long-range modules and single-mode fibre", "explanation": "This works over kilometres, but it costs far more than is needed here."},
+        {"id": "b", "text": "A Cat 5e cable with RJ45 connectors", "explanation": "RJ45 plugs do not fit SFP+ ports, and Cat 5e is not rated for 10 Gbps."},
+        {"id": "c", "text": "A coaxial cable with F-type connectors", "explanation": "F-type coaxial cable does not fit SFP+ ports."},
+        {"id": "d", "text": "A direct attach copper cable"}
+      ],
+      "answer": "d",
+      "explanation": "A DAC is a twinaxial copper cable with SFP+ ends already attached. It is cheap and works well for a few metres inside a rack."
+    },
+    {
+      "id": "N10-009-1.5-005",
+      "objective": "1.5",
+      "type": "ordering",
+      "prompt": "Put these cable types in order of the highest Ethernet speed in their usual standard rating, from slowest to fastest.",
+      "items": [
+        {"id": "a", "text": "Cat 6a"},
+        {"id": "b", "text": "Cat 5e"},
+        {"id": "c", "text": "Cat 8"},
+        {"id": "d", "text": "Cat 5"}
+      ],
+      "answer": ["d", "b", "a", "c"],
+      "explanation": "Cat 5 is rated for 100 Mbps, Cat 5e for 1 Gbps, Cat 6a for 10 Gbps at 100 metres, and Cat 8 for 25 or 40 Gbps over short distances."
+    },
+    {
+      "id": "N10-009-1.5-006",
+      "objective": "1.5",
+      "type": "single-answer-choice",
+      "prompt": "How does a QSFP+ port differ from an SFP+ port?",
+      "options": [
+        {"id": "a", "text": "It works only with Fibre Channel, not with Ethernet", "explanation": "QSFP+ is widely used for Ethernet."},
+        {"id": "b", "text": "It takes only copper cable, so it cannot use any fibre", "explanation": "QSFP+ modules are available for both copper and fibre."},
+        {"id": "c", "text": "It carries four lanes, so it can reach 40 Gbps"},
+        {"id": "d", "text": "It carries one lane, so it is limited to 10 Gbps", "explanation": "This describes an SFP+ port."}
+      ],
+      "answer": "c",
+      "explanation": "The Q means quad. A QSFP+ module combines four 10 Gbps lanes to give 40 Gbps."
+    },
+    {
+      "id": "N10-009-1.5-007",
+      "objective": "1.5",
+      "type": "single-answer-choice",
+      "prompt": "A ship far out at sea needs internet access. Which medium can give it a link?",
+      "options": [
+        {"id": "a", "text": "Satellite"},
+        {"id": "b", "text": "Cellular", "explanation": "Cell towers on land do not reach far out to sea."},
+        {"id": "c", "text": "Single-mode fibre", "explanation": "A moving ship cannot stay attached to a cable."},
+        {"id": "d", "text": "802.11 wireless", "explanation": "Wi-Fi reaches only a short distance from an access point."}
+      ],
+      "answer": "a",
+      "explanation": "Satellite links work almost everywhere with a clear view of the sky, so ships and remote sites use them."
+    },
+    {
+      "id": "N10-009-1.5-008",
+      "objective": "1.5",
+      "type": "multiple-answer-choice",
+      "prompt": "Which TWO statements about multimode fibre are true?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "It carries signals farther than single-mode fibre", "explanation": "Single-mode fibre carries signals much farther."},
+        {"id": "b", "text": "It suits short links inside a building or data centre"},
+        {"id": "c", "text": "It picks up electrical noise from nearby motors", "explanation": "Fibre carries light, so electrical noise does not affect it."},
+        {"id": "d", "text": "It is made of two twisted copper conductors", "explanation": "Fibre is glass or plastic, not copper."},
+        {"id": "e", "text": "Its core is wider than the core of single-mode fibre"}
+      ],
+      "answer": ["b", "e"],
+      "explanation": "Multimode fibre has a wide core that carries many light paths. The paths spread out over distance, so it suits short links."
+    },
+    {
+      "id": "N10-009-1.5-009",
+      "objective": "1.5",
+      "type": "single-answer-choice",
+      "prompt": "Which IEEE standard family covers wired Ethernet?",
+      "options": [
+        {"id": "a", "text": "802.1Q", "explanation": "802.1Q covers VLAN tags on Ethernet frames."},
+        {"id": "b", "text": "802.1X", "explanation": "802.1X covers port-based access control."},
+        {"id": "c", "text": "802.3"},
+        {"id": "d", "text": "802.11", "explanation": "802.11 covers Wi-Fi."}
+      ],
+      "answer": "c",
+      "explanation": "IEEE 802.3 is the family of Ethernet standards, for both copper and fibre."
+    }
+  ]
+}

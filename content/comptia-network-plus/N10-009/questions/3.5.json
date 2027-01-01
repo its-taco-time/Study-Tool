@@ -1,0 +1,215 @@
+{
+  "questions": [
+    {
+      "id": "N10-009-3.5-001",
+      "objective": "3.5",
+      "type": "single-answer-choice",
+      "prompt": "Staff at home use a VPN. Only traffic for the company goes through it, and web traffic goes straight to the internet. What is this set-up?",
+      "options": [
+        {"id": "a", "text": "Full tunnel", "explanation": "A full tunnel sends all traffic through the VPN."},
+        {"id": "b", "text": "Jump host", "explanation": "A jump host is a server that administrators use to reach other servers."},
+        {"id": "c", "text": "Split tunnel"},
+        {"id": "d", "text": "Site-to-site VPN", "explanation": "A site-to-site VPN joins two networks, not one user."}
+      ],
+      "answer": "c",
+      "explanation": "A split tunnel saves bandwidth at the company. The risk is that the company cannot inspect the user's other traffic."
+    },
+    {
+      "id": "N10-009-3.5-002",
+      "objective": "3.5",
+      "type": "matching",
+      "prompt": "Match each access method to the situation that it suits.",
+      "options": [
+        {"id": "a", "text": "Clientless VPN"},
+        {"id": "b", "text": "Console port"},
+        {"id": "c", "text": "SSH"},
+        {"id": "d", "text": "API"},
+        {"id": "e", "text": "Telnet"}
+      ],
+      "targets": [
+        {"id": "1", "text": "A new switch has no IP address yet"},
+        {"id": "2", "text": "Secure command line over the network"},
+        {"id": "3", "text": "A script changes settings on 200 devices"},
+        {"id": "4", "text": "A user needs access from a browser with nothing to install"}
+      ],
+      "answer": [
+        {"target": "1", "option": "b"},
+        {"target": "2", "option": "c"},
+        {"target": "3", "option": "d"},
+        {"target": "4", "option": "a"}
+      ],
+      "explanation": "A console port works without an IP address, and SSH gives a secure remote command line. An API suits scripts, and a clientless VPN works in a browser. Telnet, which is not needed, has no encryption."
+    },
+    {
+      "id": "N10-009-3.5-003",
+      "objective": "3.5",
+      "type": "single-answer-choice",
+      "prompt": "The main network at a branch fails, and engineers still need to reach the router there. Which plan makes this possible?",
+      "options": [
+        {"id": "a", "text": "A site-to-site VPN over the same internet link", "explanation": "The VPN depends on the link that has failed."},
+        {"id": "b", "text": "In-band access with SSH to the router's LAN address", "explanation": "In-band access uses the network that has failed."},
+        {"id": "c", "text": "A second user account on the same router", "explanation": "Another account does not give another path."},
+        {"id": "d", "text": "Out-of-band access through a cellular modem"}
+      ],
+      "answer": "d",
+      "explanation": "Out-of-band management uses a separate path, such as a cellular modem on the console port. It still works when the main network does not."
+    },
+    {
+      "id": "N10-009-3.5-004",
+      "objective": "3.5",
+      "type": "single-answer-choice",
+      "prompt": "Administrators must first connect to one hardened server, and only from there can they reach the database servers. What is this server called?",
+      "options": [
+        {"id": "a", "text": "A jump box"},
+        {"id": "b", "text": "A reverse proxy", "explanation": "A reverse proxy passes web requests to servers. It is not for administrator sessions."},
+        {"id": "c", "text": "A honeypot", "explanation": "A honeypot is a false target for attackers."},
+        {"id": "d", "text": "A RADIUS server", "explanation": "A RADIUS server checks sign-ins. It is not a place to work from."}
+      ],
+      "answer": "a",
+      "explanation": "A jump box is a single, controlled entry point to a secure zone. It makes access easier to limit and record."
+    },
+    {
+      "id": "N10-009-3.5-005",
+      "objective": "3.5",
+      "type": "single-answer-choice",
+      "prompt": "Two offices must have one permanent encrypted link, and users must not install software. What should the engineer configure?",
+      "options": [
+        {"id": "a", "text": "A client-to-site VPN on each of the office PCs", "explanation": "This needs a client on each PC."},
+        {"id": "b", "text": "A site-to-site VPN between the two edge routers"},
+        {"id": "c", "text": "A clientless VPN portal at one of the offices", "explanation": "Each user would have to sign in to a web portal."},
+        {"id": "d", "text": "A jump host in each office's server room", "explanation": "A jump host is for administrators. It does not join two networks."}
+      ],
+      "answer": "b",
+      "explanation": "In a site-to-site VPN, the routers or firewalls encrypt traffic between the networks. Users do not see it."
+    },
+    {
+      "id": "N10-009-3.5-006",
+      "objective": "3.5",
+      "type": "single-answer-choice",
+      "prompt": "A company's rule says that the web filter at head office must check all internet traffic from remote staff. Which VPN type does it need?",
+      "options": [
+        {"id": "a", "text": "Clientless web portal", "explanation": "A portal carries only the traffic of the apps in the portal."},
+        {"id": "b", "text": "Split tunnel", "explanation": "Web traffic would go straight to the internet and miss the filter."},
+        {"id": "c", "text": "GRE tunnel with no encryption", "explanation": "GRE alone joins networks and gives remote staff no protection."},
+        {"id": "d", "text": "Full tunnel"}
+      ],
+      "answer": "d",
+      "explanation": "A full tunnel sends all of the user's traffic through the company. The filter can then check it."
+    },
+    {
+      "id": "N10-009-3.5-007",
+      "objective": "3.5",
+      "type": "multiple-answer-choice",
+      "prompt": "Which TWO facts make SSH a better choice than Telnet for router management?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "It uses TCP port 23 through the firewall", "explanation": "Port 23 is for Telnet. SSH uses port 22."},
+        {"id": "b", "text": "It works when the router has no IP address", "explanation": "SSH needs an IP connection. A console cable does not."},
+        {"id": "c", "text": "It can use keys in place of passwords"},
+        {"id": "d", "text": "It encrypts the login and the session"},
+        {"id": "e", "text": "It shows settings as a graphical web page", "explanation": "SSH gives a command line."}
+      ],
+      "answer": ["c", "d"],
+      "explanation": "Telnet sends passwords as plain text. SSH encrypts all of the session and supports key-based sign-in."
+    },
+    {
+      "id": "N10-009-3.5-008",
+      "objective": "3.5",
+      "type": "single-answer-choice",
+      "prompt": "What is a risk of in-band management?",
+      "options": [
+        {"id": "a", "text": "A network fault can also cut off the management access"},
+        {"id": "b", "text": "It works only for a person who stands next to the device", "explanation": "In-band management works from a distance."},
+        {"id": "c", "text": "It cannot be encrypted by any of the usual protocols", "explanation": "SSH and HTTPS encrypt in-band sessions."},
+        {"id": "d", "text": "It needs a separate cable to each device for management", "explanation": "This is true of out-of-band management."}
+      ],
+      "answer": "a",
+      "explanation": "In-band management uses the same network as user traffic. If that network fails, the administrator loses access too."
+    },
+    {
+      "id": "N10-009-3.5-009",
+      "objective": "3.5",
+      "type": "single-answer-choice",
+      "prompt": "A network engineer wants to manage a firewall from a web browser. Which connection should the engineer allow?",
+      "options": [
+        {"id": "a", "text": "HTTPS from every address on the internet", "explanation": "This lets any attacker try to sign in."},
+        {"id": "b", "text": "Telnet from the management subnet only", "explanation": "Telnet has no encryption and no web page."},
+        {"id": "c", "text": "HTTP from the management subnet only", "explanation": "HTTP sends the password as plain text."},
+        {"id": "d", "text": "HTTPS from the management subnet only"}
+      ],
+      "answer": "d",
+      "explanation": "HTTPS encrypts the browser session. A limit to the management subnet keeps other people away from the sign-in page."
+    },
+    {
+      "id": "N10-009-3.5-010",
+      "objective": "3.5",
+      "type": "single-answer-choice",
+      "prompt": "A technician connects a laptop to a new router with a rollover cable. The terminal window shows unreadable characters. What should the technician check first?",
+      "options": [
+        {"id": "a", "text": "The default gateway of the laptop", "explanation": "A console session does not use a gateway."},
+        {"id": "b", "text": "The SSH key on the laptop", "explanation": "A console session does not use SSH keys."},
+        {"id": "c", "text": "The baud rate of the terminal session"},
+        {"id": "d", "text": "The IP address of the router", "explanation": "A console session does not use an IP address."}
+      ],
+      "answer": "c",
+      "explanation": "A console connection is serial, so both ends must use the same speed. A different baud rate gives unreadable text."
+    },
+    {
+      "id": "N10-009-3.5-011",
+      "objective": "3.5",
+      "type": "performance-based",
+      "prompt": "A company plans how staff and administrators connect from a distance.",
+      "explanation": "A client-to-site VPN connects single users, and a full tunnel sends all their traffic through head office. SSH and HTTPS are encrypted, but Telnet and HTTP are not. A jump box gives one controlled place for access. A console server on a cellular link is out-of-band, so it works when the main network does not.",
+      "tasks": [
+        {
+          "id": "task-1",
+          "type": "simulated-config-form",
+          "prompt": "Set up the VPN for staff who work at home. The web filter at head office must check all their internet traffic. Each person must prove who they are with a password and a phone app.",
+          "title": "Remote access VPN",
+          "fields": [
+            {"id": "type", "label": "VPN type", "type": "dropdown", "options": [{"id": "a", "text": "Site-to-site"}, {"id": "b", "text": "Client-to-site"}], "initial": "a"},
+            {"id": "tun", "label": "Tunnel mode", "type": "dropdown", "options": [{"id": "a", "text": "Split tunnel"}, {"id": "b", "text": "Full tunnel"}], "initial": "a"},
+            {"id": "mfa", "label": "Multifactor authentication", "type": "toggle", "initial": false}
+          ],
+          "answer": [
+            {"field": "type", "value": "b"},
+            {"field": "tun", "value": "b"},
+            {"field": "mfa", "value": true}
+          ]
+        },
+        {
+          "id": "task-2",
+          "type": "simulated-config-form",
+          "prompt": "Set up remote management of the routers. Only the jump box, 10.0.9.5, may connect. Turn on every method that uses encryption, and turn off every method that does not.",
+          "title": "Router management access",
+          "fields": [
+            {"id": "ssh", "label": "SSH", "type": "toggle", "initial": false},
+            {"id": "tel", "label": "Telnet", "type": "toggle", "initial": true},
+            {"id": "http", "label": "HTTP", "type": "toggle", "initial": true},
+            {"id": "https", "label": "HTTPS", "type": "toggle", "initial": true},
+            {"id": "src", "label": "Allowed source address", "type": "text", "initial": "any"}
+          ],
+          "answer": [
+            {"field": "ssh", "value": true},
+            {"field": "tel", "value": false},
+            {"field": "http", "value": false},
+            {"field": "https", "value": true},
+            {"field": "src", "value": "10.0.9.5"}
+          ]
+        },
+        {
+          "id": "task-3",
+          "type": "single-answer-choice",
+          "prompt": "A wrong firewall rule cuts off all network access to a branch router. Nobody is at the branch. Which preparation would let the engineer repair it from a distance?",
+          "options": [
+            {"id": "a", "text": "A second SSH key on the jump box", "explanation": "SSH still needs the network that is cut off."},
+            {"id": "b", "text": "A longer password on the branch router", "explanation": "A password does not give another path to the router."},
+            {"id": "c", "text": "A split tunnel for the engineer", "explanation": "The VPN still depends on the network that is cut off."},
+            {"id": "d", "text": "A console server with a cellular link"}
+          ],
+          "answer": "d"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,368 @@
+{
+  "questions": [
+    {
+      "id": "N10-009-5.3-001",
+      "objective": "5.3",
+      "type": "single-answer-choice",
+      "prompt": "A PC shows the address 169.254.30.8. Other PCs in the same VLAN that started yesterday work. The DHCP server is online. What is the most likely cause?",
+      "options": [
+        {"id": "a", "text": "The DNS server has a wrong record", "explanation": "A DNS fault does not stop a PC from getting an address."},
+        {"id": "b", "text": "The default gateway has failed", "explanation": "PCs that started yesterday still work, and the gateway does not give out leases here."},
+        {"id": "c", "text": "The PC has a duplicate static address", "explanation": "The PC uses an APIPA address, which shows that DHCP gave no answer."},
+        {"id": "d", "text": "The DHCP pool has no free addresses"}
+      ],
+      "answer": "d",
+      "explanation": "Older PCs keep their leases, but a new PC gets none. This shows an exhausted pool. Make the scope larger or the lease shorter."
+    },
+    {
+      "id": "N10-009-5.3-002",
+      "objective": "5.3",
+      "type": "single-answer-choice",
+      "prompt": "A PC can reach other PCs in its own subnet but nothing outside it. Other PCs in the subnet can reach the internet. Which setting on the PC is most likely wrong?",
+      "options": [
+        {"id": "a", "text": "Default gateway"},
+        {"id": "b", "text": "Duplex", "explanation": "A duplex fault would also affect local traffic."},
+        {"id": "c", "text": "DNS server", "explanation": "With a wrong DNS server, the PC could still reach outside IP addresses."},
+        {"id": "d", "text": "MAC address", "explanation": "Local traffic works, so the card's address is not the problem."}
+      ],
+      "answer": "a",
+      "explanation": "A host sends traffic for other networks to its default gateway. If that address is wrong, only local traffic works."
+    },
+    {
+      "id": "N10-009-5.3-003",
+      "objective": "5.3",
+      "type": "single-answer-choice",
+      "prompt": "Two PCs lose their connection again and again. One shows the message \"IP address conflict\". What should the technician do first?",
+      "options": [
+        {"id": "a", "text": "Replace the cables of both of the two PCs", "explanation": "The message shows an addressing fault, not a cable fault."},
+        {"id": "b", "text": "Move the root bridge to another switch", "explanation": "The root bridge has no link to IP conflicts."},
+        {"id": "c", "text": "Increase the speed of both of the switch ports", "explanation": "Speed does not cause a conflict."},
+        {"id": "d", "text": "Find the device that has the same address"}
+      ],
+      "answer": "d",
+      "explanation": "Two hosts use one IP address. Look for a static address inside the DHCP range, and change it or add an exclusion."
+    },
+    {
+      "id": "N10-009-5.3-004",
+      "objective": "5.3",
+      "type": "single-answer-choice",
+      "prompt": "After a technician connects a second cable between two switches, the full network becomes very slow, and all the port lights blink fast. Spanning tree is off. What happened?",
+      "options": [
+        {"id": "a", "text": "A switching loop caused a broadcast storm"},
+        {"id": "b", "text": "The second cable joined the switches with LACP", "explanation": "LACP would give more bandwidth, not a storm."},
+        {"id": "c", "text": "The DHCP pool is empty after the new link", "explanation": "This stops new PCs from getting addresses. It does not fill every link."},
+        {"id": "d", "text": "The switches now have duplicate IP addresses", "explanation": "A second cable does not change addresses."}
+      ],
+      "answer": "a",
+      "explanation": "With two paths and no spanning tree, broadcasts go round for ever and multiply. Remove the cable and turn on spanning tree."
+    },
+    {
+      "id": "N10-009-5.3-005",
+      "objective": "5.3",
+      "type": "single-answer-choice",
+      "prompt": "An old access switch in a cupboard has become the spanning tree root bridge, and traffic takes slow paths. Why did this happen?",
+      "options": [
+        {"id": "a", "text": "It has the lowest bridge ID in the network"},
+        {"id": "b", "text": "It has the highest IP address in the network", "explanation": "Spanning tree does not use IP addresses."},
+        {"id": "c", "text": "It has the newest firmware in the network", "explanation": "The firmware version does not decide the root."},
+        {"id": "d", "text": "It has the most users connected to its ports", "explanation": "The number of users does not decide the root."}
+      ],
+      "answer": "a",
+      "explanation": "With equal priorities, the lowest MAC address wins, and old switches often have low addresses. Set a lower priority on the core switch."
+    },
+    {
+      "id": "N10-009-5.3-006",
+      "objective": "5.3",
+      "type": "single-answer-choice",
+      "prompt": "A user moves to a new desk. Their PC gets an address in the guest network and cannot open staff systems. What is the most likely cause?",
+      "options": [
+        {"id": "a", "text": "The switch port at the new desk is in the wrong VLAN"},
+        {"id": "b", "text": "The PC's network card is set to half duplex", "explanation": "Duplex does not decide which address the PC gets."},
+        {"id": "c", "text": "The DNS server has no record for the user's PC", "explanation": "A missing record does not give the PC a guest address."},
+        {"id": "d", "text": "The user's password has expired since the move", "explanation": "A password does not decide which network the PC is in."}
+      ],
+      "answer": "a",
+      "explanation": "The port's VLAN decides the subnet and DHCP scope. Move the port to the staff VLAN."
+    },
+    {
+      "id": "N10-009-5.3-007",
+      "objective": "5.3",
+      "type": "single-answer-choice",
+      "prompt": "The routing table of a branch router shows only its connected networks. Users can reach each other but not the internet or head office. What is missing?",
+      "options": [
+        {"id": "a", "text": "A root bridge", "explanation": "A root bridge belongs to spanning tree at layer 2."},
+        {"id": "b", "text": "A default route"},
+        {"id": "c", "text": "A voice VLAN", "explanation": "A voice VLAN separates phone traffic."},
+        {"id": "d", "text": "A DNS record", "explanation": "Without a route, even traffic to IP addresses fails."}
+      ],
+      "answer": "b",
+      "explanation": "The router has no entry for outside networks, so it drops that traffic. A default route sends it to the next router."
+    },
+    {
+      "id": "N10-009-5.3-008",
+      "objective": "5.3",
+      "type": "single-answer-choice",
+      "prompt": "A PC has the address 10.0.4.20 with the mask 255.255.255.0. The correct mask is 255.255.252.0. The network is 10.0.4.0/22. Which host does the PC wrongly try to reach through its gateway?",
+      "options": [
+        {"id": "a", "text": "10.0.8.15", "explanation": "This host is outside the /22, so it is correct to use the gateway."},
+        {"id": "b", "text": "10.0.6.15"},
+        {"id": "c", "text": "10.0.4.99", "explanation": "This host is in the same /24, so the PC reaches it directly."},
+        {"id": "d", "text": "10.0.3.15", "explanation": "This host is outside the /22, so it is correct to use the gateway."}
+      ],
+      "answer": "b",
+      "explanation": "The /22 covers 10.0.4.0 to 10.0.7.255. With a /24 mask, the PC thinks that 10.0.6.15 is in another network."
+    },
+    {
+      "id": "N10-009-5.3-009",
+      "objective": "5.3",
+      "type": "matching",
+      "prompt": "Match each symptom to the setting that is wrong on one PC.",
+      "options": [
+        {"id": "a", "text": "IP address"},
+        {"id": "b", "text": "DNS server address"},
+        {"id": "c", "text": "Default gateway address"},
+        {"id": "d", "text": "Switch port VLAN"}
+      ],
+      "targets": [
+        {"id": "1", "text": "Websites open by IP address but not by name"},
+        {"id": "2", "text": "Local hosts reply, but no outside address does"},
+        {"id": "3", "text": "The PC gets an address from another department's subnet"},
+        {"id": "4", "text": "The PC shows a conflict message with another host"}
+      ],
+      "answer": [
+        {"target": "1", "option": "b"},
+        {"target": "2", "option": "c"},
+        {"target": "3", "option": "d"},
+        {"target": "4", "option": "a"}
+      ],
+      "explanation": "Names need DNS, and traffic that leaves the subnet needs the gateway. The VLAN of the port decides which DHCP scope answers. Two hosts with the same IP address cause a conflict."
+    },
+    {
+      "id": "N10-009-5.3-010",
+      "objective": "5.3",
+      "type": "single-answer-choice",
+      "prompt": "An administrator adds an ACL to a router. Web browsing still works by IP address, but no PC can find sites by name. What did the ACL most likely block?",
+      "options": [
+        {"id": "a", "text": "TCP port 443", "explanation": "Web browsing would then fail by IP address too."},
+        {"id": "b", "text": "TCP port 22", "explanation": "Port 22 is for SSH."},
+        {"id": "c", "text": "UDP port 123", "explanation": "Port 123 is for time, so names would still work."},
+        {"id": "d", "text": "UDP port 53"}
+      ],
+      "answer": "d",
+      "explanation": "DNS queries use UDP port 53. The ACL needs a rule that permits them before the implicit deny."
+    },
+    {
+      "id": "N10-009-5.3-011",
+      "objective": "5.3",
+      "type": "multiple-answer-choice",
+      "prompt": "A new VLAN 60 works on switch A but not across the trunk to switch B. Which TWO checks are the most useful?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "Is the trunk cable plenum-rated?", "explanation": "This is about fire safety."},
+        {"id": "b", "text": "Does switch B have a default gateway?", "explanation": "The gateway is for management of the switch. It does not affect VLAN traffic."},
+        {"id": "c", "text": "Is the DNS server in VLAN 60?", "explanation": "DNS has no effect on the trunk."},
+        {"id": "d", "text": "Does VLAN 60 exist on switch B?"},
+        {"id": "e", "text": "Is VLAN 60 allowed on the trunk?"}
+      ],
+      "answer": ["d", "e"],
+      "explanation": "A trunk carries only the VLANs on its allowed list. Each switch must also have the VLAN in its database."
+    },
+    {
+      "id": "N10-009-5.3-012",
+      "objective": "5.3",
+      "type": "single-answer-choice",
+      "prompt": "In spanning tree, a switch has two links to the root bridge. Port 1 has a path cost of 4, and port 2 has a path cost of 19. Which state is normal for port 2 if it is an alternate port?",
+      "options": [
+        {"id": "a", "text": "Error disabled", "explanation": "Error disabled shows a violation, not normal spanning tree work."},
+        {"id": "b", "text": "Administratively down", "explanation": "This shows that a person turned the port off."},
+        {"id": "c", "text": "Blocking"},
+        {"id": "d", "text": "Forwarding", "explanation": "Only the best path, port 1, forwards towards the root."}
+      ],
+      "answer": "c",
+      "explanation": "Port 1 has the lower cost, so it is the root port. Port 2 is a backup path, and it blocks to prevent a loop."
+    },
+    {
+      "id": "N10-009-5.3-013",
+      "objective": "5.3",
+      "type": "single-answer-choice",
+      "prompt": "A PC's mask is 255.255.255.0 and its gateway is 192.168.2.1, but its address is 192.168.1.30. The VLAN uses 192.168.2.0/24. What is the fault?",
+      "options": [
+        {"id": "a", "text": "The PC has the same IP address as another host", "explanation": "Nothing in the evidence shows a duplicate."},
+        {"id": "b", "text": "The PC has the wrong default gateway for the VLAN", "explanation": "192.168.2.1 is in the VLAN's subnet, so the gateway is right."},
+        {"id": "c", "text": "The PC has an IP address from the wrong subnet"},
+        {"id": "d", "text": "The PC has the wrong subnet mask for the VLAN", "explanation": "The VLAN uses /24, which is 255.255.255.0."}
+      ],
+      "answer": "c",
+      "explanation": "A host and its gateway must be in the same subnet. The address must be in 192.168.2.0/24."
+    },
+    {
+      "id": "N10-009-5.3-014",
+      "objective": "5.3",
+      "type": "single-answer-choice",
+      "prompt": "Some hosts fail after a change of firewall. The router's table sends 10.9.0.0/16 to the old firewall and 10.9.5.0/24 to the new one. Where does traffic for 10.9.6.4 go?",
+      "options": [
+        {"id": "a", "text": "To the new firewall", "explanation": "The /24 covers only 10.9.5.0 to 10.9.5.255."},
+        {"id": "b", "text": "To both firewalls in turn", "explanation": "Only one of the routes matches this address."},
+        {"id": "c", "text": "To neither firewall", "explanation": "The /16 route matches this address."},
+        {"id": "d", "text": "To the old firewall"}
+      ],
+      "answer": "d",
+      "explanation": "The address 10.9.6.4 is not in 10.9.5.0/24. It matches only the /16 route, which points to the old firewall."
+    },
+    {
+      "id": "N10-009-5.3-015",
+      "objective": "5.3",
+      "type": "single-answer-choice",
+      "prompt": "Every PC in a branch got an address this morning, but the DHCP server's scope lists the wrong router option. Which symptom do users see?",
+      "options": [
+        {"id": "a", "text": "They cannot get an IP address from the DHCP server", "explanation": "The PCs already have addresses."},
+        {"id": "b", "text": "They cannot reach anything outside their own subnet"},
+        {"id": "c", "text": "They cannot reach the other PCs in their subnet", "explanation": "Local traffic does not use the gateway."},
+        {"id": "d", "text": "They see an address conflict message on each PC", "explanation": "A wrong gateway does not make a duplicate address."}
+      ],
+      "answer": "b",
+      "explanation": "The router option gives clients their default gateway. Correct the option, and then renew the leases."
+    },
+    {
+      "id": "N10-009-5.3-016",
+      "objective": "5.3",
+      "type": "single-answer-choice",
+      "prompt": "The IP addresses in a scope run out each afternoon. Most clients are phones of visitors who stay for 30 minutes, and the lease time is 24 hours. Which change is best?",
+      "options": [
+        {"id": "a", "text": "Add a reservation for each phone", "explanation": "Each new phone would need a manual entry, and reserved addresses stay used."},
+        {"id": "b", "text": "Make the lease time much shorter"},
+        {"id": "c", "text": "Make the lease time much longer", "explanation": "Addresses would stay in use for even longer."},
+        {"id": "d", "text": "Turn off the DHCP relay on the router", "explanation": "Clients in other subnets would then get no addresses."}
+      ],
+      "answer": "b",
+      "explanation": "The server keeps an address for the full lease, even after the visitor leaves. A short lease returns addresses to the pool sooner."
+    },
+    {
+      "id": "N10-009-5.3-017",
+      "objective": "5.3",
+      "type": "single-answer-choice",
+      "prompt": "A core switch fails, and a backup switch becomes the root bridge. When the core switch returns, users lose the network for a short time. Why?",
+      "options": [
+        {"id": "a", "text": "DHCP gives a new address to every PC", "explanation": "A change of root does not renew leases."},
+        {"id": "b", "text": "The PCs must learn a new subnet mask", "explanation": "The mask does not change."},
+        {"id": "c", "text": "Spanning tree calculates the paths again"},
+        {"id": "d", "text": "DNS records must be copied to the switch", "explanation": "Switches do not hold the DNS zone."}
+      ],
+      "answer": "c",
+      "explanation": "A change of root bridge changes the port roles. Ports can pass through listening and learning before they forward again."
+    },
+    {
+      "id": "N10-009-5.3-018",
+      "objective": "5.3",
+      "type": "performance-based",
+      "prompt": "A PC with a static address can reach other PCs in the office but nothing on the internet. All the other PCs work. They use the router 192.168.40.1, the DNS server 192.168.40.10 and the mask 255.255.255.0.",
+      "explanation": "The gateway was 192.168.4.1, but the PC is in 192.168.40.0/24, so the PC could reach only local hosts. The ping to 192.168.40.1 shows that the cable, the switch and the router work. The static address is inside the DHCP range, so the server can give it to another device unless it is excluded.",
+      "tasks": [
+        {
+          "id": "task-1",
+          "type": "simulated-terminal",
+          "prompt": "Show the PC's full IP settings, including the DNS server. Then test whether the PC can reach the router at 192.168.40.1.",
+          "shell": "windows",
+          "shellPrompt": "C:\\>",
+          "commands": [
+            {"id": "al", "accepts": ["ipconfig /all"], "output": "\nWindows IP Configuration\n\n   Host Name . . . . . . . . . . . . : OFFICE-PC\n   Node Type . . . . . . . . . . . . : Hybrid\n   IP Routing Enabled. . . . . . . . : No\n   WINS Proxy Enabled. . . . . . . . : No\n\nEthernet adapter Ethernet:\n\n   Connection-specific DNS Suffix  . :\n   Description . . . . . . . . . . . : Gigabit Network Connection\n   Physical Address. . . . . . . . . : 00-00-5E-00-53-1A\n   DHCP Enabled. . . . . . . . . . . : No\n   IPv4 Address. . . . . . . . . . . : 192.168.40.25(Preferred)\n   Subnet Mask . . . . . . . . . . . : 255.255.255.0\n   Default Gateway . . . . . . . . . : 192.168.4.1\n   DNS Servers . . . . . . . . . . . : 192.168.40.10"},
+            {"id": "ip", "accepts": ["ipconfig"], "output": "\nWindows IP Configuration\n\nEthernet adapter Ethernet:\n\n   Connection-specific DNS Suffix  . :\n   IPv4 Address. . . . . . . . . . . : 192.168.40.25\n   Subnet Mask . . . . . . . . . . . : 255.255.255.0\n   Default Gateway . . . . . . . . . : 192.168.4.1"},
+            {"id": "pg", "accepts": ["ping 192.168.40.1", "ping -n 4 192.168.40.1", "ping -t 192.168.40.1"], "output": "\nPinging 192.168.40.1 with 32 bytes of data:\nReply from 192.168.40.1: bytes=32 time<1ms TTL=255\nReply from 192.168.40.1: bytes=32 time<1ms TTL=255\nReply from 192.168.40.1: bytes=32 time<1ms TTL=255\nReply from 192.168.40.1: bytes=32 time<1ms TTL=255\n\nPing statistics for 192.168.40.1:\n    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),\nApproximate round trip times in milli-seconds:\n    Minimum = 0ms, Maximum = 0ms, Average = 0ms"},
+            {"id": "arp", "accepts": ["arp -a"], "output": "\nInterface: 192.168.40.25 --- 0x4\n  Internet Address      Physical Address      Type\n  192.168.40.1          00-00-5e-00-53-01     dynamic\n  192.168.40.10         00-00-5e-00-53-10     dynamic"},
+            {"id": "ns", "accepts": ["nslookup example.com"], "output": "Server:  dns.example.net\nAddress:  192.168.40.10\n\nNon-authoritative answer:\nName:    example.com\nAddress:  203.0.113.80"},
+            {"id": "pd", "accepts": ["ping 192.168.40.10"], "output": "\nPinging 192.168.40.10 with 32 bytes of data:\nReply from 192.168.40.10: bytes=32 time<1ms TTL=128\nReply from 192.168.40.10: bytes=32 time<1ms TTL=128\nReply from 192.168.40.10: bytes=32 time<1ms TTL=128\nReply from 192.168.40.10: bytes=32 time<1ms TTL=128\n\nPing statistics for 192.168.40.10:\n    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),\nApproximate round trip times in milli-seconds:\n    Minimum = 0ms, Maximum = 0ms, Average = 0ms"},
+            {"id": "pw", "accepts": ["ping 192.168.4.1"], "output": "\nPinging 192.168.4.1 with 32 bytes of data:\nReply from 192.168.40.25: Destination host unreachable.\nReply from 192.168.40.25: Destination host unreachable.\nReply from 192.168.40.25: Destination host unreachable.\nReply from 192.168.40.25: Destination host unreachable.\n\nPing statistics for 192.168.4.1:\n    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),"},
+            {"id": "pi", "accepts": ["ping 198.51.100.20"], "output": "\nPinging 198.51.100.20 with 32 bytes of data:\nReply from 192.168.40.25: Destination host unreachable.\nReply from 192.168.40.25: Destination host unreachable.\nReply from 192.168.40.25: Destination host unreachable.\nReply from 192.168.40.25: Destination host unreachable.\n\nPing statistics for 198.51.100.20:\n    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),"},
+            {"id": "tr", "accepts": ["tracert 192.168.40.1", "tracert -d 192.168.40.1"], "output": "\nTracing route to 192.168.40.1 over a maximum of 30 hops\n\n  1    <1 ms    <1 ms    <1 ms  192.168.40.1\n\nTrace complete."},
+            {"id": "hn", "accepts": ["hostname"], "output": "OFFICE-PC"},
+            {"id": "nsh", "accepts": ["netsh interface ip show config", "netsh interface ipv4 show config", "netsh int ip show config"], "output": "\nConfiguration for interface \"Ethernet\"\n    DHCP enabled:                         No\n    IP Address:                           192.168.40.25\n    Subnet Prefix:                        192.168.40.0/24 (mask 255.255.255.0)\n    Default Gateway:                      192.168.4.1\n    Statically Configured DNS Servers:    192.168.40.10"}
+          ],
+          "answer": [
+            {"id": "g1", "text": "Show the full IP settings", "commands": ["al", "nsh"]},
+            {"id": "g2", "text": "Test the connection to the router at 192.168.40.1", "commands": ["pg", "tr"]}
+          ]
+        },
+        {
+          "id": "task-2",
+          "type": "simulated-config-form",
+          "prompt": "Correct the settings of the PC. It must keep its static address.",
+          "title": "Ethernet: IP settings",
+          "fields": [
+            {"id": "mode", "label": "IP assignment", "type": "dropdown", "options": [{"id": "a", "text": "Automatic (DHCP)"}, {"id": "b", "text": "Manual"}], "initial": "b"},
+            {"id": "ip", "label": "IP address", "type": "text", "initial": "192.168.40.25"},
+            {"id": "mask", "label": "Subnet mask", "type": "dropdown", "options": [{"id": "a", "text": "255.255.0.0"}, {"id": "b", "text": "255.255.255.0"}, {"id": "c", "text": "255.255.255.128"}], "initial": "b"},
+            {"id": "gw", "label": "Default gateway", "type": "text", "initial": "192.168.4.1"},
+            {"id": "dns", "label": "DNS server", "type": "text", "initial": "192.168.40.10"}
+          ],
+          "answer": [
+            {"field": "mode", "value": "b"},
+            {"field": "ip", "value": "192.168.40.25"},
+            {"field": "mask", "value": "b"},
+            {"field": "gw", "value": "192.168.40.1"},
+            {"field": "dns", "value": "192.168.40.10"}
+          ]
+        },
+        {
+          "id": "task-3",
+          "type": "single-answer-choice",
+          "prompt": "The PC now works. A week later, it shows an address conflict. The DHCP scope is 192.168.40.20 to 192.168.40.200. What is the best way to prevent this?",
+          "options": [
+            {"id": "a", "text": "Make the DHCP lease time much longer for the scope", "explanation": "The server could still give the same address to another PC."},
+            {"id": "b", "text": "Exclude 192.168.40.25 from the DHCP scope"},
+            {"id": "c", "text": "Change the DNS server on the PC", "explanation": "DNS does not cause an address conflict."},
+            {"id": "d", "text": "Turn on a DHCP relay on the router", "explanation": "A relay carries requests to another subnet. It does not prevent conflicts."}
+          ],
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "N10-009-5.3-019",
+      "objective": "5.3",
+      "type": "performance-based",
+      "prompt": "Three switches are joined in a triangle and run spanning tree. All links have the same cost. The picture shows the priority of each switch and the end of its MAC address. The first parts of the three MAC addresses are the same.",
+      "explanation": "The lowest bridge ID wins, and the priority comes first, so Switch B with 24576 is the root. Switches A and C each use their direct link to B as the root port. On the link between A and C, both have the same cost to the root. Switch A has the lower bridge ID because its MAC address is lower, so its port A2 forwards and port C1 blocks.",
+      "tasks": [
+        {
+          "id": "task-1",
+          "type": "hotspot",
+          "prompt": "Mark the switch that becomes the root bridge.",
+          "image": {"src": "images/spanning-tree.svg", "alt": "Three switches joined in a triangle. Switch A has priority 32768 and a MAC address that ends in 0A. Switch B has priority 24576 and a MAC address that ends in 1F. Switch C has priority 32768 and a MAC address that ends in 2C. Port A1 links to B1, A2 to C1, and B2 to C2. Each link has cost 4.", "width": 1000, "height": 720},
+          "regions": [
+            {"id": "a", "text": "Switch B", "x": 40, "y": 478, "width": 290, "height": 150}
+          ]
+        },
+        {
+          "id": "task-2",
+          "type": "hotspot",
+          "prompt": "Mark the root port of Switch A.",
+          "image": {"src": "images/spanning-tree.svg", "alt": "Three switches joined in a triangle. Switch A has priority 32768 and a MAC address that ends in 0A. Switch B has priority 24576 and a MAC address that ends in 1F. Switch C has priority 32768 and a MAC address that ends in 2C. Port A1 links to B1, A2 to C1, and B2 to C2. Each link has cost 4.", "width": 1000, "height": 720},
+          "regions": [
+            {"id": "a", "text": "Port A1", "x": 350, "y": 130, "width": 80, "height": 80}
+          ]
+        },
+        {
+          "id": "task-3",
+          "type": "hotspot",
+          "prompt": "One port must block so that there is no loop. Mark it.",
+          "image": {"src": "images/spanning-tree.svg", "alt": "Three switches joined in a triangle. Switch A has priority 32768 and a MAC address that ends in 0A. Switch B has priority 24576 and a MAC address that ends in 1F. Switch C has priority 32768 and a MAC address that ends in 2C. Port A1 links to B1, A2 to C1, and B2 to C2. Each link has cost 4.", "width": 1000, "height": 720},
+          "regions": [
+            {"id": "a", "text": "Port C1", "x": 740, "y": 410, "width": 80, "height": 80}
+          ]
+        },
+        {
+          "id": "task-4",
+          "type": "single-answer-choice",
+          "prompt": "The engineer wants Switch A to be the root bridge. Which change does this?",
+          "options": [
+            {"id": "a", "text": "Set the priority of Switch A to 4096"},
+            {"id": "b", "text": "Set the priority of Switch A to 61440", "explanation": "A higher value makes Switch A less likely to win."},
+            {"id": "c", "text": "Set the cost of both links of Switch A to 1", "explanation": "Cost affects the paths, not the choice of the root bridge."},
+            {"id": "d", "text": "Set the priority of Switch B to 20480", "explanation": "A lower value keeps Switch B as the root."}
+          ],
+          "answer": "a"
+        }
+      ]
+    }
+  ]
+}

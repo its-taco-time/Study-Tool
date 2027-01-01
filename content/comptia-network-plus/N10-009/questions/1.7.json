@@ -1,0 +1,230 @@
+{
+  "questions": [
+    {
+      "id": "N10-009-1.7-001",
+      "objective": "1.7",
+      "type": "single-answer-choice",
+      "prompt": "A PC has the address 172.20.45.10/20. What is its network address?",
+      "options": [
+        {"id": "a", "text": "172.20.0.0", "explanation": "This would be the network for a /16 mask."},
+        {"id": "b", "text": "172.20.40.0", "explanation": "With a /20 mask, networks start at multiples of 16 in the third octet. 40 is not one of them."},
+        {"id": "c", "text": "172.20.45.0", "explanation": "This would be the network for a /24 mask."},
+        {"id": "d", "text": "172.20.32.0"}
+      ],
+      "answer": "d",
+      "explanation": "A /20 mask is 255.255.240.0, so networks step by 16 in the third octet: 0, 16, 32, 48. The value 45 is in the network that starts at 32."
+    },
+    {
+      "id": "N10-009-1.7-002",
+      "objective": "1.7",
+      "type": "single-answer-choice",
+      "prompt": "A subnet must hold 50 hosts, with as few wasted addresses as possible. Which prefix should the administrator use?",
+      "options": [
+        {"id": "a", "text": "/26"},
+        {"id": "b", "text": "/27", "explanation": "A /27 has only 30 usable addresses."},
+        {"id": "c", "text": "/28", "explanation": "A /28 has only 14 usable addresses."},
+        {"id": "d", "text": "/25", "explanation": "A /25 has 126 usable addresses, which wastes more than is needed."}
+      ],
+      "answer": "a",
+      "explanation": "A /26 has 64 addresses, and 62 of them are usable. It is the smallest subnet that holds 50 hosts."
+    },
+    {
+      "id": "N10-009-1.7-003",
+      "objective": "1.7",
+      "type": "single-answer-choice",
+      "prompt": "What is the broadcast address of the network 192.168.10.64/27?",
+      "options": [
+        {"id": "a", "text": "192.168.10.95"},
+        {"id": "b", "text": "192.168.10.127", "explanation": "This would be the broadcast address with a /26 mask."},
+        {"id": "c", "text": "192.168.10.94", "explanation": "This is the last usable host address."},
+        {"id": "d", "text": "192.168.10.96", "explanation": "This is the network address of the next subnet."}
+      ],
+      "answer": "a",
+      "explanation": "A /27 has 32 addresses, so this subnet runs from .64 to .95. The last address is the broadcast address."
+    },
+    {
+      "id": "N10-009-1.7-004",
+      "objective": "1.7",
+      "type": "ordering",
+      "prompt": "Put these prefixes in order of the number of usable host addresses, from fewest to most.",
+      "items": [
+        {"id": "a", "text": "/23"},
+        {"id": "b", "text": "/20"},
+        {"id": "c", "text": "/28"},
+        {"id": "d", "text": "/30"},
+        {"id": "e", "text": "/26"}
+      ],
+      "answer": ["d", "c", "e", "a", "b"],
+      "explanation": "A longer prefix leaves fewer host bits. The usable totals are 2, 14, 62, 510 and 4,094."
+    },
+    {
+      "id": "N10-009-1.7-005",
+      "objective": "1.7",
+      "type": "matching",
+      "prompt": "Match each IPv4 address to its type.",
+      "options": [
+        {"id": "a", "text": "172.32.4.9"},
+        {"id": "b", "text": "127.0.0.1"},
+        {"id": "c", "text": "224.0.0.5"},
+        {"id": "d", "text": "172.31.4.9"},
+        {"id": "e", "text": "169.254.8.3"}
+      ],
+      "targets": [
+        {"id": "1", "text": "Loopback address, used to test the local host"},
+        {"id": "2", "text": "APIPA address, used when no DHCP server answers"},
+        {"id": "3", "text": "Private address from RFC 1918"},
+        {"id": "4", "text": "Public address"},
+        {"id": "5", "text": "Class D address, used for multicast"}
+      ],
+      "answer": [
+        {"target": "1", "option": "b"},
+        {"target": "2", "option": "e"},
+        {"target": "3", "option": "d"},
+        {"target": "4", "option": "a"},
+        {"target": "5", "option": "c"}
+      ],
+      "explanation": "The private class B range is 172.16.0.0 to 172.31.255.255, so 172.32.4.9 is public. 127.0.0.0/8 is for loopback, 169.254.0.0/16 is for APIPA, and class D starts at 224."
+    },
+    {
+      "id": "N10-009-1.7-006",
+      "objective": "1.7",
+      "type": "single-answer-choice",
+      "prompt": "A network engineer splits 10.1.0.0/24 into one /25 for staff, one /26 for guests and two /30 links between routers. What is this method called?",
+      "options": [
+        {"id": "a", "text": "NAT", "explanation": "NAT changes addresses as packets cross a router. It does not divide a network."},
+        {"id": "b", "text": "VLSM"},
+        {"id": "c", "text": "Classful addressing", "explanation": "Classful addressing uses one fixed mask for each class."},
+        {"id": "d", "text": "APIPA", "explanation": "APIPA gives a host an address when DHCP fails."}
+      ],
+      "answer": "b",
+      "explanation": "Variable length subnet masking uses different masks inside one network. Each subnet then has a suitable size."
+    },
+    {
+      "id": "N10-009-1.7-007",
+      "objective": "1.7",
+      "type": "single-answer-choice",
+      "prompt": "Which dotted decimal mask is equal to /22?",
+      "options": [
+        {"id": "a", "text": "255.255.240.0", "explanation": "This mask is /20."},
+        {"id": "b", "text": "255.255.254.0", "explanation": "This mask is /23."},
+        {"id": "c", "text": "255.255.248.0", "explanation": "This mask is /21."},
+        {"id": "d", "text": "255.255.252.0"}
+      ],
+      "answer": "d",
+      "explanation": "A /22 has 16 bits in the first two octets and 6 bits in the third. Six bits give 252."
+    },
+    {
+      "id": "N10-009-1.7-008",
+      "objective": "1.7",
+      "type": "multiple-answer-choice",
+      "prompt": "Hosts are on the network 10.10.8.0/22. Which TWO addresses can be given to hosts on this network?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "10.10.8.0", "explanation": "This is the network address."},
+        {"id": "b", "text": "10.10.12.5", "explanation": "This address is in the next network, 10.10.12.0/22."},
+        {"id": "c", "text": "10.10.9.255"},
+        {"id": "d", "text": "10.10.11.20"},
+        {"id": "e", "text": "10.10.11.255", "explanation": "This is the broadcast address."}
+      ],
+      "answer": ["c", "d"],
+      "explanation": "The network runs from 10.10.8.0 to 10.10.11.255. Only the first and last addresses are reserved, so 10.10.9.255 is a normal host address here."
+    },
+    {
+      "id": "N10-009-1.7-009",
+      "objective": "1.7",
+      "type": "single-answer-choice",
+      "prompt": "To which class does the address 150.40.7.2 belong in classful addressing?",
+      "options": [
+        {"id": "a", "text": "Class E", "explanation": "Class E has a first octet from 240 to 255."},
+        {"id": "b", "text": "Class B"},
+        {"id": "c", "text": "Class C", "explanation": "Class C has a first octet from 192 to 223."},
+        {"id": "d", "text": "Class A", "explanation": "Class A has a first octet from 1 to 126."}
+      ],
+      "answer": "b",
+      "explanation": "Class B addresses have a first octet from 128 to 191. The default mask is 255.255.0.0."
+    },
+    {
+      "id": "N10-009-1.7-010",
+      "objective": "1.7",
+      "type": "single-answer-choice",
+      "prompt": "An administrator divides 192.168.50.0/24 into equal subnets and needs at least 6 of them. Which mask gives enough subnets and the most hosts in each?",
+      "options": [
+        {"id": "a", "text": "255.255.255.192", "explanation": "This mask gives only 4 subnets."},
+        {"id": "b", "text": "255.255.255.240", "explanation": "This mask gives 16 subnets, but each one holds only 14 hosts."},
+        {"id": "c", "text": "255.255.255.248", "explanation": "This mask gives 32 subnets, but each one holds only 6 hosts."},
+        {"id": "d", "text": "255.255.255.224"}
+      ],
+      "answer": "d",
+      "explanation": "Three borrowed bits give 8 subnets, and each holds 30 hosts. The mask is /27, or 255.255.255.224."
+    },
+    {
+      "id": "N10-009-1.7-011",
+      "objective": "1.7",
+      "type": "performance-based",
+      "prompt": "A company has the network 192.168.20.0/24 for a new office. An engineer divides it into subnets of different sizes.",
+      "explanation": "A /25 holds 126 hosts, so it is the smallest subnet for 100 hosts. It covers .0 to .127. A /26 holds 62 hosts and covers .128 to .191. A /30 has two usable addresses, which suits a link between two routers. The phone and the PC are in different subnets, so the traffic goes through the gateway.",
+      "tasks": [
+        {
+          "id": "task-1",
+          "type": "simulated-config-form",
+          "prompt": "Create the subnet for staff first. It must hold 100 hosts, start at the lowest address and waste as few addresses as possible. The gateway gets the first usable address.",
+          "title": "Subnet: Staff",
+          "fields": [
+            {"id": "net", "label": "Network address", "type": "text"},
+            {"id": "mask", "label": "Subnet mask", "type": "dropdown", "options": [{"id": "a", "text": "255.255.255.0"}, {"id": "b", "text": "255.255.255.128"}, {"id": "c", "text": "255.255.255.192"}, {"id": "d", "text": "255.255.255.224"}, {"id": "e", "text": "255.255.255.252"}]},
+            {"id": "gw", "label": "Default gateway", "type": "text"},
+            {"id": "last", "label": "Last usable address", "type": "text"}
+          ],
+          "answer": [
+            {"field": "net", "value": "192.168.20.0"},
+            {"field": "mask", "value": "b"},
+            {"field": "gw", "value": "192.168.20.1"},
+            {"field": "last", "value": "192.168.20.126"}
+          ]
+        },
+        {
+          "id": "task-2",
+          "type": "simulated-config-form",
+          "prompt": "Now create the subnet for phones. It must hold 50 hosts, start straight after the staff subnet and waste as few addresses as possible. The gateway gets the first usable address.",
+          "title": "Subnet: Phones",
+          "fields": [
+            {"id": "net", "label": "Network address", "type": "text"},
+            {"id": "mask", "label": "Subnet mask", "type": "dropdown", "options": [{"id": "a", "text": "255.255.255.0"}, {"id": "b", "text": "255.255.255.128"}, {"id": "c", "text": "255.255.255.192"}, {"id": "d", "text": "255.255.255.224"}, {"id": "e", "text": "255.255.255.252"}]},
+            {"id": "gw", "label": "Default gateway", "type": "text"},
+            {"id": "bc", "label": "Broadcast address", "type": "text"}
+          ],
+          "answer": [
+            {"field": "net", "value": "192.168.20.128"},
+            {"field": "mask", "value": "c"},
+            {"field": "gw", "value": "192.168.20.129"},
+            {"field": "bc", "value": "192.168.20.191"}
+          ]
+        },
+        {
+          "id": "task-3",
+          "type": "single-answer-choice",
+          "prompt": "The link between two routers needs two addresses. Which network is the smallest normal subnet for it that does not overlap the staff and phone subnets?",
+          "options": [
+            {"id": "a", "text": "192.168.20.190/30", "explanation": "A /30 must start at a multiple of 4, and this address is inside the phone subnet."},
+            {"id": "b", "text": "192.168.20.192/27", "explanation": "This wastes 28 usable addresses on a link that needs two."},
+            {"id": "c", "text": "192.168.20.128/30", "explanation": "This is inside the phone subnet."},
+            {"id": "d", "text": "192.168.20.192/30"}
+          ],
+          "answer": "d"
+        },
+        {
+          "id": "task-4",
+          "type": "single-answer-choice",
+          "prompt": "A phone has the address 192.168.20.140. Its user calls a PC at 192.168.20.100. How does the first packet travel?",
+          "options": [
+            {"id": "a", "text": "Through the default gateway of the phone subnet"},
+            {"id": "b", "text": "Straight to the PC, because both addresses start with 192.168.20", "explanation": "The mask puts the two addresses in different subnets."},
+            {"id": "c", "text": "Through the broadcast address of the phone subnet", "explanation": "A broadcast reaches only hosts in the same subnet and is not a path to others."},
+            {"id": "d", "text": "Through the default gateway of the staff subnet", "explanation": "The phone can use only a gateway in its own subnet."}
+          ],
+          "answer": "a"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "questions": [
+    {
+      "id": "N10-009-1.3-001",
+      "objective": "1.3",
+      "type": "matching",
+      "prompt": "Match each cloud service model or deployment model to its example.",
+      "options": [
+        {"id": "a", "text": "PaaS"},
+        {"id": "b", "text": "Hybrid cloud"},
+        {"id": "c", "text": "IaaS"},
+        {"id": "d", "text": "SaaS"},
+        {"id": "e", "text": "Community cloud"}
+      ],
+      "targets": [
+        {"id": "1", "text": "Staff use a finished email app in a browser"},
+        {"id": "2", "text": "Developers upload code, and the provider runs the platform under it"},
+        {"id": "3", "text": "Administrators rent virtual machines and install the operating system"},
+        {"id": "4", "text": "A company links its own private cloud to a public provider"}
+      ],
+      "answer": [
+        {"target": "1", "option": "d"},
+        {"target": "2", "option": "a"},
+        {"target": "3", "option": "c"},
+        {"target": "4", "option": "b"}
+      ],
+      "explanation": "SaaS gives a finished app, PaaS gives a platform for code, and IaaS gives basic computing parts. A hybrid cloud joins private and public clouds. A community cloud, which is not needed, is shared by organisations with a common need."
+    },
+    {
+      "id": "N10-009-1.3-002",
+      "objective": "1.3",
+      "type": "single-answer-choice",
+      "prompt": "Virtual machines in a private cloud subnet must download updates from the internet. Nobody on the internet may start a connection to them. What should the administrator add?",
+      "options": [
+        {"id": "a", "text": "A NAT gateway"},
+        {"id": "b", "text": "A direct connection to the provider", "explanation": "A direct connection joins the company's own site to the cloud. It does not give private machines safe outbound internet access."},
+        {"id": "c", "text": "A second virtual private cloud", "explanation": "Another VPC adds a separate network. It does not give internet access."},
+        {"id": "d", "text": "An internet gateway with public IP addresses on each machine", "explanation": "Public addresses on each machine could let the internet start connections to them."}
+      ],
+      "answer": "a",
+      "explanation": "A NAT gateway lets machines with private addresses start connections to the internet. It does not accept new connections from outside."
+    },
+    {
+      "id": "N10-009-1.3-003",
+      "objective": "1.3",
+      "type": "single-answer-choice",
+      "prompt": "A company moves large databases to the cloud each night. Its VPN over the internet has delays that change all the time. It needs steady speed and a path that avoids the public internet. Which option fits?",
+      "options": [
+        {"id": "a", "text": "A larger virtual machine in the same cloud region", "explanation": "A larger machine does not change the path between the company and the cloud."},
+        {"id": "b", "text": "A dedicated private connection to the provider"},
+        {"id": "c", "text": "A network security group with fewer rules in it", "explanation": "A security group filters traffic. It does not give a steady path."},
+        {"id": "d", "text": "A second VPN tunnel through another internet provider", "explanation": "The tunnel still crosses the public internet, so its delay can still change."}
+      ],
+      "answer": "b",
+      "explanation": "A dedicated link, such as AWS Direct Connect, joins the company's network to the provider without the public internet. Its speed and delay are more predictable."
+    },
+    {
+      "id": "N10-009-1.3-004",
+      "objective": "1.3",
+      "type": "single-answer-choice",
+      "prompt": "An online shop's cloud servers increase in number during a sale and decrease by themselves when it ends. Which cloud feature is this?",
+      "options": [
+        {"id": "a", "text": "Redundancy", "explanation": "Redundancy is spare equipment for when something fails. It does not follow demand."},
+        {"id": "b", "text": "Virtual peering", "explanation": "Peering joins two virtual networks. It does not change the number of servers."},
+        {"id": "c", "text": "Multitenancy", "explanation": "Multitenancy means that many customers share the same hardware."},
+        {"id": "d", "text": "Elasticity"}
+      ],
+      "answer": "d",
+      "explanation": "Elasticity is the automatic increase and decrease of resources to match demand. Scalability is the wider ability to grow."
+    },
+    {
+      "id": "N10-009-1.3-005",
+      "objective": "1.3",
+      "type": "single-answer-choice",
+      "prompt": "What is network functions virtualisation (NFV)?",
+      "options": [
+        {"id": "a", "text": "Dividing one physical switch into several broadcast domains with tags", "explanation": "This describes VLANs."},
+        {"id": "b", "text": "Joining a company's office to a cloud provider by a private leased line", "explanation": "This describes a dedicated connection to a cloud provider."},
+        {"id": "c", "text": "Running routers and firewalls as software on standard servers"},
+        {"id": "d", "text": "Keeping copies of web content on servers that are near to the users", "explanation": "This describes a content delivery network."}
+      ],
+      "answer": "c",
+      "explanation": "NFV replaces special hardware appliances with software that runs on ordinary servers. New functions can then start quickly."
+    },
+    {
+      "id": "N10-009-1.3-006",
+      "objective": "1.3",
+      "type": "single-answer-choice",
+      "prompt": "In a cloud network, a web server accepts HTTPS from everywhere. An administrator must block SSH to that one virtual server, apart from the office's address. What should the administrator change?",
+      "options": [
+        {"id": "a", "text": "The elasticity settings for the server", "explanation": "Elasticity changes the amount of resources. It does not filter traffic."},
+        {"id": "b", "text": "The routing table of the office router", "explanation": "The office router does not control which other addresses reach the cloud server."},
+        {"id": "c", "text": "The network security group for the server"},
+        {"id": "d", "text": "The tenant ID of the cloud account", "explanation": "The tenant ID names the customer. It does not filter traffic."}
+      ],
+      "answer": "c",
+      "explanation": "A network security group is a set of allow and deny rules that acts like a firewall for cloud resources. It can limit SSH to one source address."
+    },
+    {
+      "id": "N10-009-1.3-007",
+      "objective": "1.3",
+      "type": "multiple-answer-choice",
+      "prompt": "Which TWO statements about a virtual private cloud (VPC) are true?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "It is isolated from the networks of other customers"},
+        {"id": "b", "text": "The customer chooses its private IP address ranges"},
+        {"id": "c", "text": "It gives every machine a public address by design", "explanation": "Machines can have only private addresses."},
+        {"id": "d", "text": "It can contain only one subnet at any time", "explanation": "A VPC can contain many subnets."},
+        {"id": "e", "text": "It needs servers in the customer's own building", "explanation": "A VPC runs on the provider's hardware."}
+      ],
+      "answer": ["a", "b"],
+      "explanation": "A VPC is a customer's own logically isolated network in a public cloud. The customer plans its subnets, routes and gateways."
+    },
+    {
+      "id": "N10-009-1.3-008",
+      "objective": "1.3",
+      "type": "single-answer-choice",
+      "prompt": "Several companies use the same cloud provider. Their virtual machines run on the same physical servers, but each company sees only its own data. What is this called?",
+      "options": [
+        {"id": "a", "text": "Elasticity", "explanation": "Elasticity matches the amount of resources to demand."},
+        {"id": "b", "text": "Multitenancy"},
+        {"id": "c", "text": "Redundancy", "explanation": "Redundancy is spare equipment for when something fails."},
+        {"id": "d", "text": "Private cloud", "explanation": "A private cloud serves one organisation only."}
+      ],
+      "answer": "b",
+      "explanation": "In multitenancy, many customers (tenants) share hardware, and software keeps them apart. This is normal in a public cloud."
+    }
+  ]
+}
