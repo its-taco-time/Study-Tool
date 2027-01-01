@@ -16,9 +16,12 @@ import { UpdatePrompt } from '@/pwa/UpdatePrompt'
 import { ReportsScreen } from '@/screens/ReportsScreen'
 import { ResumeMockExamOffer } from '@/screens/ResumeMockExamOffer'
 import { ResumePracticeOffer } from '@/screens/ResumePracticeOffer'
+import { ThemePicker } from '@/theme/ThemePicker'
+import { useTheme } from '@/theme/useTheme'
 
 // Hash routing works on GitHub Pages and offline without server rewrites.
 export function App({ library, store, update }: { library: Library; store: LearnerStore; update?: AppUpdate }) {
+  const [theme, setTheme] = useTheme()
   return (
     <LibraryContext value={library}>
       <LearnerStoreContext value={store}>
@@ -28,7 +31,15 @@ export function App({ library, store, update }: { library: Library; store: Learn
               <ResumePracticeOffer />
               <ResumeMockExamOffer />
               <Routes>
-                <Route index element={<CertificationsScreen />} />
+                <Route
+                  index
+                  element={
+                    <>
+                      <CertificationsScreen />
+                      <ThemePicker theme={theme} onChange={setTheme} />
+                    </>
+                  }
+                />
                 <Route path="reports" element={<ReportsScreen />} />
                 <Route path=":certificationId" element={<CertificationScreen />} />
                 <Route path=":certificationId/:examCode" element={<ExamScreen />} />
