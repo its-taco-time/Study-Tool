@@ -1,9 +1,10 @@
-import { useLayoutEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useState } from 'react'
 
 /** What the learner chose. `system` follows the device's own light or dark setting. */
 export type Theme = 'system' | 'light' | 'dark'
 
-// index.html reads this too, so that the page has its theme before the app has loaded.
+// A setting of this device, not learner data, so it is not in the learner store. index.html must also read it at
+// once, before the app has loaded, which IndexedDB cannot do.
 const STORAGE_KEY = 'study-tool-theme'
 
 function savedTheme(): Theme {
@@ -37,6 +38,13 @@ export function useTheme(): [Theme, (theme: Theme) => void] {
     device.addEventListener('change', apply)
     return () => device.removeEventListener('change', apply)
   }, [theme])
+
+  // Another tab can change the theme.
+  useEffect(() => {
+    const readAgain = () => setTheme(savedTheme())
+    window.addEventListener('storage', readAgain)
+    return () => window.removeEventListener('storage', readAgain)
+  }, [])
 
   function chooseTheme(next: Theme) {
     setTheme(next)

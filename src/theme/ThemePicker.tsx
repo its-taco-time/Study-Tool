@@ -15,7 +15,7 @@ export function ThemePicker({ theme, onChange }: { theme: Theme; onChange: (them
         {THEMES.map(({ value, label }) => (
           <label
             key={value}
-            className="relative cursor-pointer rounded-md px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground has-checked:bg-primary has-checked:text-primary-foreground has-focus-visible:ring-3 has-focus-visible:ring-ring/50"
+            className="relative inline-flex min-h-12 cursor-pointer items-center rounded-md px-4 text-sm text-muted-foreground transition-colors hover:text-foreground has-checked:bg-primary has-checked:text-primary-foreground has-focus-visible:ring-3 has-focus-visible:ring-ring/50 forced-colors:has-checked:outline-2"
           >
             <input
               type="radio"
