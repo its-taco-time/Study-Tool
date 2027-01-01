@@ -8,6 +8,7 @@ import { LinkCard } from './LinkCard'
 import { NotFoundScreen } from './NotFoundScreen'
 import { PageHeader } from './PageHeader'
 import { PracticeScopePicker } from './PracticeScopePicker'
+import { ReviewSection } from './ReviewSection'
 import { paths, trailTo } from './paths'
 import { ProgressSummary } from './ProgressSummary'
 
@@ -42,6 +43,8 @@ export function ExamScreen() {
           <Link to={paths.mockExam(certification, exam)}>Mock Exam</Link>
         </Button>
       </PageHeader>
+
+      {attempts && <ReviewSection certification={certification} exam={exam} attempts={attempts} />}
 
       <section className="flex flex-col gap-3">
         <h2 className="font-heading text-lg font-medium">Domains</h2>

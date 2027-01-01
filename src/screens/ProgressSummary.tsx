@@ -12,6 +12,6 @@ export function ProgressSummary({ progress }: { progress: Progress }) {
   )
 }
 
-function percent(share: number) {
+export function percent(share: number) {
   return `${Math.round(share * 100)}%`
 }

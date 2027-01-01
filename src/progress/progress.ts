@@ -43,6 +43,21 @@ export function examProgress(exam: Exam, attempts: Attempt[]): Progress {
   return progressOf(exam.domains.flatMap((domain) => domain.objectives.map((objective) => tally(objective, attempts))))
 }
 
+/** How many Objectives the learner's weak spots are. */
+const WEAK_SPOTS = 3
+
+/** The Objectives with the lowest Mastery, lowest first. One never attempted, or at full Mastery, is not weak. */
+export function weakSpots(exam: Exam, attempts: Attempt[]): { objective: Objective; mastery: number }[] {
+  return exam.domains
+    .flatMap((domain) => domain.objectives)
+    .flatMap((objective) => {
+      const { mastery } = objectiveProgress(objective, attempts)
+      return mastery === undefined || mastery === 1 ? [] : [{ objective, mastery }]
+    })
+    .sort((a, b) => a.mastery - b.mastery)
+    .slice(0, WEAK_SPOTS)
+}
+
 function progressOf(tallies: Tally[]): Progress {
   const total = (key: keyof Tally) => tallies.reduce((sum, t) => sum + t[key], 0)
   const pointsAvailable = total('pointsAvailable')

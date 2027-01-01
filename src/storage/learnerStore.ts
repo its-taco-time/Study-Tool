@@ -54,8 +54,8 @@ export interface UnfinishedPractice {
   sessionId: string
   certificationId: string
   examCode: string
-  /** The chosen Domains and Objectives, by official number. Neither chosen means the whole Exam. */
-  scope: { domains: string[]; objectives: string[] }
+  /** The chosen Domains and Objectives, by official number. Neither chosen means the whole Exam, and `review` means a mistake review. */
+  scope: { domains: string[]; objectives: string[]; review?: boolean }
   /** The session's Questions, in the order they are served. */
   questionIds: string[]
   /** The index in `questionIds` of the Question the learner is on. */
