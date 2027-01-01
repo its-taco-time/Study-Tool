@@ -111,6 +111,48 @@
       ],
       "answer": "a",
       "explanation": "One mistake in a script reaches every PC that runs it. Edits should be reviewed and tested before they go live."
+    },
+    {
+      "id": "220-1202-4.8-008",
+      "objective": "4.8",
+      "type": "single-answer-choice",
+      "prompt": "A technician wants a script that runs on Windows and Linux servers with the same code where Python is installed on all of them. Which file type fits?",
+      "options": [
+        {"id": "a", "text": ".bat", "explanation": "Batch files are for Windows."},
+        {"id": "b", "text": ".vbs", "explanation": "VBScript is a Windows language."},
+        {"id": "c", "text": ".py"},
+        {"id": "d", "text": ".sh", "explanation": "Shell scripts are for Unix-like shells and do not run natively on Windows."}
+      ],
+      "answer": "c",
+      "explanation": "Python runs on both platforms."
+    },
+    {
+      "id": "220-1202-4.8-009",
+      "objective": "4.8",
+      "type": "single-answer-choice",
+      "prompt": "A script that restarts PCs at night also restarted a server during a backup. What should the author have done FIRST?",
+      "options": [
+        {"id": "a", "text": "Add more comments to the script", "explanation": "Comments do not limit what it does."},
+        {"id": "b", "text": "Limit and test the list of target machines"},
+        {"id": "c", "text": "Save the script as a .js file", "explanation": "The file type does not change the targets."},
+        {"id": "d", "text": "Run it from a faster computer", "explanation": "Speed does not affect the targets."}
+      ],
+      "answer": "b",
+      "explanation": "Define and test the scope before an automated action runs."
+    },
+    {
+      "id": "220-1202-4.8-010",
+      "objective": "4.8",
+      "type": "single-answer-choice",
+      "prompt": "A user receives invoice.js by email and wants to open it. What is the best advice?",
+      "options": [
+        {"id": "a", "text": "Do not open it and report it"},
+        {"id": "b", "text": "Rename it to .txt and send it on", "explanation": "This still spreads it."},
+        {"id": "c", "text": "Open it with no network", "explanation": "Code can still damage the PC."},
+        {"id": "d", "text": "Open it to see the invoice", "explanation": "A script runs code when opened."}
+      ],
+      "answer": "a",
+      "explanation": "Invoices are not sent as scripts, and a script can install malware."
     }
   ]
 }

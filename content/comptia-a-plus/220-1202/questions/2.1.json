@@ -226,6 +226,78 @@
         }
       ],
       "explanation": "Bollards stop vehicles but let people pass. A vestibule lets one door open only when the other is closed, which stops tailgating. A card reader checks the smart card. A locked server room keeps people inside the building away from the equipment."
+    },
+    {
+      "id": "220-1202-2.1-013",
+      "objective": "2.1",
+      "type": "single-answer-choice",
+      "prompt": "A server room has a badge reader on its door. Logs show that staff often hold the door open for others, so entries do not match badge reads. Which control stops this BEST?",
+      "options": [
+        {"id": "a", "text": "A video camera at the door", "explanation": "It records the act but does not stop it."},
+        {"id": "b", "text": "An access control vestibule"},
+        {"id": "c", "text": "A stronger lock on the door", "explanation": "Staff still hold the open door."},
+        {"id": "d", "text": "A motion sensor inside the server room", "explanation": "It detects movement, not unbadged entry."}
+      ],
+      "answer": "b",
+      "explanation": "A vestibule lets one person through per authentication, which prevents tailgating."
+    },
+    {
+      "id": "220-1202-2.1-014",
+      "objective": "2.1",
+      "type": "single-answer-choice",
+      "prompt": "A company wants to stop staff from sending files that contain payment card numbers to personal email. Which technology is built for this?",
+      "options": [
+        {"id": "a", "text": "SSO", "explanation": "It lets one sign-in open many services."},
+        {"id": "b", "text": "MDM", "explanation": "It manages devices and does not mainly inspect content."},
+        {"id": "c", "text": "DLP"},
+        {"id": "d", "text": "IAM", "explanation": "It controls who may sign in and access what."}
+      ],
+      "answer": "c",
+      "explanation": "Data loss prevention inspects content and blocks sensitive data from leaving."
+    },
+    {
+      "id": "220-1202-2.1-015",
+      "objective": "2.1",
+      "type": "single-answer-choice",
+      "prompt": "Administrators share one root password for the servers, so nobody can tell who made a change. The company wants each use of high rights approved, recorded and linked to a person. What should it deploy?",
+      "options": [
+        {"id": "a", "text": "Single sign-on", "explanation": "It simplifies sign-in but does not control and record privileged sessions."},
+        {"id": "b", "text": "Mobile device management", "explanation": "It manages mobile devices."},
+        {"id": "c", "text": "Privileged access management"},
+        {"id": "d", "text": "A strict password complexity policy", "explanation": "A stronger shared password is still shared."}
+      ],
+      "answer": "c",
+      "explanation": "PAM controls, approves and records the use of privileged accounts by named people."
+    },
+    {
+      "id": "220-1202-2.1-016",
+      "objective": "2.1",
+      "type": "single-answer-choice",
+      "prompt": "A company's MFA uses push messages. An attacker with a stolen password sends many requests at night until a tired user approves one. Which change best stops this?",
+      "options": [
+        {"id": "a", "text": "SMS codes instead of the app", "explanation": "SMS codes are weaker than an authenticator app."},
+        {"id": "b", "text": "Number matching on each approval"},
+        {"id": "c", "text": "A shorter screen lock time", "explanation": "This does not affect remote sign-ins."},
+        {"id": "d", "text": "A longer password for each user", "explanation": "The attacker already has the password, and a new one can also be stolen."}
+      ],
+      "answer": "b",
+      "explanation": "Number matching needs the user to type a number from the real sign-in screen, so a blind approval fails."
+    },
+    {
+      "id": "220-1202-2.1-017",
+      "objective": "2.1",
+      "type": "multiple-answer-choice",
+      "prompt": "A new starter in accounts needs the same access as the rest of the team, and no more. Which TWO actions follow best practice?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "Add them to the accounts security group"},
+        {"id": "b", "text": "Copy the rights of an administrator", "explanation": "This gives far more than the job needs."},
+        {"id": "c", "text": "Share a colleague's account for a week", "explanation": "Shared accounts remove accountability."},
+        {"id": "d", "text": "Require MFA for their account"},
+        {"id": "e", "text": "Give rights file by file by hand", "explanation": "This is error-prone and hard to review."}
+      ],
+      "answer": ["a", "d"],
+      "explanation": "Group-based rights give consistent least privilege, and MFA protects the sign-in."
     }
   ]
 }

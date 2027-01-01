@@ -183,6 +183,48 @@
         }
       ],
       "explanation": "A good description says what happens, to what and since when. Escalation passes the fault on with its history. An SLA sets response times, and a knowledge base shares known fixes."
+    },
+    {
+      "id": "220-1202-4.1-010",
+      "objective": "4.1",
+      "type": "single-answer-choice",
+      "prompt": "A technician fixed a fault by trying three changes at once. The same fault returns on another PC. Which habit would have helped MOST?",
+      "options": [
+        {"id": "a", "text": "Record the final state of the PC", "explanation": "This does not show which change mattered."},
+        {"id": "b", "text": "Escalate the first ticket sooner", "explanation": "Escalation does not show which change fixed it."},
+        {"id": "c", "text": "Change one thing and record each result"},
+        {"id": "d", "text": "Attach the PC's hardware list", "explanation": "This does not show which change fixed it."}
+      ],
+      "answer": "c",
+      "explanation": "Testing one change at a time and noting the result shows what solved the fault."
+    },
+    {
+      "id": "220-1202-4.1-011",
+      "objective": "4.1",
+      "type": "single-answer-choice",
+      "prompt": "An internal SLA says priority 1 tickets get a response in 15 minutes. A priority 1 ticket arrives while a technician works on a low-priority one. What should the technician do?",
+      "options": [
+        {"id": "a", "text": "Wait for the user to call again", "explanation": "The response clock is already running."},
+        {"id": "b", "text": "Respond to the priority 1 ticket in time"},
+        {"id": "c", "text": "Finish the low-priority job first", "explanation": "This could break the SLA."},
+        {"id": "d", "text": "Lower the priority of the new ticket", "explanation": "Priority follows impact, not convenience."}
+      ],
+      "answer": "b",
+      "explanation": "The SLA sets the response time, so pause or hand over the other work."
+    },
+    {
+      "id": "220-1202-4.1-012",
+      "objective": "4.1",
+      "type": "single-answer-choice",
+      "prompt": "An employee leaves the company today. Which off-boarding step protects company data MOST urgently?",
+      "options": [
+        {"id": "a", "text": "Write a knowledge base article", "explanation": "This does not block access."},
+        {"id": "b", "text": "Disable the user's accounts"},
+        {"id": "c", "text": "Reimage the laptop next month", "explanation": "The account stays open meanwhile."},
+        {"id": "d", "text": "Update the asset's warranty date", "explanation": "This does not block access."}
+      ],
+      "answer": "b",
+      "explanation": "Disabling accounts stops access at once and keeps the data for later."
     }
   ]
 }

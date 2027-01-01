@@ -175,6 +175,48 @@
         }
       ],
       "explanation": "A central, open position spreads the signal evenly and avoids metal, water and microwave ovens. Changing the default password, using WPA3 and turning off remote management and UPnP close common ways in. Port forwarding opens only what is needed."
+    },
+    {
+      "id": "220-1202-2.10-010",
+      "objective": "2.10",
+      "type": "single-answer-choice",
+      "prompt": "A home user hides the SSID and thinks the Wi-Fi is now safe. The network uses an old, weak password. What should the technician advise FIRST?",
+      "options": [
+        {"id": "a", "text": "Move the router to a higher shelf away from the windows", "explanation": "Placement does not secure a weak password."},
+        {"id": "b", "text": "Change the Wi-Fi channel every month", "explanation": "Channels do not protect access."},
+        {"id": "c", "text": "Rename the network to something odd", "explanation": "A name gives no protection."},
+        {"id": "d", "text": "Use WPA3 or WPA2-AES with a strong password"}
+      ],
+      "answer": "d",
+      "explanation": "A hidden SSID is still easy to find, so strong encryption and a strong password are what protect the network."
+    },
+    {
+      "id": "220-1202-2.10-011",
+      "objective": "2.10",
+      "type": "single-answer-choice",
+      "prompt": "A user wants to manage the home router only from inside the house. Which setting should the technician turn off?",
+      "options": [
+        {"id": "a", "text": "DHCP", "explanation": "Devices would stop getting addresses."},
+        {"id": "b", "text": "The firewall", "explanation": "This would remove protection."},
+        {"id": "c", "text": "Wireless encryption", "explanation": "This would open the network."},
+        {"id": "d", "text": "Remote management"}
+      ],
+      "answer": "d",
+      "explanation": "With remote management off, the admin page cannot be reached from the internet."
+    },
+    {
+      "id": "220-1202-2.10-012",
+      "objective": "2.10",
+      "type": "single-answer-choice",
+      "prompt": "A business router must block staff PCs from reaching a known list of addresses, whatever name is used. Which feature does this?",
+      "options": [
+        {"id": "a", "text": "SSID hiding", "explanation": "It hides the network name."},
+        {"id": "b", "text": "IP filtering"},
+        {"id": "c", "text": "Port forwarding", "explanation": "It sends incoming traffic to an inside host."},
+        {"id": "d", "text": "UPnP", "explanation": "It lets devices open ports."}
+      ],
+      "answer": "b",
+      "explanation": "IP filtering allows or blocks traffic by address."
     }
   ]
 }

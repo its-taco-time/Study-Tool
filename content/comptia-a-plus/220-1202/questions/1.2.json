@@ -250,6 +250,62 @@
         }
       ],
       "explanation": "A clean install gives every PC the same fresh system. Windows 11 needs TPM 2.0 and a processor from Microsoft's supported list. A network boot (PXE) lets a server send the install to many PCs at once. The backup must come before the erase, and the check comes after the restore."
+    },
+    {
+      "id": "220-1202-1.2-012",
+      "objective": "1.2",
+      "type": "single-answer-choice",
+      "prompt": "A PC with a legacy BIOS boots Windows from an MBR disk. The technician must upgrade it to Windows 11. The firmware can be switched to UEFI, and the data must stay. What should the technician do FIRST, after a backup?",
+      "options": [
+        {"id": "a", "text": "Turn on Secure Boot", "explanation": "Secure Boot needs UEFI mode and a GPT system disk first."},
+        {"id": "b", "text": "Switch the firmware to UEFI mode", "explanation": "UEFI cannot boot Windows from an MBR system disk, so Windows would not start."},
+        {"id": "c", "text": "Convert the system disk to GPT"},
+        {"id": "d", "text": "Start the Windows 11 setup program", "explanation": "The PC does not yet meet the UEFI requirement."}
+      ],
+      "answer": "c",
+      "explanation": "Convert the disk while Windows still runs, for example with mbr2gpt, and then change the firmware to UEFI."
+    },
+    {
+      "id": "220-1202-1.2-013",
+      "objective": "1.2",
+      "type": "single-answer-choice",
+      "prompt": "A user wants to keep Windows 11 and also try Linux on the same laptop, with full use of the hardware for each. The internal drive has 300 GB free. What should the technician do FIRST?",
+      "options": [
+        {"id": "a", "text": "Back up the user's important files"},
+        {"id": "b", "text": "Format the drive as ext4", "explanation": "This would erase Windows."},
+        {"id": "c", "text": "Install Linux in the free space", "explanation": "Partition changes can destroy data, so a backup comes first."},
+        {"id": "d", "text": "Shrink the Windows partition to make room", "explanation": "Resizing carries a risk of data loss, so back up before it."}
+      ],
+      "answer": "a",
+      "explanation": "Any change to partitions can lose data, so the backup comes before the work for a multiboot setup."
+    },
+    {
+      "id": "220-1202-1.2-014",
+      "objective": "1.2",
+      "type": "single-answer-choice",
+      "prompt": "A technician is about to do an in-place upgrade on 30 PCs. A pilot upgrade on one PC left its label printer unable to print. Everything else worked. What should the technician do NEXT?",
+      "options": [
+        {"id": "a", "text": "Upgrade the other 29 PCs on schedule", "explanation": "The known fault would spread to every PC with that printer."},
+        {"id": "b", "text": "Clean install the pilot PC", "explanation": "A clean install still needs a compatible driver."},
+        {"id": "c", "text": "Find a printer driver for the new system"},
+        {"id": "d", "text": "Cancel the upgrade project", "explanation": "One driver problem can usually be solved."}
+      ],
+      "answer": "c",
+      "explanation": "A pilot exists to find compatibility problems and fix them before the wider rollout."
+    },
+    {
+      "id": "220-1202-1.2-015",
+      "objective": "1.2",
+      "type": "single-answer-choice",
+      "prompt": "A PC will not start after a failed update. It has a separate recovery partition from the maker. The user has files on the drive that were never backed up. What should the technician do FIRST?",
+      "options": [
+        {"id": "a", "text": "Delete and recreate the system partitions", "explanation": "Changing partitions risks the only copy of the files."},
+        {"id": "b", "text": "Clean install Windows from a USB stick", "explanation": "A clean install can destroy the files."},
+        {"id": "c", "text": "Run the maker's recovery from that partition", "explanation": "A factory recovery often erases the user's files."},
+        {"id": "d", "text": "Copy the user's files to another drive"}
+      ],
+      "answer": "d",
+      "explanation": "With no backup, save the data from outside the failed system before any recovery action."
     }
   ]
 }

@@ -131,6 +131,48 @@
         {"field": "unk", "value": false}
       ],
       "explanation": "A 6-digit PIN with encryption protects stored data. On a phone that the worker owns, removing only the work profile takes away company data and leaves personal files. Blocking unknown sources stops unchecked apps."
+    },
+    {
+      "id": "220-1202-2.8-009",
+      "objective": "2.8",
+      "type": "single-answer-choice",
+      "prompt": "A company lets staff use their own phones. When someone leaves, it must remove company email and files but keep their photos. Which MDM action should it use?",
+      "options": [
+        {"id": "a", "text": "A remote lock of the whole phone", "explanation": "The data would stay on the phone."},
+        {"id": "b", "text": "A locator request", "explanation": "It finds the phone and removes nothing."},
+        {"id": "c", "text": "A selective wipe of company data"},
+        {"id": "d", "text": "A full factory reset", "explanation": "This would destroy personal data."}
+      ],
+      "answer": "c",
+      "explanation": "A selective or enterprise wipe removes only managed work data."
+    },
+    {
+      "id": "220-1202-2.8-010",
+      "objective": "2.8",
+      "type": "single-answer-choice",
+      "prompt": "A staff member says their company phone was stolen an hour ago. It holds client data, is encrypted and is enrolled in MDM. What should the technician do FIRST?",
+      "options": [
+        {"id": "a", "text": "Send a remote lock or wipe through MDM"},
+        {"id": "b", "text": "Call the stolen number", "explanation": "This protects nothing."},
+        {"id": "c", "text": "Order a replacement phone for the user at once", "explanation": "This can wait until the data is safe."},
+        {"id": "d", "text": "Add a configuration profile", "explanation": "It does not secure the lost data now."}
+      ],
+      "answer": "a",
+      "explanation": "Act at once to protect the data, following company policy."
+    },
+    {
+      "id": "220-1202-2.8-011",
+      "objective": "2.8",
+      "type": "single-answer-choice",
+      "prompt": "A firm wants all company phones to have a PIN, encryption and the correct Wi-Fi settings without setting up each by hand. What should it push to them?",
+      "options": [
+        {"id": "a", "text": "A screen-lock pattern for each phone", "explanation": "This is one lock type, not a bundle of settings."},
+        {"id": "b", "text": "A configuration profile"},
+        {"id": "c", "text": "A locator app", "explanation": "It finds lost phones."},
+        {"id": "d", "text": "A content filter", "explanation": "It limits websites."}
+      ],
+      "answer": "b",
+      "explanation": "MDM pushes configuration profiles that apply settings and rules to many devices."
     }
   ]
 }

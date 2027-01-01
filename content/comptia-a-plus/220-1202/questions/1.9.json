@@ -279,6 +279,62 @@
         }
       ],
       "explanation": "pwd prints the working folder. ping tests whether a host answers. /etc/hosts gives fixed names and addresses on one machine. sudo raises rights for one command only."
+    },
+    {
+      "id": "220-1202-1.9-014",
+      "objective": "1.9",
+      "type": "single-answer-choice",
+      "prompt": "A file shows -rw-rw-rw- on a Linux server. The owner must read and write it, the group must only read it, and others must have no access. Which command does this?",
+      "options": [
+        {"id": "a", "text": "chmod 640 report.txt"},
+        {"id": "b", "text": "chmod 460 report.txt", "explanation": "This stops the owner from writing."},
+        {"id": "c", "text": "chmod u=rw,g=rw,o= report.txt", "explanation": "This lets the group write."},
+        {"id": "d", "text": "chmod 644 report.txt", "explanation": "This lets others read."}
+      ],
+      "answer": "a",
+      "explanation": "6 gives the owner read and write, 4 gives the group read, and 0 gives others nothing."
+    },
+    {
+      "id": "220-1202-1.9-015",
+      "objective": "1.9",
+      "type": "single-answer-choice",
+      "prompt": "A Linux server resolves no names. Pings to IP addresses work. Which file should the technician check for the DNS server address?",
+      "options": [
+        {"id": "a", "text": "/etc/passwd", "explanation": "It lists user accounts."},
+        {"id": "b", "text": "/etc/resolv.conf"},
+        {"id": "c", "text": "/etc/fstab", "explanation": "It lists file systems to mount."},
+        {"id": "d", "text": "/etc/hosts", "explanation": "It maps single names by hand and does not name DNS servers."}
+      ],
+      "answer": "b",
+      "explanation": "resolv.conf names the DNS servers that the resolver uses."
+    },
+    {
+      "id": "220-1202-1.9-016",
+      "objective": "1.9",
+      "type": "single-answer-choice",
+      "prompt": "A technician mounted a new data disk on Linux, and it works. After a restart the disk is no longer mounted. What should they do?",
+      "options": [
+        {"id": "a", "text": "Run the mount command with sudo", "explanation": "This mounts it only until the next restart."},
+        {"id": "b", "text": "Add an entry to /etc/fstab"},
+        {"id": "c", "text": "Run fsck on the disk", "explanation": "The file system works, and fsck does not mount at start-up."},
+        {"id": "d", "text": "Add an entry to /etc/hosts", "explanation": "That file maps names to addresses."}
+      ],
+      "answer": "b",
+      "explanation": "fstab lists the file systems that mount automatically at start-up."
+    },
+    {
+      "id": "220-1202-1.9-017",
+      "objective": "1.9",
+      "type": "single-answer-choice",
+      "prompt": "A Linux server is slow. A technician wants a live view of which processes use the most CPU. Which command fits best?",
+      "options": [
+        {"id": "a", "text": "ps", "explanation": "It gives one snapshot and does not update."},
+        {"id": "b", "text": "top"},
+        {"id": "c", "text": "df", "explanation": "It reports file system space."},
+        {"id": "d", "text": "du", "explanation": "It reports the size of files and folders."}
+      ],
+      "answer": "b",
+      "explanation": "top refreshes continually and sorts processes by load."
     }
   ]
 }

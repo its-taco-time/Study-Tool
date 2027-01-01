@@ -179,6 +179,62 @@
         }
       ],
       "explanation": "Hibernate writes the session to the drive and uses no power, while sleep keeps memory powered. Showing hidden items and turning off \"Hide extensions\" gives the user what they need. Protected system files should stay hidden."
+    },
+    {
+      "id": "220-1202-1.6-011",
+      "objective": "1.6",
+      "type": "single-answer-choice",
+      "prompt": "A company's intranet site needs scripts and pop-ups that the rest of the web should not have. The PC uses Internet Options. Where should the technician add the site?",
+      "options": [
+        {"id": "a", "text": "The content settings for certificates", "explanation": "Certificates do not relax script rules."},
+        {"id": "b", "text": "The security settings for trusted sites"},
+        {"id": "c", "text": "The privacy setting for browsing history", "explanation": "History settings do not grant a site extra rights."},
+        {"id": "d", "text": "The connections settings for the proxy", "explanation": "The proxy controls the route, not the site's rights."}
+      ],
+      "answer": "b",
+      "explanation": "Adding the site to Trusted sites gives it looser settings without lowering security for other sites."
+    },
+    {
+      "id": "220-1202-1.6-012",
+      "objective": "1.6",
+      "type": "single-answer-choice",
+      "prompt": "A laptop loses charge quickly while it sleeps in a bag. The user can accept a slower wake if no work is lost. What should the technician set for the lid action?",
+      "options": [
+        {"id": "a", "text": "Do nothing", "explanation": "The laptop would stay fully on in the bag."},
+        {"id": "b", "text": "Shut down", "explanation": "Open work could be lost."},
+        {"id": "c", "text": "Hibernate"},
+        {"id": "d", "text": "Sleep", "explanation": "Sleep keeps memory powered and drains the battery."}
+      ],
+      "answer": "c",
+      "explanation": "Hibernate saves memory to the drive and uses no power."
+    },
+    {
+      "id": "220-1202-1.6-013",
+      "objective": "1.6",
+      "type": "single-answer-choice",
+      "prompt": "Search in File Explorer finds file names on drive D: but is very slow to find words inside documents there. What should the technician change?",
+      "options": [
+        {"id": "a", "text": "Change the power plan to High performance", "explanation": "It does not build a content index."},
+        {"id": "b", "text": "Add the folders to Indexing Options"},
+        {"id": "c", "text": "Show hidden files in File Explorer Options", "explanation": "This shows files but does not speed up content search."},
+        {"id": "d", "text": "Map drive D: as a network drive", "explanation": "Mapping does not add it to the index."}
+      ],
+      "answer": "b",
+      "explanation": "Indexed folders let Windows search file contents quickly."
+    },
+    {
+      "id": "220-1202-1.6-014",
+      "objective": "1.6",
+      "type": "single-answer-choice",
+      "prompt": "A user must print to a new USB label printer. It appears in Device Manager with a warning icon and does not appear in Devices and Printers as a printer. What should the technician do FIRST?",
+      "options": [
+        {"id": "a", "text": "Set it as the default printer", "explanation": "Windows has no working printer to set yet."},
+        {"id": "b", "text": "Install the maker's driver"},
+        {"id": "c", "text": "Share the printer on the network", "explanation": "Sharing needs a working printer."},
+        {"id": "d", "text": "Clear the print queue", "explanation": "No printer queue exists yet."}
+      ],
+      "answer": "b",
+      "explanation": "A warning icon in Device Manager shows a driver problem, which must be fixed first."
     }
   ]
 }

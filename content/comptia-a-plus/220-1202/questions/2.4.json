@@ -139,6 +139,62 @@
       ],
       "answer": "d",
       "explanation": "The recovery environment starts from media or a separate partition. Its command prompt can repair the boot records, for example with bootrec."
+    },
+    {
+      "id": "220-1202-2.4-010",
+      "objective": "2.4",
+      "type": "single-answer-choice",
+      "prompt": "A PC's fan runs at full speed and the CPU stays near 100% when idle. An unknown process connects to a mining pool. No files are changed or encrypted. What is the most likely malware?",
+      "options": [
+        {"id": "a", "text": "Ransomware", "explanation": "Ransomware encrypts files and demands payment."},
+        {"id": "b", "text": "A keylogger", "explanation": "It records typing and uses little CPU."},
+        {"id": "c", "text": "A cryptominer"},
+        {"id": "d", "text": "A boot sector virus", "explanation": "It affects start-up code, not idle CPU like this."}
+      ],
+      "answer": "c",
+      "explanation": "Heavy CPU use with traffic to a mining pool shows that the PC is mining cryptocurrency."
+    },
+    {
+      "id": "220-1202-2.4-011",
+      "objective": "2.4",
+      "type": "single-answer-choice",
+      "prompt": "A user's partner installed an app on the user's phone without consent. It sends location and messages to the partner. Which type of malware is this?",
+      "options": [
+        {"id": "a", "text": "Stalkerware"},
+        {"id": "b", "text": "A rootkit", "explanation": "A rootkit hides deep in a system, but the defining trait here is covert monitoring of a person."},
+        {"id": "c", "text": "Ransomware", "explanation": "Ransomware locks data for payment."},
+        {"id": "d", "text": "Adware", "explanation": "Adware shows adverts."}
+      ],
+      "answer": "a",
+      "explanation": "Stalkerware secretly monitors a person for someone else."
+    },
+    {
+      "id": "220-1202-2.4-012",
+      "objective": "2.4",
+      "type": "single-answer-choice",
+      "prompt": "A company wants to link alerts from its PCs, email, cloud services and network in one place and respond across all of them. Which product type fits?",
+      "options": [
+        {"id": "a", "text": "A software firewall", "explanation": "It filters traffic on one machine."},
+        {"id": "b", "text": "XDR"},
+        {"id": "c", "text": "Antivirus", "explanation": "It finds malware on a device."},
+        {"id": "d", "text": "EDR", "explanation": "EDR focuses on endpoints."}
+      ],
+      "answer": "b",
+      "explanation": "Extended detection and response joins data from many layers, not only endpoints."
+    },
+    {
+      "id": "220-1202-2.4-013",
+      "objective": "2.4",
+      "type": "single-answer-choice",
+      "prompt": "A PC has a rootkit. Scans from inside Windows report it as clean, yet the symptoms continue. What should the technician do NEXT?",
+      "options": [
+        {"id": "a", "text": "Install a second antivirus in Windows", "explanation": "It still runs under the rootkit's control."},
+        {"id": "b", "text": "Scan from trusted boot media"},
+        {"id": "c", "text": "Delete the temporary files", "explanation": "This does not remove a rootkit."},
+        {"id": "d", "text": "Run the same scan a second time", "explanation": "The rootkit can hide from scans inside Windows."}
+      ],
+      "answer": "b",
+      "explanation": "Booting from trusted media keeps the rootkit from running while you scan."
     }
   ]
 }

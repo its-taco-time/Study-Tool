@@ -125,6 +125,64 @@
       ],
       "answer": "a",
       "explanation": "Windows 11 is 64-bit only, and there is no upgrade path from a 32-bit system. The technician must back up the data and do a clean install."
+    },
+    {
+      "id": "220-1202-1.3-009",
+      "objective": "1.3",
+      "type": "single-answer-choice",
+      "prompt": "A research PC needs two physical CPUs and 4 TB of RAM on a Windows 11 desktop system. Which edition should the company buy?",
+      "options": [
+        {"id": "a", "text": "Pro with extra licences", "explanation": "N editions differ only in media features and keep Pro limits."},
+        {"id": "b", "text": "Pro", "explanation": "Pro stops at 2 TB of RAM."},
+        {"id": "c", "text": "Home", "explanation": "Home supports one physical CPU and much less RAM."},
+        {"id": "d", "text": "Pro for Workstations"}
+      ],
+      "answer": "d",
+      "explanation": "Pro for Workstations supports up to four CPUs and 6 TB of RAM."
+    },
+    {
+      "id": "220-1202-1.3-010",
+      "objective": "1.3",
+      "type": "single-answer-choice",
+      "prompt": "A company laptop with Windows 11 Home holds client data. The policy says the whole system drive must be encrypted, with recovery keys that IT manages centrally through the domain. What should the technician do?",
+      "options": [
+        {"id": "a", "text": "Set a BIOS password on the laptop", "explanation": "This does not encrypt the drive."},
+        {"id": "b", "text": "Upgrade the laptop to Windows 11 Pro"},
+        {"id": "c", "text": "Turn on device encryption in Home", "explanation": "Home cannot join the domain or give IT this central control."},
+        {"id": "d", "text": "Turn on EFS for the Documents folder", "explanation": "Home lacks full EFS, and EFS does not encrypt the whole drive."}
+      ],
+      "answer": "b",
+      "explanation": "Pro gives full BitLocker management and domain join, so recovery keys can be stored in Active Directory."
+    },
+    {
+      "id": "220-1202-1.3-011",
+      "objective": "1.3",
+      "type": "single-answer-choice",
+      "prompt": "A PC with Windows 10 Home must move to Windows 11 Pro and keep its apps and files. It meets all hardware requirements. Which plan works?",
+      "options": [
+        {"id": "a", "text": "Run Windows 11 Enterprise setup over it, keeping apps and files", "explanation": "Enterprise is licensed through an organisation and is not a direct path from Home."},
+        {"id": "b", "text": "Join a domain to unlock Pro", "explanation": "Home cannot join a domain, and joining does not change the edition."},
+        {"id": "c", "text": "Upgrade in place to 11 Home, then buy the Pro edition upgrade"},
+        {"id": "d", "text": "Clean install Windows 11 Pro, then copy the apps and files back over", "explanation": "This removes the apps."}
+      ],
+      "answer": "c",
+      "explanation": "An in-place upgrade keeps apps and files, and an edition upgrade then turns Home into Pro."
+    },
+    {
+      "id": "220-1202-1.3-012",
+      "objective": "1.3",
+      "type": "multiple-answer-choice",
+      "prompt": "A small office wants ONE of its Windows PCs to accept Remote Desktop sessions. Which TWO things must be true of that PC?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "It runs Pro edition or higher"},
+        {"id": "b", "text": "It runs an N edition", "explanation": "N editions concern media features only."},
+        {"id": "c", "text": "It has BitLocker turned on", "explanation": "Encryption is not a requirement."},
+        {"id": "d", "text": "It is joined to a domain", "explanation": "Remote Desktop works in a workgroup."},
+        {"id": "e", "text": "Remote Desktop is turned on"}
+      ],
+      "answer": ["a", "e"],
+      "explanation": "Only Pro and higher can host sessions, and the feature is off until someone turns it on."
     }
   ]
 }

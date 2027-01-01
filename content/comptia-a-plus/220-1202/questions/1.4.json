@@ -263,6 +263,62 @@
         }
       ],
       "explanation": "The Startup apps tab turns programs on or off at sign-in. Event Viewer holds the logs, Task Scheduler holds timed jobs, Disk Management prepares drives and Device Manager handles drivers. Task Manager can open the folder that holds a running program."
+    },
+    {
+      "id": "220-1202-1.4-014",
+      "objective": "1.4",
+      "type": "single-answer-choice",
+      "prompt": "A PC has high disk activity and is slow. Task Manager shows a service host process using the disk, but not which service. Which tool should the technician open NEXT to see the disk use by file and the services in that process?",
+      "options": [
+        {"id": "a", "text": "Disk Management", "explanation": "It manages partitions and volumes."},
+        {"id": "b", "text": "System Information", "explanation": "It reports hardware and configuration, not live activity."},
+        {"id": "c", "text": "Resource Monitor"},
+        {"id": "d", "text": "Event Viewer", "explanation": "It shows logged events, not live disk use by file."}
+      ],
+      "answer": "c",
+      "explanation": "Resource Monitor shows live disk activity by process and file, and the services behind service host processes."
+    },
+    {
+      "id": "220-1202-1.4-015",
+      "objective": "1.4",
+      "type": "single-answer-choice",
+      "prompt": "A PC has random start-up errors. The technician suspects a third-party service but does not know which one. The PC must keep all its Microsoft services. What is the best first step in msconfig?",
+      "options": [
+        {"id": "a", "text": "Hide Microsoft services, then disable the rest"},
+        {"id": "b", "text": "Limit the number of processors", "explanation": "This does not isolate a service."},
+        {"id": "c", "text": "Select a Safe Mode boot with no network services", "explanation": "Safe Mode does not show which third-party service causes it."},
+        {"id": "d", "text": "Disable all services and restart", "explanation": "This also stops Microsoft services."}
+      ],
+      "answer": "a",
+      "explanation": "Hiding Microsoft services leaves only third-party ones, which you can disable and then re-enable in groups."
+    },
+    {
+      "id": "220-1202-1.4-016",
+      "objective": "1.4",
+      "type": "single-answer-choice",
+      "prompt": "A technician needs to know why a PC restarted by itself at 03:10 last night. Where should they look FIRST?",
+      "options": [
+        {"id": "a", "text": "The Device Manager device list", "explanation": "It shows the present state of hardware."},
+        {"id": "b", "text": "The Performance tab in Task Manager", "explanation": "It shows current load, not past events."},
+        {"id": "c", "text": "The System log in Event Viewer"},
+        {"id": "d", "text": "The Startup tab in Task Manager", "explanation": "It lists programs that open at sign-in."}
+      ],
+      "answer": "c",
+      "explanation": "The System log records unexpected shutdowns, updates that restart the PC and stop errors, with times."
+    },
+    {
+      "id": "220-1202-1.4-017",
+      "objective": "1.4",
+      "type": "single-answer-choice",
+      "prompt": "A former employee's local account on a Windows 11 Pro PC must be disabled, not deleted. Which console does this directly?",
+      "options": [
+        {"id": "a", "text": "certmgr.msc", "explanation": "It manages certificates."},
+        {"id": "b", "text": "devmgmt.msc", "explanation": "It manages devices."},
+        {"id": "c", "text": "taskschd.msc", "explanation": "It manages scheduled tasks."},
+        {"id": "d", "text": "lusrmgr.msc"}
+      ],
+      "answer": "d",
+      "explanation": "Local Users and Groups lets an administrator disable an account and keep its data and group membership."
     }
   ]
 }

@@ -118,6 +118,48 @@
         {"field": "key", "value": "Maple-Lantern-91"}
       ],
       "explanation": "Enterprise mode checks each user against an authentication server, while Personal mode uses one shared password. RADIUS authentication uses UDP port 1812. The access point and the server prove themselves to each other with the shared secret."
+    },
+    {
+      "id": "220-1202-2.3-008",
+      "objective": "2.3",
+      "type": "single-answer-choice",
+      "prompt": "A company uses one Wi-Fi password for all staff. An employee left yesterday. The company wants to remove one person's access in future without changing anything for others. Which design should it use?",
+      "options": [
+        {"id": "a", "text": "WPA3-Personal with a new shared password", "explanation": "All users still share one secret."},
+        {"id": "b", "text": "WPA3-Enterprise with RADIUS"},
+        {"id": "c", "text": "WPA2-Personal with a hidden SSID", "explanation": "Hiding the name does not give each person their own sign-in."},
+        {"id": "d", "text": "MAC filtering on the access point", "explanation": "MAC addresses are easy to copy and do not identify people."}
+      ],
+      "answer": "b",
+      "explanation": "Enterprise mode signs in each user separately, so one account can be disabled."
+    },
+    {
+      "id": "220-1202-2.3-009",
+      "objective": "2.3",
+      "type": "single-answer-choice",
+      "prompt": "In a domain, a user signs in once and then opens file shares without typing the password again. Which protocol issues the tickets that make this work?",
+      "options": [
+        {"id": "a", "text": "RADIUS", "explanation": "It is mainly used for network access sign-ins."},
+        {"id": "b", "text": "Kerberos"},
+        {"id": "c", "text": "TACACS+", "explanation": "It is mainly used for administering network devices."},
+        {"id": "d", "text": "AES", "explanation": "It is an encryption cipher, not a sign-in protocol."}
+      ],
+      "answer": "b",
+      "explanation": "Kerberos gives a ticket after sign-in, which services accept instead of the password."
+    },
+    {
+      "id": "220-1202-2.3-010",
+      "objective": "2.3",
+      "type": "single-answer-choice",
+      "prompt": "Old handheld scanners on a network support WPA2 but not WPA3. All other devices support WPA3. Which setting keeps the best security that still lets the scanners connect?",
+      "options": [
+        {"id": "a", "text": "WPA2/WPA3 mixed mode with AES"},
+        {"id": "b", "text": "WPA3 only with AES", "explanation": "The scanners could not connect."},
+        {"id": "c", "text": "WPA2 only with TKIP", "explanation": "TKIP is weak and lowers security for all devices."},
+        {"id": "d", "text": "Open network with a hidden SSID", "explanation": "This removes encryption."}
+      ],
+      "answer": "a",
+      "explanation": "Mixed mode lets new devices use WPA3 while old ones use WPA2 with AES."
     }
   ]
 }

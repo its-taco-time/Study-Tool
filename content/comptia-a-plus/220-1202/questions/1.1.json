@@ -125,6 +125,64 @@
       ],
       "answer": "b",
       "explanation": "Makers support each model with system updates for a limited time. After that, the phone still works but gets no new versions."
+    },
+    {
+      "id": "220-1202-1.1-008",
+      "objective": "1.1",
+      "type": "single-answer-choice",
+      "prompt": "A video editor moves one external drive between a Windows PC and a Mac. Project files are often larger than 20 GB. Neither computer may have extra software. Which file system should the drive use?",
+      "options": [
+        {"id": "a", "text": "FAT32", "explanation": "FAT32 cannot hold a file of 4 GB or more."},
+        {"id": "b", "text": "exFAT"},
+        {"id": "c", "text": "APFS", "explanation": "Windows cannot read APFS without extra software."},
+        {"id": "d", "text": "NTFS", "explanation": "macOS can read NTFS but cannot write to it without extra software."}
+      ],
+      "answer": "b",
+      "explanation": "Both systems read and write exFAT natively, and it has no 4 GB file limit."
+    },
+    {
+      "id": "220-1202-1.1-009",
+      "objective": "1.1",
+      "type": "single-answer-choice",
+      "prompt": "A company wants low-cost laptops for staff who use only web apps. Staff share the laptops, and IT wants little to maintain and fast replacement of a broken one. Which operating system fits best?",
+      "options": [
+        {"id": "a", "text": "A desktop Linux distribution", "explanation": "It can run web apps, but IT must maintain more of it on each laptop."},
+        {"id": "b", "text": "Chrome OS"},
+        {"id": "c", "text": "Windows 11 Home", "explanation": "Home cannot join a domain and needs more local maintenance."},
+        {"id": "d", "text": "iPadOS", "explanation": "It is a tablet system, not a laptop system."}
+      ],
+      "answer": "b",
+      "explanation": "Chrome OS is built around web apps, updates itself and keeps little on the device, so a swap is quick."
+    },
+    {
+      "id": "220-1202-1.1-010",
+      "objective": "1.1",
+      "type": "single-answer-choice",
+      "prompt": "A file server stores very large volumes. The company wants the file system itself to detect silent data corruption and, with mirrored storage, to repair it. Which Windows file system should it choose?",
+      "options": [
+        {"id": "a", "text": "FAT32", "explanation": "FAT32 has no integrity checks and has small limits."},
+        {"id": "b", "text": "NTFS", "explanation": "NTFS journals changes but does not checksum and repair file data."},
+        {"id": "c", "text": "ReFS"},
+        {"id": "d", "text": "exFAT", "explanation": "exFAT has no journal and no integrity checks."}
+      ],
+      "answer": "c",
+      "explanation": "ReFS is designed for resilience, with integrity checks that can repair data on mirrored storage."
+    },
+    {
+      "id": "220-1202-1.1-011",
+      "objective": "1.1",
+      "type": "multiple-answer-choice",
+      "prompt": "A company plans to keep a line-of-business app on an operating system that is near the end of its support. Which TWO questions should it answer FIRST?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "Does the app vendor support a newer system?"},
+        {"id": "b", "text": "Is a full backup of the app scheduled?", "explanation": "Backups protect data but do not replace security updates."},
+        {"id": "c", "text": "Can the current PCs run the app faster?", "explanation": "Speed does not change the risk of an unsupported system."},
+        {"id": "d", "text": "Is paid extended support offered for this system?"},
+        {"id": "e", "text": "Can the firewall log the app's traffic?", "explanation": "Logging does not decide whether to move or extend support."}
+      ],
+      "answer": ["a", "d"],
+      "explanation": "The plan depends on whether the app can move and whether security updates can be bought in the meantime."
     }
   ]
 }
