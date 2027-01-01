@@ -7,30 +7,29 @@ import type { Exam, Objective } from '@/content/library'
 import type { Question } from '@/content/questions'
 import { useRouteContent } from '@/content/useLibrary'
 import { interactionTypeFor, scoreAnswer } from '@/interactions'
-import type { InteractionType } from '@/interactions/interactionType'
-import { type Attempt, newId, type UnfinishedPractice } from '@/storage/learnerStore'
-import { useAttempts, useLearnerStore, useUnfinishedPractice } from '@/storage/useLearnerStore'
+import { objectivesInScope, scopeFromSearch, scopeLabel } from '@/practice/practiceScope'
 import {
-  isWholeExam,
-  objectivesInScope,
-  type PracticeItem,
-  type PracticeScope,
-  practiceItems,
-  scopeFromSearch,
-} from '@/practice/practiceScope'
+  newPractice,
+  type PracticeResult,
+  type PracticeSession,
+  resultsByObjective,
+  resumedPractice,
+} from '@/practice/practiceSession'
+import { useUnfinishedPractice } from '@/practice/useUnfinishedPractice'
+import { pointsText, totalPoints } from '@/scoring/points'
+import type { UnfinishedPractice } from '@/storage/learnerStore'
+import { useAttempts, useLearnerStore } from '@/storage/useLearnerStore'
 import { NotFoundScreen } from './NotFoundScreen'
 import { PageHeader } from './PageHeader'
 import { QuestionFeedback } from './QuestionFeedback'
-import { paths } from './paths'
+import { paths, trailTo } from './paths'
 import { SavedDataUnavailable } from './SavedDataUnavailable'
 
 /**
  * The learner's answer once submitted. It is wrapped so that "not submitted yet"
  * (no SubmittedAnswer) stays distinct from any answer value an Interaction Type uses.
  */
-interface SubmittedAnswer {
-  value: unknown
-}
+type SubmittedAnswer = NonNullable<PracticeSession['answer']>
 
 /** What a link to Practice can pass with it. */
 export interface PracticeLinkState {
@@ -61,11 +60,7 @@ export function PracticeScreen() {
   return (
     <>
       <PageHeader
-        trail={[
-          { label: 'Certifications', to: paths.home() },
-          { label: certification.name, to: paths.certification(certification) },
-          { label: exam.name, to: examPath },
-        ]}
+        trail={trailTo(certification, exam)}
         title={`Practice: ${scopeLabel(exam, scope)}`}
       >
         {objectives.length === 1 && <p className="text-sm text-muted-foreground">{objectives[0]!.text}</p>}
@@ -100,24 +95,24 @@ function StoredPractice({
   savedScope: SavedScope
 }) {
   const attempts = useAttempts()
-  const unfinished = useUnfinishedPractice()
-  if (attempts.status === 'reading' || unfinished.status === 'reading') {
+  const { status, unfinished } = useUnfinishedPractice()
+  if (attempts.status === 'reading' || status === 'reading') {
     return <p className="text-muted-foreground">Loading…</p>
   }
 
-  const { scope } = savedScope
   const recorded = attempts.value ?? []
-  const saved = unfinished.value?.sessionId === resume ? unfinished.value : undefined
 
   return (
     <>
-      {(attempts.status === 'failed' || unfinished.status === 'failed') && (
+      {(attempts.status === 'failed' || status === 'failed') && (
         <SavedDataUnavailable>You can still practise, but your answers may not be saved.</SavedDataUnavailable>
       )}
-      <PracticeSession
-        {...(saved
-          ? resumedSession(exam, scope, recorded, saved)
-          : { items: practiceItems(exam, scope, recorded), results: [], position: 0, sessionId: newId() })}
+      <PracticeQuestions
+        start={() =>
+          unfinished && unfinished.sessionId === resume
+            ? resumedPractice(unfinished, recorded)
+            : newPractice(exam, savedScope.scope, recorded)
+        }
         returnTo={returnTo}
         savedScope={savedScope}
       />
@@ -125,70 +120,23 @@ function StoredPractice({
   )
 }
 
-/** The scope as the learner reads it, such as "1.0 Widgets, 2.1". */
-export function scopeLabel(exam: Exam, scope: PracticeScope): string {
-  if (isWholeExam(scope)) return exam.name
-  return [
-    ...exam.domains.filter((domain) => scope.domains.includes(domain.number)).map((domain) => `${domain.number} ${domain.name}`),
-    ...exam.domains
-      .filter((domain) => !scope.domains.includes(domain.number))
-      .flatMap((domain) => domain.objectives)
-      .filter((objective) => scope.objectives.includes(objective.number))
-      .map((objective) => objective.number),
-  ].join(', ')
-}
-
-/** One answered Question of the session. */
-interface Result {
-  item: PracticeItem
-  pointsEarned: number
-  pointsAvailable: number
-}
-
-/** Where a session starts: its Questions in order, and how far the learner already got. */
-interface SessionStart {
-  items: PracticeItem[]
-  results: Result[]
-  position: number
-  answer?: SubmittedAnswer
-  sessionId: string
-}
-
-/**
- * An unfinished session as it was saved: the same Questions in the same order, at the
- * same place. Its earlier answers come from the Attempts it recorded, for the summary.
- */
-function resumedSession(exam: Exam, scope: PracticeScope, attempts: Attempt[], resume: UnfinishedPractice): SessionStart {
-  const inScope = new Map(practiceItems(exam, scope, []).map((item) => [item.question.id, item]))
-  const items = resume.questionIds.flatMap((id) => inScope.get(id) ?? [])
-  const results = attempts
-    .filter((attempt) => attempt.sessionId === resume.sessionId)
-    .flatMap((attempt) => {
-      const item = inScope.get(attempt.questionId)
-      return item ? [{ item, pointsEarned: attempt.pointsEarned, pointsAvailable: attempt.pointsAvailable }] : []
-    })
-  return { items, results, position: resume.position, answer: resume.answer, sessionId: resume.sessionId }
-}
-
-function PracticeSession({
-  items: itemsAtStart,
-  results: resultsAtStart,
-  position: positionAtStart,
-  answer: answerAtStart,
-  sessionId: sessionIdAtStart,
+/** The session's Questions in turn, then its summary. */
+function PracticeQuestions({
+  start,
   returnTo,
   savedScope,
-}: SessionStart & {
+}: {
+  /** Gives the session to start or go on with. It is called once, so the session keeps its ID and the order of its Questions. */
+  start: () => PracticeSession
   returnTo: string
   savedScope: SavedScope
 }) {
-  /** The order is fixed when the session starts, so answering a Question does not move it. */
-  const [items] = useState(itemsAtStart)
-  const [sessionId] = useState(sessionIdAtStart)
-  const [position, setPosition] = useState(positionAtStart)
+  const [session] = useState(start)
+  const { sessionId, items } = session
+  const [position, setPosition] = useState(session.position)
   /** The learner's answer to the current Question, once submitted. */
-  const [answer, setAnswer] = useState<SubmittedAnswer | undefined>(answerAtStart)
-  const [results, setResults] = useState<Result[]>(resultsAtStart)
+  const [answer, setAnswer] = useState(session.answer)
+  const [results, setResults] = useState(session.results)
   const [ended, setEnded] = useState(false)
   const store = useLearnerStore()
   const [saveFailed, setSaveFailed] = useState(false)
@@ -217,7 +165,6 @@ function PracticeSession({
         // A new Question starts with a clean answer form.
         key={question.id}
         question={question}
-        interaction={interactionTypeFor(question)!}
         number={position + 1}
         total={items.length}
         objective={objective}
@@ -225,10 +172,10 @@ function PracticeSession({
         onSubmit={(value) => {
           setAnswer({ value })
           savePlace({ position, answer: { value } })
-          const { pointsEarned, pointsAvailable } = scoreAnswer(question, value)
-          setResults([...results, { item, pointsEarned, pointsAvailable }])
+          const points = scoreAnswer(question, value)
+          setResults([...results, { item, ...points }])
           store
-            .recordAttempt({ questionId: question.id, answer: value, pointsEarned, pointsAvailable, sessionId })
+            .recordAttempt({ questionId: question.id, answer: value, ...points, sessionId })
             .then(
               () => setSaveFailed(false),
               (error: unknown) => {
@@ -272,13 +219,7 @@ function PracticeSession({
 }
 
 /** The end of a session: Points earned, Questions answered, and both by Objective. */
-function PracticeSummary({ results, returnTo }: { results: Result[]; returnTo: string }) {
-  const total = tallyOf(results)
-  const byObjective = new Map<Objective, Result[]>()
-  for (const result of results) {
-    byObjective.set(result.item.objective, [...(byObjective.get(result.item.objective) ?? []), result])
-  }
-
+function PracticeSummary({ results, returnTo }: { results: PracticeResult[]; returnTo: string }) {
   return (
     <Card>
       <CardContent>
@@ -287,8 +228,8 @@ function PracticeSummary({ results, returnTo }: { results: Result[]; returnTo: s
             Practice summary
           </h2>
           <ul className="flex flex-wrap gap-2" aria-label="Session totals">
-            <li><Badge className="h-6 px-3 text-sm">{pointsText(total)}</Badge></li>
-            <li><Badge variant="outline" className="h-6 px-3 text-sm">{questionsText(total.questions)}</Badge></li>
+            <li><Badge className="h-6 px-3 text-sm">{pointsText(totalPoints(results))} earned</Badge></li>
+            <li><Badge variant="outline" className="h-6 px-3 text-sm">{questionsText(results.length)}</Badge></li>
           </ul>
 
           {results.length > 0 && (
@@ -301,18 +242,15 @@ function PracticeSummary({ results, returnTo }: { results: Result[]; returnTo: s
                 </tr>
               </thead>
               <tbody>
-                {[...byObjective].map(([objective, objectiveResults]) => {
-                  const tally = tallyOf(objectiveResults)
-                  return (
-                    <tr key={objective.number} className="border-t">
-                      <th scope="row" className="py-2 pr-3 font-normal">
-                        {objective.number} {objective.text}
-                      </th>
-                      <td className="py-2 pr-3">{tally.questions}</td>
-                      <td className="py-2">{tally.pointsEarned} of {tally.pointsAvailable}</td>
-                    </tr>
-                  )
-                })}
+                {resultsByObjective(results).map(({ objective, questions, pointsEarned, pointsAvailable }) => (
+                  <tr key={objective.number} className="border-t">
+                    <th scope="row" className="py-2 pr-3 font-normal">
+                      {objective.number} {objective.text}
+                    </th>
+                    <td className="py-2 pr-3">{questions}</td>
+                    <td className="py-2">{pointsEarned} of {pointsAvailable}</td>
+                  </tr>
+                ))}
               </tbody>
             </table>
           )}
@@ -326,25 +264,12 @@ function PracticeSummary({ results, returnTo }: { results: Result[]; returnTo: s
   )
 }
 
-function tallyOf(results: Result[]) {
-  return {
-    questions: results.length,
-    pointsEarned: results.reduce((sum, result) => sum + result.pointsEarned, 0),
-    pointsAvailable: results.reduce((sum, result) => sum + result.pointsAvailable, 0),
-  }
-}
-
-function pointsText({ pointsEarned, pointsAvailable }: { pointsEarned: number; pointsAvailable: number }) {
-  return `${pointsEarned} of ${pointsAvailable} Point${pointsAvailable === 1 ? '' : 's'} earned`
-}
-
 function questionsText(questions: number) {
   return `${questions} Question${questions === 1 ? '' : 's'} answered`
 }
 
 function QuestionCard({
   question,
-  interaction,
   number,
   total,
   objective,
@@ -353,7 +278,6 @@ function QuestionCard({
   next,
 }: {
   question: Question
-  interaction: InteractionType<Question, unknown>
   number: number
   total: number
   objective: Objective
@@ -361,6 +285,8 @@ function QuestionCard({
   onSubmit: (answer: unknown) => void
   next: React.ReactNode
 }) {
+  const { Answering } = interactionTypeFor(question)
+
   return (
     <Card>
       <CardContent className="flex flex-col gap-4">
@@ -370,7 +296,7 @@ function QuestionCard({
         <p className="font-medium">{question.prompt}</p>
 
         {answer === undefined ? (
-          <interaction.Answering question={question} onSubmit={onSubmit} />
+          <Answering question={question} onSubmit={onSubmit} />
         ) : (
           <QuestionFeedback
             question={question}

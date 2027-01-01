@@ -1,16 +1,13 @@
 import { screen } from '@testing-library/react'
 import { afterEach, expect, test, vi } from 'vitest'
 import { openLearnerStore } from '@/storage/learnerStore'
-import { renderApp } from './renderApp'
+import { answer as chooseAndSubmit, findFeedback, follow } from './learner'
+import { renderApp, type User } from './renderApp'
 
-async function practiseFirstQuestionOf1_1(user: ReturnType<typeof renderApp>['user'], answer: string) {
-  await user.click(await screen.findByRole('link', { name: /Example Certification/ }))
-  await user.click(await screen.findByRole('link', { name: /Example Exam One/ }))
-  await user.click(await screen.findByRole('link', { name: /Widgets/ }))
-  await user.click(await screen.findByRole('link', { name: 'Practise 1.1' }))
-  await user.click(await screen.findByRole('radio', { name: answer }))
-  await user.click(screen.getByRole('button', { name: 'Submit answer' }))
-  await screen.findByRole('region', { name: 'Feedback' })
+async function practiseFirstQuestionOf1_1(user: User, answer: string) {
+  await follow(user, 'Example Certification', 'Example Exam One', 'Widgets', 'Practise 1.1')
+  await chooseAndSubmit(user, answer)
+  await findFeedback()
 }
 
 afterEach(() => {

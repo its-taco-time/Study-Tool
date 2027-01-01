@@ -1,11 +1,10 @@
 import { screen, within } from '@testing-library/react'
 import { expect, test } from 'vitest'
-import type { Exam, Library } from '@/content/library'
 import type { PerformanceBasedQuestion, Question, SimulatedConfigForm } from '@/content/questions'
 import { openLearnerStore } from '@/storage/learnerStore'
-import { renderApp } from './renderApp'
-
-type User = ReturnType<typeof renderApp>['user']
+import { follow, submit } from './learner'
+import { libraryWith as subjectLibrary } from './libraries'
+import { renderApp, type User } from './renderApp'
 
 /** Four scored settings, one of which (guest access) is already correct. The channel is not scored. */
 const wirelessForm: SimulatedConfigForm = {
@@ -73,36 +72,17 @@ const scenario: PerformanceBasedQuestion = {
   ],
 }
 
-function libraryWith(question: Question): Library {
-  const exam: Exam = {
-    code: 'CFG-100',
-    name: 'Router Subject',
-    questionLimit: 1,
-    timeLimitMinutes: 90,
-    passMark: 500,
-    scale: { min: 100, max: 900 },
-    domains: [
-      {
-        number: '1.0',
-        name: 'Routers',
-        weighting: 100,
-        objectives: [{ number: '1.1', text: 'Set up routers', questions: [question] }],
-      },
-    ],
-  }
-  return { certifications: [{ id: 'router', name: 'Router Certification', exams: [exam] }] }
-}
+const libraryWith = (question: Question) =>
+  subjectLibrary({ certification: 'Router Certification', exam: 'Router Subject', domain: 'Routers' }, [question])
 
 async function openExam(user: User) {
-  await user.click(await screen.findByRole('link', { name: /Router Certification/ }))
-  await user.click(await screen.findByRole('link', { name: /Router Subject/ }))
+  await follow(user, 'Router Certification', 'Router Subject')
 }
 
 async function startPractice(question: Question = wirelessQuestion) {
   const app = renderApp({ library: libraryWith(question) })
   await openExam(app.user)
-  await app.user.click(await screen.findByRole('link', { name: /Routers/ }))
-  await app.user.click(await screen.findByRole('link', { name: 'Practise 1.1' }))
+  await follow(app.user, 'Routers', 'Practise 1.1')
   expect(await screen.findByText(question.prompt)).toBeInTheDocument()
   return app
 }
@@ -116,7 +96,6 @@ async function startMockExam(user: User) {
 const networkName = () => screen.getByRole('textbox', { name: 'Network name' })
 const securityMode = () => screen.getByRole('combobox', { name: 'Security mode' })
 const wps = () => screen.getByRole('switch', { name: 'WPS' })
-const submit = (user: User) => user.click(screen.getByRole('button', { name: 'Submit answer' }))
 
 async function type(user: User, name: string) {
   await user.clear(networkName())

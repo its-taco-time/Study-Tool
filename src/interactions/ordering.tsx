@@ -10,6 +10,7 @@ import { cn } from 'cn'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import type { Ordering } from '@/content/questions'
+import { isListOfStrings } from '@/content/shapes'
 import type { AnsweringProps, InteractionType } from './interactionType'
 import { useDragSensors } from './useDragSensors'
 
@@ -20,6 +21,11 @@ type ItemIds = string[]
 export const ordering: InteractionType<Ordering, ItemIds> = {
   Answering,
   Feedback,
+  // An order is whole: it has every item once.
+  fits: (question, answer) =>
+    isListOfStrings(answer) &&
+    answer.length === question.items.length &&
+    question.items.every((item) => answer.includes(item.id)),
   // The items are in some order from the start.
   isComplete: () => true,
   parts: (question) => question.answer.length,

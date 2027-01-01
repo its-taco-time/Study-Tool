@@ -4,7 +4,7 @@ import { useMockExams } from '@/storage/useLearnerStore'
 import { MockExamOutcome } from './MockExamOutcome'
 import { NotFoundScreen } from './NotFoundScreen'
 import { PageHeader } from './PageHeader'
-import { paths } from './paths'
+import { paths, trailTo } from './paths'
 
 /** The result of a Mock Exam the learner took earlier, to review again. */
 export function PastMockExamScreen() {
@@ -20,12 +20,7 @@ export function PastMockExamScreen() {
   return (
     <>
       <PageHeader
-        trail={[
-          { label: 'Certifications', to: paths.home() },
-          { label: certification.name, to: paths.certification(certification) },
-          { label: exam.name, to: paths.exam(certification, exam) },
-          { label: 'Mock Exam', to: paths.mockExam(certification, exam) },
-        ]}
+        trail={[...trailTo(certification, exam), { label: 'Mock Exam', to: paths.mockExam(certification, exam) }]}
         title={`Mock Exam on ${new Date(mockExam.finishedAt).toLocaleDateString()}`}
       />
       <MockExamOutcome

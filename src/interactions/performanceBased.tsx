@@ -1,6 +1,8 @@
 import { useId, useState } from 'react'
 import { Button } from '@/components/ui/button'
 import type { PerformanceBasedQuestion, Task } from '@/content/questions'
+import { pointsText } from '@/scoring/points'
+import { isRecord } from '@/content/shapes'
 import type { AnsweringProps, InteractionType } from './interactionType'
 import { interactionTypes } from './interactionTypes'
 
@@ -11,6 +13,12 @@ type TaskAnswers = Record<string, unknown>
 export const performanceBased: InteractionType<PerformanceBasedQuestion, TaskAnswers> = {
   Answering,
   Feedback,
+  // A Task added or removed since is no problem, but the others must still take the answer they were given.
+  fits: (question, answer) => {
+    if (!isRecord(answer)) return false
+    const answered = question.tasks.filter((task) => task.id in answer)
+    return answered.length > 0 && answered.every((task) => interactionTypeOf(task).fits(task, answer[task.id]))
+  },
   isComplete: (question, answer) => question.tasks.every((task) => isTaskComplete(task, answer)),
   parts: (question) => sum(question.tasks.map((task) => interactionTypeOf(task).parts(task))),
   score: (question, answer) => sum(question.tasks.map((task) => taskScore(task, answer))),
@@ -87,26 +95,29 @@ function Answering({
   )
 }
 
-/** Each Task with its Points, and the answer given against the answer key. */
-function Feedback({ question, answer = {} }: { question: PerformanceBasedQuestion; answer?: TaskAnswers }) {
+/** Each Task with its Points, and the answer given against the answer key. Without an answer, only the answer key. */
+function Feedback({ question, answer }: { question: PerformanceBasedQuestion; answer?: TaskAnswers }) {
   const headingId = useId()
 
   return (
     <ol className="flex flex-col gap-4" aria-label="Tasks">
       {question.tasks.map((task, position) => {
         const { Feedback: TaskFeedback, parts } = interactionTypeOf(task)
-        const available = parts(task)
         return (
           <li key={task.id}>
             <section aria-labelledby={`${headingId}-${position}`} className="flex flex-col gap-2 border-t pt-4">
               <h2 id={`${headingId}-${position}`} className="font-medium">
                 Task {position + 1}: {task.prompt}
               </h2>
-              <p className="text-sm tabular-nums">
-                {taskScore(task, answer)} of {available} Point{available === 1 ? '' : 's'}
-              </p>
-              {!(task.id in answer) && <p className="text-sm text-muted-foreground">You did not answer this Task.</p>}
-              <TaskFeedback question={task} answer={answer[task.id]} />
+              {answer && (
+                <p className="text-sm tabular-nums">
+                  {pointsText({ pointsEarned: taskScore(task, answer), pointsAvailable: parts(task) })}
+                </p>
+              )}
+              {answer && !(task.id in answer) && (
+                <p className="text-sm text-muted-foreground">You did not answer this Task.</p>
+              )}
+              <TaskFeedback question={task} answer={answer?.[task.id]} />
             </section>
           </li>
         )

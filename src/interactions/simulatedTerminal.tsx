@@ -3,6 +3,7 @@ import { cn } from 'cn'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import type { SimulatedTerminal, TerminalGoal } from '@/content/questions'
+import { isListOfStrings } from '@/content/shapes'
 import { commandFor, outputFor } from '@/content/terminalScript'
 import type { AnsweringProps, InteractionType } from './interactionType'
 
@@ -13,6 +14,7 @@ type CommandLines = string[]
 export const simulatedTerminal: InteractionType<SimulatedTerminal, CommandLines> = {
   Answering,
   Feedback,
+  fits: (_, answer) => isListOfStrings(answer),
   isComplete,
   parts: (question) => question.answer.length,
   score: (question, answer) => question.answer.filter((goal) => lineReaching(question, goal, answer) !== undefined).length,
@@ -69,6 +71,7 @@ function Answering({ question, initialAnswer, onChange, onSubmit }: AnsweringPro
           role="log"
           aria-label="Terminal"
           // Long output scrolls, so the keyboard must be able to reach it.
+          // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex
           tabIndex={0}
           className="max-h-80 overflow-auto p-3 pb-0"
         >
@@ -162,6 +165,7 @@ function Feedback({ question, answer }: { question: SimulatedTerminal; answer?: 
         })}
       </ul>
       {answer && (
+        // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- as above, it scrolls
         <section aria-label="Your terminal" tabIndex={0} className={cn(SCREEN, 'max-h-80 overflow-auto p-3 pb-0')}>
           <Transcript question={question} lines={answer} />
         </section>

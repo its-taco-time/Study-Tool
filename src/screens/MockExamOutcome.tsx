@@ -5,10 +5,11 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import { type Exam, findQuestion } from '@/content/library'
 import { useLibrary } from '@/content/useLibrary'
-import { scoreAnswer } from '@/interactions'
+import { answerFits, scoreAnswer } from '@/interactions'
 import { mockExamResult, mockExamResultByDomain, percentage } from '@/mockExam/mockExam'
+import { pointsText } from '@/scoring/points'
 import type { ScoredQuestion } from '@/storage/learnerStore'
-import { pointsText, QuestionFeedback } from './QuestionFeedback'
+import { QuestionFeedback } from './QuestionFeedback'
 
 interface MockExamOutcomeProps {
   exam: Exam
@@ -155,9 +156,11 @@ function ReviewedQuestion({ scored, number }: { scored: ScoredQuestion; number: 
   }
 
   // The Question Bank may have changed since an earlier Mock Exam was scored.
+  const isReadable = !scored.answer || answerFits(found.question, scored.answer.value)
   const correctedSince =
-    scored.answer !== undefined &&
-    pointsText(scoreAnswer(found.question, scored.answer.value)) !== pointsText(scored)
+    !isReadable ||
+    (scored.answer !== undefined &&
+      pointsText(scoreAnswer(found.question, scored.answer.value)) !== pointsText(scored))
 
   return (
     <Card size="sm">
@@ -174,6 +177,7 @@ function ReviewedQuestion({ scored, number }: { scored: ScoredQuestion; number: 
               {correctedSince && (
                 <p role="note" className="rounded-lg border p-3 text-sm">
                   This Question was corrected after this Mock Exam. It is shown as it is now, but your Points stay as they were.
+                  {!isReadable && ' Because of the change, your answer cannot be shown.'}
                 </p>
               )}
               <QuestionFeedback question={found.question} objective={found.objective} scored={scored} />

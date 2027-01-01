@@ -4,6 +4,7 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { initialValue, isCorrect, type FieldValue } from '@/content/configSettings'
 import type { ConfigField, SimulatedConfigForm } from '@/content/questions'
+import { isRecord } from '@/content/shapes'
 import type { AnsweringProps, InteractionType } from './interactionType'
 
 /** What every field on the form holds, by field id. */
@@ -13,10 +14,23 @@ type FieldValues = Record<string, FieldValue>
 export const simulatedConfigForm: InteractionType<SimulatedConfigForm, FieldValues> = {
   Answering,
   Feedback,
+  // A field added or removed since is no problem, but the others must still take what they were given.
+  fits: (question, answer) => {
+    if (!isRecord(answer)) return false
+    const given = question.fields.filter((field) => field.id in answer)
+    return given.length > 0 && given.every((field) => canHold(field, answer[field.id]))
+  },
   // Like a real settings screen, the form can be saved at any time, even with fields left empty.
   isComplete: () => true,
   parts: (question) => question.answer.length,
   score: (question, answer) => question.answer.filter((setting) => isCorrect(setting, answer[setting.field])).length,
+}
+
+function canHold(field: ConfigField, value: unknown) {
+  if (field.type === 'toggle') return typeof value === 'boolean'
+  if (field.type === 'text') return typeof value === 'string'
+  // A dropdown holds empty text until the learner picks an option.
+  return value === '' || field.options.some((option) => option.id === value)
 }
 
 function Answering({ question, initialAnswer, onChange, onSubmit }: AnsweringProps<SimulatedConfigForm, FieldValues>) {
@@ -40,6 +54,8 @@ function Answering({ question, initialAnswer, onChange, onSubmit }: AnsweringPro
         onSubmit(values)
       }}
     >
+      {/* The group only listens for keys pressed in its fields. */}
+      {/* oxlint-disable-next-line jsx-a11y/no-noninteractive-element-interactions */}
       <div
         role="group"
         aria-labelledby={titleId}
@@ -154,6 +170,8 @@ function FieldControl({
         <input
           id={id}
           type="checkbox"
+          // A checkbox gives its own checked state to screen readers.
+          // oxlint-disable-next-line jsx-a11y/role-has-required-aria-props
           role="switch"
           checked={value === true}
           onChange={(event) => onChange(event.target.checked)}

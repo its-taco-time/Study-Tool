@@ -53,6 +53,16 @@ export interface Library {
   certifications: Certification[]
 }
 
+/** Finds an Exam by its Certification's ID and its code. Each is undefined if the Library does not hold it. */
+export function findExam(
+  library: Library,
+  certificationId: string | undefined,
+  examCode: string | undefined,
+): { certification?: Certification; exam?: Exam } {
+  const certification = library.certifications.find((c) => c.id === certificationId)
+  return { certification, exam: certification?.exams.find((e) => e.code === examCode) }
+}
+
 /** Finds a Question by its ID, with the Exam and Objective it belongs to. Undefined if it has left the Question Bank. */
 export function findQuestion(
   library: Library,

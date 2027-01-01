@@ -23,7 +23,7 @@ import { MockExamHistory } from './MockExamHistory'
 import { MockExamOutcome } from './MockExamOutcome'
 import { NotFoundScreen } from './NotFoundScreen'
 import { PageHeader } from './PageHeader'
-import { paths } from './paths'
+import { paths, trailTo } from './paths'
 import { type MockExamLinkState, UnfinishedMockExamCard } from './UnfinishedMockExamCard'
 
 /** A Mock Exam for one Exam: what to expect, then its Questions with no feedback, then the result. */
@@ -34,11 +34,7 @@ export function MockExamScreen() {
   return (
     <>
       <PageHeader
-        trail={[
-          { label: 'Certifications', to: paths.home() },
-          { label: certification.name, to: paths.certification(certification) },
-          { label: exam.name, to: paths.exam(certification, exam) },
-        ]}
+        trail={trailTo(certification, exam)}
         title={`Mock Exam: ${exam.name}`}
       />
       <MockExam key={exam.code} certification={certification} exam={exam} />
@@ -65,15 +61,15 @@ function MockExam({ certification, exam }: { certification: Certification; exam:
   // The learner chose to resume, on the offer here or the one that led here.
   const resumeAtOnce = (location.state as MockExamLinkState | null)?.resume
   const resumed = unfinished && unfinished.exam === exam && unfinished.sessionId === resumeAtOnce ? unfinished : undefined
+  if (resumed && !started) setStarted(resumed)
   const session = started ?? resumed
 
   // The browser keeps a link's state across a reload, so it is cleared once used: a
   // reload then offers the Mock Exam again, instead of starting the clock unasked.
+  const linkIsUsed = started !== undefined && started.sessionId === resumeAtOnce
   useEffect(() => {
-    if (!resumed || started) return
-    setStarted(resumed)
-    void navigate(location.pathname, { replace: true, state: null })
-  }, [resumed, started, navigate, location.pathname])
+    if (linkIsUsed) void navigate(location.pathname, { replace: true, state: null })
+  }, [linkIsUsed, navigate, location.pathname])
 
   if (finished) {
     return <MockExamOutcome exam={exam} doneTo={paths.exam(certification, exam)} {...finished} saveFailed={saveFailed} />
@@ -304,7 +300,7 @@ function MockExamQuestions({
   }
 
   const question = questions[position]!
-  const { Answering } = interactionTypeFor(question)!
+  const { Answering } = interactionTypeFor(question)
 
   return (
     <Card>

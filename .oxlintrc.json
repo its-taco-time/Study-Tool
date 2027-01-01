@@ -1,0 +1,14 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "unicorn", "oxc", "react", "jsx-a11y", "import"],
+  "categories": { "correctness": "error" },
+  "options": { "reportUnusedDisableDirectives": "error" },
+  "rules": {
+    "react/rules-of-hooks": "error",
+    "react/exhaustive-deps": "error",
+    // A role on a plain element is deliberate here: <output> and <fieldset> bring layout of their own.
+    "jsx-a11y/prefer-tag-over-role": "off"
+  },
+  // The shadcn generator writes the files in src/components/ui.
+  "ignorePatterns": ["dist", "src/components/ui"]
+}

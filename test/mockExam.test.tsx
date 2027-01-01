@@ -3,24 +3,13 @@ import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import type { Exam, Library } from '@/content/library'
 import type { Question } from '@/content/questions'
 import { openLearnerStore } from '@/storage/learnerStore'
-import { renderApp } from './renderApp'
-
-type User = ReturnType<typeof renderApp>['user']
+import { follow } from './learner'
+import { rightOrWrong } from './libraries'
+import { renderApp, type User } from './renderApp'
 
 /** Single-answer choice Questions named after their Domain, such as "Widgets question 1". "Right" is correct. */
 function questions(domain: string, count: number): Question[] {
-  return Array.from({ length: count }, (_, index) => ({
-    id: `${domain}-${index + 1}`,
-    objective: '1.1',
-    type: 'single-answer-choice',
-    prompt: `${domain} question ${index + 1}`,
-    explanation: 'The right one is right.',
-    options: [
-      { id: 'right', text: 'Right' },
-      { id: 'wrong', text: 'Wrong', explanation: 'It is wrong.' },
-    ],
-    answer: 'right',
-  }))
+  return Array.from({ length: count }, (_, index) => rightOrWrong(`${domain}-${index + 1}`, `${domain} question ${index + 1}`))
 }
 
 /** A Library with one Exam: at most 10 Questions, Widgets 70% and Gadgets 30%, with the given Questions in each. */
@@ -46,9 +35,7 @@ function libraryWith(widgets: number, gadgets: number, facts: Partial<Exam> = {}
 }
 
 async function openMockExam(user: User) {
-  await user.click(await screen.findByRole('link', { name: /Mock Certification/ }))
-  await user.click(await screen.findByRole('link', { name: /Mock Subject/ }))
-  await user.click(await screen.findByRole('link', { name: 'Mock Exam' }))
+  await follow(user, 'Mock Certification', 'Mock Subject', 'Mock Exam')
 }
 
 async function startMockExam(user: User) {
@@ -341,6 +328,36 @@ describe('answers of every Interaction Type are kept when the learner moves on w
     expect(screen.getByRole('button', { name: 'Question 2, unanswered' })).toBeInTheDocument()
   })
 
+  const entries = (...ids: string[]) => ids.map((id) => ({ id, text: `Entry ${id}`, explanation: 'No.' }))
+  const multiple: Question = { ...base, type: 'multiple-answer-choice', prompt: 'Changed?', choose: 2, options: entries('b', 'c', 'd'), answer: ['b', 'c'] }
+  const ordered: Question = { ...base, type: 'ordering', prompt: 'Changed?', items: entries('b', 'a', 'c'), answer: ['a', 'b', 'c'] }
+  const task = (id: string) => ({ id, type: 'single-answer-choice' as const, prompt: `Task ${id}?`, options: entries('x', 'y'), answer: 'x' })
+  const scenario: Question = { ...base, type: 'performance-based', prompt: 'Changed?', tasks: [task('t1'), task('t2')] }
+
+  test.each([
+    ['is now of another Interaction Type', ordered, 'a'],
+    ['lost an option that was chosen', multiple, ['a', 'b']],
+    ['gained an item to put in order', ordered, ['a', 'b']],
+    ['is now a scenario with other Tasks', scenario, { other: 'x' }],
+    ['gained a Task', scenario, { t1: 'x' }],
+  ])('a Question is unanswered in a resumed Mock Exam if an app update means that it %s', async (_, question, given) => {
+    const library = libraryWith(12, 8)
+    await openLearnerStore().saveMockExam({
+      sessionId: 'before', certificationId: 'mock', examCode: 'MCK-100', questionIds: ['Widgets-1', 'Gadgets-1'],
+      answers: [
+        { questionId: 'Widgets-1', answer: given, complete: true, answeredAt: new Date().toISOString() },
+        { questionId: 'Gadgets-1', answer: 'right', complete: true, answeredAt: new Date().toISOString() },
+      ],
+      position: 0, timeUsed: 1000,
+    })
+    library.certifications[0]!.exams[0]!.domains[0]!.objectives[0]!.questions[0] = { ...question, id: 'Widgets-1' }
+    const { user } = renderApp({ library })
+    await user.click(await screen.findByRole('button', { name: 'Resume' }))
+    expect(await screen.findByText('Changed?')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Question 1, unanswered' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Question 2, answered' })).toBeInTheDocument()
+  })
+
   test('matching counts as answered only with every target filled', async () => {
     const { user, leaveAndReturn, status } = await startWith({
       ...base, type: 'matching', prompt: 'Match each animal to its sound.',
@@ -560,8 +577,7 @@ describe('the countdown', () => {
     await answer(user, 'Right')
 
     await user.click(screen.getByRole('link', { name: 'Mock Subject' }))
-    await user.click(await screen.findByRole('link', { name: /Widgets/ }))
-    await user.click(await screen.findByRole('link', { name: 'Practise 1.1' }))
+    await follow(user, 'Widgets', 'Practise 1.1')
     await screen.findByText('Question 1 of 1')
     pass(60)
     answeredAt.push(new Date().toISOString())
@@ -623,8 +639,7 @@ describe('the countdown', () => {
     await startMockExam(user)
     await answer(user, 'Right')
     await user.click(screen.getByRole('link', { name: 'Mock Certification' }))
-    await user.click(await screen.findByRole('link', { name: /Other Subject/ }))
-    await user.click(await screen.findByRole('link', { name: 'Mock Exam' }))
+    await follow(user, 'Other Subject', 'Mock Exam')
 
     expect(await offer()).toHaveTextContent('Mock Subject. Question 2 of 10')
     expect(screen.queryByRole('button', { name: 'Start Mock Exam' })).not.toBeInTheDocument()
@@ -663,9 +678,8 @@ describe('the countdown', () => {
 
   /** Opens the app again, and checks that it has no Mock Exam to resume. */
   async function expectNoOffer(library: Library) {
-    const { unmount } = renderApp({ library })
-    await screen.findByRole('heading', { name: 'Certifications' })
-    await new Promise((resolve) => setTimeout(resolve, 50))
+    const { unmount, settled } = renderApp({ library })
+    await settled()
     expect(screen.queryByRole('region', { name: 'Unfinished Mock Exam' })).not.toBeInTheDocument()
     unmount()
   }

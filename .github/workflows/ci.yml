@@ -1,6 +1,6 @@
 name: Check pull request
 
-# Runs the same checks as the deploy, before merging, so a PR that breaks
+# Runs the deploy's checks and more (lint, and tests in a browser), before merging, so a PR that breaks
 # main (alone or together with another merged PR) is caught early.
 on:
   pull_request:
@@ -23,7 +23,11 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - run: npm run lint
       - run: npm run typecheck
       - run: npm test
       # The build also runs the Question Bank check.
       - run: npm run build
+      # These use the built app, in a real browser.
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:browser

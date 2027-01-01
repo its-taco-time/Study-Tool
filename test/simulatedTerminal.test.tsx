@@ -1,11 +1,10 @@
 import { screen, within } from '@testing-library/react'
 import { expect, test } from 'vitest'
-import type { Library } from '@/content/library'
 import type { Question, SimulatedTerminal } from '@/content/questions'
 import { openLearnerStore } from '@/storage/learnerStore'
-import { renderApp } from './renderApp'
-
-type User = ReturnType<typeof renderApp>['user']
+import { follow, submit } from './learner'
+import { libraryWith as subjectLibrary, rightOrWrong } from './libraries'
+import { renderApp, type User } from './renderApp'
 
 /** Two Parts: a command that must be run, and a result that either of two commands gives. */
 const terminal: SimulatedTerminal = {
@@ -28,53 +27,19 @@ const terminal: SimulatedTerminal = {
 
 const standalone: Question = { ...terminal, objective: '1.1', explanation: 'The /all switch adds the physical address.' }
 
-const choice: Question = {
-  id: 'choice-1',
-  objective: '1.1',
-  type: 'single-answer-choice',
-  prompt: 'Which one is right?',
-  explanation: 'The right one is right.',
-  options: [
-    { id: 'right', text: 'Right' },
-    { id: 'wrong', text: 'Wrong', explanation: 'It is wrong.' },
-  ],
-  answer: 'right',
-}
+const choice = rightOrWrong('choice-1', 'Which one is right?')
 
-function libraryWith(questions: Question[]): Library {
-  return {
-    certifications: [
-      {
-        id: 'support',
-        name: 'Support Certification',
-        exams: [
-          {
-            code: 'SUP-100',
-            name: 'Command Subject',
-            questionLimit: questions.length,
-            timeLimitMinutes: 90,
-            passMark: 500,
-            scale: { min: 100, max: 900 },
-            domains: [
-              { number: '1.0', name: 'Commands', weighting: 100, objectives: [{ number: '1.1', text: 'Use commands', questions }] },
-            ],
-          },
-        ],
-      },
-    ],
-  }
-}
+const libraryWith = (questions: Question[]) =>
+  subjectLibrary({ certification: 'Support Certification', exam: 'Command Subject', domain: 'Commands' }, questions)
 
 async function openExam(user: User) {
-  await user.click(await screen.findByRole('link', { name: /Support Certification/ }))
-  await user.click(await screen.findByRole('link', { name: /Command Subject/ }))
+  await follow(user, 'Support Certification', 'Command Subject')
 }
 
 async function startPractice(question: Question = standalone) {
   const app = renderApp({ library: libraryWith([question]) })
   await openExam(app.user)
-  await app.user.click(await screen.findByRole('link', { name: /Commands/ }))
-  await app.user.click(await screen.findByRole('link', { name: 'Practise 1.1' }))
+  await follow(app.user, 'Commands', 'Practise 1.1')
   expect(await screen.findByText(question.prompt)).toBeInTheDocument()
   return app
 }
@@ -84,7 +49,6 @@ async function run(user: User, command: string) {
 }
 
 const log = () => screen.getByRole('log', { name: 'Terminal' })
-const submit = (user: User) => user.click(screen.getByRole('button', { name: 'Submit answer' }))
 const feedback = () => within(screen.getByRole('region', { name: 'Feedback' }))
 
 test('learner runs the required commands, sees their output and earns one Point for each Part', async () => {

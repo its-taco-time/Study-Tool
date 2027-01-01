@@ -118,6 +118,11 @@ export interface UnfinishedMockExam {
 }
 
 export interface LearnerStore {
+  /**
+   * Calls the listener once a newer version of the app, in another tab, has taken over the saved data.
+   * From then on, nothing can be read or saved here. Returns a function that stops listening.
+   */
+  onReplaced(listener: () => void): () => void
   recordAttempt(attempt: NewAttempt): Promise<Attempt>
   /** Every Attempt recorded, oldest first. */
   attempts(): Promise<Attempt[]>
@@ -172,12 +177,17 @@ export function openLearnerStore(name = 'study-tool'): LearnerStore {
   // Every operation awaits this same promise, so their transactions start in
   // the order the operations were called, and IndexedDB keeps that order:
   // reading Attempts straight after recording one sees it.
-  const ready = openDatabase(name).then(async (db) => ({ db, deviceId: await deviceIdOf(db) }))
+  const ready = openDatabase(name, () => {
+    isReplaced = true
+    replacedListeners.forEach((listener) => listener())
+  }).then(async (db) => ({ db, deviceId: await deviceIdOf(db) }))
   /** Attempts recorded on this device keep their order even within one millisecond. */
   let lastAnsweredAt = 0
   /** Reports made on this device keep their order even within one millisecond. */
   let lastReportedAt = 0
   let askedForPersistence = false
+  let isReplaced = false
+  const replacedListeners = new Set<() => void>()
 
   function attemptFrom(newAttempt: NewAttempt, deviceId: string): Attempt {
     // A time that is given is kept, even if later Attempts are already recorded.
@@ -194,6 +204,14 @@ export function openLearnerStore(name = 'study-tool'): LearnerStore {
   }
 
   return {
+    onReplaced(listener) {
+      replacedListeners.add(listener)
+      if (isReplaced) listener()
+      return () => {
+        replacedListeners.delete(listener)
+      }
+    },
+
     async recordAttempt(newAttempt) {
       const { db, deviceId } = await ready
       const attempt = attemptFrom(newAttempt, deviceId)
@@ -304,7 +322,7 @@ async function askForPersistentStorage(): Promise<void> {
   }
 }
 
-function openDatabase(name: string): Promise<IDBDatabase> {
+async function openDatabase(name: string, onReplaced: () => void): Promise<IDBDatabase> {
   const opening = indexedDB.open(name, DATABASE_VERSION)
   opening.onupgradeneeded = (event) => {
     const db = opening.result
@@ -318,7 +336,13 @@ function openDatabase(name: string): Promise<IDBDatabase> {
     if (event.oldVersion < 4) db.createObjectStore(MOCK_EXAM)
     if (event.oldVersion < 5) db.createObjectStore(MOCK_EXAMS, { keyPath: 'id' })
   }
-  return request(opening)
+  const db = await request<IDBDatabase>(opening)
+  // A newer version of the app, open in another tab, cannot upgrade the database while this one holds it.
+  db.onversionchange = () => {
+    db.close()
+    onReplaced()
+  }
+  return db
 }
 
 /** This device's ID, made the first time the database is opened. */

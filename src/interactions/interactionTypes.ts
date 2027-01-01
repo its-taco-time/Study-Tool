@@ -1,4 +1,4 @@
-import type { Interaction } from '@/content/questions'
+import type { Interaction, InteractionOfType } from '@/content/questions'
 import type { InteractionType } from './interactionType'
 import { hotspot } from './hotspot'
 import { matching } from './matching'
@@ -7,8 +7,6 @@ import { ordering } from './ordering'
 import { simulatedConfigForm } from './simulatedConfigForm'
 import { simulatedTerminal } from './simulatedTerminal'
 import { singleAnswerChoice } from './singleAnswerChoice'
-
-type InteractionOfType<T extends Interaction['type']> = Extract<Interaction, { type: T }>
 
 /**
  * Every Interaction Type the app can present, by its `type` in the Question Bank.

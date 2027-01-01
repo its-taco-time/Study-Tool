@@ -1,5 +1,6 @@
 import type { Certification, Domain, Exam } from '@/content/library'
 import { type PracticeScope, scopeSearch } from '@/practice/practiceScope'
+import type { Crumb } from './PageHeader'
 
 export const paths = {
   home: () => '/',
@@ -15,4 +16,12 @@ export const paths = {
   mockExam: (certification: Certification, exam: Exam) => `${paths.exam(certification, exam)}/mock-exam`,
   mockExamResult: (certification: Certification, exam: Exam, mockExamId: string) =>
     `${paths.mockExam(certification, exam)}/${encodeURIComponent(mockExamId)}`,
+}
+
+/** The trail from the start screen down to the Certification or Exam given, for the page header. */
+export function trailTo(certification?: Certification, exam?: Exam): Crumb[] {
+  const trail = [{ label: 'Certifications', to: paths.home() }]
+  if (certification) trail.push({ label: certification.name, to: paths.certification(certification) })
+  if (certification && exam) trail.push({ label: exam.name, to: paths.exam(certification, exam) })
+  return trail
 }

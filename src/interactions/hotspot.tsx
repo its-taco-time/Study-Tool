@@ -4,6 +4,7 @@ import { CrosshairIcon } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import type { Hotspot, HotspotImage, HotspotRegion } from '@/content/questions'
+import { isRecord } from '@/content/shapes'
 import type { AnsweringProps, InteractionType } from './interactionType'
 
 /** A place the learner marked, in whole units of the image's size, measured from its top left. */
@@ -24,17 +25,23 @@ const ARROWS: Partial<Record<string, Mark>> = {
 export const hotspot: InteractionType<Hotspot, Mark[]> = {
   Answering,
   Feedback,
+  fits: (question, answer) =>
+    Array.isArray(answer) && answer.every((mark) => isMark(mark) && isInside(mark, { x: 0, y: 0, ...question.image })),
   isComplete,
   parts: (question) => question.regions.length,
   // The marks are in no order, and two marks in one region find it only once.
   score: (question, answer) => question.regions.filter((region) => answer.some((mark) => isInside(mark, region))).length,
 }
 
+function isMark(value: unknown): value is Mark {
+  return isRecord(value) && typeof value.x === 'number' && typeof value.y === 'number'
+}
+
 function isComplete(question: Hotspot, answer: Mark[]) {
   return answer.length === question.regions.length
 }
 
-function isInside(mark: Mark, region: HotspotRegion) {
+function isInside(mark: Mark, region: Pick<HotspotRegion, 'x' | 'y' | 'width' | 'height'>) {
   return (
     mark.x >= region.x && mark.x < region.x + region.width && mark.y >= region.y && mark.y < region.y + region.height
   )

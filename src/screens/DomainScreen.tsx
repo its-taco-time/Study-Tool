@@ -3,13 +3,12 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import { useRouteContent } from '@/content/useLibrary'
-import { practisableQuestions } from '@/interactions'
 import { domainProgress, objectiveProgress } from '@/progress/progress'
 import { useAttempts } from '@/storage/useLearnerStore'
 import { NotFoundScreen } from './NotFoundScreen'
 import { PageHeader } from './PageHeader'
 import type { PracticeLinkState } from './PracticeScreen'
-import { paths } from './paths'
+import { paths, trailTo } from './paths'
 import { ProgressSummary } from './ProgressSummary'
 
 export function DomainScreen() {
@@ -21,18 +20,14 @@ export function DomainScreen() {
   return (
     <>
       <PageHeader
-        trail={[
-          { label: 'Certifications', to: paths.home() },
-          { label: certification.name, to: paths.certification(certification) },
-          { label: exam.name, to: paths.exam(certification, exam) },
-        ]}
+        trail={trailTo(certification, exam)}
         title={`${domain.number} ${domain.name}`}
       >
         <p className="text-sm text-muted-foreground">{domain.weighting}% of the Exam</p>
         <section aria-label="Domain progress">
           {attempts && <ProgressSummary progress={domainProgress(domain, attempts)} />}
         </section>
-        {domain.objectives.some((objective) => practisableQuestions(objective).length > 0) && (
+        {domain.objectives.some((objective) => objective.questions.length > 0) && (
           <Button asChild className="self-start">
             <Link to={paths.practice(certification, exam, { domains: [domain.number], objectives: [] })} state={returnHere}>
               Practise this Domain
@@ -51,7 +46,7 @@ export function DomainScreen() {
                   <span>{objective.text}</span>
                   {attempts && <ProgressSummary progress={objectiveProgress(objective, attempts)} />}
                 </div>
-                {practisableQuestions(objective).length > 0 && (
+                {objective.questions.length > 0 && (
                   <Button asChild variant="outline" size="sm" className="shrink-0 self-center">
                     <Link
                       to={paths.practice(certification, exam, { domains: [], objectives: [objective.number] })}

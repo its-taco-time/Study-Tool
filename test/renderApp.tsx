@@ -1,4 +1,4 @@
-import { render } from '@testing-library/react'
+import { act, render } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { App } from '@/App'
 import { type Library, loadLibrary } from '@/content/library'
@@ -8,6 +8,13 @@ import type { AppUpdate } from '@/pwa/appUpdate'
 /** Small content written for the tests, in the same layout as /content. */
 const testContentFiles = import.meta.glob('./content/**/*.json', { eager: true, import: 'default' })
 
+export type User = ReturnType<typeof userEvent.setup>
+
+/** A new copy of the test content, which a test may change. */
+export function testLibrary(): Library {
+  return structuredClone(loadLibrary(testContentFiles))
+}
+
 /**
  * Opens the app at its start screen, as the learner would. Each test starts with empty storage;
  * calling this again in the same test reopens the app over the same storage.
@@ -16,11 +23,24 @@ const testContentFiles = import.meta.glob('./content/**/*.json', { eager: true, 
  */
 export function renderApp({
   update,
-  library = loadLibrary(testContentFiles),
+  library = testLibrary(),
   reload = false,
 }: { update?: AppUpdate; library?: Library; reload?: boolean } = {}) {
   if (!reload) window.location.hash = ''
   const user = userEvent.setup()
-  const { unmount } = render(<App library={library} store={openLearnerStore()} update={update} />)
-  return { user, unmount }
+  const store = openLearnerStore()
+  const { unmount } = render(<App library={library} store={store} update={update} />)
+
+  /**
+   * Waits until the app has read the sessions it could offer to resume, and shown the result. The store
+   * answers in order, so a read made now ends after the app's own. Use it to check that no offer appears.
+   */
+  async function settled() {
+    await act(async () => {
+      await store.unfinishedPractice()
+      await store.unfinishedMockExam()
+    })
+  }
+
+  return { user, unmount, settled }
 }

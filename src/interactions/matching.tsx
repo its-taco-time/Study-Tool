@@ -12,6 +12,7 @@ import { cn } from 'cn'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import type { Matching, MatchingEntry } from '@/content/questions'
+import { isRecord } from '@/content/shapes'
 import type { AnsweringProps, InteractionType } from './interactionType'
 import { useDragSensors } from './useDragSensors'
 
@@ -22,6 +23,13 @@ type Placements = Record<string, string>
 export const matching: InteractionType<Matching, Placements> = {
   Answering,
   Feedback,
+  fits: (question, answer) =>
+    isRecord(answer) &&
+    Object.entries(answer).every(
+      ([targetId, optionId]) =>
+        question.targets.some((target) => target.id === targetId) &&
+        question.options.some((option) => option.id === optionId),
+    ),
   isComplete,
   parts: (question) => question.answer.length,
   score: (question, answer) => question.answer.filter((pair) => answer[pair.target] === pair.option).length,

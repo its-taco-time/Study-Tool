@@ -1,9 +1,8 @@
 import { screen, within } from '@testing-library/react'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import { loadLibrary } from '@/content/library'
-import { renderApp } from './renderApp'
-
-type User = ReturnType<typeof renderApp>['user']
+import { follow } from './learner'
+import { renderApp, type User } from './renderApp'
 
 const ALT = 'Diagram of a widget'
 
@@ -71,10 +70,7 @@ afterEach(() => {
 
 async function startPractice(question: { prompt: string }) {
   const app = renderApp({ library: libraryWith(question) })
-  await app.user.click(await screen.findByRole('link', { name: /Hotspot Certification/ }))
-  await app.user.click(await screen.findByRole('link', { name: /Hotspot Subject/ }))
-  await app.user.click(await screen.findByRole('link', { name: /Parts/ }))
-  await app.user.click(await screen.findByRole('link', { name: 'Practise 1.1' }))
+  await follow(app.user, 'Hotspot Certification', 'Hotspot Subject', 'Parts', 'Practise 1.1')
   expect(await screen.findByText(question.prompt)).toBeInTheDocument()
   return app
 }
@@ -199,9 +195,7 @@ test('hotspots work as Tasks, and keep their marks when the learner goes back', 
 
 test('the Mock Exam review of an unanswered hotspot shows the correct place', async () => {
   const { user } = renderApp({ library: libraryWith(findSprocket) })
-  await user.click(await screen.findByRole('link', { name: /Hotspot Certification/ }))
-  await user.click(await screen.findByRole('link', { name: /Hotspot Subject/ }))
-  await user.click(await screen.findByRole('link', { name: 'Mock Exam' }))
+  await follow(user, 'Hotspot Certification', 'Hotspot Subject', 'Mock Exam')
   await user.click(await screen.findByRole('button', { name: 'Start Mock Exam' }))
   await user.click(screen.getByRole('button', { name: 'Review answers' }))
   await user.click(screen.getByRole('button', { name: 'Submit Mock Exam' }))
@@ -229,9 +223,7 @@ test('arrow keys with Alt are left to the browser', async () => {
 
 test('a resumed Mock Exam keeps the marks and scores them', async () => {
   const { user, unmount } = renderApp({ library: libraryWith(findBoth) })
-  await user.click(await screen.findByRole('link', { name: /Hotspot Certification/ }))
-  await user.click(await screen.findByRole('link', { name: /Hotspot Subject/ }))
-  await user.click(await screen.findByRole('link', { name: 'Mock Exam' }))
+  await follow(user, 'Hotspot Certification', 'Hotspot Subject', 'Mock Exam')
   await user.click(await screen.findByRole('button', { name: 'Start Mock Exam' }))
   await press(user, ON_SPROCKET)
   unmount()

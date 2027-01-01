@@ -1,21 +1,17 @@
 import { screen, within } from '@testing-library/react'
 import { expect, test } from 'vitest'
+import type { Library } from '@/content/library'
 import { openLearnerStore } from '@/storage/learnerStore'
-import { renderApp } from './renderApp'
-
-type User = ReturnType<typeof renderApp>['user']
+import { answer as chooseAndSubmit, findFeedback, follow } from './learner'
+import { renderApp, testLibrary, type User } from './renderApp'
 
 async function startPracticeOnObjective1_1(user: User) {
-  await user.click(await screen.findByRole('link', { name: /Example Certification/ }))
-  await user.click(await screen.findByRole('link', { name: /Example Exam One/ }))
-  await user.click(await screen.findByRole('link', { name: /Widgets/ }))
-  await user.click(await screen.findByRole('link', { name: 'Practise 1.1' }))
+  await follow(user, 'Example Certification', 'Example Exam One', 'Widgets', 'Practise 1.1')
 }
 
 async function answer(user: User, option: string) {
-  await user.click(await screen.findByRole('radio', { name: option }))
-  await user.click(screen.getByRole('button', { name: 'Submit answer' }))
-  await screen.findByRole('region', { name: 'Feedback' })
+  await chooseAndSubmit(user, option)
+  await findFeedback()
 }
 
 /** The offer to resume an unfinished Practice session, shown when the app opens. */
@@ -57,9 +53,8 @@ test('learner answers some Questions, the app is closed, then resumes at the sam
   expect(attempts[1]!.sessionId).toBe(attempts[0]!.sessionId)
 
   // A finished Practice session is not offered again.
-  renderApp()
-  await screen.findByRole('heading', { name: 'Certifications' })
-  await new Promise((resolve) => setTimeout(resolve, 50))
+  const last = renderApp()
+  await last.settled()
   expect(screen.queryByRole('region', { name: 'Unfinished Practice' })).not.toBeInTheDocument()
 })
 
@@ -98,9 +93,8 @@ test('discarding an unfinished session starts fresh and keeps the Attempts alrea
   second.unmount()
 
   // Nothing is offered once the session is discarded.
-  renderApp()
-  await screen.findByRole('heading', { name: 'Certifications' })
-  await new Promise((resolve) => setTimeout(resolve, 50))
+  const last = renderApp()
+  await last.settled()
   expect(screen.queryByRole('region', { name: 'Unfinished Practice' })).not.toBeInTheDocument()
 
   expect(await openLearnerStore().attempts()).toEqual([
@@ -111,9 +105,7 @@ test('discarding an unfinished session starts fresh and keeps the Attempts alrea
 /** Closes Practice on the whole Exam at its second Question, reopens the app, resumes, and moves on to the third. */
 async function resumeAndReachThirdQuestion() {
   const first = renderApp()
-  await first.user.click(await screen.findByRole('link', { name: /Example Certification/ }))
-  await first.user.click(await screen.findByRole('link', { name: /Example Exam One/ }))
-  await first.user.click(await screen.findByRole('link', { name: 'Practise the whole Exam' }))
+  await follow(first.user, 'Example Certification', 'Example Exam One', 'Practise the whole Exam')
   await answer(first.user, 'It widgets')
   await first.user.click(screen.getByRole('button', { name: 'Next Question' }))
   first.unmount()
@@ -155,13 +147,13 @@ test('going Back from a resumed session offers it again from the latest Question
 })
 
 test('going Back from a resumed session that the learner ended does not offer it again', async () => {
-  const { user } = await resumeAndReachThirdQuestion()
+  const { user, settled } = await resumeAndReachThirdQuestion()
   await user.click(screen.getByRole('button', { name: 'End Practice' }))
   await screen.findByText('2 Questions answered')
 
   window.history.back()
   await screen.findByRole('heading', { name: 'Certifications' })
-  await new Promise((resolve) => setTimeout(resolve, 50))
+  await settled()
   expect(screen.queryByRole('region', { name: 'Unfinished Practice' })).not.toBeInTheDocument()
 })
 
@@ -219,4 +211,79 @@ test('changing the scope in the address starts a new session on that scope', asy
   window.location.hash = '#/example-certification/EXM-100/practice?objective=1.2'
   expect(await screen.findByRole('heading', { name: 'Practice: 1.2' })).toBeInTheDocument()
   expect(await screen.findByText('Which tools are needed to install a widget?')).toBeInTheDocument()
+})
+
+/** The test content after an app update that removed some Questions from Objective 1.1. */
+function libraryWithout(...questionIds: string[]): Library {
+  const library = testLibrary()
+  const objective = library.certifications[0]!.exams[0]!.domains[0]!.objectives[0]!
+  objective.questions = objective.questions.filter((question) => !questionIds.includes(question.id))
+  return library
+}
+
+test('a session resumes at the same Question after an app update removed an earlier one', async () => {
+  const resumed = await resumeAndReachThirdQuestion()
+  resumed.unmount()
+
+  const { user } = renderApp({ library: libraryWithout('exm-100-1.1-001') })
+  const offer = await resumeOffer()
+  expect(within(offer).getByText(/Question 2 of 3/)).toBeInTheDocument()
+  await user.click(within(offer).getByRole('button', { name: 'Resume' }))
+  expect(await screen.findByText('Question 2 of 3')).toBeInTheDocument()
+  expect(screen.getByText('Which tools are needed to install a widget?')).toBeInTheDocument()
+})
+
+test('a session goes on at the next Question, not answered yet, after an app update removed the one on screen', async () => {
+  const first = renderApp()
+  await startPracticeOnObjective1_1(first.user)
+  await answer(first.user, 'It widgets')
+  first.unmount()
+
+  const { user } = renderApp({ library: libraryWithout('exm-100-1.1-001') })
+  await user.click(within(await resumeOffer()).getByRole('button', { name: 'Resume' }))
+  expect(await screen.findByText('Question 1 of 1')).toBeInTheDocument()
+  expect(screen.getByText('Which part turns a widget?')).toBeInTheDocument()
+  expect(screen.queryByRole('region', { name: 'Feedback' })).not.toBeInTheDocument()
+})
+
+test('a session is not offered once an app update has removed every Question that was left', async () => {
+  const first = renderApp()
+  await startPracticeOnObjective1_1(first.user)
+  await answer(first.user, 'It widgets')
+  await first.user.click(screen.getByRole('button', { name: 'Next Question' }))
+  await screen.findByText('Question 2 of 2')
+  first.unmount()
+
+  const { settled } = renderApp({ library: libraryWithout('exm-100-1.1-002') })
+  await settled()
+  expect(screen.queryByRole('region', { name: 'Unfinished Practice' })).not.toBeInTheDocument()
+})
+
+test('a Question is asked again if an app update changed how it is answered', async () => {
+  const first = renderApp()
+  await startPracticeOnObjective1_1(first.user)
+  await answer(first.user, 'It widgets')
+  first.unmount()
+
+  const library = testLibrary()
+  library.certifications[0]!.exams[0]!.domains[0]!.objectives[0]!.questions[0] = {
+    id: 'exm-100-1.1-001',
+    objective: '1.1',
+    type: 'performance-based',
+    prompt: 'A widget has stopped.',
+    explanation: 'It needs a push.',
+    tasks: [{ id: 'push', type: 'single-answer-choice', prompt: 'What now?', options: [{ id: 'a', text: 'Push it' }, { id: 'b', text: 'Wait', explanation: 'No.' }], answer: 'a' }],
+  }
+  const second = renderApp({ library })
+  await second.user.click(within(await resumeOffer()).getByRole('button', { name: 'Resume' }))
+  expect(await screen.findByText('A widget has stopped.')).toBeInTheDocument()
+  await answer(second.user, 'Push it')
+  second.unmount()
+
+  const { user } = renderApp({ library })
+  await user.click(within(await resumeOffer()).getByRole('button', { name: 'Resume' }))
+  await findFeedback()
+  await user.click(screen.getByRole('button', { name: 'End Practice' }))
+  // The earlier answer was to another form of the same Question, so it is not counted as well.
+  expect(await screen.findByText('1 Question answered')).toBeInTheDocument()
 })

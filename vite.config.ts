@@ -30,7 +30,7 @@ function questionBankCheck(): Plugin {
 
 /**
  * Makes the app installable and fully usable offline. The service worker pre-caches every built
- * file, which includes the whole Question Bank (it is bundled into the JavaScript). A new version
+ * file that the app uses, which includes the whole Question Bank (it is bundled into the JavaScript). A new version
  * waits until the learner accepts the update prompt.
  */
 function offlineApp() {
@@ -57,6 +57,8 @@ function offlineApp() {
     },
     workbox: {
       globPatterns: ['**/*.{html,js,css,woff2,svg}'],
+      // The app is in English, so it does not need the font's letters for other languages.
+      globIgnores: ['**/geist-{cyrillic,cyrillic-ext,latin-ext,vietnamese}-*.woff2'],
       // The Question Bank makes the main bundle large; it must still be pre-cached.
       maximumFileSizeToCacheInBytes: 20 * 1024 * 1024,
       cleanupOutdatedCaches: true,

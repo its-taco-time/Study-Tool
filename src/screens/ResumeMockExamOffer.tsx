@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { useLocation, useMatch } from 'react-router'
 import { useUnfinishedMockExam } from '@/mockExam/useUnfinishedMockExam'
 import { UnfinishedMockExamCard } from './UnfinishedMockExamCard'
@@ -17,9 +17,7 @@ export function ResumeMockExamOffer() {
 
   // Back can return to the launch location, but by then the offer may be out of date.
   const elsewhere = location.key !== launchLocation
-  useEffect(() => {
-    if (elsewhere) setMovedOn(true)
-  }, [elsewhere])
+  if (elsewhere && !movedOn) setMovedOn(true)
 
   if (!unfinished || elsewhere || movedOn || onMockExamScreen) return null
 
