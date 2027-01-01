@@ -43,6 +43,8 @@ function Answering({ question, initialAnswer, onChange, onSubmit }: AnsweringPro
         onSubmit(values)
       }}
     >
+      {/* The group only listens for keys pressed in its fields. */}
+      {/* oxlint-disable-next-line jsx-a11y/no-noninteractive-element-interactions */}
       <div
         role="group"
         aria-labelledby={titleId}
@@ -157,6 +159,8 @@ function FieldControl({
         <input
           id={id}
           type="checkbox"
+          // A checkbox gives its own checked state to screen readers.
+          // oxlint-disable-next-line jsx-a11y/role-has-required-aria-props
           role="switch"
           checked={value === true}
           onChange={(event) => onChange(event.target.checked)}

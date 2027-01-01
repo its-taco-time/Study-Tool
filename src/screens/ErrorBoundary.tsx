@@ -31,6 +31,8 @@ class Boundary extends Component<BoundaryProps, { failed: boolean }> {
   }
 
   componentDidUpdate(previous: BoundaryProps) {
+    // Resetting before drawing would lose the failure of the new screen, and resetting by key would restart working screens.
+    // oxlint-disable-next-line react/no-did-update-set-state
     if (this.state.failed && previous.locationKey !== this.props.locationKey) this.setState({ failed: false })
   }
 

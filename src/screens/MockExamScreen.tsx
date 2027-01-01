@@ -61,15 +61,15 @@ function MockExam({ certification, exam }: { certification: Certification; exam:
   // The learner chose to resume, on the offer here or the one that led here.
   const resumeAtOnce = (location.state as MockExamLinkState | null)?.resume
   const resumed = unfinished && unfinished.exam === exam && unfinished.sessionId === resumeAtOnce ? unfinished : undefined
+  if (resumed && !started) setStarted(resumed)
   const session = started ?? resumed
 
   // The browser keeps a link's state across a reload, so it is cleared once used: a
   // reload then offers the Mock Exam again, instead of starting the clock unasked.
+  const linkIsUsed = started !== undefined && started.sessionId === resumeAtOnce
   useEffect(() => {
-    if (!resumed || started) return
-    setStarted(resumed)
-    void navigate(location.pathname, { replace: true, state: null })
-  }, [resumed, started, navigate, location.pathname])
+    if (linkIsUsed) void navigate(location.pathname, { replace: true, state: null })
+  }, [linkIsUsed, navigate, location.pathname])
 
   if (finished) {
     return <MockExamOutcome exam={exam} doneTo={paths.exam(certification, exam)} {...finished} saveFailed={saveFailed} />

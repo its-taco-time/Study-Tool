@@ -71,6 +71,7 @@ function Answering({ question, initialAnswer, onChange, onSubmit }: AnsweringPro
           role="log"
           aria-label="Terminal"
           // Long output scrolls, so the keyboard must be able to reach it.
+          // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex
           tabIndex={0}
           className="max-h-80 overflow-auto p-3 pb-0"
         >
@@ -164,6 +165,7 @@ function Feedback({ question, answer }: { question: SimulatedTerminal; answer?: 
         })}
       </ul>
       {answer && (
+        // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- as above, it scrolls
         <section aria-label="Your terminal" tabIndex={0} className={cn(SCREEN, 'max-h-80 overflow-auto p-3 pb-0')}>
           <Transcript question={question} lines={answer} />
         </section>
