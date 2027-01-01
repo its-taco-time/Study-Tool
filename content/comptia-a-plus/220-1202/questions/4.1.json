@@ -126,6 +126,63 @@
       ],
       "answer": "b",
       "explanation": "A knowledge base stores solutions so that others can find them. An article saves time when the same fault appears again."
+    },
+    {
+      "id": "220-1202-4.1-009",
+      "objective": "4.1",
+      "type": "performance-based",
+      "prompt": "A user rings the service desk because their email has stopped working. The technician opens a ticket.",
+      "tasks": [
+        {
+          "id": "task-1",
+          "type": "single-answer-choice",
+          "prompt": "Which detail belongs in the ticket's problem description?",
+          "options": [
+            {"id": "a", "text": "The user is always complaining about something", "explanation": "Opinions about people do not belong in a ticket."},
+            {"id": "b", "text": "Fixed it, will explain later", "explanation": "This is not a description of the problem."},
+            {"id": "c", "text": "Outlook shows \"cannot connect\" on one laptop since 9 a.m."},
+            {"id": "d", "text": "Email is broken", "explanation": "This is too vague to act on."}
+          ],
+          "answer": "c"
+        },
+        {
+          "id": "task-2",
+          "type": "single-answer-choice",
+          "prompt": "The technician cannot fix the fault, and the problem is on the mail server. What should they do?",
+          "options": [
+            {"id": "a", "text": "Close the ticket and ask the user to open another", "explanation": "The problem is still there, and the history is lost."},
+            {"id": "b", "text": "Pass it on with only the user's name", "explanation": "The next person would have to repeat every check."},
+            {"id": "c", "text": "Keep it until they have time to learn the server", "explanation": "The user waits, and the SLA may be missed."},
+            {"id": "d", "text": "Escalate it with notes of what was already tried"}
+          ],
+          "answer": "d"
+        },
+        {
+          "id": "task-3",
+          "type": "single-answer-choice",
+          "prompt": "The service desk must answer this kind of ticket within one hour. Which document says so?",
+          "options": [
+            {"id": "a", "text": "The end-user licence agreement", "explanation": "It sets the terms for using software."},
+            {"id": "b", "text": "The safety data sheet", "explanation": "It describes a hazardous material."},
+            {"id": "c", "text": "The asset inventory", "explanation": "It lists equipment."},
+            {"id": "d", "text": "The service level agreement"}
+          ],
+          "answer": "d"
+        },
+        {
+          "id": "task-4",
+          "type": "single-answer-choice",
+          "prompt": "The fix turns out to be useful for others. Where should the technician record it?",
+          "options": [
+            {"id": "a", "text": "The off-boarding checklist", "explanation": "It lists what to do when someone leaves."},
+            {"id": "b", "text": "The knowledge base"},
+            {"id": "c", "text": "The acceptable use policy", "explanation": "It sets rules for users, not fixes."},
+            {"id": "d", "text": "A note on their own desk", "explanation": "Others cannot find it there."}
+          ],
+          "answer": "b"
+        }
+      ],
+      "explanation": "A good description says what happens, to what and since when. Escalation passes the fault on with its history. An SLA sets response times, and a knowledge base shares known fixes."
     }
   ]
 }

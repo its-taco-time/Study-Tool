@@ -97,6 +97,53 @@
       ],
       "answer": "d",
       "explanation": "With a proxy set, the browser sends its requests to the proxy server. The server can filter and log them before they go to the internet."
+    },
+    {
+      "id": "220-1202-2.11-007",
+      "objective": "2.11",
+      "type": "performance-based",
+      "prompt": "A user was about to sign in to their bank when they saw this page. They call a technician before they type anything.",
+      "tasks": [
+        {
+          "id": "task-1",
+          "type": "hotspot",
+          "prompt": "Mark the part of the window that warns that the connection is not protected and shows the site's real address.",
+          "image": {"src": "images/browser-page.svg", "alt": "A web browser showing a sign-in page, with its address bar, two extension buttons and a small window over the page.", "width": 1000, "height": 650},
+          "regions": [
+            {"id": "a", "text": "Address bar", "x": 135, "y": 72, "width": 640, "height": 46}
+          ]
+        },
+        {
+          "id": "task-2",
+          "type": "hotspot",
+          "prompt": "Mark the unexpected advert that tries to hurry the user into clicking.",
+          "image": {"src": "images/browser-page.svg", "alt": "A web browser showing a sign-in page, with its address bar, two extension buttons and a small window over the page.", "width": 1000, "height": 650},
+          "regions": [
+            {"id": "a", "text": "Prize pop-up", "x": 640, "y": 470, "width": 340, "height": 160}
+          ]
+        },
+        {
+          "id": "task-3",
+          "type": "simulated-config-form",
+          "prompt": "The technician sets up the browser to block pop-ups, to warn before an unsafe connection, to stop sites from sending notifications and to update itself. The user's saved passwords must stay.",
+          "title": "Browser settings",
+          "fields": [
+            {"id": "pop", "label": "Block pop-ups", "type": "toggle", "initial": false},
+            {"id": "https", "label": "Always use secure connections", "type": "toggle", "initial": false},
+            {"id": "notif", "label": "Site notifications", "type": "dropdown", "options": [{"id": "a", "text": "Allow all sites"}, {"id": "b", "text": "Sites can ask"}, {"id": "c", "text": "Block all sites"}], "initial": "a"},
+            {"id": "upd", "label": "Automatic updates", "type": "toggle", "initial": false},
+            {"id": "clear", "label": "Delete saved passwords on exit", "type": "toggle", "initial": false}
+          ],
+          "answer": [
+            {"field": "pop", "value": true},
+            {"field": "https", "value": true},
+            {"field": "notif", "value": "c"},
+            {"field": "upd", "value": true},
+            {"field": "clear", "value": false}
+          ]
+        }
+      ],
+      "explanation": "The address bar shows the warning and the real domain, which is not the bank that the page claims to be. Unexpected prize windows are a common trap. Blocking pop-ups and notifications, using secure connections and updating the browser reduce these risks."
     }
   ]
 }

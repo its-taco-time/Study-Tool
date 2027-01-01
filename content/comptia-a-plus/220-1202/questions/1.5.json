@@ -171,6 +171,26 @@
       ],
       "answer": "c",
       "explanation": "rmdir removes a folder, and the /s switch includes all of its files and subfolders. Without /s, the folder must be empty."
+    },
+    {
+      "id": "220-1202-1.5-012",
+      "objective": "1.5",
+      "type": "simulated-terminal",
+      "prompt": "Map the share \\\\files01\\projects to drive P: so that it comes back after each sign-in. This PC is set not to remember new connections. Then list the mapped drives to check it. Type each command on one line.",
+      "shell": "windows",
+      "shellPrompt": "C:\\>",
+      "commands": [
+        {"id": "map", "accepts": ["net use p: \\\\files01\\projects /persistent:yes", "net use /persistent:yes p: \\\\files01\\projects", "net use p: \\\\files01\\projects /p:yes"], "output": "The command completed successfully."},
+        {"id": "nopersist", "accepts": ["net use p: \\\\files01\\projects"], "output": "The command completed successfully."},
+        {"id": "list", "accepts": ["net use"], "output": "New connections will be remembered.\n\nStatus       Local     Remote                    Network\n\n-------------------------------------------------------------------------------\nOK           H:        \\\\files01\\home\\sam         Microsoft Windows Network\nOK           P:        \\\\files01\\projects         Microsoft Windows Network\nThe command completed successfully.\n"},
+        {"id": "view", "accepts": ["net view \\\\files01"], "output": "Shared resources at \\\\files01\n\nShare name  Type  Used as  Comment\n\n-------------------------------------------------------------------------------\nhome        Disk\nprojects    Disk\nThe command completed successfully."},
+        {"id": "ping", "accepts": ["ping files01"], "output": "\nPinging files01 [192.168.1.5] with 32 bytes of data:\nReply from 192.168.1.5: bytes=32 time<1ms TTL=128\nReply from 192.168.1.5: bytes=32 time<1ms TTL=128\nReply from 192.168.1.5: bytes=32 time<1ms TTL=128\nReply from 192.168.1.5: bytes=32 time<1ms TTL=128\n"}
+      ],
+      "answer": [
+        {"id": "g1", "text": "Map P: to the share so that it is remembered", "commands": ["map"]},
+        {"id": "g2", "text": "List the mapped drives", "commands": ["list"]}
+      ],
+      "explanation": "net use with a drive letter and a share path maps the drive. The switch /persistent:yes makes Windows reconnect it at each sign-in. net use on its own lists the connections."
     }
   ]
 }

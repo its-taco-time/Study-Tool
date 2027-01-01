@@ -97,6 +97,26 @@
       ],
       "answer": "a",
       "explanation": "Virtual Network Computing (VNC) sends the screen picture and works on all three systems. Sessions should go through a VPN or SSH, because some versions encrypt poorly."
+    },
+    {
+      "id": "220-1202-4.9-007",
+      "objective": "4.9",
+      "type": "simulated-config-form",
+      "prompt": "A technician must reach an office PC from home with Remote Desktop. It must be as safe as this screen allows: only people who are in the Remote Support group may connect, they must sign in before a session is made, and nobody may connect from the public internet without the company VPN.",
+      "title": "Remote access",
+      "fields": [
+        {"id": "rdp", "label": "Enable Remote Desktop", "type": "toggle", "initial": false},
+        {"id": "nla", "label": "Require Network Level Authentication", "type": "toggle", "initial": false},
+        {"id": "who", "label": "Allowed users", "type": "dropdown", "options": [{"id": "a", "text": "Everyone"}, {"id": "b", "text": "Remote Support group"}, {"id": "c", "text": "Guests"}], "initial": "a"},
+        {"id": "fw", "label": "Allow connections from", "type": "dropdown", "options": [{"id": "a", "text": "Any address"}, {"id": "b", "text": "Office and VPN addresses only"}], "initial": "a"}
+      ],
+      "answer": [
+        {"field": "rdp", "value": true},
+        {"field": "nla", "value": true},
+        {"field": "who", "value": "b"},
+        {"field": "fw", "value": "b"}
+      ],
+      "explanation": "Network Level Authentication makes the user sign in before the full session starts. Limiting the users and the source addresses, and reaching the office through a VPN, keeps Remote Desktop off the public internet."
     }
   ]
 }

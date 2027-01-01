@@ -97,6 +97,51 @@
       ],
       "answer": ["b", "c"],
       "explanation": "Data protection and retention rules say which records must be kept and when they must be destroyed. Environmental rules control how electronic waste is handled."
+    },
+    {
+      "id": "220-1202-2.9-007",
+      "objective": "2.9",
+      "type": "performance-based",
+      "prompt": "A clinic replaces its laptops. Some laptops will be given away, and some old hard drives have failed.",
+      "tasks": [
+        {
+          "id": "task-1",
+          "type": "single-answer-choice",
+          "prompt": "The old laptops will go to a school to be used again. The drives are working SSDs. What should the company do with them?",
+          "options": [
+            {"id": "a", "text": "Degauss each drive", "explanation": "Degaussing acts on magnetic storage and does not erase flash memory."},
+            {"id": "b", "text": "Do a quick format on each of the drives", "explanation": "A quick format is not a sure way to remove data."},
+            {"id": "c", "text": "Run the maker's secure erase on each drive"},
+            {"id": "d", "text": "Drill through each drive", "explanation": "The school could not use them afterwards."}
+          ],
+          "answer": "c"
+        },
+        {
+          "id": "task-2",
+          "type": "single-answer-choice",
+          "prompt": "Some failed hard drives held patient records and will not be used again. Which method destroys them so that no data can be recovered?",
+          "options": [
+            {"id": "a", "text": "Put them in general waste", "explanation": "The data stays intact, and drives need proper recycling."},
+            {"id": "b", "text": "Delete their partitions", "explanation": "The data stays on the platters, and the drive may not respond."},
+            {"id": "c", "text": "Shred them"},
+            {"id": "d", "text": "Standard format them", "explanation": "A failed drive may not format, and a format leaves the drive in one piece."}
+          ],
+          "answer": "c"
+        },
+        {
+          "id": "task-3",
+          "type": "single-answer-choice",
+          "prompt": "The company pays another firm to destroy the failed drives. What should it ask for as proof?",
+          "options": [
+            {"id": "a", "text": "A software licence", "explanation": "It gives rights to use software."},
+            {"id": "b", "text": "A signed non-disclosure agreement", "explanation": "It binds the firm to keep secrets. It does not prove destruction."},
+            {"id": "c", "text": "A certificate of destruction"},
+            {"id": "d", "text": "A service level agreement", "explanation": "It sets out the service promised. It does not prove what was destroyed."}
+          ],
+          "answer": "c"
+        }
+      ],
+      "explanation": "A secure erase clears an SSD and leaves it usable. Shredding destroys a drive completely. A certificate of destruction records which items were destroyed, how and when."
     }
   ]
 }

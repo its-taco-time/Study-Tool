@@ -96,6 +96,51 @@
         {"target": "4", "option": "a"}
       ],
       "explanation": "Tidy cables remove a trip danger, and CO2 does not conduct electricity. An antistatic mat drains static from the workbench, and goggles protect the eyes from flying pieces."
+    },
+    {
+      "id": "220-1202-4.4-007",
+      "objective": "4.4",
+      "type": "performance-based",
+      "prompt": "A supervisor checks a workbench before a repair begins.",
+      "tasks": [
+        {
+          "id": "task-1",
+          "type": "hotspot",
+          "prompt": "Mark the item that could spill on to the electronics.",
+          "image": {"src": "images/workbench.svg", "alt": "A technician's workbench with an open PC and other items on and around it.", "width": 1000, "height": 700},
+          "regions": [
+            {"id": "a", "text": "Coffee", "x": 330, "y": 215, "width": 98, "height": 115}
+          ]
+        },
+        {
+          "id": "task-2",
+          "type": "hotspot",
+          "prompt": "Mark what someone could trip over.",
+          "image": {"src": "images/workbench.svg", "alt": "A technician's workbench with an open PC and other items on and around it.", "width": 1000, "height": 700},
+          "regions": [
+            {"id": "a", "text": "Cable across the walkway", "x": 750, "y": 345, "width": 245, "height": 325}
+          ]
+        },
+        {
+          "id": "task-3",
+          "type": "hotspot",
+          "prompt": "Mark what the technician should put on and connect before they handle parts.",
+          "image": {"src": "images/workbench.svg", "alt": "A technician's workbench with an open PC and other items on and around it.", "width": 1000, "height": 700},
+          "regions": [
+            {"id": "a", "text": "ESD wrist strap", "x": 475, "y": 282, "width": 175, "height": 58}
+          ]
+        },
+        {
+          "id": "task-4",
+          "type": "hotspot",
+          "prompt": "An electrical fire starts in the PC and the technician has unplugged it. Mark what they would use on a small fire.",
+          "image": {"src": "images/workbench.svg", "alt": "A technician's workbench with an open PC and other items on and around it.", "width": 1000, "height": 700},
+          "regions": [
+            {"id": "a", "text": "Fire extinguisher", "x": 858, "y": 60, "width": 92, "height": 178}
+          ]
+        }
+      ],
+      "explanation": "Drinks and electronics do not mix. Cables should be routed or covered so that nobody trips. A wrist strap connected to earth or the chassis keeps the technician and the part at the same charge. An extinguisher rated for electrical fires is needed, never water."
     }
   ]
 }

@@ -126,6 +126,65 @@
       ],
       "answer": ["b", "e"],
       "explanation": "The affected systems show how far a fault could spread, and the risk analysis shows how likely and serious it is. The board weighs these against the benefits."
+    },
+    {
+      "id": "220-1202-4.2-009",
+      "objective": "4.2",
+      "type": "performance-based",
+      "prompt": "An office's accounts software runs on one server. The maker has released a major update, and a technician wants to install it.",
+      "tasks": [
+        {
+          "id": "task-1",
+          "type": "single-answer-choice",
+          "prompt": "What should the technician write first?",
+          "options": [
+            {"id": "a", "text": "A new acceptable use policy", "explanation": "The change is to a server, not to the rules for users."},
+            {"id": "b", "text": "A message that tells all staff the update is already done", "explanation": "Nothing is approved or done yet."},
+            {"id": "c", "text": "A request form that gives the purpose and scope"},
+            {"id": "d", "text": "An incident report about the server", "explanation": "No incident has happened."}
+          ],
+          "answer": "c"
+        },
+        {
+          "id": "task-2",
+          "type": "single-answer-choice",
+          "prompt": "Where should the update be tried before it touches the live server?",
+          "options": [
+            {"id": "a", "text": "In a sandbox that copies the live setup"},
+            {"id": "b", "text": "On the manager's laptop", "explanation": "A laptop does not match the server."},
+            {"id": "c", "text": "On the live server during the lunch break", "explanation": "This risks the live service while people use it."},
+            {"id": "d", "text": "On the backup drive", "explanation": "A backup drive stores copies and cannot run the test."}
+          ],
+          "answer": "a"
+        },
+        {
+          "id": "task-3",
+          "type": "multiple-answer-choice",
+          "prompt": "Which TWO items must the plan include in case the update goes wrong?",
+          "choose": 2,
+          "options": [
+            {"id": "a", "text": "A larger monitor for the server", "explanation": "A monitor does not protect the data or service."},
+            {"id": "b", "text": "A new asset tag for the server", "explanation": "A tag identifies equipment and does not restore it."},
+            {"id": "c", "text": "A tested backup of the server"},
+            {"id": "d", "text": "A list of staff birthdays", "explanation": "This has no use in a change."},
+            {"id": "e", "text": "A rollback plan with its steps"}
+          ],
+          "answer": ["c", "e"]
+        },
+        {
+          "id": "task-4",
+          "type": "single-answer-choice",
+          "prompt": "Who should approve this change before the work is booked?",
+          "options": [
+            {"id": "a", "text": "The change advisory board"},
+            {"id": "b", "text": "The first user who asks for it", "explanation": "A user cannot accept the risk for everyone."},
+            {"id": "c", "text": "The supplier of the update", "explanation": "The supplier does not know this organisation's risks."},
+            {"id": "d", "text": "The technician who will do it", "explanation": "People should not approve their own changes."}
+          ],
+          "answer": "a"
+        }
+      ],
+      "explanation": "A change starts with a request that states purpose and scope. A sandbox shows problems safely. A backup and a rollback plan let the team return to the working state. The change board weighs the risk and approves."
     }
   ]
 }

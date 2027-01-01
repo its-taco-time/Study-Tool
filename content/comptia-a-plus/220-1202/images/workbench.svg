@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" font-family="Arial, Helvetica, sans-serif">
+<rect x="5" y="5" width="990" height="690" rx="4" fill="#f3f4f6" stroke="#555" stroke-width="2"/>
+<rect x="60" y="330" width="700" height="40" rx="4" fill="#a16207" stroke="#713f12" stroke-width="2"/>
+<line x1="90" y1="370" x2="90" y2="640" stroke="#713f12" stroke-width="16"/>
+<line x1="730" y1="370" x2="730" y2="640" stroke="#713f12" stroke-width="16"/>
+<line x1="5" y1="640" x2="995" y2="640" stroke="#6b7280" stroke-width="6"/>
+<rect x="120" y="170" width="190" height="160" rx="4" fill="#9ca3af" stroke="#222" stroke-width="2"/>
+<rect x="135" y="185" width="160" height="130" rx="4" fill="#3f6b5c" stroke="#1f3a31" stroke-width="2"/>
+<rect x="150" y="200" width="60" height="60" rx="4" fill="#d9d9d9" stroke="#333" stroke-width="2"/>
+<text x="215" y="150" font-size="22" fill="#222" text-anchor="middle" font-weight="normal">Open PC</text>
+<path d="M345 245 h70 l-8 85 h-54 z" fill="#fff" stroke="#222" stroke-width="2"/>
+<rect x="350" y="262" width="60" height="60" rx="4" fill="#92400e" stroke="#92400e" stroke-width="2"/>
+<path d="M415 260 q35 5 0 40" fill="none" stroke="#333" stroke-width="2"/>
+<text x="380" y="225" font-size="22" fill="#222" text-anchor="middle" font-weight="normal">Coffee</text>
+<circle cx="505" cy="312" r="26" fill="none" stroke="#1d4ed8" stroke-width="10"/>
+<path d="M531 312 q30 -30 60 5 q20 20 40 0" fill="none" stroke="#1d4ed8" stroke-width="5"/>
+<rect x="630" y="308" width="30" height="16" rx="4" fill="#9ca3af" stroke="#333" stroke-width="2"/>
+<text x="565" y="265" font-size="22" fill="#222" text-anchor="middle" font-weight="normal">Wrist strap</text>
+<rect x="665" y="296" width="40" height="28" rx="12" fill="#bae6fd" stroke="#222" stroke-width="2"/>
+<rect x="712" y="296" width="40" height="28" rx="12" fill="#bae6fd" stroke="#222" stroke-width="2"/>
+<line x1="705" y1="306" x2="712" y2="306" stroke="#333" stroke-width="3"/>
+<text x="708" y="275" font-size="22" fill="#222" text-anchor="middle" font-weight="normal">Goggles</text>
+<path d="M760 350 C820 380 780 650 850 655 S960 620 985 600" fill="none" stroke="#111" stroke-width="12"/>
+<text x="890" y="520" font-size="22" fill="#222" text-anchor="middle" font-weight="normal">Cable over</text>
+<text x="890" y="548" font-size="22" fill="#222" text-anchor="middle" font-weight="normal">walkway</text>
+<circle cx="920" cy="390" r="16" fill="#334" stroke="#334" stroke-width="2"/><path d="M894 450 q26 -70 52 0 z" fill="#334" stroke="#334" stroke-width="2"/>
+<rect x="870" y="90" width="60" height="140" rx="20" fill="#dc2626" stroke="#7f1d1d" stroke-width="2"/>
+<rect x="885" y="65" width="30" height="30" rx="4" fill="#222" stroke="#333" stroke-width="2"/>
+<path d="M915 78 q40 0 30 60" fill="none" stroke="#222" stroke-width="6"/>
+<text x="900" y="265" font-size="22" fill="#222" text-anchor="middle" font-weight="normal">Extinguisher</text>
+<path d="M470 120 h130 v90 h-130 z" fill="#d1d5db" stroke="#374151" stroke-width="2"/>
+<rect x="490" y="140" width="90" height="50" rx="4" fill="#3f6b5c" stroke="#1f3a31" stroke-width="2"/>
+<text x="535" y="100" font-size="22" fill="#222" text-anchor="middle" font-weight="normal">Part in antistatic bag</text>
+</svg>

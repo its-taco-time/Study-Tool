@@ -139,6 +139,46 @@
       ],
       "answer": "a",
       "explanation": "With fast startup, a shutdown saves the Windows core and drivers to disk and loads them next time. A restart does a full start, and turning the feature off makes every start a full one."
+    },
+    {
+      "id": "220-1202-1.6-010",
+      "objective": "1.6",
+      "type": "performance-based",
+      "prompt": "A technician prepares a Windows 11 laptop for a user who travels.",
+      "tasks": [
+        {
+          "id": "task-1",
+          "type": "simulated-config-form",
+          "prompt": "Set the power options for the laptop while it runs on battery and when its lid is closed. The screen must turn off after 5 minutes and the laptop must sleep after 15. Closing the lid must save the session to disk and turn the laptop fully off.",
+          "title": "Power options",
+          "fields": [
+            {"id": "scr", "label": "On battery, turn off the screen after", "type": "dropdown", "options": [{"id": "a", "text": "5 minutes"}, {"id": "b", "text": "15 minutes"}, {"id": "c", "text": "Never"}], "initial": "c"},
+            {"id": "slp", "label": "On battery, sleep after", "type": "dropdown", "options": [{"id": "a", "text": "5 minutes"}, {"id": "b", "text": "15 minutes"}, {"id": "c", "text": "Never"}], "initial": "c"},
+            {"id": "lid", "label": "When I close the lid", "type": "dropdown", "options": [{"id": "a", "text": "Do nothing"}, {"id": "b", "text": "Sleep"}, {"id": "c", "text": "Hibernate"}, {"id": "d", "text": "Shut down"}], "initial": "b"}
+          ],
+          "answer": [
+            {"field": "scr", "value": "a"},
+            {"field": "slp", "value": "b"},
+            {"field": "lid", "value": "c"}
+          ]
+        },
+        {
+          "id": "task-2",
+          "type": "simulated-config-form",
+          "prompt": "The user also needs to see an app's settings folder, which is hidden, and to see the full name of each file, including its type.",
+          "title": "File Explorer options",
+          "fields": [
+            {"id": "hid", "label": "Show hidden files and folders", "type": "toggle", "initial": false},
+            {"id": "ext", "label": "Hide extensions for known file types", "type": "toggle", "initial": true},
+            {"id": "sys", "label": "Hide protected operating system files", "type": "toggle", "initial": true}
+          ],
+          "answer": [
+            {"field": "hid", "value": true},
+            {"field": "ext", "value": false}
+          ]
+        }
+      ],
+      "explanation": "Hibernate writes the session to the drive and uses no power, while sleep keeps memory powered. Showing hidden items and turning off \"Hide extensions\" gives the user what they need. Protected system files should stay hidden."
     }
   ]
 }

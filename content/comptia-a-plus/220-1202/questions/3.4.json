@@ -296,6 +296,101 @@
       ],
       "answer": "c",
       "explanation": "The isolation is a protection, not a fault. The PC should go back on the network only when it is clean."
+    },
+    {
+      "id": "220-1202-3.4-021",
+      "objective": "3.4",
+      "type": "performance-based",
+      "prompt": "A technician investigates a Windows PC after an alert from the firewall.",
+      "tasks": [
+        {
+          "id": "task-1",
+          "type": "simulated-terminal",
+          "prompt": "The firewall logs show this PC talking to 203.0.113.66. Show the network connections with their process IDs. Then find the name of the program that owns the connection to that address.",
+          "shell": "windows",
+          "shellPrompt": "C:\\>",
+          "commands": [
+            {"id": "ns", "accepts": ["netstat -ano", "netstat -aon", "netstat -noa", "netstat -nao", "netstat -a -n -o", "netstat -ona", "netstat -oan", "netstat -no", "netstat -on", "netstat -ao", "netstat -oa", "netstat /a /n /o", "netstat -anob", "netstat -abno", "netstat -ano | findstr 203.0.113.66", "netstat -ano | findstr \"203.0.113.66\"", "netstat -ano | find \"203.0.113.66\"", "netstat -ano | findstr ESTABLISHED"], "output": "\nActive Connections\n\n  Proto  Local Address          Foreign Address        State           PID\n  TCP    0.0.0.0:135            0.0.0.0:0              LISTENING       1012\n  TCP    192.168.1.21:50112     198.51.100.20:443      ESTABLISHED     7720\n  TCP    192.168.1.21:50144     203.0.113.66:4444      ESTABLISHED     6188"},
+            {"id": "tl", "accepts": ["tasklist /fi \"pid eq 6188\"", "tasklist", "tasklist | findstr 6188", "tasklist|findstr 6188", "tasklist | find \"6188\"", "tasklist | findstr \"6188\"", "tasklist /svc", "tasklist /svc /fi \"pid eq 6188\""], "output": "\nImage Name                     PID Session Name        Session#    Mem Usage\n========================= ======== ================ =========== ============\nwinhelper32.exe               6188 Console                    1     14,220 K"},
+            {"id": "nsn", "accepts": ["netstat", "netstat -a", "netstat -an", "netstat -n"], "output": "\nActive Connections\n\n  Proto  Local Address          Foreign Address        State\n  TCP    192.168.1.21:50144     203.0.113.66:4444      ESTABLISHED"},
+            {"id": "ip", "accepts": ["ipconfig"], "output": "\nWindows IP Configuration\n\nEthernet adapter Ethernet:\n\n   IPv4 Address. . . . . . . . . . . : 192.168.1.21\n   Subnet Mask . . . . . . . . . . . : 255.255.255.0\n   Default Gateway . . . . . . . . . : 192.168.1.1"}
+          ],
+          "answer": [
+            {"id": "g1", "text": "Show connections with process IDs", "commands": ["ns"]},
+            {"id": "g2", "text": "Find the program with that process ID", "commands": ["tl"]}
+          ]
+        },
+        {
+          "id": "task-2",
+          "type": "single-answer-choice",
+          "prompt": "The program is unknown and runs from the user's temporary folder. What should the technician do next?",
+          "options": [
+            {"id": "a", "text": "Restart the PC and watch the connection", "explanation": "The program may start again and send more data."},
+            {"id": "b", "text": "Disconnect the PC and follow the removal process"},
+            {"id": "c", "text": "Delete the temporary folder and close the ticket", "explanation": "Other parts of the malware may remain, and nothing has been verified."},
+            {"id": "d", "text": "Block the address on this PC and carry on", "explanation": "The malware stays and can use another address."}
+          ],
+          "answer": "b"
+        }
+      ],
+      "explanation": "netstat -ano lists connections with the ID of the process that owns each one, and tasklist gives the name for that ID. An unknown program with a connection to an outside address is a sign of malware, so isolate the PC first."
+    },
+    {
+      "id": "220-1202-3.4-022",
+      "objective": "3.4",
+      "type": "performance-based",
+      "prompt": "While browsing, a user sees a full-screen page with a siren. It says the PC is infected and gives a phone number for \"Microsoft support\".",
+      "tasks": [
+        {
+          "id": "task-1",
+          "type": "single-answer-choice",
+          "prompt": "What is this warning most likely to be?",
+          "options": [
+            {"id": "a", "text": "A false alert that wants the user to call or pay"},
+            {"id": "b", "text": "A failed Windows update message", "explanation": "Update failures appear in Windows Update, not in a web page."},
+            {"id": "c", "text": "A real warning from Windows Security", "explanation": "Windows Security does not show alerts inside a web page with a phone number to call."},
+            {"id": "d", "text": "A genuine certificate error sent by the website that they were on", "explanation": "A certificate error warns that a site's identity cannot be checked. It gives no phone number."}
+          ],
+          "answer": "a"
+        },
+        {
+          "id": "task-2",
+          "type": "single-answer-choice",
+          "prompt": "The user cannot close the page. What should the technician tell them to do first?",
+          "options": [
+            {"id": "a", "text": "Enter a card number to unlock the PC", "explanation": "The scammer would take money and card details."},
+            {"id": "b", "text": "Install the tool that the page offers", "explanation": "The tool is likely to be malware."},
+            {"id": "c", "text": "Call the number and follow the advice", "explanation": "The number belongs to the scammer."},
+            {"id": "d", "text": "End the browser from Task Manager"}
+          ],
+          "answer": "d"
+        },
+        {
+          "id": "task-3",
+          "type": "single-answer-choice",
+          "prompt": "The page comes back every time the browser opens. What should the technician check?",
+          "options": [
+            {"id": "a", "text": "Printer queue, paper size and default printer", "explanation": "Printing settings cannot reopen a web page."},
+            {"id": "b", "text": "Time zone, date format and keyboard layout", "explanation": "These cannot reopen a web page."},
+            {"id": "c", "text": "Screen resolution, colour depth, refresh rate and brightness", "explanation": "These affect the picture only."},
+            {"id": "d", "text": "Extensions, start pages and site notification permissions"}
+          ],
+          "answer": "d"
+        },
+        {
+          "id": "task-4",
+          "type": "single-answer-choice",
+          "prompt": "The user did call the number and let the caller control the PC. What is the most urgent step?",
+          "options": [
+            {"id": "a", "text": "Change the desktop wallpaper and the screen saver", "explanation": "This does nothing to stop the caller."},
+            {"id": "b", "text": "Run Disk Cleanup", "explanation": "This removes temporary files and does not end remote access."},
+            {"id": "c", "text": "Disconnect the PC from the network"},
+            {"id": "d", "text": "Defragment the drive", "explanation": "This does nothing about remote access."}
+          ],
+          "answer": "c"
+        }
+      ],
+      "explanation": "A web page that claims the PC is infected and gives a number is a scam. Ending the browser closes it safely. Bad extensions, start pages or notification permissions bring such pages back. Cutting the network ends the caller's access at once."
     }
   ]
 }

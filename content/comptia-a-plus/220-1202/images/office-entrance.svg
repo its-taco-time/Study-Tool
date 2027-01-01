@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" font-family="Arial, Helvetica, sans-serif">
+<rect x="5" y="5" width="990" height="690" rx="4" fill="#eef0f2" stroke="#555" stroke-width="2"/>
+<text x="30" y="45" font-size="26" fill="#555" text-anchor="start" font-weight="normal">Car park</text>
+<text x="30" y="660" font-size="20" fill="#777" text-anchor="start" font-weight="normal">Road side</text>
+<circle cx="300" cy="230" r="17" fill="#f2c200" stroke="#6b5600" stroke-width="3"/><circle cx="300" cy="290" r="17" fill="#f2c200" stroke="#6b5600" stroke-width="3"/><circle cx="300" cy="350" r="17" fill="#f2c200" stroke="#6b5600" stroke-width="3"/><circle cx="300" cy="410" r="17" fill="#f2c200" stroke="#6b5600" stroke-width="3"/><circle cx="300" cy="470" r="17" fill="#f2c200" stroke="#6b5600" stroke-width="3"/>
+<rect x="390" y="40" width="580" height="620" rx="2" fill="#fff" stroke="#222" stroke-width="5"/>
+<rect x="390" y="270" width="170" height="170" rx="2" fill="#dbeafe" stroke="#1e40af" stroke-width="4"/>
+<line x1="390" y1="310" x2="390" y2="400" stroke="#1e40af" stroke-width="10"/>
+<line x1="560" y1="310" x2="560" y2="400" stroke="#1e40af" stroke-width="10"/>
+<circle cx="475" cy="335" r="16" fill="#456" stroke="#456" stroke-width="2"/><path d="M449 395 q26 -70 52 0 z" fill="#456" stroke="#456" stroke-width="2"/>
+<rect x="355" y="440" width="32" height="50" rx="4" fill="#222" stroke="#333" stroke-width="2"/>
+<circle cx="371" cy="455" r="6" fill="#0c6" stroke="#0c6" stroke-width="2"/>
+<rect x="360" y="470" width="22" height="14" rx="2" fill="#fde68a" stroke="#fff" stroke-width="1"/>
+<path d="M585 90 l60 0 l0 36 l-60 0 z M645 96 l24 -10 l0 44 l-24 -10" fill="#334" stroke="#111" stroke-width="2"/>
+<text x="622" y="158" font-size="20" fill="#222" text-anchor="middle" font-weight="normal">Camera</text>
+<rect x="640" y="300" width="150" height="70" rx="4" fill="#c9a27a" stroke="#6b4a2b" stroke-width="2"/>
+<circle cx="715" cy="225" r="16" fill="#1f3a8a" stroke="#1f3a8a" stroke-width="2"/><path d="M689 285 q26 -70 52 0 z" fill="#1f3a8a" stroke="#1f3a8a" stroke-width="2"/>
+<text x="715" y="400" font-size="20" fill="#222" text-anchor="middle" font-weight="normal">Guard at desk</text>
+<rect x="800" y="480" width="170" height="180" rx="2" fill="#f3f4f6" stroke="#222" stroke-width="4"/>
+<text x="885" y="515" font-size="22" fill="#222" text-anchor="middle" font-weight="normal">Server room</text>
+<line x1="800" y1="550" x2="800" y2="620" stroke="#92400e" stroke-width="10"/>
+<rect x="770" y="628" width="26" height="30" rx="4" fill="#888" stroke="#333" stroke-width="2"/>
+<path d="M775 628 v-8 a8 8 0 0 1 16 0 v8" fill="none" stroke="#333" stroke-width="2"/>
+<rect x="830" y="540" width="40" height="100" rx="4" fill="#334" stroke="#333" stroke-width="2"/>
+<rect x="890" y="540" width="40" height="100" rx="4" fill="#334" stroke="#333" stroke-width="2"/>
+<circle cx="450" cy="120" r="26" fill="#fde68a" stroke="#92400e" stroke-width="2"/>
+<line x1="450" y1="120" x2="450" y2="72" stroke="#92400e" stroke-width="3"/><line x1="450" y1="120" x2="484" y2="86" stroke="#92400e" stroke-width="3"/><line x1="450" y1="120" x2="498" y2="120" stroke="#92400e" stroke-width="3"/><line x1="450" y1="120" x2="416" y2="86" stroke="#92400e" stroke-width="3"/><line x1="450" y1="120" x2="402" y2="120" stroke="#92400e" stroke-width="3"/>
+<text x="450" y="182" font-size="20" fill="#222" text-anchor="middle" font-weight="normal">Light</text>
+</svg>

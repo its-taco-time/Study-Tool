@@ -125,6 +125,56 @@
       ],
       "answer": "a",
       "explanation": "A disabled port gives no connection at all. Unused ports should stay off, especially if they lead to public places."
+    },
+    {
+      "id": "220-1202-2.10-009",
+      "objective": "2.10",
+      "type": "performance-based",
+      "prompt": "A technician sets up a new router in a home. The plan shows the places where it could go.",
+      "tasks": [
+        {
+          "id": "task-1",
+          "type": "hotspot",
+          "prompt": "Mark the best place for the router, to give all three rooms a good signal.",
+          "image": {"src": "images/home-plan.svg", "alt": "A plan of three rooms in a home, with five numbered places for a router.", "width": 1000, "height": 650},
+          "regions": [
+            {"id": "a", "text": "Open shelf in the centre", "x": 449, "y": 269, "width": 102, "height": 102}
+          ]
+        },
+        {
+          "id": "task-2",
+          "type": "simulated-config-form",
+          "prompt": "Harden the router. Replace the default administrator password with Birch-Kettle-58. Set the network name to Home-7F. Use the strongest security, because every device supports it. Nobody on the internet may open the settings page. Devices must not open ports on the router by themselves.",
+          "title": "Router settings",
+          "fields": [
+            {"id": "admin", "label": "Administrator password", "type": "text", "initial": "admin"},
+            {"id": "ssid", "label": "Network name (SSID)", "type": "text", "initial": "LINKWAY-2231"},
+            {"id": "sec", "label": "Wireless security", "type": "dropdown", "options": [{"id": "a", "text": "None"}, {"id": "b", "text": "WPA2-Personal (TKIP)"}, {"id": "c", "text": "WPA2-Personal (AES)"}, {"id": "d", "text": "WPA3-Personal"}], "initial": "b"},
+            {"id": "remote", "label": "Remote management from the internet", "type": "toggle", "initial": true},
+            {"id": "upnp", "label": "UPnP", "type": "toggle", "initial": true}
+          ],
+          "answer": [
+            {"field": "admin", "value": "Birch-Kettle-58"},
+            {"field": "ssid", "value": "Home-7F"},
+            {"field": "sec", "value": "d"},
+            {"field": "remote", "value": false},
+            {"field": "upnp", "value": false}
+          ]
+        },
+        {
+          "id": "task-3",
+          "type": "single-answer-choice",
+          "prompt": "A game console now needs to accept connections from the internet on one port. With UPnP off, what should the technician set up?",
+          "options": [
+            {"id": "a", "text": "A port forwarding rule for that one port"},
+            {"id": "b", "text": "Remote management on that port number", "explanation": "Remote management opens the router's settings, not the console."},
+            {"id": "c", "text": "A screened subnet that holds the whole home", "explanation": "This exposes far more than one service."},
+            {"id": "d", "text": "An open guest network for the console", "explanation": "A guest network does not let connections in from the internet."}
+          ],
+          "answer": "a"
+        }
+      ],
+      "explanation": "A central, open position spreads the signal evenly and avoids metal, water and microwave ovens. Changing the default password, using WPA3 and turning off remote management and UPnP close common ways in. Port forwarding opens only what is needed."
     }
   ]
 }

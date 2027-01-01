@@ -167,6 +167,105 @@
       ],
       "answer": "c",
       "explanation": "A port rule allows traffic to a port, whichever program uses it. Clients start the connections, so the rule must be inbound."
+    },
+    {
+      "id": "220-1202-2.2-012",
+      "objective": "2.2",
+      "type": "simulated-terminal",
+      "prompt": "An administrator has just changed a Group Policy that maps drives for sales staff. Apply the policy now on this PC, without waiting. Then show a summary of the policies that are applied.",
+      "shell": "windows",
+      "shellPrompt": "C:\\>",
+      "commands": [
+        {"id": "gpu", "accepts": ["gpupdate /force", "gpupdate"], "output": "Updating policy...\n\nComputer Policy update has completed successfully.\nUser Policy update has completed successfully."},
+        {"id": "gpr", "accepts": ["gpresult /r", "gpresult /scope user /r", "gpresult /r /scope user"], "output": "USER SETTINGS\n--------------\n    Applied Group Policy Objects\n    -----------------------------\n        Default Domain Policy\n        Sales Drive Maps"},
+        {"id": "gprn", "accepts": ["gpresult"], "output": "INFO: Use gpresult /? to see the switches."},
+        {"id": "who", "accepts": ["whoami"], "output": "office\\sam"},
+        {"id": "host", "accepts": ["hostname"], "output": "SALES-PC-04"}
+      ],
+      "answer": [
+        {"id": "g1", "text": "Apply Group Policy now", "commands": ["gpu"]},
+        {"id": "g2", "text": "Show the applied policies", "commands": ["gpr"]}
+      ],
+      "explanation": "gpupdate fetches and applies Group Policy at once, and /force applies all settings again. gpresult /r shows a summary of the Group Policy Objects that apply."
+    },
+    {
+      "id": "220-1202-2.2-013",
+      "objective": "2.2",
+      "type": "simulated-config-form",
+      "prompt": "Create a local account for a temporary worker called Jo. The user name is jtemp. The account must be able to run apps but not install system-wide software or change security settings. It must stop working by itself after the contract, and Jo must choose their own password at first sign-in.",
+      "title": "New local user",
+      "fields": [
+        {"id": "name", "label": "User name", "type": "text"},
+        {"id": "type", "label": "Account type", "type": "dropdown", "options": [{"id": "a", "text": "Administrator"}, {"id": "b", "text": "Standard user"}, {"id": "c", "text": "Guest"}]},
+        {"id": "must", "label": "User must change password at next sign-in", "type": "toggle", "initial": false},
+        {"id": "never", "label": "Password never expires", "type": "toggle", "initial": true},
+        {"id": "exp", "label": "Account expires", "type": "dropdown", "options": [{"id": "a", "text": "Never"}, {"id": "b", "text": "On the contract end date"}], "initial": "a"}
+      ],
+      "answer": [
+        {"field": "name", "value": "jtemp"},
+        {"field": "type", "value": "b"},
+        {"field": "must", "value": true},
+        {"field": "never", "value": false},
+        {"field": "exp", "value": "b"}
+      ],
+      "explanation": "A standard user can run apps but cannot make system-wide changes. Forcing a password change means only Jo knows it, and an expiry date closes the account without anyone having to remember."
+    },
+    {
+      "id": "220-1202-2.2-014",
+      "objective": "2.2",
+      "type": "performance-based",
+      "prompt": "A sales manager asks for changes to a shared folder on a Windows file server. The company uses Active Directory.",
+      "tasks": [
+        {
+          "id": "task-1",
+          "type": "single-answer-choice",
+          "prompt": "The share permission gives the sales group Read, and the NTFS permission gives the group Modify. A member opens the folder while signed in at the server itself. What can they do?",
+          "options": [
+            {"id": "a", "text": "Read, change and delete the files"},
+            {"id": "b", "text": "Change permissions on the files", "explanation": "Modify does not include that."},
+            {"id": "c", "text": "Open nothing until both sets match", "explanation": "The sets do not need to match."},
+            {"id": "d", "text": "Read the files but not change them", "explanation": "Share permissions do not apply at the server itself."}
+          ],
+          "answer": "a"
+        },
+        {
+          "id": "task-2",
+          "type": "single-answer-choice",
+          "prompt": "The folder gets its permissions from its parent folder. The manager wants to remove one inherited group from this folder only. What must the technician do first?",
+          "options": [
+            {"id": "a", "text": "Turn off inheritance on this folder"},
+            {"id": "b", "text": "Set the folder's Hidden attribute", "explanation": "Hiding a folder does not change who may open it."},
+            {"id": "c", "text": "Turn off inheritance on the parent folder", "explanation": "This changes the parent and its other children, not only this folder."},
+            {"id": "d", "text": "Remove the group from the share only", "explanation": "The group keeps its inherited NTFS rights for people who sign in at the server."}
+          ],
+          "answer": "a"
+        },
+        {
+          "id": "task-3",
+          "type": "single-answer-choice",
+          "prompt": "New sales staff must get the folder's rights with the least work each time. What should the technician do?",
+          "options": [
+            {"id": "a", "text": "Give the folder rights to each new user account by its name", "explanation": "This works, but every new starter needs new entries on the folder."},
+            {"id": "b", "text": "Make each new starter a local administrator", "explanation": "This gives far more rights than the folder needs."},
+            {"id": "c", "text": "Let all sales staff share one account and password", "explanation": "Shared accounts hide who did what and make the password hard to control."},
+            {"id": "d", "text": "Give the rights to a security group and add staff to it"}
+          ],
+          "answer": "d"
+        },
+        {
+          "id": "task-4",
+          "type": "single-answer-choice",
+          "prompt": "The manager also wants the S: drive to appear for sales staff at sign-in. What should the technician use?",
+          "options": [
+            {"id": "a", "text": "BitLocker", "explanation": "It encrypts whole drives."},
+            {"id": "b", "text": "Group Policy"},
+            {"id": "c", "text": "UAC", "explanation": "It asks for approval before tasks that need administrator rights."},
+            {"id": "d", "text": "Encrypting File System", "explanation": "It encrypts files. It does not map drives."}
+          ],
+          "answer": "b"
+        }
+      ],
+      "explanation": "Share permissions apply only over the network, so at the server only NTFS permissions count. Inherited entries can be removed only after inheritance is turned off on that folder. Groups make rights easy to manage, and Group Policy can map drives at sign-in."
     }
   ]
 }

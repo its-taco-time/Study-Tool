@@ -181,6 +181,51 @@
       ],
       "answer": "d",
       "explanation": "A retina scanner reads the blood vessels at the back of the eye. The pattern is unique to each person and hard to copy."
+    },
+    {
+      "id": "220-1202-2.1-012",
+      "objective": "2.1",
+      "type": "performance-based",
+      "prompt": "A security consultant reviews the physical security of a small office. The picture shows the entrance and the ground floor from above.",
+      "tasks": [
+        {
+          "id": "task-1",
+          "type": "hotspot",
+          "prompt": "Mark what stops a car from being driven into the entrance.",
+          "image": {"src": "images/office-entrance.svg", "alt": "An office building seen from above, with the car park on the left. It shows a row of posts, a small box on the wall, a square porch with a door on each side, a light, a camera, a guard and a server room.", "width": 1000, "height": 700},
+          "regions": [
+            {"id": "a", "text": "Bollards", "x": 268, "y": 210, "width": 65, "height": 290}
+          ]
+        },
+        {
+          "id": "task-2",
+          "type": "hotspot",
+          "prompt": "Mark what stops a stranger from walking in close behind a member of staff.",
+          "image": {"src": "images/office-entrance.svg", "alt": "An office building seen from above, with the car park on the left. It shows a row of posts, a small box on the wall, a square porch with a door on each side, a light, a camera, a guard and a server room.", "width": 1000, "height": 700},
+          "regions": [
+            {"id": "a", "text": "Access control vestibule (two doors)", "x": 390, "y": 270, "width": 170, "height": 170}
+          ]
+        },
+        {
+          "id": "task-3",
+          "type": "hotspot",
+          "prompt": "Staff have smart cards. Mark where they show a card to get in.",
+          "image": {"src": "images/office-entrance.svg", "alt": "An office building seen from above, with the car park on the left. It shows a row of posts, a small box on the wall, a square porch with a door on each side, a light, a camera, a guard and a server room.", "width": 1000, "height": 700},
+          "regions": [
+            {"id": "a", "text": "Card reader", "x": 340, "y": 435, "width": 62, "height": 70}
+          ]
+        },
+        {
+          "id": "task-4",
+          "type": "hotspot",
+          "prompt": "Mark what stops a visitor who has got past the front desk from touching the servers.",
+          "image": {"src": "images/office-entrance.svg", "alt": "An office building seen from above, with the car park on the left. It shows a row of posts, a small box on the wall, a square porch with a door on each side, a light, a camera, a guard and a server room.", "width": 1000, "height": 700},
+          "regions": [
+            {"id": "a", "text": "Lock on the server room door", "x": 760, "y": 530, "width": 60, "height": 130}
+          ]
+        }
+      ],
+      "explanation": "Bollards stop vehicles but let people pass. A vestibule lets one door open only when the other is closed, which stops tailgating. A card reader checks the smart card. A locked server room keeps people inside the building away from the equipment."
     }
   ]
 }

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 600" font-family="Arial, Helvetica, sans-serif">
+<rect x="5" y="5" width="690" height="590" rx="8" fill="#f9fafb" stroke="#555" stroke-width="2"/>
+<text x="25" y="45" font-size="28" fill="#222" text-anchor="start" font-weight="bold">Disk layout</text>
+<rect x="15" y="75" width="120" height="110" rx="4" fill="#e5e7eb" stroke="#333" stroke-width="2"/>
+<text x="75" y="123" font-size="24" fill="#111" text-anchor="middle" font-weight="bold">Disk 0</text>
+<text x="75" y="157" font-size="20" fill="#222" text-anchor="middle" font-weight="normal">476 GB</text>
+<rect x="15" y="245" width="120" height="110" rx="4" fill="#e5e7eb" stroke="#333" stroke-width="2"/>
+<text x="75" y="293" font-size="24" fill="#111" text-anchor="middle" font-weight="bold">Disk 1</text>
+<text x="75" y="327" font-size="20" fill="#222" text-anchor="middle" font-weight="normal">931 GB</text>
+<rect x="15" y="415" width="120" height="110" rx="4" fill="#e5e7eb" stroke="#333" stroke-width="2"/>
+<text x="75" y="463" font-size="24" fill="#111" text-anchor="middle" font-weight="bold">Disk 2</text>
+<text x="75" y="497" font-size="20" fill="#222" text-anchor="middle" font-weight="normal">238 GB</text>
+<rect x="145" y="75" width="110" height="110" rx="2" fill="#bfdbfe" stroke="#222" stroke-width="2"/><text x="200.0" y="123" font-size="22" fill="#111" text-anchor="middle" font-weight="bold">EFI</text><text x="200.0" y="157" font-size="20" fill="#222" text-anchor="middle" font-weight="normal">100 MB</text>
+<rect x="265" y="75" width="290" height="110" rx="2" fill="#93c5fd" stroke="#222" stroke-width="2"/><text x="410.0" y="123" font-size="22" fill="#111" text-anchor="middle" font-weight="bold">(C:) NTFS</text><text x="410.0" y="157" font-size="20" fill="#222" text-anchor="middle" font-weight="normal">475 GB</text>
+<rect x="565" y="75" width="120" height="110" rx="2" fill="#bfdbfe" stroke="#222" stroke-width="2"/><text x="625.0" y="123" font-size="22" fill="#111" text-anchor="middle" font-weight="bold">Recovery</text><text x="625.0" y="157" font-size="20" fill="#222" text-anchor="middle" font-weight="normal">900 MB</text>
+<rect x="145" y="245" width="320" height="110" rx="2" fill="#93c5fd" stroke="#222" stroke-width="2"/><text x="305.0" y="293" font-size="22" fill="#111" text-anchor="middle" font-weight="bold">Data (D:) NTFS</text><text x="305.0" y="327" font-size="20" fill="#222" text-anchor="middle" font-weight="normal">600 GB</text>
+<rect x="475" y="245" width="210" height="110" rx="2" fill="#d1d5db" stroke="#222" stroke-width="2"/><text x="580.0" y="293" font-size="22" fill="#111" text-anchor="middle" font-weight="bold">Unallocated</text><text x="580.0" y="327" font-size="20" fill="#222" text-anchor="middle" font-weight="normal">331 GB</text>
+<rect x="145" y="415" width="540" height="110" rx="2" fill="#fcd34d" stroke="#222" stroke-width="2"/><text x="415.0" y="463" font-size="22" fill="#111" text-anchor="middle" font-weight="bold">(no letter) ext4</text><text x="415.0" y="497" font-size="20" fill="#222" text-anchor="middle" font-weight="normal">238 GB</text>
+</svg>

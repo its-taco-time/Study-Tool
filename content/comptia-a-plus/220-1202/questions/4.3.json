@@ -125,6 +125,26 @@
       ],
       "answer": ["a", "c"],
       "explanation": "Ransomware can reach a connected drive, and a fire destroys everything in the room. An offline or offsite copy protects against both."
+    },
+    {
+      "id": "220-1202-4.3-009",
+      "objective": "4.3",
+      "type": "simulated-config-form",
+      "prompt": "Set up backups for a file server. Each Sunday night must copy everything. Each other night must copy only what changed since Sunday, so that a restore needs at most two sets. Keep copies in a second place in another building, and test a restore every month.",
+      "title": "Backup job",
+      "fields": [
+        {"id": "sun", "label": "Sunday backup type", "type": "dropdown", "options": [{"id": "a", "text": "Full"}, {"id": "b", "text": "Incremental"}, {"id": "c", "text": "Differential"}]},
+        {"id": "week", "label": "Monday to Saturday type", "type": "dropdown", "options": [{"id": "a", "text": "Full"}, {"id": "b", "text": "Incremental"}, {"id": "c", "text": "Differential"}]},
+        {"id": "copy", "label": "Second copy", "type": "dropdown", "options": [{"id": "a", "text": "Same server, second folder"}, {"id": "b", "text": "USB drive left in the server"}, {"id": "c", "text": "Off-site storage"}]},
+        {"id": "test", "label": "Test restore", "type": "dropdown", "options": [{"id": "a", "text": "Never"}, {"id": "b", "text": "Monthly"}, {"id": "c", "text": "Every five years"}], "initial": "a"}
+      ],
+      "answer": [
+        {"field": "sun", "value": "a"},
+        {"field": "week", "value": "c"},
+        {"field": "copy", "value": "c"},
+        {"field": "test", "value": "b"}
+      ],
+      "explanation": "A differential backup holds all changes since the last full backup, so a restore needs the full set and the latest differential. An off-site copy survives a fire at the office, and test restores prove that the backups work."
     }
   ]
 }
