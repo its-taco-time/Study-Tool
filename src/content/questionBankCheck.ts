@@ -6,7 +6,7 @@
  */
 
 import { type ImageText, type InteractionCheck, interactionChecks } from './interactionChecks.ts'
-import type { ExamFile } from './library'
+import type { ExamOutline } from './library'
 import type { Interaction, Question } from './questions'
 import { isCount, isPositive, isRecord, isText, isTextList, repeated } from './shapes.ts'
 
@@ -250,7 +250,7 @@ function checkInteractionShape(question: Record<string, unknown>): string[] {
 }
 
 /** Checks a well-shaped Question, from the file for `fileObjective`, against the content rules. */
-function checkRules(question: Question, exam: ExamFile, fileObjective: string, imageText: ImageText): string[] {
+function checkRules(question: Question, exam: ExamOutline, fileObjective: string, imageText: ImageText): string[] {
   const problems: string[] = []
 
   const objectives = exam.domains.flatMap((domain) => domain.objectives.map((objective) => objective.number))
@@ -276,7 +276,7 @@ function checkAnswerKey(question: Interaction, imageText: ImageText): string[] {
 }
 
 /** The Exam in a content file. Undefined if the file is missing or broken, which is reported as a problem of its own. */
-function readExam(files: Record<string, string>, path: string): ExamFile | undefined {
+function readExam(files: Record<string, string>, path: string): ExamOutline | undefined {
   const text = files[path]
   if (text === undefined) return undefined
   const { content } = parse(text)
@@ -284,7 +284,7 @@ function readExam(files: Record<string, string>, path: string): ExamFile | undef
     isRecord(content) &&
     Array.isArray(content.domains) &&
     content.domains.every((domain) => checkDomain(domain).length === 0)
-  return isUsable ? (content as unknown as ExamFile) : undefined
+  return isUsable ? (content as unknown as ExamOutline) : undefined
 }
 
 /** The content of a JSON file, or the problem with it. */

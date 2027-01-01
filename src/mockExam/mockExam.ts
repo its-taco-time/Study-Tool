@@ -7,7 +7,7 @@
  * except that Performance-Based Questions come first.
  */
 
-import { type Certification, type Domain, type Exam, findExam, type Library } from '@/content/library'
+import { type Certification, type Domain, type Exam, type ExamOutline, findExam, type Library } from '@/content/library'
 import type { Question } from '@/content/questions'
 import { answerFits, interactionTypeFor, scoreAnswer } from '@/interactions'
 import { type Points, totalPoints } from '@/scoring/points'
@@ -91,9 +91,10 @@ export interface ResumableMockExam extends MockExamSession {
   exam: Exam
 }
 
-/** Undefined if an app update removed the Exam or any of the Questions, as it is then no longer the same Mock Exam. */
+/** Undefined if the Exam's Questions are not loaded, or if an app update removed the Exam or any of the Questions, as it is then no longer the same Mock Exam. */
 export function resumableMockExam(library: Library, saved: UnfinishedMockExam): ResumableMockExam | undefined {
-  const { certification, exam } = findExam(library, saved.certificationId, saved.examCode)
+  const { certification, exam: outline } = findExam(library, saved.certificationId, saved.examCode)
+  const exam = outline && library.loadedExam(outline)
   if (!certification || !exam) return undefined
 
   const byId = new Map(exam.domains.flatMap(questionsIn).map((question) => [question.id, question]))
@@ -149,7 +150,7 @@ export function scoreMockExam(exam: Exam, questions: Question[], answers: MockEx
 }
 
 /** The result of a Mock Exam on `exam`, from its scored Questions. */
-export function mockExamResult(exam: Exam, questions: ScoredQuestion[]): MockExamResult {
+export function mockExamResult(exam: ExamOutline, questions: ScoredQuestion[]): MockExamResult {
   const { pointsEarned, pointsAvailable } = totalPoints(questions)
 
   // A straight line from the bottom of the scale to the top. It is rounded down, so a

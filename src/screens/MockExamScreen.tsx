@@ -19,6 +19,7 @@ import { clock, newStopwatch } from '@/mockExam/stopwatch'
 import { useUnfinishedMockExam } from '@/mockExam/useUnfinishedMockExam'
 import { type ScoredQuestion, newId } from '@/storage/learnerStore'
 import { useLearnerStore } from '@/storage/useLearnerStore'
+import { LoadFailed } from './LoadFailed'
 import { MockExamHistory } from './MockExamHistory'
 import { MockExamOutcome } from './MockExamOutcome'
 import { NotFoundScreen } from './NotFoundScreen'
@@ -50,7 +51,7 @@ function MockExam({ certification, exam }: { certification: Certification; exam:
   const store = useLearnerStore()
   const navigate = useNavigate()
   const location = useLocation()
-  const { loading, unfinished, discard } = useUnfinishedMockExam()
+  const { loading, failed, unfinished, discard } = useUnfinishedMockExam()
   const [started, setStarted] = useState<MockExamSession>()
   const [finished, setFinished] = useState<FinishedMockExam>()
   const [saveFailed, setSaveFailed] = useState(false)
@@ -76,6 +77,19 @@ function MockExam({ certification, exam }: { certification: Certification; exam:
   }
   if (!session) {
     if (loading) return <p className="text-muted-foreground">Loading…</p>
+    // A new Mock Exam would replace the unfinished one, so the learner has to choose that.
+    if (failed) {
+      return (
+        <>
+          <LoadFailed message="You have an unfinished Mock Exam that could not be loaded. Check your connection, then try again.">
+            <Button variant="outline" onClick={discard}>
+              Discard it
+            </Button>
+          </LoadFailed>
+          <MockExamHistory certification={certification} exam={exam} />
+        </>
+      )
+    }
     return (
       <>
         {unfinished ? (

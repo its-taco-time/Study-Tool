@@ -18,6 +18,26 @@ test('the app opens and the learner can practise with no connection', async ({ p
   await expect(page.getByText(/^Question 1 of \d+$/)).toBeVisible()
 })
 
+// Each Exam's Questions are in a file of their own, which the app asks for only when the Exam is opened.
+test('the learner can open an Exam for the first time with no connection, on a first visit', async ({
+  page,
+  context,
+  app,
+}) => {
+  const asked: string[] = []
+  page.on('request', (request) => asked.push(request.url()))
+  await page.goto(app.url)
+  await stored(page)
+  await expect(page.getByRole('heading', { name: 'Certifications' })).toBeVisible()
+  expect(asked.filter((url) => url.includes('/questions-'))).toEqual([])
+
+  await context.setOffline(true)
+  await page.getByRole('link', { name: 'CompTIA Network+' }).click()
+  await page.getByRole('link', { name: /N10-009/ }).click()
+  await page.getByRole('link', { name: 'Practise the whole Exam' }).click()
+  await expect(page.getByText(/^Question 1 of \d+$/)).toBeVisible()
+})
+
 test('a new version waits until the learner accepts it', async ({ page, app }) => {
   await page.goto(app.url)
   await stored(page)
