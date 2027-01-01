@@ -12,7 +12,7 @@ import { cn } from 'cn'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import type { Matching, MatchingEntry } from '@/content/questions'
-import { isListOfStrings, isRecord } from './answerForms'
+import { isListOfStrings, isRecord } from '@/content/shapes'
 import type { AnsweringProps, InteractionType } from './interactionType'
 import { useDragSensors } from './useDragSensors'
 

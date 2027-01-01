@@ -2,7 +2,7 @@ import { useId, useState } from 'react'
 import { Button } from '@/components/ui/button'
 import type { PerformanceBasedQuestion, Task } from '@/content/questions'
 import { pointsText } from '@/scoring/points'
-import { isRecord } from './answerForms'
+import { isRecord } from '@/content/shapes'
 import type { AnsweringProps, InteractionType } from './interactionType'
 import { interactionTypes } from './interactionTypes'
 

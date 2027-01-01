@@ -4,7 +4,7 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { initialValue, isCorrect, type FieldValue } from '@/content/configSettings'
 import type { ConfigField, SimulatedConfigForm } from '@/content/questions'
-import { isRecord } from './answerForms'
+import { isRecord } from '@/content/shapes'
 import type { AnsweringProps, InteractionType } from './interactionType'
 
 /** What every field on the form holds, by field id. */

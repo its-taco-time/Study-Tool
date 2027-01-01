@@ -341,6 +341,23 @@ describe('answers of every Interaction Type are kept when the learner moves on w
     expect(screen.getByRole('button', { name: 'Question 2, unanswered' })).toBeInTheDocument()
   })
 
+  test('a resumed Mock Exam drops an answer that an app update no longer allows, so the Question is unanswered', async () => {
+    const library = libraryWith(12, 8)
+    await openLearnerStore().saveMockExam({
+      sessionId: 'before', certificationId: 'mock', examCode: 'MCK-100', questionIds: ['Widgets-1', 'Gadgets-1'],
+      answers: ['Widgets-1', 'Gadgets-1'].map((questionId) => ({ questionId, answer: 'right', answeredAt: new Date().toISOString() })),
+      position: 0, timeUsed: 1000,
+    })
+    library.certifications[0]!.exams[0]!.domains[0]!.objectives[0]!.questions[0] = { ...base, type: 'ordering', id: 'Widgets-1',
+      prompt: 'Put the numbers in order.', items: [{ id: 'two', text: 'Two' }, { id: 'one', text: 'One' }], answer: ['one', 'two'],
+    }
+    const { user } = renderApp({ library })
+    await user.click(await screen.findByRole('button', { name: 'Resume' }))
+    expect(await screen.findByText('Put the numbers in order.')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Question 1, unanswered' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Question 2, answered' })).toBeInTheDocument()
+  })
+
   test('matching counts as answered only with every target filled', async () => {
     const { user, leaveAndReturn, status } = await startWith({
       ...base, type: 'matching', prompt: 'Match each animal to its sound.',

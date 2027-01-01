@@ -10,7 +10,7 @@ import { cn } from 'cn'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import type { Ordering } from '@/content/questions'
-import { isListOfStrings } from './answerForms'
+import { isListOfStrings } from '@/content/shapes'
 import type { AnsweringProps, InteractionType } from './interactionType'
 import { useDragSensors } from './useDragSensors'
 

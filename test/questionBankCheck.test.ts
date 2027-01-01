@@ -3,6 +3,8 @@ import { checkQuestionBank, formatProblem } from '@/content/questionBankCheck'
 import certification from './content/example-certification/certification.json'
 import exam from './content/example-certification/EXM-100/exam.json'
 
+const CERTIFICATION = 'content/example-certification/certification.json'
+const EXAM = 'content/example-certification/EXM-100/exam.json'
 const QUESTIONS_1_1 = 'content/example-certification/EXM-100/questions/1.1.json'
 
 function singleAnswer(overrides: Record<string, unknown> = {}) {
@@ -181,8 +183,8 @@ function performanceBased(overrides: Record<string, unknown> = {}) {
 /** Content files as the build reads them: path → raw text. */
 function contentWith(questionFiles: Record<string, unknown>): Record<string, string> {
   const files: Record<string, string> = {
-    'content/example-certification/certification.json': JSON.stringify(certification),
-    'content/example-certification/EXM-100/exam.json': JSON.stringify(exam),
+    [CERTIFICATION]: JSON.stringify({ ...certification, exams: ['EXM-100'] }),
+    [EXAM]: JSON.stringify(exam),
     [WIDGET_IMAGE]: WIDGET_SVG,
   }
   for (const [path, content] of Object.entries(questionFiles)) {
@@ -719,4 +721,53 @@ test('names the Task when a config form in it is broken', () => {
   expect(messages(files)).toEqual([
     `${QUESTIONS_1_1}: Question exm-100-1.1-007: Task set-up: answer key refers to field colour, which does not exist`,
   ])
+})
+
+test('rejects a multiple-answer key that names one option twice', () => {
+  const files = contentWith({ [QUESTIONS_1_1]: { questions: [multipleAnswer({ answer: ['a', 'a', 'b'] })] } })
+  expect(messages(files)).toEqual([`${QUESTIONS_1_1}: Question exm-100-1.1-002: option a is in the answer key more than once`])
+})
+
+test.each([
+  ['names an Exam that does not exist', { exams: ['EXM-100', 'EXM-300'] }, 'lists Exam EXM-300, but content/example-certification/EXM-300/exam.json is missing'],
+  ['lists an Exam twice', { exams: ['EXM-100', 'EXM-100'] }, 'lists Exam EXM-100 more than once'],
+  ['has no Exams', { exams: [] }, 'needs a list of one or more Exam codes'],
+  ['has no ID', { id: '' }, 'needs an ID'],
+  ['has no name', { name: undefined }, 'needs a name'],
+])('rejects a Certification that %s', (_, overrides, rule) => {
+  const files = contentWith({ [CERTIFICATION]: { ...certification, exams: ['EXM-100'], ...overrides } })
+  expect(messages(files)).toEqual([`${CERTIFICATION}: ${rule}`])
+})
+
+test('rejects two Certifications with the same ID', () => {
+  const copy = 'content/copy/certification.json'
+  const files = contentWith({ [copy]: { ...certification, exams: ['EXM-100'] }, 'content/copy/EXM-100/exam.json': exam })
+  expect(messages(files)).toEqual([`${copy}: ID is already used in ${CERTIFICATION}`])
+})
+
+test('rejects a Certification file that is not valid JSON', () => {
+  expect(messages(contentWith({ [CERTIFICATION]: '{' }))).toEqual([expect.stringContaining(`${CERTIFICATION}: is not valid JSON`)])
+})
+
+const [widgets, ...otherDomains] = exam.domains
+
+test.each([
+  ['whose code is not its folder', { code: 'EXM-999' }, 'has code EXM-999, but its folder is EXM-100'],
+  ['with no name', { name: ' ' }, 'needs a name'],
+  ['with a Question limit that is not a number', { questionLimit: '90' }, 'needs a Question limit that is a whole number above zero'],
+  ['with a time limit of zero', { timeLimitMinutes: 0 }, 'needs a time limit in minutes that is a whole number above zero'],
+  ['with a scale that goes down', { scale: { min: 900, max: 100 } }, 'needs a scale with a min below its max'],
+  ['with a pass mark off its scale', { passMark: 5000 }, 'needs a pass mark on its scale'],
+  ['with no Domains', { domains: [] }, 'needs a list of one or more Domains'],
+  ['with a weighting that is not a number', { domains: [{ ...widgets, weighting: '60' }, ...otherDomains] }, 'Domain 1.0: needs a weighting above zero'],
+  ['with a Domain that has no Objectives', { domains: [widgets, { ...otherDomains[0], objectives: [] }] }, 'Domain 2.0: needs a list of Objectives, each with a number and text'],
+  ['with two Domains of the same number', { domains: [widgets, { ...otherDomains[0], number: '1.0' }] }, 'has more than one Domain with number 1.0'],
+  ['with two Objectives of the same number', { domains: [widgets, { ...otherDomains[0], objectives: widgets!.objectives.slice(0, 1) }] }, 'has more than one Objective with number 1.1'],
+])('rejects an Exam %s', (_, overrides, rule) => {
+  const files = contentWith({ [EXAM]: { ...exam, ...overrides } })
+  expect(messages(files)).toEqual([expect.stringContaining(`${EXAM}: ${rule}`)])
+})
+
+test('rejects an Exam file that is not valid JSON, even with no Question files', () => {
+  expect(messages(contentWith({ [EXAM]: '{' }))).toEqual([expect.stringContaining(`${EXAM}: is not valid JSON`)])
 })

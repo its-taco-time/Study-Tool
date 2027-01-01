@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import type { MultipleAnswerChoice } from '@/content/questions'
-import { isListOfStrings } from './answerForms'
 import { ChoiceFeedback, ChoiceForm } from './choiceOptions'
+import { isListOfStrings } from '@/content/shapes'
 import type { AnsweringProps, InteractionType } from './interactionType'
 
 /** The ids of the options the learner chose. */

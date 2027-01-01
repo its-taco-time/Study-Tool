@@ -4,7 +4,7 @@ import { CrosshairIcon } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import type { Hotspot, HotspotImage, HotspotRegion } from '@/content/questions'
-import { isRecord } from './answerForms'
+import { isRecord } from '@/content/shapes'
 import type { AnsweringProps, InteractionType } from './interactionType'
 
 /** A place the learner marked, in whole units of the image's size, measured from its top left. */

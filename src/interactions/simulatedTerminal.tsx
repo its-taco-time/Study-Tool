@@ -4,7 +4,7 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import type { SimulatedTerminal, TerminalGoal } from '@/content/questions'
 import { commandFor, outputFor } from '@/content/terminalScript'
-import { isListOfStrings } from './answerForms'
+import { isListOfStrings } from '@/content/shapes'
 import type { AnsweringProps, InteractionType } from './interactionType'
 
 /** Every line the learner ran, as typed, in order. */
