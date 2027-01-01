@@ -1,6 +1,6 @@
 import { act, screen, within } from '@testing-library/react'
 import { afterEach, describe, expect, test, vi } from 'vitest'
-import type { Exam, Library } from '@/content/library'
+import { type Exam, type LoadedLibrary, loadedLibrary } from '@/content/library'
 import type { Question } from '@/content/questions'
 import { rightOrWrong } from './libraries'
 import { renderApp, type User } from './renderApp'
@@ -8,7 +8,7 @@ import { renderApp, type User } from './renderApp'
 const choice = (name: string) => rightOrWrong(name.toLowerCase().replaceAll(' ', '-'), `${name}?`)
 
 /** A Library with two Exams, each asking every Question given: half from Widgets and half from Gadgets. */
-function libraryOf(widgets: Question[], gadgets: Question[]): Library {
+function libraryOf(widgets: Question[], gadgets: Question[]): LoadedLibrary {
   const domain = (number: string, name: string, questions: Question[]) => ({
     number: `${number}.0`,
     name,
@@ -25,7 +25,7 @@ function libraryOf(widgets: Question[], gadgets: Question[]): Library {
     domains: [domain('1', 'Widgets', widgets), domain('2', 'Gadgets', gadgets)],
   }
   const other = { ...exam, code: 'MCK-200', name: 'Other Subject' }
-  return { certifications: [{ id: 'mock', name: 'Mock Certification', exams: [exam, other] }] }
+  return loadedLibrary([{ id: 'mock', name: 'Mock Certification', exams: [exam, other] }])
 }
 
 const choices = () =>

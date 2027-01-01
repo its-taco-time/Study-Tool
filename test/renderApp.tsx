@@ -1,7 +1,7 @@
 import { act, render } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { App } from '@/App'
-import { type Library, loadLibrary } from '@/content/library'
+import { type Library, type LoadedLibrary, loadLibrary } from '@/content/library'
 import { openLearnerStore } from '@/storage/learnerStore'
 import type { AppUpdate } from '@/pwa/appUpdate'
 
@@ -11,8 +11,8 @@ const testContentFiles = import.meta.glob('./content/**/*.json', { eager: true, 
 export type User = ReturnType<typeof userEvent.setup>
 
 /** A new copy of the test content, which a test may change. */
-export function testLibrary(): Library {
-  return structuredClone(loadLibrary(testContentFiles))
+export function testLibrary(): LoadedLibrary {
+  return loadLibrary(structuredClone(testContentFiles))
 }
 
 /**

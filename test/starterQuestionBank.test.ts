@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest'
 import { checkQuestionBank, formatProblem } from '@/content/questionBankCheck'
-import type { ExamFile } from '@/content/library'
+import type { ExamOutline } from '@/content/library'
 import type { Question } from '@/content/questions'
 
 /** The real content files, with their images, as raw text keyed by path. */
@@ -26,7 +26,7 @@ test('the shipped Question Bank passes the Question Bank check', () => {
 })
 
 test.each(examFolders)('every Objective in %s has Questions', (examFolder) => {
-  const exam = JSON.parse(files[`/content/${examFolder}/exam.json`]!) as ExamFile
+  const exam = JSON.parse(files[`/content/${examFolder}/exam.json`]!) as ExamOutline
   const objectives = exam.domains.flatMap((domain) => domain.objectives.map((objective) => objective.number))
   const covered = new Set(questionsIn(examFolder).map((question) => question.objective))
 

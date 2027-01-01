@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react'
+import { findExam } from '@/content/library'
+import { useExamQuestions } from '@/content/useExamQuestions'
 import { useLibrary } from '@/content/useLibrary'
 import type { UnfinishedMockExam } from '@/storage/learnerStore'
 import { useLearnerStore } from '@/storage/useLearnerStore'
@@ -9,6 +11,8 @@ export function useUnfinishedMockExam(): {
   /** True until the unfinished Mock Exam has been read. */
   loading: boolean
   unfinished?: ResumableMockExam
+  /** True if there is one, but its Exam's Questions could not be loaded. */
+  failed: boolean
   /** Throws the unfinished Mock Exam away. */
   discard: () => void
 } {
@@ -31,8 +35,12 @@ export function useUnfinishedMockExam(): {
     }
   }, [store])
 
+  const outline = saved && findExam(library, saved.certificationId, saved.examCode).exam
+  const questions = useExamQuestions(outline ? [outline] : [])
+
   return {
-    loading,
+    loading: loading || questions === 'loading',
+    failed: questions === 'failed',
     unfinished: saved && resumableMockExam(library, saved),
     discard() {
       if (!saved) return

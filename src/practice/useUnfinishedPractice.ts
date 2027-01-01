@@ -1,11 +1,12 @@
 import { useState } from 'react'
+import { findExam } from '@/content/library'
+import { useExamQuestions } from '@/content/useExamQuestions'
 import { useLibrary } from '@/content/useLibrary'
-import { type Stored, useLearnerStore, useSavedPractice } from '@/storage/useLearnerStore'
+import { useLearnerStore, useSavedPractice } from '@/storage/useLearnerStore'
 import { type ResumablePractice, resumablePractice } from './practiceSession'
 
 /** The Practice session the learner can resume, if any, read when the screen opens. */
 export function useUnfinishedPractice(): {
-  status: Stored<unknown>['status']
   unfinished?: ResumablePractice
   /** Saves the session again, in case a new one has replaced it since it was read. */
   restore: () => void
@@ -14,11 +15,12 @@ export function useUnfinishedPractice(): {
 } {
   const store = useLearnerStore()
   const library = useLibrary()
-  const { status, value: saved } = useSavedPractice()
+  const { value: saved } = useSavedPractice()
   const [discarded, setDiscarded] = useState(false)
+  const outline = saved && findExam(library, saved.certificationId, saved.examCode).exam
+  useExamQuestions(outline ? [outline] : [])
 
   return {
-    status,
     unfinished: saved && !discarded ? resumablePractice(library, saved) : undefined,
     restore() {
       if (!saved) return

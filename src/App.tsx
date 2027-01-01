@@ -19,6 +19,7 @@ import { ReportsScreen } from '@/screens/ReportsScreen'
 import { ResumeMockExamOffer } from '@/screens/ResumeMockExamOffer'
 import { ResumePracticeOffer } from '@/screens/ResumePracticeOffer'
 import { StoreReplacedNotice } from '@/screens/StoreReplacedNotice'
+import { WithQuestions } from '@/screens/WithQuestions'
 import { ThemePicker } from '@/theme/ThemePicker'
 import { useTheme } from '@/theme/useTheme'
 
@@ -50,12 +51,14 @@ export function App({ library, store, update }: { library: Library; store: Learn
                   />
                   <Route path="reports" element={<ReportsScreen />} />
                   <Route path=":certificationId" element={<CertificationScreen />} />
-                  <Route path=":certificationId/:examCode" element={<ExamScreen />} />
-                  <Route path=":certificationId/:examCode/progress" element={<ProgressScreen />} />
-                  <Route path=":certificationId/:examCode/practice" element={<PracticeScreen />} />
-                  <Route path=":certificationId/:examCode/mock-exam" element={<MockExamScreen />} />
-                  <Route path=":certificationId/:examCode/mock-exam/:mockExamId" element={<PastMockExamScreen />} />
-                  <Route path=":certificationId/:examCode/:domainNumber" element={<DomainScreen />} />
+                  <Route element={<WithQuestions />}>
+                    <Route path=":certificationId/:examCode" element={<ExamScreen />} />
+                    <Route path=":certificationId/:examCode/progress" element={<ProgressScreen />} />
+                    <Route path=":certificationId/:examCode/practice" element={<PracticeScreen />} />
+                    <Route path=":certificationId/:examCode/mock-exam" element={<MockExamScreen />} />
+                    <Route path=":certificationId/:examCode/mock-exam/:mockExamId" element={<PastMockExamScreen />} />
+                    <Route path=":certificationId/:examCode/:domainNumber" element={<DomainScreen />} />
+                  </Route>
                   <Route path="*" element={<NotFoundScreen />} />
                 </Routes>
               </ErrorBoundary>
