@@ -17,6 +17,11 @@ import type { Attempt } from '@/storage/learnerStore'
 /** How many of an Objective's most recent Attempts Mastery looks at. */
 const MASTERY_WINDOW = 10
 
+/** The Mastery an Objective needs to count as one the learner is doing well in. */
+export const STRONG_MASTERY = 0.8
+/** The Attempts it also needs, so that one lucky answer is not enough. */
+export const STRONG_ATTEMPTS = 3
+
 export interface Progress {
   /** Share of available Points earned, from 0 to 1. Undefined with no Attempts. */
   mastery?: number
@@ -43,6 +48,54 @@ export function examProgress(exam: Exam, attempts: Attempt[]): Progress {
   return progressOf(exam.domains.flatMap((domain) => domain.objectives.map((objective) => tally(objective, attempts))))
 }
 
+/** An Objective the learner is doing well in, with its Domain. */
+export interface Strength {
+  domain: Domain
+  objective: Objective
+  progress: Progress
+}
+
+/** The Exam's Objectives the learner is doing well in, highest Mastery first. */
+export function strengths(exam: Exam, attempts: Attempt[]): Strength[] {
+  return exam.domains
+    .flatMap((domain) =>
+      domain.objectives.map((objective) => ({
+        domain,
+        objective,
+        progress: objectiveProgress(objective, attempts),
+        attempted: attemptsOn(objective, attempts).length,
+      })),
+    )
+    .filter((each) => each.attempted >= STRONG_ATTEMPTS && wholePercent(each.progress) >= STRONG_MASTERY * 100)
+    .sort((a, b) => wholePercent(b.progress) - wholePercent(a.progress))
+}
+
+/** The Points from one day's Attempts. */
+export interface Day {
+  /** The start of the day, in the device's time zone. */
+  date: Date
+  pointsEarned: number
+  pointsAvailable: number
+}
+
+/** Mastery as the learner reads it, so that a figure shown as 80% counts as 80%. */
+const wholePercent = ({ mastery = 0 }: Progress) => Math.round(mastery * 100)
+
+/** Points on each day the learner answered this Exam's Questions, from Attempts given oldest first. */
+export function dailyPoints(exam: Exam, attempts: Attempt[]): Day[] {
+  const objectives = exam.domains.flatMap((domain) => domain.objectives)
+  const onExam = new Set(objectives.flatMap((objective) => objective.questions.map((question) => question.id)))
+  const days = new Map<number, Attempt[]>()
+  for (const attempt of attempts) {
+    if (!onExam.has(attempt.questionId)) continue
+    const day = new Date(attempt.answeredAt).setHours(0, 0, 0, 0)
+    const onDay = days.get(day)
+    if (onDay) onDay.push(attempt)
+    else days.set(day, [attempt])
+  }
+  return [...days].map(([day, onDay]) => ({ date: new Date(day), ...totalPoints(onDay) }))
+}
+
 function progressOf(tallies: Tally[]): Progress {
   const total = (key: keyof Tally) => tallies.reduce((sum, t) => sum + t[key], 0)
   const pointsAvailable = total('pointsAvailable')
@@ -55,12 +108,16 @@ function progressOf(tallies: Tally[]): Progress {
 
 /** One Objective's figures, from Attempts given oldest first. */
 function tally(objective: Objective, attempts: Attempt[]): Tally {
-  const questionIds = new Set(objective.questions.map((question) => question.id))
-  const onObjective = attempts.filter((attempt) => questionIds.has(attempt.questionId))
+  const onObjective = attemptsOn(objective, attempts)
   const recent = onObjective.slice(-MASTERY_WINDOW)
   return {
     ...totalPoints(recent),
     questionsAttempted: new Set(onObjective.map((attempt) => attempt.questionId)).size,
-    questions: questionIds.size,
+    questions: objective.questions.length,
   }
+}
+
+function attemptsOn(objective: Objective, attempts: Attempt[]): Attempt[] {
+  const questionIds = new Set(objective.questions.map((question) => question.id))
+  return attempts.filter((attempt) => questionIds.has(attempt.questionId))
 }
