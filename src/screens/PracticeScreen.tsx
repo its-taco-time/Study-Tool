@@ -60,7 +60,9 @@ export function PracticeScreen() {
   return (
     <>
       <PageHeader trail={trailTo(certification, exam)} title={`Practice: ${scopeLabel(exam, scope)}`}>
-        {objectives.length === 1 && <p className="text-sm text-muted-foreground">{objectives[0]!.text}</p>}
+        {objectives.length === 1 && !scope.review && (
+          <p className="text-sm text-muted-foreground">{objectives[0]!.text}</p>
+        )}
       </PageHeader>
 
       <StoredPractice
@@ -153,7 +155,14 @@ function PracticeQuestions({
   if (ended) return <PracticeSummary results={results} returnTo={returnTo} />
 
   const item = items[position]
-  if (!item) return <p className="text-muted-foreground">There are no Questions to practise here yet.</p>
+  if (!item)
+    return (
+      <p className="text-muted-foreground">
+        {savedScope.scope.review
+          ? 'No missed Questions are due for review.'
+          : 'There are no Questions to practise here yet.'}
+      </p>
+    )
   const { question, objective } = item
 
   return (
