@@ -1,5 +1,5 @@
 # Prettier also skips what .gitignore lists.
 
 # Question Bank files keep one option on each line, and the Question Bank check reads them.
-content
-test/content
+/content
+/test/content
