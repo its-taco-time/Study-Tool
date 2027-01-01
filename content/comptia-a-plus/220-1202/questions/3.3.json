@@ -250,6 +250,45 @@
         {"target": "4", "option": "a"}
       ],
       "explanation": "An unknown proxy can read web traffic, so it must be removed. An update closes the flaw in an app, and a browser setting stops a site's notifications. A leak of company data is a security incident, so the security team must know."
+    },
+    {
+      "id": "220-1202-3.3-017",
+      "objective": "3.3",
+      "type": "performance-based",
+      "prompt": "A user says their Android phone is slow, its battery drains fast and they have had a data warning.",
+      "tasks": [
+        {
+          "id": "task-1",
+          "type": "hotspot",
+          "prompt": "Mark the app that offers software from outside the official store.",
+          "image": {"src": "images/phone-screen.svg", "alt": "The home screen of a phone, with a data warning and nine apps with their names.", "width": 600, "height": 1000},
+          "regions": [
+            {"id": "a", "text": "Free APK Store", "x": 230, "y": 670, "width": 140, "height": 160}
+          ]
+        },
+        {
+          "id": "task-2",
+          "type": "hotspot",
+          "prompt": "Mark the app to open to check which permissions each app has.",
+          "image": {"src": "images/phone-screen.svg", "alt": "The home screen of a phone, with a data warning and nine apps with their names.", "width": 600, "height": 1000},
+          "regions": [
+            {"id": "a", "text": "Settings", "x": 240, "y": 450, "width": 120, "height": 160}
+          ]
+        },
+        {
+          "id": "task-3",
+          "type": "single-answer-choice",
+          "prompt": "Settings shows that Torch Pro used most of that data. It can also read contacts, messages and location. What is the best action?",
+          "options": [
+            {"id": "a", "text": "Keep it and clear the data warning", "explanation": "This hides the sign of the problem."},
+            {"id": "b", "text": "Keep it but turn on low data mode", "explanation": "The app could still read private data and send it later."},
+            {"id": "c", "text": "Move its icon to another screen", "explanation": "The app still runs with the same permissions."},
+            {"id": "d", "text": "Uninstall it and use the built-in torch"}
+          ],
+          "answer": "d"
+        }
+      ],
+      "explanation": "A torch needs no large data use, contacts or messages, so this points to a malicious app. Apps from unofficial stores are not checked in the same way. The Settings app lists permissions. Removing the app ends its access."
     }
   ]
 }

@@ -139,6 +139,127 @@
       ],
       "answer": "d",
       "explanation": "The file server is only reachable from inside the office network. A VPN connects the home PC to that network through an encrypted tunnel."
+    },
+    {
+      "id": "220-1202-1.7-010",
+      "objective": "1.7",
+      "type": "performance-based",
+      "prompt": "A technician configures a Windows 11 PC that drives a shared label printer.",
+      "tasks": [
+        {
+          "id": "task-1",
+          "type": "simulated-config-form",
+          "prompt": "Give the label printer PC a static address. Use 192.168.20.15 on a network with a 24-bit mask. The router is 192.168.20.1, and the office DNS server is 192.168.20.5.",
+          "title": "Ethernet adapter: IPv4",
+          "fields": [
+            {"id": "mode", "label": "IP assignment", "type": "dropdown", "options": [{"id": "a", "text": "Automatic (DHCP)"}, {"id": "b", "text": "Manual"}], "initial": "a"},
+            {"id": "ip", "label": "IP address", "type": "text"},
+            {"id": "mask", "label": "Subnet mask", "type": "dropdown", "options": [{"id": "a", "text": "255.0.0.0"}, {"id": "b", "text": "255.255.0.0"}, {"id": "c", "text": "255.255.255.0"}]},
+            {"id": "gw", "label": "Default gateway", "type": "text"},
+            {"id": "dns", "label": "DNS server", "type": "text"}
+          ],
+          "answer": [
+            {"field": "mode", "value": "b"},
+            {"field": "ip", "value": "192.168.20.15"},
+            {"field": "mask", "value": "c"},
+            {"field": "gw", "value": "192.168.20.1"},
+            {"field": "dns", "value": "192.168.20.5"}
+          ]
+        },
+        {
+          "id": "task-2",
+          "type": "simulated-config-form",
+          "prompt": "All web traffic from this PC must go through the proxy server proxy.example.com on port 8080, except traffic to intranet.example.com. Enter the exception exactly as the name.",
+          "title": "Proxy",
+          "fields": [
+            {"id": "on", "label": "Use a proxy server", "type": "toggle", "initial": false},
+            {"id": "host", "label": "Proxy address", "type": "text"},
+            {"id": "port", "label": "Port", "type": "text"},
+            {"id": "ex", "label": "Do not use the proxy for", "type": "text"}
+          ],
+          "answer": [
+            {"field": "on", "value": true},
+            {"field": "host", "value": "proxy.example.com"},
+            {"field": "port", "value": "8080"},
+            {"field": "ex", "value": "intranet.example.com"}
+          ]
+        }
+      ],
+      "explanation": "A manual setup needs the address, mask, gateway and DNS server. A 24-bit mask is 255.255.255.0. The proxy settings send web traffic to the proxy, and the exception list lets the internal site go direct."
+    },
+    {
+      "id": "220-1202-1.7-011",
+      "objective": "1.7",
+      "type": "simulated-config-form",
+      "prompt": "A user works from a train with a mobile hotspot that has a small data limit. Set up this connection so that Windows holds back large downloads and treats other devices on the network as strangers.",
+      "title": "Wi-Fi: Sam-Phone",
+      "fields": [
+        {"id": "met", "label": "Metered connection", "type": "toggle", "initial": false},
+        {"id": "prof", "label": "Network profile", "type": "dropdown", "options": [{"id": "a", "text": "Public"}, {"id": "b", "text": "Private"}], "initial": "b"},
+        {"id": "auto", "label": "Connect automatically when in range", "type": "toggle", "initial": true}
+      ],
+      "answer": [
+        {"field": "met", "value": true},
+        {"field": "prof", "value": "a"}
+      ],
+      "explanation": "A metered connection tells Windows to hold back many background downloads, such as most updates. The Public profile hides the PC from other devices on the network."
+    },
+    {
+      "id": "220-1202-1.7-012",
+      "objective": "1.7",
+      "type": "performance-based",
+      "prompt": "A user's office laptop cannot reach the file server files01 on the company network. The laptop uses a network cable, and the other PCs in the room work normally.",
+      "tasks": [
+        {
+          "id": "task-1",
+          "type": "single-answer-choice",
+          "prompt": "The PC's address begins with 169.254. What does this tell the technician?",
+          "options": [
+            {"id": "a", "text": "The DNS server has the wrong records", "explanation": "A DNS fault does not change the PC's own address."},
+            {"id": "b", "text": "The proxy server has refused the PC", "explanation": "A proxy does not give or change IP addresses."},
+            {"id": "c", "text": "It got no address from a DHCP server"},
+            {"id": "d", "text": "The PC has a static address set by hand", "explanation": "This range is one that Windows gives itself when no server answers."}
+          ],
+          "answer": "c"
+        },
+        {
+          "id": "task-2",
+          "type": "single-answer-choice",
+          "prompt": "After the cable is fixed, the PC reaches websites by IP address but not by name. Which setting should the technician check?",
+          "options": [
+            {"id": "a", "text": "The default gateway", "explanation": "The PC already reaches websites by IP address, so the gateway works."},
+            {"id": "b", "text": "The network profile type", "explanation": "The profile controls sharing and firewall rules, not name lookups."},
+            {"id": "c", "text": "The subnet mask", "explanation": "A wrong mask would also stop traffic to IP addresses in many cases, and it does not affect only names."},
+            {"id": "d", "text": "The DNS server address"}
+          ],
+          "answer": "d"
+        },
+        {
+          "id": "task-3",
+          "type": "single-answer-choice",
+          "prompt": "The user must open the Accounts share with the letter Q: each time they sign in. What should the technician do?",
+          "options": [
+            {"id": "a", "text": "Share the user's own Q: folder to files01", "explanation": "This shares a folder from the PC. It does not connect to the server's share."},
+            {"id": "b", "text": "Add a desktop shortcut that opens \\\\files01\\accounts when they need it", "explanation": "A shortcut opens the folder, but gives it no drive letter."},
+            {"id": "c", "text": "Map a drive to \\\\files01\\accounts and reconnect at sign-in"},
+            {"id": "d", "text": "Join the PC to a workgroup called accounts", "explanation": "A workgroup name does not create a drive letter."}
+          ],
+          "answer": "c"
+        },
+        {
+          "id": "task-4",
+          "type": "single-answer-choice",
+          "prompt": "The same user now works at a cafe. Windows asks how to treat the cafe's Wi-Fi. Which choice is right?",
+          "options": [
+            {"id": "a", "text": "Domain network", "explanation": "Windows picks this itself when it can reach the company's domain controller. A user cannot choose it."},
+            {"id": "b", "text": "Public network"},
+            {"id": "c", "text": "Metered network", "explanation": "This limits data use. It is not a trust level for the firewall."},
+            {"id": "d", "text": "Private network", "explanation": "This lets other devices on the cafe's Wi-Fi find the laptop."}
+          ],
+          "answer": "b"
+        }
+      ],
+      "explanation": "A 169.254 address is an automatic private address, which Windows uses when DHCP does not answer. If addresses work and names do not, the fault is in DNS. A mapped drive gives a share a letter and can reconnect at each sign-in. The public profile hides the laptop from other devices."
     }
   ]
 }

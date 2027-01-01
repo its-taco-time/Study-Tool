@@ -167,6 +167,110 @@
       ],
       "answer": "a",
       "explanation": "A supply chain or pipeline attack reaches victims through a supplier that they trust. The signed update looks completely normal."
+    },
+    {
+      "id": "220-1202-2.5-012",
+      "objective": "2.5",
+      "type": "performance-based",
+      "prompt": "A user at example.com gets this email and asks the help desk whether it is safe.",
+      "tasks": [
+        {
+          "id": "task-1",
+          "type": "hotspot",
+          "prompt": "The real company domain is example.com. Mark where the message shows that it came from somewhere else.",
+          "image": {"src": "images/phishing-email.svg", "alt": "An email in an inbox, with a sender line, a greeting, a message, a button, the address behind the button and an attached file.", "width": 700, "height": 800},
+          "regions": [
+            {"id": "a", "text": "Sender address on a look-alike domain", "x": 135, "y": 92, "width": 540, "height": 34}
+          ]
+        },
+        {
+          "id": "task-2",
+          "type": "hotspot",
+          "prompt": "Mark the sentence that tries to make the reader act before they think.",
+          "image": {"src": "images/phishing-email.svg", "alt": "An email in an inbox, with a sender line, a greeting, a message, a button, the address behind the button and an attached file.", "width": 700, "height": 800},
+          "regions": [
+            {"id": "a", "text": "Time limit and threat", "x": 35, "y": 462, "width": 640, "height": 36}
+          ]
+        },
+        {
+          "id": "task-3",
+          "type": "hotspot",
+          "prompt": "Mark what shows where the button would really take the reader.",
+          "image": {"src": "images/phishing-email.svg", "alt": "An email in an inbox, with a sender line, a greeting, a message, a button, the address behind the button and an attached file.", "width": 700, "height": 800},
+          "regions": [
+            {"id": "a", "text": "Address behind the button", "x": 35, "y": 597, "width": 630, "height": 50}
+          ]
+        },
+        {
+          "id": "task-4",
+          "type": "hotspot",
+          "prompt": "Mark the file that would run a program if the reader opened it.",
+          "image": {"src": "images/phishing-email.svg", "alt": "An email in an inbox, with a sender line, a greeting, a message, a button, the address behind the button and an attached file.", "width": 700, "height": 800},
+          "regions": [
+            {"id": "a", "text": "Attachment ending in .exe", "x": 325, "y": 695, "width": 355, "height": 80}
+          ]
+        }
+      ],
+      "explanation": "The sender's domain uses the figure 1 in place of a letter and is not example.com. A short deadline with a threat is a common pressure tactic. The real link goes to a bare IP address. A name ending .pdf.exe is a program that pretends to be a document."
+    },
+    {
+      "id": "220-1202-2.5-013",
+      "objective": "2.5",
+      "type": "performance-based",
+      "prompt": "A finance officer gets an email from the chief executive. It asks them to pay 48,000 pounds to a new supplier today, and to tell nobody because the deal is secret.",
+      "tasks": [
+        {
+          "id": "task-1",
+          "type": "single-answer-choice",
+          "prompt": "What kind of attack is this message?",
+          "options": [
+            {"id": "a", "text": "Smishing", "explanation": "Smishing uses text messages, and this came by email."},
+            {"id": "b", "text": "Tailgating", "explanation": "Tailgating is following someone through a locked door."},
+            {"id": "c", "text": "Vishing", "explanation": "Vishing uses voice calls."},
+            {"id": "d", "text": "Business email compromise"}
+          ],
+          "answer": "d"
+        },
+        {
+          "id": "task-2",
+          "type": "single-answer-choice",
+          "prompt": "The sender's address is the chief executive's real address, and the mail logs show a sign-in to that mailbox from abroad at 3 a.m. What has most likely happened?",
+          "options": [
+            {"id": "a", "text": "A web form has been attacked by SQL injection", "explanation": "SQL injection targets databases behind websites, and the evidence is a mailbox sign-in."},
+            {"id": "b", "text": "Someone has registered a domain that looks like the company one", "explanation": "The address is the real one, not a look-alike."},
+            {"id": "c", "text": "The mail server has suffered a denial of service", "explanation": "Denial of service stops a service working. It does not send messages as a person."},
+            {"id": "d", "text": "The chief executive's account has been taken over"}
+          ],
+          "answer": "d"
+        },
+        {
+          "id": "task-3",
+          "type": "single-answer-choice",
+          "prompt": "The finance officer has not paid yet. What should they do first?",
+          "options": [
+            {"id": "a", "text": "Reply to the email and ask the sender whether it is real", "explanation": "The attacker controls the mailbox, so the attacker would answer."},
+            {"id": "b", "text": "Ring the number written in the email", "explanation": "The attacker chose that number."},
+            {"id": "c", "text": "Pay half now and the rest after a check", "explanation": "Money sent to an attacker is hard to get back."},
+            {"id": "d", "text": "Confirm the request by phone on a known number"}
+          ],
+          "answer": "d"
+        },
+        {
+          "id": "task-4",
+          "type": "multiple-answer-choice",
+          "prompt": "Which TWO actions should IT take on the mailbox straight away?",
+          "choose": 2,
+          "options": [
+            {"id": "a", "text": "Delete the mailbox and its contents", "explanation": "This destroys evidence and the executive's mail."},
+            {"id": "b", "text": "Send the password to the executive by email", "explanation": "The attacker may still read that mail."},
+            {"id": "c", "text": "Turn off the spam filter for the account", "explanation": "This lets more bad mail in."},
+            {"id": "d", "text": "Check for rules that forward or hide mail"},
+            {"id": "e", "text": "Reset the password and end all sessions"}
+          ],
+          "answer": ["d", "e"]
+        }
+      ],
+      "explanation": "Using a senior person's name or mailbox to get a payment made is business email compromise. A real address with a strange sign-in points to a stolen account. Check on a channel that the attacker does not control. Resetting the password, ending sessions and removing hidden rules shuts the attacker out."
     }
   ]
 }

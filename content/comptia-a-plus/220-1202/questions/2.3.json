@@ -98,6 +98,26 @@
       ],
       "answer": "c",
       "explanation": "TACACS+ handles authentication, authorisation and accounting as separate parts. An administrator can therefore be allowed to run some commands but not others."
+    },
+    {
+      "id": "220-1202-2.3-007",
+      "objective": "2.3",
+      "type": "simulated-config-form",
+      "prompt": "Set up the company Wi-Fi so that each member of staff signs in with their own user name and password, checked by the company's RADIUS server at 192.168.1.8. Use the newest security. The shared secret is Maple-Lantern-91.",
+      "title": "Wireless network: Staff",
+      "fields": [
+        {"id": "sec", "label": "Security", "type": "dropdown", "options": [{"id": "a", "text": "Open"}, {"id": "b", "text": "WPA2-Personal"}, {"id": "c", "text": "WPA3-Personal"}, {"id": "d", "text": "WPA3-Enterprise"}], "initial": "b"},
+        {"id": "srv", "label": "RADIUS server address", "type": "text"},
+        {"id": "port", "label": "Authentication port", "type": "dropdown", "options": [{"id": "a", "text": "49"}, {"id": "b", "text": "1812"}, {"id": "c", "text": "3389"}]},
+        {"id": "key", "label": "Shared secret", "type": "text"}
+      ],
+      "answer": [
+        {"field": "sec", "value": "d"},
+        {"field": "srv", "value": "192.168.1.8"},
+        {"field": "port", "value": "b"},
+        {"field": "key", "value": "Maple-Lantern-91"}
+      ],
+      "explanation": "Enterprise mode checks each user against an authentication server, while Personal mode uses one shared password. RADIUS authentication uses UDP port 1812. The access point and the server prove themselves to each other with the shared secret."
     }
   ]
 }

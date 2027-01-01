@@ -111,6 +111,26 @@
       ],
       "answer": "d",
       "explanation": "A patch closes the known flaw. An MDM system can force the update and show which phones still need it."
+    },
+    {
+      "id": "220-1202-2.8-008",
+      "objective": "2.8",
+      "type": "simulated-config-form",
+      "prompt": "Set the MDM rules for staff-owned phones that read work email. Phones need a PIN of at least 6 digits and must be encrypted. A lost phone must lose its work data, but the owner's photos must stay. Apps from outside the official store must be blocked in the work profile.",
+      "title": "MDM policy: BYOD",
+      "fields": [
+        {"id": "lock", "label": "Screen lock", "type": "dropdown", "options": [{"id": "a", "text": "None"}, {"id": "b", "text": "Swipe"}, {"id": "c", "text": "PIN, 4 digits or more"}, {"id": "d", "text": "PIN, 6 digits or more"}], "initial": "b"},
+        {"id": "enc", "label": "Require device encryption", "type": "toggle", "initial": false},
+        {"id": "lost", "label": "Action for a lost phone", "type": "dropdown", "options": [{"id": "a", "text": "Factory reset the phone"}, {"id": "b", "text": "Remove the work profile only"}, {"id": "c", "text": "Take no action"}], "initial": "c"},
+        {"id": "unk", "label": "Allow apps from unknown sources", "type": "toggle", "initial": true}
+      ],
+      "answer": [
+        {"field": "lock", "value": "d"},
+        {"field": "enc", "value": true},
+        {"field": "lost", "value": "b"},
+        {"field": "unk", "value": false}
+      ],
+      "explanation": "A 6-digit PIN with encryption protects stored data. On a phone that the worker owns, removing only the work profile takes away company data and leaves personal files. Blocking unknown sources stops unchecked apps."
     }
   ]
 }

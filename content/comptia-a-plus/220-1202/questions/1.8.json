@@ -128,6 +128,108 @@
       ],
       "answer": "b",
       "explanation": "A macOS app is a single .app package, so moving it to the Bin uninstalls it. Some settings may stay in ~/Library."
+    },
+    {
+      "id": "220-1202-1.8-009",
+      "objective": "1.8",
+      "type": "performance-based",
+      "prompt": "A technician helps a user who has just moved from Windows to a Mac.",
+      "tasks": [
+        {
+          "id": "task-1",
+          "type": "hotspot",
+          "prompt": "The user cannot remember where they saved a file. Mark the item in the menu bar that searches the whole Mac.",
+          "image": {"src": "images/mac-desktop.svg", "alt": "A Mac desktop with the menu bar at the top, a window of an app that is not responding and the Dock at the bottom.", "width": 1000, "height": 650},
+          "regions": [
+            {"id": "a", "text": "Spotlight", "x": 862, "y": 8, "width": 52, "height": 44}
+          ]
+        },
+        {
+          "id": "task-2",
+          "type": "hotspot",
+          "prompt": "The user wants to browse through their folders. Mark the app to open.",
+          "image": {"src": "images/mac-desktop.svg", "alt": "A Mac desktop with the menu bar at the top, a window of an app that is not responding and the Dock at the bottom.", "width": 1000, "height": 650},
+          "regions": [
+            {"id": "a", "text": "Finder", "x": 190, "y": 535, "width": 80, "height": 80}
+          ]
+        },
+        {
+          "id": "task-3",
+          "type": "hotspot",
+          "prompt": "The technician needs to type commands. Mark the app to open.",
+          "image": {"src": "images/mac-desktop.svg", "alt": "A Mac desktop with the menu bar at the top, a window of an app that is not responding and the Dock at the bottom.", "width": 1000, "height": 650},
+          "regions": [
+            {"id": "a", "text": "Terminal", "x": 400, "y": 535, "width": 80, "height": 80}
+          ]
+        },
+        {
+          "id": "task-4",
+          "type": "hotspot",
+          "prompt": "The user deleted a file by mistake a minute ago. Mark where to look for it first.",
+          "image": {"src": "images/mac-desktop.svg", "alt": "A Mac desktop with the menu bar at the top, a window of an app that is not responding and the Dock at the bottom.", "width": 1000, "height": 650},
+          "regions": [
+            {"id": "a", "text": "Trash", "x": 740, "y": 535, "width": 80, "height": 80}
+          ]
+        }
+      ],
+      "explanation": "The magnifying glass in the menu bar opens Spotlight search. Finder is the file manager, Terminal runs commands, and deleted files go to the Trash until someone empties it."
+    },
+    {
+      "id": "220-1202-1.8-010",
+      "objective": "1.8",
+      "type": "performance-based",
+      "prompt": "A designer gets a new company MacBook. A technician helps them to install a drawing app from its maker's website and to protect their work.",
+      "tasks": [
+        {
+          "id": "task-1",
+          "type": "single-answer-choice",
+          "prompt": "The app arrives as a .dmg file. What does the user normally do after they open it?",
+          "options": [
+            {"id": "a", "text": "Rename the file so that it ends in .app", "explanation": "A .dmg is a disk image that holds the app. Renaming it does not unpack it."},
+            {"id": "b", "text": "Restore the .dmg over the startup disk", "explanation": "This would replace the disk's contents, not install one app."},
+            {"id": "c", "text": "Move the .dmg file into the System folder", "explanation": "The System folder belongs to macOS, and users do not install apps there."},
+            {"id": "d", "text": "Drag the app into the Applications folder"}
+          ],
+          "answer": "d"
+        },
+        {
+          "id": "task-2",
+          "type": "single-answer-choice",
+          "prompt": "The app stops responding and will not close. What should the user use?",
+          "options": [
+            {"id": "a", "text": "Disk Utility", "explanation": "It checks and formats drives."},
+            {"id": "b", "text": "Mission Control", "explanation": "It shows all open windows. It does not end an app."},
+            {"id": "c", "text": "Spotlight", "explanation": "It searches for files and apps."},
+            {"id": "d", "text": "Force Quit"}
+          ],
+          "answer": "d"
+        },
+        {
+          "id": "task-3",
+          "type": "single-answer-choice",
+          "prompt": "The user wants the laptop's drive to be unreadable to a thief. Which feature should the technician turn on?",
+          "options": [
+            {"id": "a", "text": "FileVault"},
+            {"id": "b", "text": "Keychain", "explanation": "It stores passwords and keys. It does not encrypt the whole drive."},
+            {"id": "c", "text": "Time Machine", "explanation": "It makes backups."},
+            {"id": "d", "text": "iCloud Drive", "explanation": "It syncs files to Apple's servers."}
+          ],
+          "answer": "a"
+        },
+        {
+          "id": "task-4",
+          "type": "single-answer-choice",
+          "prompt": "The user wants hourly copies of their files on an external drive, so that they can go back to an older version. What should they use?",
+          "options": [
+            {"id": "a", "text": "FileVault", "explanation": "It encrypts the drive and makes no copies."},
+            {"id": "b", "text": "Time Machine"},
+            {"id": "c", "text": "Disk Utility", "explanation": "It can copy a whole disk once, but it does not keep hourly versions."},
+            {"id": "d", "text": "iCloud Drive", "explanation": "It syncs the current files online and does not write to the external drive."}
+          ],
+          "answer": "b"
+        }
+      ],
+      "explanation": "Opening a .dmg mounts a disk image, and the app is then copied to Applications. Force Quit ends an app that does not respond. FileVault encrypts the startup disk. Time Machine keeps dated backups."
     }
   ]
 }

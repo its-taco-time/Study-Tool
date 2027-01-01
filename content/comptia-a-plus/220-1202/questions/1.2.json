@@ -142,6 +142,114 @@
       ],
       "answer": "d",
       "explanation": "Each Windows 11 version is serviced for a limited time. A feature update moves the PC to a newer version, which gets monthly security updates again."
+    },
+    {
+      "id": "220-1202-1.2-010",
+      "objective": "1.2",
+      "type": "performance-based",
+      "prompt": "A technician opens a disk tool on a user's PC.",
+      "tasks": [
+        {
+          "id": "task-1",
+          "type": "hotspot",
+          "prompt": "Mark the space where a new volume can be created without deleting anything.",
+          "image": {"src": "images/disk-layout.svg", "alt": "A disk tool showing three disks and the partitions and free space on each one.", "width": 700, "height": 600},
+          "regions": [
+            {"id": "a", "text": "Unallocated space on Disk 1", "x": 475, "y": 245, "width": 210, "height": 110}
+          ]
+        },
+        {
+          "id": "task-2",
+          "type": "hotspot",
+          "prompt": "Mark the partition that holds the boot files that the UEFI firmware reads first.",
+          "image": {"src": "images/disk-layout.svg", "alt": "A disk tool showing three disks and the partitions and free space on each one.", "width": 700, "height": 600},
+          "regions": [
+            {"id": "a", "text": "EFI system partition", "x": 145, "y": 75, "width": 110, "height": 110}
+          ]
+        },
+        {
+          "id": "task-3",
+          "type": "hotspot",
+          "prompt": "Someone installed Linux on this PC as a second system. Mark the partition that holds it.",
+          "image": {"src": "images/disk-layout.svg", "alt": "A disk tool showing three disks and the partitions and free space on each one.", "width": 700, "height": 600},
+          "regions": [
+            {"id": "a", "text": "ext4 partition on Disk 2", "x": 145, "y": 415, "width": 540, "height": 110}
+          ]
+        },
+        {
+          "id": "task-4",
+          "type": "single-answer-choice",
+          "prompt": "The technician wants one larger D: volume and no new drive letter. What should they do?",
+          "options": [
+            {"id": "a", "text": "Create a new simple volume in the space", "explanation": "This makes a second volume with its own letter."},
+            {"id": "b", "text": "Format D: as exFAT to include the space", "explanation": "Formatting erases the volume and does not make it larger."},
+            {"id": "c", "text": "Extend D: into the unallocated space"},
+            {"id": "d", "text": "Shrink D: into the unallocated space", "explanation": "Shrinking makes a volume smaller."}
+          ],
+          "answer": "c"
+        }
+      ],
+      "explanation": "Unallocated space belongs to no volume yet. UEFI starts from the EFI system partition. ext4 is a common Linux file system, and Windows gives it no drive letter. Extending a volume adds free space that follows it on the same disk."
+    },
+    {
+      "id": "220-1202-1.2-011",
+      "objective": "1.2",
+      "type": "performance-based",
+      "prompt": "A company has 40 office PCs that run Windows 10. It wants all of them on Windows 11, each set up the same way with the standard company apps, and with none of the old clutter. Users keep some files on their own PCs.",
+      "tasks": [
+        {
+          "id": "task-1",
+          "type": "single-answer-choice",
+          "prompt": "Which kind of install meets the company's aim?",
+          "options": [
+            {"id": "a", "text": "A repair install of Windows 10", "explanation": "This fixes the current Windows and leaves the PCs on Windows 10."},
+            {"id": "b", "text": "A feature update for Windows 10", "explanation": "A feature update does not move a PC to Windows 11."},
+            {"id": "c", "text": "A clean install of Windows 11"},
+            {"id": "d", "text": "An in-place upgrade from Windows 10", "explanation": "An upgrade keeps the old apps, settings and clutter, and the company wants a fresh start."}
+          ],
+          "answer": "c"
+        },
+        {
+          "id": "task-2",
+          "type": "multiple-answer-choice",
+          "prompt": "Which TWO things must a technician check on each PC before they approve it for Windows 11?",
+          "choose": 2,
+          "options": [
+            {"id": "a", "text": "It has TPM 2.0 available"},
+            {"id": "b", "text": "It has a dedicated graphics card", "explanation": "Windows 11 runs on integrated graphics."},
+            {"id": "c", "text": "It has a wired network adapter", "explanation": "A wired adapter is not a requirement of Windows 11."},
+            {"id": "d", "text": "It has a solid-state drive", "explanation": "An SSD is faster, but it is not a Windows 11 requirement."},
+            {"id": "e", "text": "Its processor is on the supported list"}
+          ],
+          "answer": ["a", "e"]
+        },
+        {
+          "id": "task-3",
+          "type": "single-answer-choice",
+          "prompt": "The PCs must install Windows without anyone carrying media to each desk. Which method fits best?",
+          "options": [
+            {"id": "a", "text": "A download run by each user", "explanation": "This depends on every user doing the install, and it keeps old settings easily."},
+            {"id": "b", "text": "A recovery partition on each PC", "explanation": "It restores the Windows that came with the PC, which is not Windows 11."},
+            {"id": "c", "text": "A separate USB installer made and labelled for each PC", "explanation": "Someone must carry the drive to each desk and start it."},
+            {"id": "d", "text": "A network boot from a deployment server"}
+          ],
+          "answer": "d"
+        },
+        {
+          "id": "task-4",
+          "type": "ordering",
+          "prompt": "Put the steps for one PC in order, from first to last.",
+          "items": [
+            {"id": "a", "text": "Back up the user's files to a server"},
+            {"id": "b", "text": "Install Windows 11 on the disk"},
+            {"id": "c", "text": "Let the user confirm that nothing is missing"},
+            {"id": "d", "text": "Start the PC into Windows 11 Setup"},
+            {"id": "e", "text": "Restore the user's files"}
+          ],
+          "answer": ["a", "d", "b", "e", "c"]
+        }
+      ],
+      "explanation": "A clean install gives every PC the same fresh system. Windows 11 needs TPM 2.0 and a processor from Microsoft's supported list. A network boot (PXE) lets a server send the install to many PCs at once. The backup must come before the erase, and the check comes after the restore."
     }
   ]
 }

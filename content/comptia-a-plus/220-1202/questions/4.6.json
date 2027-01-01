@@ -125,6 +125,63 @@
       ],
       "answer": "b",
       "explanation": "A splash screen can show the acceptable use policy (AUP) before sign-in. The click shows that the user has seen the rules."
+    },
+    {
+      "id": "220-1202-4.6-009",
+      "objective": "4.6",
+      "type": "performance-based",
+      "prompt": "While fixing a company laptop, a technician finds a folder with thousands of customer records that the user has no work reason to hold.",
+      "tasks": [
+        {
+          "id": "task-1",
+          "type": "single-answer-choice",
+          "prompt": "What should the technician do first?",
+          "options": [
+            {"id": "a", "text": "Report it under the incident response plan"},
+            {"id": "b", "text": "Confront the user about it in front of their colleagues", "explanation": "This is not the technician's role, and it may spoil the case."},
+            {"id": "c", "text": "Copy the files to a personal USB stick", "explanation": "This spreads regulated data and breaks the chain of custody."},
+            {"id": "d", "text": "Delete the files to remove the risk", "explanation": "This destroys evidence."}
+          ],
+          "answer": "a"
+        },
+        {
+          "id": "task-2",
+          "type": "single-answer-choice",
+          "prompt": "The investigators want to keep the laptop as evidence. Which record shows everyone who has held it and when?",
+          "options": [
+            {"id": "a", "text": "Chain of custody"},
+            {"id": "b", "text": "Asset warranty", "explanation": "It covers repair by the maker."},
+            {"id": "c", "text": "End-user licence", "explanation": "It sets terms for software."},
+            {"id": "d", "text": "Change request", "explanation": "It asks for a change to a system."}
+          ],
+          "answer": "a"
+        },
+        {
+          "id": "task-3",
+          "type": "single-answer-choice",
+          "prompt": "Before anyone examines the drive, the investigators want a way to prove later that their copy matches it. What should they record?",
+          "options": [
+            {"id": "a", "text": "The number of files found in each folder", "explanation": "Files can change while the count stays the same."},
+            {"id": "b", "text": "The date on which the laptop was bought", "explanation": "This says nothing about the data."},
+            {"id": "c", "text": "A hash value of the drive and of the copy"},
+            {"id": "d", "text": "The model and storage capacity of the drive", "explanation": "Two different contents can share these."}
+          ],
+          "answer": "c"
+        },
+        {
+          "id": "task-4",
+          "type": "single-answer-choice",
+          "prompt": "The files include customers' card numbers. Which kind of regulated data is this?",
+          "options": [
+            {"id": "a", "text": "Open-source data", "explanation": "This is not a kind of regulated data."},
+            {"id": "b", "text": "Healthcare data", "explanation": "It concerns a person's health."},
+            {"id": "c", "text": "Payment card data"},
+            {"id": "d", "text": "Government-issued ID data", "explanation": "It covers items such as passport numbers."}
+          ],
+          "answer": "c"
+        }
+      ],
+      "explanation": "Follow the incident plan and inform the right people without changing the evidence. Chain of custody records each handover. Matching hash values show that the copy is the same as the original. Card numbers are payment card data and have their own rules."
     }
   ]
 }

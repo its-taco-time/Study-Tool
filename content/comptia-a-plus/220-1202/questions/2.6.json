@@ -115,6 +115,63 @@
       ],
       "answer": "b",
       "explanation": "New definitions let the software recognise recent malware. The technician can bring the update on clean media, so that the PC stays off the network."
+    },
+    {
+      "id": "220-1202-2.6-009",
+      "objective": "2.6",
+      "type": "performance-based",
+      "prompt": "A Windows 11 Home PC shows constant pop-ups, and its browser opens pages that the user did not ask for. The technician suspects malware.",
+      "tasks": [
+        {
+          "id": "task-1",
+          "type": "ordering",
+          "prompt": "Put these first steps of malware removal in order, from first to last.",
+          "items": [
+            {"id": "a", "text": "Remediate the infected system"},
+            {"id": "b", "text": "Investigate and verify the symptoms"},
+            {"id": "c", "text": "Quarantine the infected system"},
+            {"id": "d", "text": "Disable System Restore"}
+          ],
+          "answer": ["b", "c", "d", "a"]
+        },
+        {
+          "id": "task-2",
+          "type": "single-answer-choice",
+          "prompt": "Why must System Restore be turned off during the removal?",
+          "options": [
+            {"id": "a", "text": "Restore points use the network to spread files", "explanation": "They stay on the local disk."},
+            {"id": "b", "text": "Restore points make safe mode unavailable", "explanation": "Safe mode works with or without them."},
+            {"id": "c", "text": "Restore points stop anti-malware from updating", "explanation": "Restore points do not block updates."},
+            {"id": "d", "text": "Restore points may hold copies of the malware"}
+          ],
+          "answer": "d"
+        },
+        {
+          "id": "task-3",
+          "type": "single-answer-choice",
+          "prompt": "The anti-malware program in Windows cannot remove one file because it is in use. What should the technician try next?",
+          "options": [
+            {"id": "a", "text": "Scan from a preinstallation environment"},
+            {"id": "b", "text": "Reconnect the network and scan once more", "explanation": "This lets the malware talk out and spread again."},
+            {"id": "c", "text": "Scan again while the user keeps working", "explanation": "The file stays in use, and the malware stays active."},
+            {"id": "d", "text": "Rename the user's profile folder", "explanation": "This does not stop a program that is already running."}
+          ],
+          "answer": "a"
+        },
+        {
+          "id": "task-4",
+          "type": "single-answer-choice",
+          "prompt": "The PC is now clean and updated, with scheduled scans set. What comes next in the removal process?",
+          "options": [
+            {"id": "a", "text": "Turn System Restore on and create a restore point"},
+            {"id": "b", "text": "Keep the network adapter disabled until the following week", "explanation": "The PC is clean, so it can return to use."},
+            {"id": "c", "text": "Reimage the PC to make sure it is clean", "explanation": "Reimaging is a remedy when cleaning fails, and here the PC is already clean."},
+            {"id": "d", "text": "Educate the user and close the ticket", "explanation": "User education is the last step, and one step comes before it."}
+          ],
+          "answer": "a"
+        }
+      ],
+      "explanation": "The process starts with checking the symptoms, then isolating the PC, turning off System Restore and remediating. Old restore points can bring malware back. A preinstallation environment scans while the installed Windows is not running. A new restore point is made only when the system is clean."
     }
   ]
 }

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 800" font-family="Arial, Helvetica, sans-serif">
+<rect x="5" y="5" width="690" height="790" rx="10" fill="#fff" stroke="#555" stroke-width="2"/>
+<rect x="5" y="5" width="690" height="60" rx="10" fill="#e5e7eb" stroke="#555" stroke-width="2"/>
+<text x="30" y="45" font-size="26" fill="#222" text-anchor="start" font-weight="bold">Inbox</text>
+<text x="40" y="115" font-size="24" fill="#666" text-anchor="start" font-weight="normal">From:</text>
+<text x="140" y="115" font-size="24" fill="#222" text-anchor="start" font-weight="normal">IT Help Desk &lt;helpdesk@examp1e-support.net&gt;</text>
+<text x="40" y="165" font-size="24" fill="#666" text-anchor="start" font-weight="normal">To:</text>
+<text x="140" y="165" font-size="24" fill="#222" text-anchor="start" font-weight="normal">sam@example.com</text>
+<text x="40" y="215" font-size="24" fill="#666" text-anchor="start" font-weight="normal">Date:</text>
+<text x="140" y="215" font-size="24" fill="#222" text-anchor="start" font-weight="normal">Monday 09:14</text>
+<line x1="30" y1="245" x2="670" y2="245" stroke="#ccc" stroke-width="2"/>
+<text x="40" y="295" font-size="30" fill="#222" text-anchor="start" font-weight="bold">Your mailbox storage report</text>
+<text x="40" y="360" font-size="24" fill="#222" text-anchor="start" font-weight="normal">Dear valued user,</text>
+<text x="40" y="420" font-size="24" fill="#222" text-anchor="start" font-weight="normal">Your mailbox is almost full.</text>
+<text x="40" y="485" font-size="24" fill="#222" text-anchor="start" font-weight="normal">Act within 2 hours or your account will be deleted.</text>
+<rect x="40" y="525" width="280" height="60" rx="8" fill="#2563eb" stroke="#1d4ed8" stroke-width="2"/>
+<text x="180" y="564" font-size="24" fill="#fff" text-anchor="middle" font-weight="normal">Keep my mailbox</text>
+<rect x="40" y="600" width="620" height="44" rx="4" fill="#fef9c3" stroke="#a16207" stroke-width="2"/>
+<text x="55" y="630" font-size="22" fill="#222" text-anchor="start" font-weight="normal">Link goes to: http://198.51.100.23/login</text>
+<text x="40" y="695" font-size="24" fill="#222" text-anchor="start" font-weight="normal">Thank you,</text>
+<text x="40" y="730" font-size="24" fill="#222" text-anchor="start" font-weight="normal">The Help Desk</text>
+<rect x="330" y="700" width="340" height="70" rx="8" fill="#f3f4f6" stroke="#555" stroke-width="2"/>
+<path d="M355 715 h28 l10 10 v32 h-38 z" fill="none" stroke="#333" stroke-width="2"/>
+<text x="410" y="743" font-size="24" fill="#222" text-anchor="start" font-weight="normal">Report.pdf.exe</text>
+</svg>

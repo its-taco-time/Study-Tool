@@ -139,6 +139,87 @@
       ],
       "answer": "d",
       "explanation": "Length and unpredictability make a password strong. Several unrelated words with other characters are hard to guess and still easy to remember."
+    },
+    {
+      "id": "220-1202-2.7-010",
+      "objective": "2.7",
+      "type": "simulated-config-form",
+      "prompt": "The company policy says: at least 14 characters, lock an account for 15 minutes after 5 wrong passwords, lock the screen after 10 minutes without use, and no guest sign-ins. Apply it.",
+      "title": "Local security settings",
+      "fields": [
+        {"id": "len", "label": "Minimum password length", "type": "dropdown", "options": [{"id": "a", "text": "0"}, {"id": "b", "text": "8"}, {"id": "c", "text": "14"}], "initial": "a"},
+        {"id": "tries", "label": "Account lockout threshold", "type": "dropdown", "options": [{"id": "a", "text": "Never"}, {"id": "b", "text": "5 attempts"}, {"id": "c", "text": "50 attempts"}], "initial": "a"},
+        {"id": "dur", "label": "Lockout duration", "type": "dropdown", "options": [{"id": "a", "text": "1 minute"}, {"id": "b", "text": "15 minutes"}, {"id": "c", "text": "24 hours"}], "initial": "a"},
+        {"id": "lock", "label": "Lock the screen after", "type": "dropdown", "options": [{"id": "a", "text": "10 minutes"}, {"id": "b", "text": "1 hour"}, {"id": "c", "text": "Never"}], "initial": "c"},
+        {"id": "guest", "label": "Guest account enabled", "type": "toggle", "initial": true}
+      ],
+      "answer": [
+        {"field": "len", "value": "c"},
+        {"field": "tries", "value": "b"},
+        {"field": "dur", "value": "b"},
+        {"field": "lock", "value": "a"},
+        {"field": "guest", "value": false}
+      ],
+      "explanation": "Each setting matches one line of the policy. Length and lockout make passwords hard to guess, a screen lock protects open sessions and a disabled guest account removes anonymous access."
+    },
+    {
+      "id": "220-1202-2.7-011",
+      "objective": "2.7",
+      "type": "performance-based",
+      "prompt": "A dental practice has 12 Windows PCs, some of them at a front desk that patients walk past. An auditor asks the practice to harden them.",
+      "tasks": [
+        {
+          "id": "task-1",
+          "type": "single-answer-choice",
+          "prompt": "Which change stops a passer-by from using a PC that someone has left unlocked?",
+          "options": [
+            {"id": "a", "text": "A screen lock after 5 minutes without use"},
+            {"id": "b", "text": "A password that expires every month", "explanation": "Expiry does not lock an open session."},
+            {"id": "c", "text": "A BIOS/UEFI setup password", "explanation": "This protects firmware settings, not an open session."},
+            {"id": "d", "text": "A longer password with more numbers and symbols", "explanation": "A strong password does not help while the session is already open."}
+          ],
+          "answer": "a"
+        },
+        {
+          "id": "task-2",
+          "type": "single-answer-choice",
+          "prompt": "Staff could pick up a USB stick in the car park and plug it in. Which setting stops a program on it from starting by itself?",
+          "options": [
+            {"id": "a", "text": "Disable the guest account", "explanation": "This stops guest sign-ins, not programs on removable media."},
+            {"id": "b", "text": "Disable AutoRun"},
+            {"id": "c", "text": "Enable a screen saver", "explanation": "A screen saver does not control removable media."},
+            {"id": "d", "text": "Enable log-in time limits", "explanation": "These control when people may sign in."}
+          ],
+          "answer": "b"
+        },
+        {
+          "id": "task-3",
+          "type": "single-answer-choice",
+          "prompt": "An attacker could keep guessing a user's password at the sign-in screen. Which setting limits this?",
+          "options": [
+            {"id": "a", "text": "Automatic log-off at 6 p.m.", "explanation": "This ends sessions and does not limit guesses."},
+            {"id": "b", "text": "Account lockout after failed attempts"},
+            {"id": "c", "text": "A welcome message before sign-in", "explanation": "A message does not stop guesses."},
+            {"id": "d", "text": "A password expiry period of 90 days for all users", "explanation": "The attacker can keep guessing all the time."}
+          ],
+          "answer": "b"
+        },
+        {
+          "id": "task-4",
+          "type": "multiple-answer-choice",
+          "prompt": "The PCs still use the built-in administrator name and the password they were shipped with. Which TWO changes harden them?",
+          "choose": 2,
+          "options": [
+            {"id": "a", "text": "Rename or disable the built-in account"},
+            {"id": "b", "text": "Let all users sign in with this account", "explanation": "Users would all have full rights, and nobody could tell them apart."},
+            {"id": "c", "text": "Set a new, unique password on each PC"},
+            {"id": "d", "text": "Use one new password on every PC", "explanation": "One stolen password would then open all of them."},
+            {"id": "e", "text": "Write the password on each PC's case", "explanation": "Anyone near the PC could read it."}
+          ],
+          "answer": ["a", "c"]
+        }
+      ],
+      "explanation": "A timed screen lock protects open sessions. Turning off AutoRun stops media from running programs by itself. Lockout limits password guessing. Default accounts and passwords are well known, so change them and make each password unique."
     }
   ]
 }

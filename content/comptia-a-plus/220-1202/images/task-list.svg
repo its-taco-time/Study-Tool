@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 650" font-family="Arial, Helvetica, sans-serif">
+<rect x="5" y="5" width="730" height="640" rx="8" fill="#fff" stroke="#555" stroke-width="2"/>
+<rect x="5" y="5" width="730" height="50" rx="8" fill="#e5e7eb" stroke="#555" stroke-width="2"/>
+<text x="25" y="40" font-size="24" fill="#222" text-anchor="start" font-weight="bold">Task Manager: Processes</text>
+<text x="20" y="95" font-size="22" fill="#555" text-anchor="start" font-weight="bold">Name</text>
+<text x="340" y="95" font-size="22" fill="#555" text-anchor="start" font-weight="bold">CPU</text>
+<text x="430" y="95" font-size="22" fill="#555" text-anchor="start" font-weight="bold">Memory</text>
+<text x="555" y="95" font-size="22" fill="#555" text-anchor="start" font-weight="bold">Disk</text>
+<text x="630" y="95" font-size="22" fill="#555" text-anchor="start" font-weight="bold">Network</text>
+<line x1="15" y1="115" x2="725" y2="115" stroke="#ddd" stroke-width="2"/>
+<text x="20" y="157" font-size="23" fill="#222" text-anchor="start" font-weight="normal">Web browser (6 tabs)</text>
+<text x="340" y="157" font-size="23" fill="#222" text-anchor="start" font-weight="normal">4%</text>
+<text x="430" y="157" font-size="23" fill="#222" text-anchor="start" font-weight="normal">620 MB</text>
+<text x="555" y="157" font-size="23" fill="#222" text-anchor="start" font-weight="normal">1%</text>
+<text x="630" y="157" font-size="23" fill="#222" text-anchor="start" font-weight="normal">0.1 Mbps</text>
+<line x1="15" y1="180" x2="725" y2="180" stroke="#ddd" stroke-width="2"/>
+<text x="20" y="222" font-size="23" fill="#222" text-anchor="start" font-weight="normal">Mail</text>
+<text x="340" y="222" font-size="23" fill="#222" text-anchor="start" font-weight="normal">1%</text>
+<text x="430" y="222" font-size="23" fill="#222" text-anchor="start" font-weight="normal">210 MB</text>
+<text x="555" y="222" font-size="23" fill="#222" text-anchor="start" font-weight="normal">0%</text>
+<text x="630" y="222" font-size="23" fill="#222" text-anchor="start" font-weight="normal">0 Mbps</text>
+<line x1="15" y1="245" x2="725" y2="245" stroke="#ddd" stroke-width="2"/>
+<text x="20" y="287" font-size="23" fill="#222" text-anchor="start" font-weight="normal">updsvc32.exe</text>
+<text x="340" y="287" font-size="23" fill="#222" text-anchor="start" font-weight="normal">94%</text>
+<text x="430" y="287" font-size="23" fill="#222" text-anchor="start" font-weight="normal">180 MB</text>
+<text x="555" y="287" font-size="23" fill="#222" text-anchor="start" font-weight="normal">2%</text>
+<text x="630" y="287" font-size="23" fill="#222" text-anchor="start" font-weight="normal">0.2 Mbps</text>
+<line x1="15" y1="310" x2="725" y2="310" stroke="#ddd" stroke-width="2"/>
+<text x="20" y="352" font-size="23" fill="#222" text-anchor="start" font-weight="normal">Photo editor</text>
+<text x="340" y="352" font-size="23" fill="#222" text-anchor="start" font-weight="normal">2%</text>
+<text x="430" y="352" font-size="23" fill="#222" text-anchor="start" font-weight="normal">540 MB</text>
+<text x="555" y="352" font-size="23" fill="#222" text-anchor="start" font-weight="normal">1%</text>
+<text x="630" y="352" font-size="23" fill="#222" text-anchor="start" font-weight="normal">0 Mbps</text>
+<line x1="15" y1="375" x2="725" y2="375" stroke="#ddd" stroke-width="2"/>
+<text x="20" y="417" font-size="23" fill="#222" text-anchor="start" font-weight="normal">Antivirus service</text>
+<text x="340" y="417" font-size="23" fill="#222" text-anchor="start" font-weight="normal">1%</text>
+<text x="430" y="417" font-size="23" fill="#222" text-anchor="start" font-weight="normal">190 MB</text>
+<text x="555" y="417" font-size="23" fill="#222" text-anchor="start" font-weight="normal">3%</text>
+<text x="630" y="417" font-size="23" fill="#222" text-anchor="start" font-weight="normal">0 Mbps</text>
+<line x1="15" y1="440" x2="725" y2="440" stroke="#ddd" stroke-width="2"/>
+<text x="20" y="482" font-size="23" fill="#222" text-anchor="start" font-weight="normal">File sync</text>
+<text x="340" y="482" font-size="23" fill="#222" text-anchor="start" font-weight="normal">1%</text>
+<text x="430" y="482" font-size="23" fill="#222" text-anchor="start" font-weight="normal">130 MB</text>
+<text x="555" y="482" font-size="23" fill="#222" text-anchor="start" font-weight="normal">97%</text>
+<text x="630" y="482" font-size="23" fill="#222" text-anchor="start" font-weight="normal">0.4 Mbps</text>
+<line x1="15" y1="505" x2="725" y2="505" stroke="#ddd" stroke-width="2"/>
+<text x="20" y="547" font-size="23" fill="#222" text-anchor="start" font-weight="normal">Chat app</text>
+<text x="340" y="547" font-size="23" fill="#222" text-anchor="start" font-weight="normal">1%</text>
+<text x="430" y="547" font-size="23" fill="#222" text-anchor="start" font-weight="normal">7,900 MB</text>
+<text x="555" y="547" font-size="23" fill="#222" text-anchor="start" font-weight="normal">0%</text>
+<text x="630" y="547" font-size="23" fill="#222" text-anchor="start" font-weight="normal">0.1 Mbps</text>
+<line x1="15" y1="570" x2="725" y2="570" stroke="#ddd" stroke-width="2"/>
+<text x="20" y="612" font-size="23" fill="#222" text-anchor="start" font-weight="normal">Video meeting</text>
+<text x="340" y="612" font-size="23" fill="#222" text-anchor="start" font-weight="normal">0%</text>
+<text x="430" y="612" font-size="23" fill="#222" text-anchor="start" font-weight="normal">160 MB</text>
+<text x="555" y="612" font-size="23" fill="#222" text-anchor="start" font-weight="normal">0%</text>
+<text x="630" y="612" font-size="23" fill="#222" text-anchor="start" font-weight="normal">0 Mbps</text>
+</svg>

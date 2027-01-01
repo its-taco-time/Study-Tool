@@ -154,6 +154,131 @@
       ],
       "answer": "c",
       "explanation": "fsck changes the file system directly. If the volume is still mounted and in use, the repair can cause more damage."
+    },
+    {
+      "id": "220-1202-1.9-010",
+      "objective": "1.9",
+      "type": "simulated-terminal",
+      "prompt": "The file payroll.csv in this folder must belong to the user priya. Its group is already finance. Priya must be able to read and write it, the finance group only read it, and everyone else nothing. Make both changes with sudo, then list the file to check. Use a number for the permissions.",
+      "shell": "linux",
+      "shellPrompt": "$ ",
+      "commands": [
+        {"id": "own", "accepts": ["sudo chown priya payroll.csv", "sudo chown priya:finance payroll.csv", "sudo chown priya ./payroll.csv", "sudo chown priya:finance ./payroll.csv"], "output": ""},
+        {"id": "mod", "accepts": ["sudo chmod 640 payroll.csv", "sudo chmod 0640 payroll.csv", "sudo chmod 640 ./payroll.csv"], "output": ""},
+        {"id": "ls", "accepts": ["ls -l payroll.csv", "ls -l", "ls -la", "ls -al", "ls -l ./payroll.csv", "ll", "ls -lh", "ls -lh payroll.csv", "ls -lah", "ls -la payroll.csv", "sudo ls -l payroll.csv", "ll payroll.csv"], "output": "-rw-r----- 1 priya finance 18432 Mar  3 10:12 payroll.csv"},
+        {"id": "grp", "accepts": ["sudo chgrp finance payroll.csv"], "output": ""},
+        {"id": "lsp", "accepts": ["ls"], "output": "payroll.csv"},
+        {"id": "pwd", "accepts": ["pwd"], "output": "/srv/finance"},
+        {"id": "who", "accepts": ["whoami"], "output": "alex"},
+        {"id": "nos", "accepts": ["chown priya payroll.csv", "chown priya:finance payroll.csv"], "output": "chown: changing ownership of 'payroll.csv': Operation not permitted"},
+        {"id": "nom", "accepts": ["chmod 640 payroll.csv"], "output": "chmod: changing permissions of 'payroll.csv': Operation not permitted"}
+      ],
+      "answer": [
+        {"id": "g1", "text": "Make priya the owner", "commands": ["own"]},
+        {"id": "g2", "text": "Set the permissions to 640", "commands": ["mod"]},
+        {"id": "g3", "text": "List the file with its permissions", "commands": ["ls"]}
+      ],
+      "explanation": "chown changes the owner, and chmod changes the permissions. In 640, 6 gives the owner read and write, 4 gives the group read, and 0 gives others nothing. ls -l shows the owner and permissions."
+    },
+    {
+      "id": "220-1202-1.9-011",
+      "objective": "1.9",
+      "type": "simulated-terminal",
+      "prompt": "A web app cannot save anything. Show how full each file system is, in sizes that people can read. Then show the total size of each folder in /var/log. You may use sudo.",
+      "shell": "linux",
+      "shellPrompt": "$ ",
+      "commands": [
+        {"id": "df", "accepts": ["df -h", "df -h /", "df -hT", "df -H", "df -Th", "df --human-readable"], "output": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/sda2        40G   40G     0 100% /\n/dev/sda1       511M  6.1M  505M   2% /boot/efi"},
+        {"id": "du", "accepts": ["du -sh /var/log/*", "sudo du -sh /var/log/*", "du -hs /var/log/*", "sudo du -hs /var/log/*", "du -sh /var/log/*/", "sudo du -sh /var/log/*/"], "output": "31G\t/var/log/app\n4.0K\t/var/log/apt\n120M\t/var/log/journal\n1.2M\t/var/log/syslog"},
+        {"id": "dud", "accepts": ["du -h /var/log", "du -h --max-depth=1 /var/log", "du -h -d 1 /var/log", "du -h -d1 /var/log", "sudo du -h /var/log", "sudo du -h --max-depth=1 /var/log", "sudo du -h -d 1 /var/log", "sudo du -h -d1 /var/log"], "output": "31G\t/var/log/app\n4.0K\t/var/log/apt\n120M\t/var/log/journal\n31G\t/var/log"},
+        {"id": "dfp", "accepts": ["df"], "output": "Filesystem     1K-blocks     Used Available Use% Mounted on\n/dev/sda2       41251136 41251136         0 100% /"},
+        {"id": "dus", "accepts": ["du -sh /var/log", "sudo du -sh /var/log"], "output": "31G\t/var/log"},
+        {"id": "ls", "accepts": ["ls /var/log", "ls -l /var/log", "ls -lh /var/log"], "output": "app  apt  journal  syslog"}
+      ],
+      "answer": [
+        {"id": "g1", "text": "Show the use of each file system", "commands": ["df"]},
+        {"id": "g2", "text": "Show the size of each folder in /var/log", "commands": ["du", "dud"]}
+      ],
+      "explanation": "df -h shows the space used on each mounted file system. du -sh with a wildcard totals each item in the folder, which shows that the app folder holds almost all of the data."
+    },
+    {
+      "id": "220-1202-1.9-012",
+      "objective": "1.9",
+      "type": "simulated-terminal",
+      "prompt": "A server is slow. List the processes of all users with their CPU use. Then ask the process that is using almost all of the CPU to end, without forcing it. You may use sudo.",
+      "shell": "linux",
+      "shellPrompt": "$ ",
+      "commands": [
+        {"id": "ps", "accepts": ["ps aux", "ps -aux", "top", "htop", "ps aux --sort=-%cpu", "ps aux --sort=-pcpu"], "output": "USER       PID %CPU %MEM COMMAND\nroot         1  0.0  0.1 /sbin/init\nwww       4127 98.7  3.2 /opt/report/export.py\nwww       4310  0.4  1.1 nginx: worker process"},
+        {"id": "psef", "accepts": ["ps -ef"], "output": "UID        PID  PPID  C STIME TTY          TIME CMD\nroot         1     0  0 08:00 ?    00:00:02 /sbin/init\nwww       4127     1 98 09:10 ?    01:42:10 /opt/report/export.py\nwww       4310     1  0 08:01 ?    00:00:03 nginx: worker process"},
+        {"id": "nok", "accepts": ["kill 4127", "kill -15 4127", "kill -TERM 4127", "kill -9 4127"], "output": "bash: kill: (4127) - Operation not permitted"},
+        {"id": "kill", "accepts": ["sudo kill 4127", "sudo kill -15 4127", "sudo kill -TERM 4127", "sudo kill -SIGTERM 4127", "sudo kill -s TERM 4127"], "output": ""},
+        {"id": "kill9", "accepts": ["sudo kill -9 4127", "sudo kill -KILL 4127"], "output": ""},
+        {"id": "psme", "accepts": ["ps"], "output": "    PID TTY          TIME CMD\n   5120 pts/0    00:00:00 bash\n   5188 pts/0    00:00:00 ps"},
+        {"id": "df", "accepts": ["df -h"], "output": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/sda2        40G   12G   26G  32% /"}
+      ],
+      "answer": [
+        {"id": "g1", "text": "List the processes of all users", "commands": ["ps", "psef"]},
+        {"id": "g2", "text": "End process 4127 without forcing it", "commands": ["kill"]}
+      ],
+      "explanation": "ps aux and top show the processes of every user with their CPU use and process ID (PID). kill with no signal number asks the process to end. kill -9 forces it, so it cannot save or tidy up first."
+    },
+    {
+      "id": "220-1202-1.9-013",
+      "objective": "1.9",
+      "type": "performance-based",
+      "prompt": "A technician signs in to a Linux server with a normal user account to find out why an internal app cannot reach its database.",
+      "tasks": [
+        {
+          "id": "task-1",
+          "type": "single-answer-choice",
+          "prompt": "Which command shows the technician the folder they are in now?",
+          "options": [
+            {"id": "a", "text": "pwd"},
+            {"id": "b", "text": "ls", "explanation": "It lists the files in a folder. It does not print the folder's path on its own."},
+            {"id": "c", "text": "ps", "explanation": "It lists running processes."},
+            {"id": "d", "text": "su", "explanation": "It switches to another user account."}
+          ],
+          "answer": "a"
+        },
+        {
+          "id": "task-2",
+          "type": "single-answer-choice",
+          "prompt": "The technician wants to test whether the database server db01 answers over the network. Which command should they use?",
+          "options": [
+            {"id": "a", "text": "ps db01", "explanation": "It lists processes."},
+            {"id": "b", "text": "chmod db01", "explanation": "It changes file permissions."},
+            {"id": "c", "text": "df db01", "explanation": "It reports file system space."},
+            {"id": "d", "text": "ping db01"}
+          ],
+          "answer": "d"
+        },
+        {
+          "id": "task-3",
+          "type": "single-answer-choice",
+          "prompt": "A server name must point to a fixed address on this one machine only, without a DNS change. Which file should the technician edit?",
+          "options": [
+            {"id": "a", "text": "/etc/resolv.conf", "explanation": "It names the DNS servers to ask, not the addresses of particular hosts."},
+            {"id": "b", "text": "/etc/fstab", "explanation": "It lists the file systems to mount at start-up."},
+            {"id": "c", "text": "/etc/hosts"},
+            {"id": "d", "text": "/etc/passwd", "explanation": "It lists user accounts."}
+          ],
+          "answer": "c"
+        },
+        {
+          "id": "task-4",
+          "type": "single-answer-choice",
+          "prompt": "The edit fails with \"Permission denied\". What is the safest way to save it?",
+          "options": [
+            {"id": "a", "text": "Make the file writable by everyone", "explanation": "Any user or program could then redirect names on the machine."},
+            {"id": "b", "text": "Run the editor again with sudo"},
+            {"id": "c", "text": "Sign in as root for the whole day", "explanation": "Every command would then run with full power, so mistakes do more harm."},
+            {"id": "d", "text": "Delete the file and make a new one", "explanation": "A normal user cannot delete it either, and the system needs its contents."}
+          ],
+          "answer": "b"
+        }
+      ],
+      "explanation": "pwd prints the working folder. ping tests whether a host answers. /etc/hosts gives fixed names and addresses on one machine. sudo raises rights for one command only."
     }
   ]
 }

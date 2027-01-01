@@ -324,6 +324,127 @@
       ],
       "answer": ["b", "d", "c", "a"],
       "explanation": "A restart changes nothing that is stored. System Restore undoes recent system changes, a reset removes the installed programs, and a format also erases all personal files."
+    },
+    {
+      "id": "220-1202-3.1-023",
+      "objective": "3.1",
+      "type": "performance-based",
+      "prompt": "A user's PC has behaved oddly since a power cut. A technician opens Command Prompt as an administrator.",
+      "tasks": [
+        {
+          "id": "task-1",
+          "type": "simulated-terminal",
+          "prompt": "Windows features fail with messages about damaged files. Check and repair the protected system files, then check the C: drive for file system errors without changing anything. Use an administrator prompt.",
+          "shell": "windows",
+          "shellPrompt": "C:\\>",
+          "commands": [
+            {"id": "sfc", "accepts": ["sfc /scannow"], "output": "\nBeginning system scan.  This process will take some time.\n\nWindows Resource Protection found corrupt files and successfully repaired them."},
+            {"id": "chk", "accepts": ["chkdsk c:", "chkdsk"], "output": "The type of the file system is NTFS.\n\nWARNING!  /F parameter not specified.\nRunning CHKDSK in read-only mode.\n\nWindows has scanned the file system and found no problems.\nNo further action is required."},
+            {"id": "chkf", "accepts": ["chkdsk c: /f", "chkdsk /f c:", "chkdsk c: /r", "chkdsk /r c:"], "output": "The type of the file system is NTFS.\nCannot lock current drive.\n\nChkdsk cannot run because the volume is in use by another process.\nWould you like to schedule this volume to be checked the next time the system restarts? (Y/N) N"},
+            {"id": "sfcv", "accepts": ["sfc /verifyonly"], "output": "\nWindows Resource Protection found integrity violations."},
+            {"id": "winver", "accepts": ["winver"], "output": ""},
+            {"id": "help", "accepts": ["sfc /?", "sfc"], "output": "Microsoft (R) Windows (R) Resource Checker\n\nScans the integrity of all protected system files and replaces incorrect versions with correct Microsoft versions."}
+          ],
+          "answer": [
+            {"id": "g1", "text": "Check and repair the system files", "commands": ["sfc"]},
+            {"id": "g2", "text": "Check C: without changing it", "commands": ["chk"]}
+          ]
+        }
+      ],
+      "explanation": "sfc /scannow checks protected system files and repairs the damaged ones. chkdsk with no switches only reads the volume and reports problems. The switches /f and /r make changes."
+    },
+    {
+      "id": "220-1202-3.1-024",
+      "objective": "3.1",
+      "type": "performance-based",
+      "prompt": "Nobody can print from a Windows PC, and the Print Spooler service is not running.",
+      "tasks": [
+        {
+          "id": "task-1",
+          "type": "single-answer-choice",
+          "prompt": "Where can the technician see why the service did not start?",
+          "options": [
+            {"id": "a", "text": "The Startup apps tab in Task Manager", "explanation": "It lists programs that start at sign-in, not service errors."},
+            {"id": "b", "text": "The System log in Event Viewer"},
+            {"id": "c", "text": "The Programs and Features list", "explanation": "It shows installed software, not service errors."},
+            {"id": "d", "text": "The Internet Options window", "explanation": "It holds browser and connection settings."}
+          ],
+          "answer": "b"
+        },
+        {
+          "id": "task-2",
+          "type": "simulated-config-form",
+          "prompt": "The log shows that the Print Spooler service is stopped because someone disabled it. Set it so that it runs now and starts with Windows each time.",
+          "title": "Print Spooler properties",
+          "fields": [
+            {"id": "start", "label": "Startup type", "type": "dropdown", "options": [{"id": "a", "text": "Automatic"}, {"id": "b", "text": "Manual"}, {"id": "c", "text": "Disabled"}], "initial": "c"},
+            {"id": "state", "label": "Service status", "type": "dropdown", "options": [{"id": "a", "text": "Running"}, {"id": "b", "text": "Stopped"}], "initial": "b"},
+            {"id": "fail", "label": "First failure", "type": "dropdown", "options": [{"id": "a", "text": "Take no action"}, {"id": "b", "text": "Restart the service"}, {"id": "c", "text": "Restart the computer"}], "initial": "a"}
+          ],
+          "answer": [
+            {"field": "start", "value": "a"},
+            {"field": "state", "value": "a"}
+          ]
+        }
+      ],
+      "explanation": "Windows records service failures in the System log. The startup type Automatic starts the service with Windows, and starting it now restores printing without a restart."
+    },
+    {
+      "id": "220-1202-3.1-025",
+      "objective": "3.1",
+      "type": "performance-based",
+      "prompt": "A user's Windows 11 PC has started to show a blue screen several times a day.",
+      "tasks": [
+        {
+          "id": "task-1",
+          "type": "single-answer-choice",
+          "prompt": "The technician wants to know if the fault started with a recent change. What should they look at first?",
+          "options": [
+            {"id": "a", "text": "The wallpaper and theme settings", "explanation": "These cannot explain a blue screen."},
+            {"id": "b", "text": "The full list of files and folders in the Downloads folder", "explanation": "A downloaded file does not by itself cause a stop error."},
+            {"id": "c", "text": "The free space on the user's cloud storage", "explanation": "Cloud space does not affect a driver."},
+            {"id": "d", "text": "The update history and recently installed drivers"}
+          ],
+          "answer": "d"
+        },
+        {
+          "id": "task-2",
+          "type": "single-answer-choice",
+          "prompt": "The errors began the day after a graphics driver update, and they name that driver. What is the best first fix?",
+          "options": [
+            {"id": "a", "text": "Rebuild the user's profile", "explanation": "A stop error from a driver is not a profile fault."},
+            {"id": "b", "text": "Add more memory to the motherboard", "explanation": "Nothing points to a shortage of memory."},
+            {"id": "c", "text": "Roll back the graphics driver"},
+            {"id": "d", "text": "Reimage the PC", "explanation": "This is far more work than the evidence calls for."}
+          ],
+          "answer": "c"
+        },
+        {
+          "id": "task-3",
+          "type": "single-answer-choice",
+          "prompt": "Windows now crashes before the technician can sign in and make the fix. Where should they start it?",
+          "options": [
+            {"id": "a", "text": "Normal mode with a clean desktop", "explanation": "The bad driver would still load."},
+            {"id": "b", "text": "Another user's account", "explanation": "The driver loads for every user."},
+            {"id": "c", "text": "Safe mode"},
+            {"id": "d", "text": "The UEFI setup screen", "explanation": "Drivers cannot be rolled back from firmware."}
+          ],
+          "answer": "c"
+        },
+        {
+          "id": "task-4",
+          "type": "single-answer-choice",
+          "prompt": "After the fix, Windows reports that some system files are damaged. Which command checks and repairs them?",
+          "options": [
+            {"id": "a", "text": "diskpart", "explanation": "It manages disks and partitions."},
+            {"id": "b", "text": "chkdsk C:", "explanation": "Without switches it only reports on the file system."},
+            {"id": "c", "text": "sfc /scannow"},
+            {"id": "d", "text": "gpupdate /force", "explanation": "It applies Group Policy again."}
+          ],
+          "answer": "c"
+        }
+      ],
+      "explanation": "A new fault often follows a recent change, so check what changed. Rolling back returns the last driver that worked. Safe mode loads only basic drivers. System File Checker repairs protected Windows files."
     }
   ]
 }

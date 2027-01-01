@@ -170,6 +170,99 @@
       ],
       "answer": "d",
       "explanation": "The parts of the files are fragmented. The Defragment and Optimise Drives tool puts them back together, so a mechanical drive reads them faster."
+    },
+    {
+      "id": "220-1202-1.4-012",
+      "objective": "1.4",
+      "type": "performance-based",
+      "prompt": "A user says their Windows 11 PC is very slow. A technician opens Task Manager.",
+      "tasks": [
+        {
+          "id": "task-1",
+          "type": "hotspot",
+          "prompt": "Opening files takes a very long time. Mark the process that is keeping the drive busy.",
+          "image": {"src": "images/task-list.svg", "alt": "The Processes list in Task Manager, with the CPU, memory, disk and network use of eight processes.", "width": 740, "height": 650},
+          "regions": [
+            {"id": "a", "text": "File sync, disk at 97%", "x": 10, "y": 440, "width": 720, "height": 65}
+          ]
+        },
+        {
+          "id": "task-2",
+          "type": "hotspot",
+          "prompt": "Programs report that the PC is low on memory. Mark the process that is using most of it.",
+          "image": {"src": "images/task-list.svg", "alt": "The Processes list in Task Manager, with the CPU, memory, disk and network use of eight processes.", "width": 740, "height": 650},
+          "regions": [
+            {"id": "a", "text": "Chat app, 7,900 MB", "x": 10, "y": 505, "width": 720, "height": 65}
+          ]
+        },
+        {
+          "id": "task-3",
+          "type": "hotspot",
+          "prompt": "The fans run at full speed although the user is doing nothing. Mark the process that the technician should investigate.",
+          "image": {"src": "images/task-list.svg", "alt": "The Processes list in Task Manager, with the CPU, memory, disk and network use of eight processes.", "width": 740, "height": 650},
+          "regions": [
+            {"id": "a", "text": "updsvc32.exe, CPU at 94%", "x": 10, "y": 245, "width": 720, "height": 65}
+          ]
+        }
+      ],
+      "explanation": "Each column shows one resource, so sort or read the column that matches the symptom. A disk near 100% slows file access. One process with a very large share of memory leaves little for others. An unknown process that keeps the CPU busy on an idle PC may be malware, such as a cryptominer."
+    },
+    {
+      "id": "220-1202-1.4-013",
+      "objective": "1.4",
+      "type": "performance-based",
+      "prompt": "A user says their Windows 11 PC has become slow to start, and a window from an unknown updater opens every morning. A technician connects to the PC to investigate.",
+      "tasks": [
+        {
+          "id": "task-1",
+          "type": "single-answer-choice",
+          "prompt": "The user wants to see which programs start with Windows and stop one of them from doing so. Where should the technician go?",
+          "options": [
+            {"id": "a", "text": "The Startup apps tab in Task Manager"},
+            {"id": "b", "text": "The Details tab in Task Manager", "explanation": "It lists running processes. It does not control what starts at sign-in."},
+            {"id": "c", "text": "The Users tab in Task Manager", "explanation": "It shows who is signed in and what each person uses, not what starts with Windows."},
+            {"id": "d", "text": "The Performance tab in the Task Manager window", "explanation": "It draws graphs of CPU, memory, disk and network use."}
+          ],
+          "answer": "a"
+        },
+        {
+          "id": "task-2",
+          "type": "matching",
+          "prompt": "Match each need to the tool. One tool is not needed.",
+          "options": [
+            {"id": "a", "text": "diskmgmt.msc"},
+            {"id": "b", "text": "devmgmt.msc"},
+            {"id": "c", "text": "certmgr.msc"},
+            {"id": "d", "text": "eventvwr.msc"},
+            {"id": "e", "text": "taskschd.msc"}
+          ],
+          "targets": [
+            {"id": "1", "text": "Read the errors that Windows recorded during the last start"},
+            {"id": "2", "text": "Find a job that runs a program every morning"},
+            {"id": "3", "text": "Give a new drive a partition and a drive letter"},
+            {"id": "4", "text": "Roll back a display driver"}
+          ],
+          "answer": [
+            {"target": "1", "option": "d"},
+            {"target": "2", "option": "e"},
+            {"target": "3", "option": "a"},
+            {"target": "4", "option": "b"}
+          ]
+        },
+        {
+          "id": "task-3",
+          "type": "single-answer-choice",
+          "prompt": "The technician wants to find the folder that the unknown updater runs from. What should they do in Task Manager?",
+          "options": [
+            {"id": "a", "text": "Open the Performance tab and pick the disk", "explanation": "It shows graphs only."},
+            {"id": "b", "text": "Choose to run a new task with its name", "explanation": "This starts the program again."},
+            {"id": "c", "text": "Open the Users tab and expand the user", "explanation": "It shows what each user runs, not folders."},
+            {"id": "d", "text": "Right-click it and open the file location"}
+          ],
+          "answer": "d"
+        }
+      ],
+      "explanation": "The Startup apps tab turns programs on or off at sign-in. Event Viewer holds the logs, Task Scheduler holds timed jobs, Disk Management prepares drives and Device Manager handles drivers. Task Manager can open the folder that holds a running program."
     }
   ]
 }

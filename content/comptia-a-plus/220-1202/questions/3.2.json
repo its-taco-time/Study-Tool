@@ -265,6 +265,51 @@
       ],
       "answer": "d",
       "explanation": "Mobile device management can limit which apps a phone may install. The user should ask the company to approve the app if they need it for work."
+    },
+    {
+      "id": "220-1202-3.2-019",
+      "objective": "3.2",
+      "type": "performance-based",
+      "prompt": "A user's phone will not update a work app and says that there is not enough space. The phone is on the office Wi-Fi, and other apps and websites work.",
+      "tasks": [
+        {
+          "id": "task-1",
+          "type": "single-answer-choice",
+          "prompt": "Where should the technician look to see what is using the space?",
+          "options": [
+            {"id": "a", "text": "The mobile data page in Settings", "explanation": "It shows data sent and received, not space."},
+            {"id": "b", "text": "The storage page in Settings"},
+            {"id": "c", "text": "The list of recently opened apps", "explanation": "It shows no sizes."},
+            {"id": "d", "text": "The battery page in Settings", "explanation": "It shows power use, not space."}
+          ],
+          "answer": "b"
+        },
+        {
+          "id": "task-2",
+          "type": "single-answer-choice",
+          "prompt": "The phone has only 200 MB free, and the update needs more. What is the best way to make room without losing the user's photos?",
+          "options": [
+            {"id": "a", "text": "Delete the photos first, then look for a backup", "explanation": "If there is no backup, the photos are gone."},
+            {"id": "b", "text": "Back up the photos, check them, then remove them from the phone"},
+            {"id": "c", "text": "Turn on low power mode and close any apps that are not in use", "explanation": "This saves battery and frees no storage."},
+            {"id": "d", "text": "Reset the phone to factory settings now", "explanation": "This deletes the photos and everything else."}
+          ],
+          "answer": "b"
+        },
+        {
+          "id": "task-3",
+          "type": "single-answer-choice",
+          "prompt": "There is now plenty of room, but the app still closes as soon as it opens after the update. What should the technician try next?",
+          "options": [
+            {"id": "a", "text": "Have the phone's battery replaced", "explanation": "Only this app fails, and nothing points to the battery."},
+            {"id": "b", "text": "Turn off Wi-Fi permanently", "explanation": "The app closes at start, and the phone needs Wi-Fi for other things."},
+            {"id": "c", "text": "Jailbreak or root the phone", "explanation": "This breaks the phone's security and does not fix an app."},
+            {"id": "d", "text": "Uninstall the app and install it again"}
+          ],
+          "answer": "d"
+        }
+      ],
+      "explanation": "Updates need free storage, so check it first. Back up and check the copy before you remove anything. A fresh install replaces damaged app files."
     }
   ]
 }
