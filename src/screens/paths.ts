@@ -10,6 +10,7 @@ export const paths = {
     `${paths.certification(certification)}/${encodeURIComponent(exam.code)}`,
   domain: (certification: Certification, exam: ExamOutline, domain: DomainOutline) =>
     `${paths.exam(certification, exam)}/${encodeURIComponent(domain.number)}`,
+  progress: (certification: Certification, exam: ExamOutline) => `${paths.exam(certification, exam)}/progress`,
   /** Practice on the Exam, or only on the Domains and Objectives in `scope`. */
   practice: (certification: Certification, exam: ExamOutline, scope: PracticeScope = { domains: [], objectives: [] }) =>
     `${paths.exam(certification, exam)}/practice${scopeSearch(scope)}`,
