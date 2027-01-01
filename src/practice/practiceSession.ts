@@ -7,7 +7,7 @@ import { type Certification, type Exam, findExam, type Library, type Objective }
 import { answerFits } from '@/interactions'
 import { type Points, totalPoints } from '@/scoring/points'
 import { type Attempt, newId, type UnfinishedPractice } from '@/storage/learnerStore'
-import { type PracticeItem, type PracticeScope, practiceItems } from './practiceScope'
+import { itemsInScope, type PracticeItem, type PracticeScope, practiceItems } from './practiceScope'
 
 /** One answered Question of the session. */
 export interface PracticeResult extends Points {
@@ -47,7 +47,7 @@ export function resumablePractice(library: Library, saved: UnfinishedPractice): 
   if (!certification || !exam) return undefined
 
   const { sessionId, scope, questionIds } = saved
-  const byId = new Map(practiceItems(exam, scope, []).map((item) => [item.question.id, item]))
+  const byId = new Map(itemsInScope(exam, scope).map((item) => [item.question.id, item]))
   const items = questionIds.flatMap((id) => byId.get(id) ?? [])
   const current = questionIds.slice(saved.position).find((id) => byId.has(id))
   if (current === undefined) return undefined

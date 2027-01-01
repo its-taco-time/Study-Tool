@@ -96,6 +96,25 @@ export function dailyPoints(exam: Exam, attempts: Attempt[]): Day[] {
   return [...days].map(([day, onDay]) => ({ date: new Date(day), ...totalPoints(onDay) }))
 }
 
+/** How many Objectives the learner's weak spots are. */
+const WEAK_SPOTS = 3
+
+/**
+ * The Objectives with the lowest Mastery, lowest first. One never attempted, at full
+ * Mastery, or that the learner is doing well in, is not weak.
+ */
+export function weakSpots(exam: Exam, attempts: Attempt[]): { objective: Objective; mastery: number }[] {
+  const strong = new Set(strengths(exam, attempts).map((each) => each.objective))
+  return exam.domains
+    .flatMap((domain) => domain.objectives)
+    .flatMap((objective) => {
+      const { mastery } = objectiveProgress(objective, attempts)
+      return mastery === undefined || mastery === 1 || strong.has(objective) ? [] : [{ objective, mastery }]
+    })
+    .sort((a, b) => a.mastery - b.mastery)
+    .slice(0, WEAK_SPOTS)
+}
+
 function progressOf(tallies: Tally[]): Progress {
   const total = (key: keyof Tally) => tallies.reduce((sum, t) => sum + t[key], 0)
   const pointsAvailable = total('pointsAvailable')

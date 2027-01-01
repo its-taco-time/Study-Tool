@@ -62,6 +62,14 @@ _Avoid_: Flag, bookmark
 A note the learner attaches to a Question that seems wrong or unclear, so it can be fixed in the Question Bank.
 _Avoid_: Flag, feedback, issue
 
+**Mistake review**:
+Practice on the missed Questions that are due. A Question is missed while its latest Attempt did not earn every Point, and is due three days after that Attempt.
+_Avoid_: Spaced repetition, revision
+
+**Weak spots**:
+The three Objectives of an Exam with the lowest Mastery, among those attempted, below full Mastery and not shown as doing well on the Progress screen.
+_Avoid_: Weaknesses, gaps
+
 ## Scoring
 
 **Attempt**:
