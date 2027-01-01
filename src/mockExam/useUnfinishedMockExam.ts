@@ -11,6 +11,8 @@ export function useUnfinishedMockExam(): {
   /** True until the unfinished Mock Exam has been read. */
   loading: boolean
   unfinished?: ResumableMockExam
+  /** True if there is one, but its Exam's Questions could not be loaded. */
+  failed: boolean
   /** Throws the unfinished Mock Exam away. */
   discard: () => void
 } {
@@ -38,6 +40,7 @@ export function useUnfinishedMockExam(): {
 
   return {
     loading: loading || questions === 'loading',
+    failed: questions === 'failed',
     unfinished: saved && resumableMockExam(library, saved),
     discard() {
       if (!saved) return

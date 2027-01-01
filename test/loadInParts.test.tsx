@@ -12,14 +12,14 @@ const outlineFiles = import.meta.glob(['./content/*/certification.json', './cont
 const questionFiles = import.meta.glob('./content/*/*/questions/*.json', { import: 'default' })
 
 /** The test content, loaded as the app loads the real one. It records which files were asked for. */
-function libraryInParts({ failures = 0 } = {}) {
+function libraryInParts({ failures = 0, failing }: { failures?: number; failing?: string } = {}) {
   const asked: string[] = []
   const files = Object.fromEntries(
     Object.entries(questionFiles).map(([path, load]) => [
       path,
       async () => {
         asked.push(path)
-        if (failures-- > 0) throw new Error('No connection')
+        if (failures-- > 0 || (failing && path.includes(failing))) throw new Error('No connection')
         return load()
       },
     ]),
@@ -78,4 +78,36 @@ test('a Report shows its Question, whichever Exam holds it', async () => {
 
   await follow(user, 'Reports')
   expect(await screen.findByText('What does a widget do?')).toBeInTheDocument()
+})
+
+test('a Mock Exam that could not be loaded is not replaced by a new one', async () => {
+  vi.spyOn(console, 'error').mockImplementation(() => {})
+  const first = renderApp({ library: libraryInParts().library })
+  await follow(first.user, 'Example Certification', 'Example Exam One', 'Mock Exam')
+  await first.user.click(await screen.findByRole('button', { name: 'Start Mock Exam' }))
+  await screen.findByRole('timer')
+  first.unmount()
+
+  // The Exam with the unfinished Mock Exam fails to load; the other one loads.
+  const second = renderApp({ library: libraryInParts({ failing: 'EXM-100' }).library })
+  await follow(second.user, 'Example Certification', 'Example Exam Two', 'Mock Exam')
+  expect(await screen.findByRole('alert')).toHaveTextContent('unfinished Mock Exam')
+  expect(screen.queryByRole('button', { name: 'Start Mock Exam' })).not.toBeInTheDocument()
+
+  await second.user.click(screen.getByRole('button', { name: 'Discard it' }))
+  expect(await screen.findByRole('button', { name: 'Start Mock Exam' })).toBeInTheDocument()
+})
+
+test('Practice does not depend on the Exam of an unfinished session', async () => {
+  vi.spyOn(console, 'error').mockImplementation(() => {})
+  const first = renderApp({ library: libraryInParts().library })
+  await follow(first.user, 'Example Certification', 'Example Exam One', 'Widgets', 'Practise 1.1')
+  await answer(first.user, 'It widgets')
+  await findFeedback()
+  first.unmount()
+
+  const second = renderApp({ library: libraryInParts({ failing: 'EXM-100' }).library })
+  await follow(second.user, 'Example Certification', 'Example Exam Two', 'Practise the whole Exam')
+  expect(await screen.findByText(/^Question 1 of/)).toBeInTheDocument()
+  expect(screen.queryByRole('alert')).not.toBeInTheDocument()
 })

@@ -64,6 +64,9 @@ function offlineApp() {
       // An Exam's Question file must be pre-cached however large it grows.
       maximumFileSizeToCacheInBytes: 20 * 1024 * 1024,
       cleanupOutdatedCaches: true,
+      // The page of a first visit is served from the device as soon as the files are stored, so
+      // an Exam can be opened with no connection without opening the app again.
+      clientsClaim: true,
     },
   })
 }

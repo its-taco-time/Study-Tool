@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import type { Exam, Objective } from '@/content/library'
 import type { Question } from '@/content/questions'
-import { useRouteContent } from '@/content/useLibrary'
+import { useLibrary, useRouteContent } from '@/content/useLibrary'
 import { interactionTypeFor, scoreAnswer } from '@/interactions'
 import { objectivesInScope, scopeFromSearch, scopeLabel } from '@/practice/practiceScope'
 import {
@@ -13,12 +13,12 @@ import {
   type PracticeResult,
   type PracticeSession,
   resultsByObjective,
+  resumablePractice,
   resumedPractice,
 } from '@/practice/practiceSession'
-import { useUnfinishedPractice } from '@/practice/useUnfinishedPractice'
 import { pointsText, totalPoints } from '@/scoring/points'
 import type { UnfinishedPractice } from '@/storage/learnerStore'
-import { useAttempts, useLearnerStore } from '@/storage/useLearnerStore'
+import { useAttempts, useLearnerStore, useSavedPractice } from '@/storage/useLearnerStore'
 import { NotFoundScreen } from './NotFoundScreen'
 import { PageHeader } from './PageHeader'
 import { QuestionFeedback } from './QuestionFeedback'
@@ -92,16 +92,19 @@ function StoredPractice({
   savedScope: SavedScope
 }) {
   const attempts = useAttempts()
-  const { status, unfinished } = useUnfinishedPractice()
-  if (attempts.status === 'reading' || status === 'reading') {
+  const saved = useSavedPractice()
+  const library = useLibrary()
+  if (attempts.status === 'reading' || saved.status === 'reading') {
     return <p className="text-muted-foreground">Loading…</p>
   }
 
   const recorded = attempts.value ?? []
+  // A session to resume is of this screen's Exam, so its Questions are loaded.
+  const unfinished = saved.value && resumablePractice(library, saved.value)
 
   return (
     <>
-      {(attempts.status === 'failed' || status === 'failed') && (
+      {(attempts.status === 'failed' || saved.status === 'failed') && (
         <SavedDataUnavailable>You can still practise, but your answers may not be saved.</SavedDataUnavailable>
       )}
       <PracticeQuestions

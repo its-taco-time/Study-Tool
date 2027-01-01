@@ -11,7 +11,7 @@ export function useExamQuestions(outlines: ExamOutline[]): 'loading' | 'ready' |
   const library = useLibrary()
   const { key } = useLocation()
   /** Names these Exams at this place in the app. */
-  const attempt = [key, ...outlines.map((outline) => outline.code)].join('|')
+  const loadKey = [key, ...outlines.map((outline) => outline.code)].join('|')
   const [, setLoaded] = useState('')
   const [failed, setFailed] = useState('')
   const isReady = outlines.every((outline) => library.loadedExam(outline))
@@ -19,20 +19,21 @@ export function useExamQuestions(outlines: ExamOutline[]): 'loading' | 'ready' |
   useEffect(() => {
     if (isReady) return
     let current = true
-    Promise.all(outlines.map((outline) => library.loadExam(outline))).then(
-      () => current && setLoaded(attempt),
-      (error: unknown) => {
-        console.error('Could not load the Questions', error)
-        if (current) setFailed(attempt)
-      },
-    )
+    // Waits for every Exam, so that the ones that did load are drawn even if another failed.
+    void Promise.allSettled(outlines.map((outline) => library.loadExam(outline))).then((results) => {
+      const failure = results.find((result) => result.status === 'rejected')
+      if (failure) console.error('Could not load the Questions', failure.reason)
+      if (!current) return
+      if (failure) setFailed(loadKey)
+      else setLoaded(loadKey)
+    })
     return () => {
       current = false
     }
-    // The Exams are named by `attempt`, as the list of them is new on each draw.
+    // The Exams are named by `loadKey`, as the list of them is new on each draw.
     // oxlint-disable-next-line react-hooks/exhaustive-deps
-  }, [library, attempt, isReady])
+  }, [library, loadKey, isReady])
 
   if (isReady) return 'ready'
-  return failed === attempt ? 'failed' : 'loading'
+  return failed === loadKey ? 'failed' : 'loading'
 }
