@@ -1,12 +1,12 @@
 import { Badge } from '@/components/ui/badge'
-import type { Certification, Exam } from '@/content/library'
+import type { Certification, ExamOutline } from '@/content/library'
 import { mockExamResult, percentage } from '@/mockExam/mockExam'
 import { useMockExams } from '@/storage/useLearnerStore'
 import { LinkCard } from './LinkCard'
 import { paths } from './paths'
 
 /** The learner's results for one Exam, newest first. Each opens for review. */
-export function MockExamHistory({ certification, exam }: { certification: Certification; exam: Exam }) {
+export function MockExamHistory({ certification, exam }: { certification: Certification; exam: ExamOutline }) {
   const { value: mockExams } = useMockExams()
   if (!mockExams) return null
   const ofExam = mockExams.filter((mockExam) => mockExam.examCode === exam.code).reverse()

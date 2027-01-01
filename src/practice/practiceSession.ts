@@ -40,10 +40,11 @@ export interface ResumablePractice extends Omit<PracticeSession, 'results'> {
 /**
  * The saved session with the Questions that are still in the Question Bank. If an app update
  * removed the one the learner was on, the session goes on at the next that remains. Undefined
- * if the Library no longer holds the Exam, or if there is no Question left to go on at.
+ * if the Exam's Questions are not loaded, if the Library no longer holds it, or if there is no Question left to go on at.
  */
 export function resumablePractice(library: Library, saved: UnfinishedPractice): ResumablePractice | undefined {
-  const { certification, exam } = findExam(library, saved.certificationId, saved.examCode)
+  const { certification, exam: outline } = findExam(library, saved.certificationId, saved.examCode)
+  const exam = outline && library.loadedExam(outline)
   if (!certification || !exam) return undefined
 
   const { sessionId, scope, questionIds } = saved

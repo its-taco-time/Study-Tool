@@ -32,7 +32,7 @@ function questionBankCheck(): Plugin {
 
 /**
  * Makes the app installable and fully usable offline. The service worker pre-caches every built
- * file that the app uses, which includes the whole Question Bank (it is bundled into the JavaScript). A new version
+ * file that the app uses, which includes the whole Question Bank (one JavaScript file for each Exam). A new version
  * waits until the learner accepts the update prompt.
  */
 function offlineApp() {
@@ -61,7 +61,7 @@ function offlineApp() {
       globPatterns: ['**/*.{html,js,css,woff2,svg}'],
       // The app is in English, so it does not need the font's letters for other languages.
       globIgnores: ['**/geist-{cyrillic,cyrillic-ext,latin-ext,vietnamese}-*.woff2'],
-      // The Question Bank makes the main bundle large; it must still be pre-cached.
+      // An Exam's Question file must be pre-cached however large it grows.
       maximumFileSizeToCacheInBytes: 20 * 1024 * 1024,
       cleanupOutdatedCaches: true,
     },
@@ -72,6 +72,20 @@ function offlineApp() {
 export default defineConfig({
   base: '/Study-Tool/',
   plugins: [questionBankCheck(), react(), tailwindcss(), offlineApp()],
+  build: {
+    rolldownOptions: {
+      output: {
+        // One file for each Exam's Questions, which the app loads when the Exam is needed.
+        codeSplitting: {
+          groups: [
+            {
+              name: (id) => /\/content\/[^/]+\/([^/]+)\/questions\//.exec(id)?.[1]?.replace(/^/, 'questions-') ?? null,
+            },
+          ],
+        },
+      },
+    },
+  },
   resolve: {
     alias: { '@': path.resolve(import.meta.dirname, './src') },
   },

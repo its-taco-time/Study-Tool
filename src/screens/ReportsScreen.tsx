@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import { findQuestion } from '@/content/library'
+import { useExamQuestions } from '@/content/useExamQuestions'
 import { useLibrary } from '@/content/useLibrary'
 import type { Report } from '@/storage/learnerStore'
 import { useReports } from '@/storage/useLearnerStore'
@@ -15,6 +16,10 @@ export function ReportsScreen() {
   /** The Reports are read when the screen opens, so that is when an export is from. */
   const [openedAt] = useState(() => new Date().toISOString())
   const { status, value: reports } = useReports()
+  // A Report names only its Question, so finding the Question takes every Exam's.
+  const outlines = library.certifications.flatMap((certification) => certification.exams)
+  const questions = useExamQuestions(reports?.length ? outlines : [])
+  const exams = outlines.flatMap((outline) => library.loadedExam(outline) ?? [])
 
   return (
     <>
@@ -37,13 +42,18 @@ export function ReportsScreen() {
           </div>
           <ul className="flex flex-col gap-3" aria-label="Reports">
             {reports.map((report) => {
-              const found = findQuestion(library, report.questionId)
+              const found = findQuestion(exams, report.questionId)
               return (
                 <li key={report.id}>
                   <Card size="sm">
                     <CardContent className="flex flex-col gap-2">
                       <p className="font-medium">
-                        {found?.question.prompt ?? 'This Question is no longer in the Question Bank.'}
+                        {found?.question.prompt ??
+                          {
+                            ready: 'This Question is no longer in the Question Bank.',
+                            loading: 'Loading…',
+                            failed: 'This Question could not be loaded.',
+                          }[questions]}
                       </p>
                       <p className="text-sm text-muted-foreground">
                         <code>{report.questionId}</code>

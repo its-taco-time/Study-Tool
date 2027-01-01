@@ -4,7 +4,6 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import { type Exam, findQuestion } from '@/content/library'
-import { useLibrary } from '@/content/useLibrary'
 import { answerFits, scoreAnswer } from '@/interactions'
 import { mockExamResult, mockExamResultByDomain, percentage } from '@/mockExam/mockExam'
 import { pointsText } from '@/scoring/points'
@@ -28,7 +27,7 @@ export function MockExamOutcome(props: MockExamOutcomeProps) {
     <>
       <MockExamSummary {...props} />
       <DomainBreakdown exam={props.exam} questions={props.questions} />
-      <QuestionReview questions={props.questions} />
+      <QuestionReview exam={props.exam} questions={props.questions} />
     </>
   )
 }
@@ -123,7 +122,7 @@ function DomainBreakdown({ exam, questions }: Pick<MockExamOutcomeProps, 'exam' 
 }
 
 /** Every Question in the order asked. Each opens to show the given answer, the correct answer and the explanation. */
-function QuestionReview({ questions }: Pick<MockExamOutcomeProps, 'questions'>) {
+function QuestionReview({ exam, questions }: Pick<MockExamOutcomeProps, 'exam' | 'questions'>) {
   return (
     <section className="flex flex-col gap-3">
       <h2 id="mock-exam-questions" className="font-heading text-lg font-medium">
@@ -133,7 +132,7 @@ function QuestionReview({ questions }: Pick<MockExamOutcomeProps, 'questions'>) 
       <ol className="flex flex-col gap-3" aria-labelledby="mock-exam-questions">
         {questions.map((scored, index) => (
           <li key={scored.questionId}>
-            <ReviewedQuestion scored={scored} number={index + 1} />
+            <ReviewedQuestion exam={exam} scored={scored} number={index + 1} />
           </li>
         ))}
       </ol>
@@ -141,9 +140,8 @@ function QuestionReview({ questions }: Pick<MockExamOutcomeProps, 'questions'>) 
   )
 }
 
-function ReviewedQuestion({ scored, number }: { scored: ScoredQuestion; number: number }) {
-  const library = useLibrary()
-  const found = findQuestion(library, scored.questionId)
+function ReviewedQuestion({ exam, scored, number }: { exam: Exam; scored: ScoredQuestion; number: number }) {
+  const found = findQuestion([exam], scored.questionId)
   /** Stays true once opened, so closing the Question does not lose a Report being written. */
   const [opened, setOpened] = useState(false)
 

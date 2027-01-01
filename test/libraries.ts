@@ -1,4 +1,4 @@
-import type { Exam, Library } from '@/content/library'
+import { type Exam, type LoadedLibrary, loadedLibrary } from '@/content/library'
 import type { Question } from '@/content/questions'
 
 /** Content for tests that need Questions of their own, in place of the files in test/content. */
@@ -7,7 +7,7 @@ import type { Question } from '@/content/questions'
 export function libraryWith(
   names: { certification: string; exam: string; domain: string },
   questions: Question[],
-): Library {
+): LoadedLibrary {
   const exam: Exam = {
     code: 'SUB-100',
     name: names.exam,
@@ -24,7 +24,7 @@ export function libraryWith(
       },
     ],
   }
-  return { certifications: [{ id: 'subject', name: names.certification, exams: [exam] }] }
+  return loadedLibrary([{ id: 'subject', name: names.certification, exams: [exam] }])
 }
 
 /** A single-answer choice Question with the options "Right", which is correct, and "Wrong". */

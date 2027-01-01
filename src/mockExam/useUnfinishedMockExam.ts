@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react'
+import { findExam } from '@/content/library'
+import { useExamQuestions } from '@/content/useExamQuestions'
 import { useLibrary } from '@/content/useLibrary'
 import type { UnfinishedMockExam } from '@/storage/learnerStore'
 import { useLearnerStore } from '@/storage/useLearnerStore'
@@ -31,8 +33,11 @@ export function useUnfinishedMockExam(): {
     }
   }, [store])
 
+  const outline = saved && findExam(library, saved.certificationId, saved.examCode).exam
+  const questions = useExamQuestions(outline ? [outline] : [])
+
   return {
-    loading,
+    loading: loading || questions === 'loading',
     unfinished: saved && resumableMockExam(library, saved),
     discard() {
       if (!saved) return

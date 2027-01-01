@@ -1,6 +1,6 @@
 import { act, screen, waitFor, within } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
-import type { Exam, Library } from '@/content/library'
+import { type Exam, type LoadedLibrary, loadedLibrary } from '@/content/library'
 import type { Question } from '@/content/questions'
 import { openLearnerStore } from '@/storage/learnerStore'
 import { follow } from './learner'
@@ -15,7 +15,7 @@ function questions(domain: string, count: number): Question[] {
 }
 
 /** A Library with one Exam: at most 10 Questions, Widgets 70% and Gadgets 30%, with the given Questions in each. */
-function libraryWith(widgets: number, gadgets: number, facts: Partial<Exam> = {}): Library {
+function libraryWith(widgets: number, gadgets: number, facts: Partial<Exam> = {}): LoadedLibrary {
   const domain = (number: string, name: string, weighting: number, count: number) => ({
     number: `${number}.0`,
     name,
@@ -33,7 +33,7 @@ function libraryWith(widgets: number, gadgets: number, facts: Partial<Exam> = {}
     ...facts,
   }
   const other: Exam = { ...exam, code: 'MCK-200', name: 'Other Subject', domains: [domain('1', 'Gizmos', 100, 20)] }
-  return { certifications: [{ id: 'mock', name: 'Mock Certification', exams: [exam, other] }] }
+  return loadedLibrary([{ id: 'mock', name: 'Mock Certification', exams: [exam, other] }])
 }
 
 async function openMockExam(user: User) {
@@ -742,7 +742,7 @@ describe('the countdown', () => {
   })
 
   /** Opens the app again, and checks that it has no Mock Exam to resume. */
-  async function expectNoOffer(library: Library) {
+  async function expectNoOffer(library: LoadedLibrary) {
     const { unmount, settled } = renderApp({ library })
     await settled()
     expect(screen.queryByRole('region', { name: 'Unfinished Mock Exam' })).not.toBeInTheDocument()
