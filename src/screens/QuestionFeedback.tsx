@@ -2,7 +2,8 @@ import type { ReactNode } from 'react'
 import { Badge } from '@/components/ui/badge'
 import type { Objective } from '@/content/library'
 import type { Question } from '@/content/questions'
-import { interactionTypeFor } from '@/interactions'
+import { answerFits, interactionTypeFor } from '@/interactions'
+import { pointsText } from '@/scoring/points'
 import type { ScoredQuestion } from '@/storage/learnerStore'
 import { ReportQuestion } from './ReportQuestion'
 
@@ -22,13 +23,15 @@ export function QuestionFeedback({
   /** What the learner can do after reading it. */
   next?: ReactNode
 }) {
-  const { Feedback } = interactionTypeFor(question)!
+  const { Feedback } = interactionTypeFor(question)
+  /** A saved answer that the Question no longer takes cannot be shown, but its Points stand. */
+  const shown = scored.answer && answerFits(question, scored.answer.value) ? scored.answer.value : undefined
 
   return (
     <section aria-label="Feedback" className="flex flex-col gap-4">
       <Verdict scored={scored} />
 
-      <Feedback question={question} answer={scored.answer?.value} />
+      <Feedback question={question} answer={shown} />
 
       <div className="flex flex-col gap-1">
         <h2 className="font-heading font-medium">Explanation</h2>
@@ -57,8 +60,4 @@ function Verdict({ scored }: { scored: Scored }) {
       <span className="text-sm font-medium tabular-nums">{pointsText(scored)}</span>
     </div>
   )
-}
-
-export function pointsText({ pointsEarned, pointsAvailable }: Pick<Scored, 'pointsEarned' | 'pointsAvailable'>) {
-  return `${pointsEarned} of ${pointsAvailable} Point${pointsAvailable === 1 ? '' : 's'}`
 }

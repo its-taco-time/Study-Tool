@@ -9,7 +9,8 @@
 
 import type { Certification, Domain, Exam, Library } from '@/content/library'
 import type { Question } from '@/content/questions'
-import { interactionTypeFor, practisableQuestions, scoreAnswer } from '@/interactions'
+import { answerFits, interactionTypeFor, scoreAnswer } from '@/interactions'
+import { type Points, totalPoints } from '@/scoring/points'
 import type { ScoredQuestion, UnfinishedMockExam } from '@/storage/learnerStore'
 
 /** How big a Mock Exam the Question Bank allows. */
@@ -106,20 +107,17 @@ export function resumableMockExam(library: Library, saved: UnfinishedMockExam): 
     questions: saved.questionIds.map((id) => byId.get(id)!),
     progress: {
       position: saved.position,
-      answers: saved.answers.map(({ questionId, complete = true, ...given }) => ({
-        question: byId.get(questionId)!,
-        complete,
-        ...given,
-      })),
+      // An answer that its Question no longer takes, after an app update, is dropped. The Question is then unanswered.
+      answers: saved.answers
+        .map(({ questionId, complete = true, ...given }) => ({ question: byId.get(questionId)!, complete, ...given }))
+        .filter(({ question, answer }) => answerFits(question, answer)),
       marked: saved.marked ?? [],
       timeUsed: saved.timeUsed,
     },
   }
 }
 
-export interface MockExamResult {
-  pointsEarned: number
-  pointsAvailable: number
+export interface MockExamResult extends Points {
   unanswered: number
   /** An estimate on the Exam's scale, as a whole number. */
   scaledScore: number
@@ -141,7 +139,7 @@ export function scoreMockExam(exam: Exam, questions: Question[], answers: MockEx
       domainNumber: domainNumbers.get(question.id)!,
       ...(given
         ? { answer: { value: given.answer }, ...scoreAnswer(question, given.answer) }
-        : { pointsEarned: 0, pointsAvailable: interactionTypeFor(question)!.parts(question) }),
+        : { pointsEarned: 0, pointsAvailable: interactionTypeFor(question).parts(question) }),
     }
   })
 }
@@ -169,10 +167,8 @@ export function percentage(pointsEarned: number, pointsAvailable: number) {
 }
 
 /** One Domain's share of a Mock Exam result. */
-export interface DomainResult {
+export interface DomainResult extends Points {
   domain: Domain
-  pointsEarned: number
-  pointsAvailable: number
 }
 
 /** The result split by Domain, in Exam order. A Domain that no Question came from is left out. */
@@ -183,15 +179,8 @@ export function mockExamResultByDomain(exam: Exam, questions: ScoredQuestion[]):
   })
 }
 
-function totalPoints(questions: ScoredQuestion[]) {
-  return {
-    pointsEarned: questions.reduce((sum, question) => sum + question.pointsEarned, 0),
-    pointsAvailable: questions.reduce((sum, question) => sum + question.pointsAvailable, 0),
-  }
-}
-
 function questionsIn(domain: Domain): Question[] {
-  return domain.objectives.flatMap(practisableQuestions)
+  return domain.objectives.flatMap((objective) => objective.questions)
 }
 
 /**

@@ -28,6 +28,8 @@ export interface InteractionType<Q extends Interaction | PerformanceBasedQuestio
    * Without an answer, for a Question left unanswered, it shows only the answer key.
    */
   Feedback: ComponentType<{ question: Q; answer?: Answer }>
+  /** Whether a saved answer is in the form this Interaction Type captures. It may come from before an app update changed the Question. */
+  fits: (question: Q, answer: unknown) => boolean
   /** Whether an answer could be submitted, rather than being only part-way. */
   isComplete: (question: Q, answer: Answer) => boolean
   /** The number of Parts, which is also the Points available. */

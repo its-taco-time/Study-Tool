@@ -663,9 +663,8 @@ describe('the countdown', () => {
 
   /** Opens the app again, and checks that it has no Mock Exam to resume. */
   async function expectNoOffer(library: Library) {
-    const { unmount } = renderApp({ library })
-    await screen.findByRole('heading', { name: 'Certifications' })
-    await new Promise((resolve) => setTimeout(resolve, 50))
+    const { unmount, settled } = renderApp({ library })
+    await settled()
     expect(screen.queryByRole('region', { name: 'Unfinished Mock Exam' })).not.toBeInTheDocument()
     unmount()
   }

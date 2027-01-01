@@ -8,7 +8,7 @@ import { LinkCard } from './LinkCard'
 import { NotFoundScreen } from './NotFoundScreen'
 import { PageHeader } from './PageHeader'
 import { PracticeScopePicker } from './PracticeScopePicker'
-import { paths } from './paths'
+import { paths, trailTo } from './paths'
 import { ProgressSummary } from './ProgressSummary'
 
 export function ExamScreen() {
@@ -19,10 +19,7 @@ export function ExamScreen() {
   return (
     <>
       <PageHeader
-        trail={[
-          { label: 'Certifications', to: paths.home() },
-          { label: certification.name, to: paths.certification(certification) },
-        ]}
+        trail={trailTo(certification)}
         title={exam.name}
       >
         <ul className="flex flex-wrap gap-2" aria-label="Exam facts">

@@ -10,6 +10,7 @@ import { cn } from 'cn'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import type { Ordering } from '@/content/questions'
+import { isListOfStrings } from './answerForms'
 import type { AnsweringProps, InteractionType } from './interactionType'
 import { useDragSensors } from './useDragSensors'
 
@@ -20,6 +21,7 @@ type ItemIds = string[]
 export const ordering: InteractionType<Ordering, ItemIds> = {
   Answering,
   Feedback,
+  fits: (_, answer) => isListOfStrings(answer),
   // The items are in some order from the start.
   isComplete: () => true,
   parts: (question) => question.answer.length,

@@ -5,7 +5,7 @@ import { useLibrary } from '@/content/useLibrary'
 import type { Report } from '@/storage/learnerStore'
 import { useReports } from '@/storage/useLearnerStore'
 import { PageHeader } from './PageHeader'
-import { paths } from './paths'
+import { trailTo } from './paths'
 import { SavedDataUnavailable } from './SavedDataUnavailable'
 
 /** The learner's Reports, so the Questions can be fixed in the Question Bank. */
@@ -15,7 +15,7 @@ export function ReportsScreen() {
 
   return (
     <>
-      <PageHeader trail={[{ label: 'Certifications', to: paths.home() }]} title="Reports">
+      <PageHeader trail={trailTo()} title="Reports">
         <p className="text-sm text-muted-foreground">Questions you have Reported as wrong or unclear.</p>
       </PageHeader>
 

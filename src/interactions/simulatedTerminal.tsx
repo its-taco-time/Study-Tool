@@ -4,6 +4,7 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import type { SimulatedTerminal, TerminalGoal } from '@/content/questions'
 import { commandFor, outputFor } from '@/content/terminalScript'
+import { isListOfStrings } from './answerForms'
 import type { AnsweringProps, InteractionType } from './interactionType'
 
 /** Every line the learner ran, as typed, in order. */
@@ -13,6 +14,7 @@ type CommandLines = string[]
 export const simulatedTerminal: InteractionType<SimulatedTerminal, CommandLines> = {
   Answering,
   Feedback,
+  fits: (_, answer) => isListOfStrings(answer),
   isComplete,
   parts: (question) => question.answer.length,
   score: (question, answer) => question.answer.filter((goal) => lineReaching(question, goal, answer) !== undefined).length,

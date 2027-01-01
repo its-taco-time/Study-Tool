@@ -2,10 +2,9 @@ import { useState } from 'react'
 import { useLocation, useNavigate } from 'react-router'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardTitle } from '@/components/ui/card'
-import { useLibrary } from '@/content/useLibrary'
-import { isWholeExam, objectivesInScope } from '@/practice/practiceScope'
-import { useLearnerStore, useUnfinishedPractice } from '@/storage/useLearnerStore'
-import { type PracticeLinkState, scopeLabel } from './PracticeScreen'
+import { isWholeExam, scopeLabel } from '@/practice/practiceScope'
+import { useUnfinishedPractice } from '@/practice/useUnfinishedPractice'
+import type { PracticeLinkState } from './PracticeScreen'
 import { paths } from './paths'
 
 /**
@@ -21,20 +20,13 @@ export function ResumePracticeOffer() {
 }
 
 function UnfinishedPracticeCard() {
-  const store = useLearnerStore()
-  const library = useLibrary()
   const navigate = useNavigate()
   const onScreen = (useLocation().state as PracticeLinkState | null)?.resume
-  const { value: unfinished } = useUnfinishedPractice()
-  const [discarded, setDiscarded] = useState(false)
+  const { unfinished, restore, discard } = useUnfinishedPractice()
 
   // After a reload, the Practice screen may already have resumed the session.
-  if (!unfinished || discarded || unfinished.sessionId === onScreen) return null
-
-  const certification = library.certifications.find((c) => c.id === unfinished.certificationId)
-  const exam = certification?.exams.find((e) => e.code === unfinished.examCode)
-  // The Library no longer holds what the session covered, so it cannot be resumed.
-  if (!certification || !exam || objectivesInScope(exam, unfinished.scope).length === 0) return null
+  if (!unfinished || unfinished.sessionId === onScreen) return null
+  const { certification, exam, scope, sessionId, items, position } = unfinished
 
   return (
     <section aria-labelledby="unfinished-practice">
@@ -43,32 +35,22 @@ function UnfinishedPracticeCard() {
           <div className="flex flex-col gap-1">
             <CardTitle id="unfinished-practice">Unfinished Practice</CardTitle>
             <CardDescription>
-              {isWholeExam(unfinished.scope) ? exam.name : `${exam.name}: ${scopeLabel(exam, unfinished.scope)}`}. Question {unfinished.position + 1} of{' '}
-              {unfinished.questionIds.length}.
+              {isWholeExam(scope) ? exam.name : `${exam.name}: ${scopeLabel(exam, scope)}`}. Question {position + 1} of{' '}
+              {items.length}.
             </CardDescription>
           </div>
           <div className="flex gap-2">
             <Button
               onClick={() => {
                 // A new session started below this offer may have replaced the saved one.
-                store
-                  .savePractice(unfinished)
-                  .catch((error: unknown) => console.error('Could not save the Practice session', error))
-                const state: PracticeLinkState = { resume: unfinished.sessionId }
-                void navigate(paths.practice(certification, exam, unfinished.scope), { state })
+                restore()
+                const state: PracticeLinkState = { resume: sessionId }
+                void navigate(paths.practice(certification, exam, scope), { state })
               }}
             >
               Resume
             </Button>
-            <Button
-              variant="outline"
-              onClick={() => {
-                setDiscarded(true)
-                store
-                  .endPractice(unfinished.sessionId)
-                  .catch((error: unknown) => console.error('Could not discard the Practice session', error))
-              }}
-            >
+            <Button variant="outline" onClick={discard}>
               Discard
             </Button>
           </div>

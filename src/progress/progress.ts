@@ -11,6 +11,7 @@
  */
 
 import type { Domain, Exam, Objective } from '@/content/library'
+import { totalPoints } from '@/scoring/points'
 import type { Attempt } from '@/storage/learnerStore'
 
 /** How many of an Objective's most recent Attempts Mastery looks at. */
@@ -58,8 +59,7 @@ function tally(objective: Objective, attempts: Attempt[]): Tally {
   const onObjective = attempts.filter((attempt) => questionIds.has(attempt.questionId))
   const recent = onObjective.slice(-MASTERY_WINDOW)
   return {
-    pointsEarned: recent.reduce((sum, attempt) => sum + attempt.pointsEarned, 0),
-    pointsAvailable: recent.reduce((sum, attempt) => sum + attempt.pointsAvailable, 0),
+    ...totalPoints(recent),
     questionsAttempted: new Set(onObjective.map((attempt) => attempt.questionId)).size,
     questions: questionIds.size,
   }

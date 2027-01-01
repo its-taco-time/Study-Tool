@@ -1,6 +1,8 @@
 import { useId, useState } from 'react'
 import { Button } from '@/components/ui/button'
 import type { PerformanceBasedQuestion, Task } from '@/content/questions'
+import { pointsText } from '@/scoring/points'
+import { isRecord } from './answerForms'
 import type { AnsweringProps, InteractionType } from './interactionType'
 import { interactionTypes } from './interactionTypes'
 
@@ -11,6 +13,9 @@ type TaskAnswers = Record<string, unknown>
 export const performanceBased: InteractionType<PerformanceBasedQuestion, TaskAnswers> = {
   Answering,
   Feedback,
+  // A Task added or removed since is no problem, but each Task answered must still take that answer.
+  fits: (question, answer) =>
+    isRecord(answer) && question.tasks.every((task) => !(task.id in answer) || interactionTypeOf(task).fits(task, answer[task.id])),
   isComplete: (question, answer) => question.tasks.every((task) => isTaskComplete(task, answer)),
   parts: (question) => sum(question.tasks.map((task) => interactionTypeOf(task).parts(task))),
   score: (question, answer) => sum(question.tasks.map((task) => taskScore(task, answer))),
@@ -95,7 +100,6 @@ function Feedback({ question, answer = {} }: { question: PerformanceBasedQuestio
     <ol className="flex flex-col gap-4" aria-label="Tasks">
       {question.tasks.map((task, position) => {
         const { Feedback: TaskFeedback, parts } = interactionTypeOf(task)
-        const available = parts(task)
         return (
           <li key={task.id}>
             <section aria-labelledby={`${headingId}-${position}`} className="flex flex-col gap-2 border-t pt-4">
@@ -103,7 +107,7 @@ function Feedback({ question, answer = {} }: { question: PerformanceBasedQuestio
                 Task {position + 1}: {task.prompt}
               </h2>
               <p className="text-sm tabular-nums">
-                {taskScore(task, answer)} of {available} Point{available === 1 ? '' : 's'}
+                {pointsText({ pointsEarned: taskScore(task, answer), pointsAvailable: parts(task) })}
               </p>
               {!(task.id in answer) && <p className="text-sm text-muted-foreground">You did not answer this Task.</p>}
               <TaskFeedback question={task} answer={answer[task.id]} />

@@ -4,6 +4,7 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { initialValue, isCorrect, type FieldValue } from '@/content/configSettings'
 import type { ConfigField, SimulatedConfigForm } from '@/content/questions'
+import { isRecord } from './answerForms'
 import type { AnsweringProps, InteractionType } from './interactionType'
 
 /** What every field on the form holds, by field id. */
@@ -13,6 +14,8 @@ type FieldValues = Record<string, FieldValue>
 export const simulatedConfigForm: InteractionType<SimulatedConfigForm, FieldValues> = {
   Answering,
   Feedback,
+  fits: (_, answer) =>
+    isRecord(answer) && Object.values(answer).every((value) => typeof value === 'string' || typeof value === 'boolean'),
   // Like a real settings screen, the form can be saved at any time, even with fields left empty.
   isComplete: () => true,
   parts: (question) => question.answer.length,

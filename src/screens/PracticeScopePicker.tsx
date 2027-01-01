@@ -3,7 +3,6 @@ import { Link, useNavigate } from 'react-router'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import type { Certification, Exam } from '@/content/library'
-import { practisableQuestions } from '@/interactions'
 import { paths } from './paths'
 import type { PracticeLinkState } from './PracticeScreen'
 
@@ -42,7 +41,7 @@ export function PracticeScopePicker({ certification, exam }: { certification: Ce
                     <ScopeCheckbox
                       label={`${domain.number} ${domain.name}`}
                       checked={domainChosen}
-                      disabled={!domain.objectives.some((objective) => practisableQuestions(objective).length > 0)}
+                      disabled={!domain.objectives.some((objective) => objective.questions.length > 0)}
                       onChange={(on) => toggle(domains, setDomains, domain.number, on)}
                     />
                     <div className="flex flex-col gap-2 pl-7">
@@ -52,7 +51,7 @@ export function PracticeScopePicker({ certification, exam }: { certification: Ce
                           label={`${objective.number} ${objective.text}`}
                           // A chosen Domain already covers all its Objectives.
                           checked={domainChosen || objectives.includes(objective.number)}
-                          disabled={domainChosen || practisableQuestions(objective).length === 0}
+                          disabled={domainChosen || objective.questions.length === 0}
                           onChange={(on) => toggle(objectives, setObjectives, objective.number, on)}
                         />
                       ))}

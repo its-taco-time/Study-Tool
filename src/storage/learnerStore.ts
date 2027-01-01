@@ -304,7 +304,7 @@ async function askForPersistentStorage(): Promise<void> {
   }
 }
 
-function openDatabase(name: string): Promise<IDBDatabase> {
+async function openDatabase(name: string): Promise<IDBDatabase> {
   const opening = indexedDB.open(name, DATABASE_VERSION)
   opening.onupgradeneeded = (event) => {
     const db = opening.result
@@ -318,7 +318,11 @@ function openDatabase(name: string): Promise<IDBDatabase> {
     if (event.oldVersion < 4) db.createObjectStore(MOCK_EXAM)
     if (event.oldVersion < 5) db.createObjectStore(MOCK_EXAMS, { keyPath: 'id' })
   }
-  return request(opening)
+  const db = await request<IDBDatabase>(opening)
+  // A newer version of the app, open in another tab, cannot upgrade the database while this one
+  // holds it. After this, saving here fails, which the screens tell the learner.
+  db.onversionchange = () => db.close()
+  return db
 }
 
 /** This device's ID, made the first time the database is opened. */

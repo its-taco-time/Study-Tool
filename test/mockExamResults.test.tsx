@@ -297,6 +297,46 @@ describe('past results', () => {
     }
   })
 
+  test('still open when a Question is now answered in another way, and keep its Points', async () => {
+    const first = renderApp({ library: choices() })
+    await openMockExam(first.user)
+    await takeMockExam(first.user, { wrong: ['Gadget one'] })
+    first.unmount()
+
+    const asScenario: Question = {
+      id: 'widget-one',
+      objective: '1.1',
+      type: 'performance-based',
+      prompt: 'Widget one?',
+      explanation: 'Why Widget one is so.',
+      tasks: [{ id: 'pick', type: 'single-answer-choice', prompt: 'Pick one.', options: [{ id: 'right', text: 'Right' }], answer: 'right' }],
+    }
+    const asOrder: Question = {
+      id: 'gadget-one',
+      objective: '1.1',
+      type: 'ordering',
+      prompt: 'Gadget one?',
+      explanation: 'Why Gadget one is so.',
+      items: [{ id: 'b', text: 'Second' }, { id: 'a', text: 'First' }],
+      answer: ['a', 'b'],
+    }
+    const { user } = renderApp({
+      library: libraryOf([asScenario, choice('Widget two')], [asOrder, choice('Gadget two')]),
+    })
+    await openMockExam(user)
+    await user.click(within((await pastResults())[0]!).getByRole('link'))
+    expect(await screen.findByRole('region', { name: 'Mock Exam result' })).toHaveTextContent('3 of 4 Points')
+
+    const items = await openReview(user)
+    const scenario = items.find((item) => item.textContent!.includes('Widget one'))!
+    expect(within(scenario).getByText(/your answer cannot be shown/)).toBeInTheDocument()
+    expect(within(within(scenario).getByRole('region', { name: 'Feedback' })).getByText('Correct')).toBeInTheDocument()
+    const order = items.find((item) => item.textContent!.includes('Gadget one'))!
+    expect(within(order).getByText(/your answer cannot be shown/)).toBeInTheDocument()
+    expect(order).toHaveTextContent('Correct answer: First')
+    expect(order).not.toHaveTextContent('Your answer:')
+  })
+
   test('keep their Points when a Question has left the Question Bank', async () => {
     const first = renderApp({ library: choices() })
     await openMockExam(first.user)

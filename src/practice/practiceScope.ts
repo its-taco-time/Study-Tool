@@ -8,7 +8,6 @@
 
 import type { Exam, Objective } from '@/content/library'
 import type { Question } from '@/content/questions'
-import { practisableQuestions } from '@/interactions'
 import type { Attempt } from '@/storage/learnerStore'
 
 /** Chosen Domains and Objectives, by official number. Neither chosen means the whole Exam. */
@@ -57,10 +56,23 @@ export function objectivesInScope(exam: Exam, scope: PracticeScope): Objective[]
 export function practiceItems(exam: Exam, scope: PracticeScope, attempts: Attempt[]): PracticeItem[] {
   const attempted = new Set(attempts.map((attempt) => attempt.questionId))
   const items = objectivesInScope(exam, scope).flatMap((objective) =>
-    practisableQuestions(objective).map((question) => ({ question, objective })),
+    objective.questions.map((question) => ({ question, objective })),
   )
   return [
     ...items.filter((item) => !attempted.has(item.question.id)),
     ...items.filter((item) => attempted.has(item.question.id)),
   ]
+}
+
+/** The scope as the learner reads it, such as "1.0 Widgets, 2.1". */
+export function scopeLabel(exam: Exam, scope: PracticeScope): string {
+  if (isWholeExam(scope)) return exam.name
+  return [
+    ...exam.domains.filter((domain) => scope.domains.includes(domain.number)).map((domain) => `${domain.number} ${domain.name}`),
+    ...exam.domains
+      .filter((domain) => !scope.domains.includes(domain.number))
+      .flatMap((domain) => domain.objectives)
+      .filter((objective) => scope.objectives.includes(objective.number))
+      .map((objective) => objective.number),
+  ].join(', ')
 }

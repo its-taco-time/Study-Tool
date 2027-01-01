@@ -57,7 +57,7 @@ export function useMockExams(): Stored<MockExamRecord[]> {
   return useStored((store) => store.mockExams(), 'Mock Exam results')
 }
 
-/** The Practice session the learner has not finished or discarded, if any, read when the screen opens. */
-export function useUnfinishedPractice(): Stored<UnfinishedPractice | undefined> {
+/** The Practice session the learner has not finished or discarded, as it was saved, if any, read when the screen opens. */
+export function useSavedPractice(): Stored<UnfinishedPractice | undefined> {
   return useStored((store) => store.unfinishedPractice(), 'the unfinished Practice session')
 }

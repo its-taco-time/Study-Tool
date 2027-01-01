@@ -23,7 +23,7 @@ import { MockExamHistory } from './MockExamHistory'
 import { MockExamOutcome } from './MockExamOutcome'
 import { NotFoundScreen } from './NotFoundScreen'
 import { PageHeader } from './PageHeader'
-import { paths } from './paths'
+import { paths, trailTo } from './paths'
 import { type MockExamLinkState, UnfinishedMockExamCard } from './UnfinishedMockExamCard'
 
 /** A Mock Exam for one Exam: what to expect, then its Questions with no feedback, then the result. */
@@ -34,11 +34,7 @@ export function MockExamScreen() {
   return (
     <>
       <PageHeader
-        trail={[
-          { label: 'Certifications', to: paths.home() },
-          { label: certification.name, to: paths.certification(certification) },
-          { label: exam.name, to: paths.exam(certification, exam) },
-        ]}
+        trail={trailTo(certification, exam)}
         title={`Mock Exam: ${exam.name}`}
       />
       <MockExam key={exam.code} certification={certification} exam={exam} />
@@ -304,7 +300,7 @@ function MockExamQuestions({
   }
 
   const question = questions[position]!
-  const { Answering } = interactionTypeFor(question)!
+  const { Answering } = interactionTypeFor(question)
 
   return (
     <Card>
