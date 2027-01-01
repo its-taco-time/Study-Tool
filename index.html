@@ -8,6 +8,20 @@
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon-180x180.png" />
     <title>Study Tool</title>
+    <script>
+      // Sets the theme before the first paint, so that a dark screen does not flash white while the app loads.
+      // src/theme/useTheme.ts has the same rule, and takes over from here.
+      {
+        let saved = null
+        try {
+          saved = localStorage.getItem('study-tool-theme')
+        } catch {
+          // The browser can block storage. The page then follows the device.
+        }
+        const dark = saved === 'dark' || (saved !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)
+        document.documentElement.classList.toggle('dark', dark)
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
