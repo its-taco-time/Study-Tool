@@ -101,17 +101,15 @@ function MockExam({ certification, exam }: { certification: Certification; exam:
     )
   }
 
-  const current = session
-
   /** Saves how far the learner is, so the Mock Exam can be resumed if the app is closed. */
-  function save(progress: MockExamProgress) {
+  const save = (progress: MockExamProgress) => {
     store
-      .saveMockExam(savedMockExam(certification, exam, current, progress))
+      .saveMockExam(savedMockExam(certification, exam, session, progress))
       .catch((error: unknown) => console.error('Could not save the Mock Exam', error))
   }
 
-  function finish(answers: MockExamAnswer[], timedOut: boolean) {
-    const { record, attempts } = mockExamSubmission(exam, current, answers, timedOut)
+  const finish = (answers: MockExamAnswer[], timedOut: boolean) => {
+    const { record, attempts } = mockExamSubmission(exam, session, answers, timedOut)
     setFinished({ questions: record.questions, timedOut })
     store.submitMockExam(record, attempts).catch((error: unknown) => {
       console.error('Could not record the Mock Exam', error)
@@ -121,8 +119,8 @@ function MockExam({ certification, exam }: { certification: Certification; exam:
 
   return (
     <MockExamRun
-      questions={current.questions}
-      progressAtStart={current.progress}
+      questions={session.questions}
+      progressAtStart={session.progress}
       timeLimit={timeLimitOf(exam)}
       onProgress={save}
       onFinish={finish}

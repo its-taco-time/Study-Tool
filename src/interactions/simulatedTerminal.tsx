@@ -6,6 +6,7 @@ import { isListOfStrings } from '@/content/shapes'
 import { commandFor, outputFor } from '@/content/terminalScript'
 import type { AnsweringProps, InteractionType } from './interactionType'
 import { ScoredRow, Verdict } from './scoredRow'
+import { SubmitAnswerButton } from './submitAnswerButton'
 
 /** Every line the learner ran, as typed, in order. */
 type CommandLines = string[]
@@ -109,9 +110,7 @@ function Answering({ question, initialAnswer, onChange, onSubmit }: AnsweringPro
       {isTyping && lines.length > 0 && (
         <p className="text-sm text-muted-foreground">Run or delete the command you typed before you submit.</p>
       )}
-      <Button size="lg" className="self-start" disabled={!canSubmit} onClick={() => onSubmit(lines)}>
-        Submit answer
-      </Button>
+      <SubmitAnswerButton type="button" disabled={!canSubmit} onClick={() => onSubmit(lines)} />
     </div>
   )
 }

@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { Badge } from '@/components/ui/badge'
-import { Button } from '@/components/ui/button'
 import type { ChoiceOption, MultipleAnswerChoice, SingleAnswerChoice } from '@/content/questions'
+import { SubmitAnswerButton } from './submitAnswerButton'
 
 /** The options of a choice Question as radio buttons or checkboxes, with a submit button. */
 export function ChoiceForm({
@@ -49,9 +49,7 @@ export function ChoiceForm({
           </label>
         ))}
       </fieldset>
-      <Button type="submit" size="lg" className="self-start" disabled={!canSubmit}>
-        Submit answer
-      </Button>
+      <SubmitAnswerButton disabled={!canSubmit} />
     </form>
   )
 }

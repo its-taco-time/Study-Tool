@@ -9,6 +9,7 @@ import { isListOfStrings } from '@/content/shapes'
 import type { AnsweringProps, InteractionType } from './interactionType'
 import { ScoredRow, Verdict } from './scoredRow'
 import { useDragSensors } from './useDragSensors'
+import { SubmitAnswerButton } from './submitAnswerButton'
 
 /** The ids of all the items, in the order the learner put them. */
 type ItemIds = string[]
@@ -111,9 +112,7 @@ function Answering({ question, initialAnswer, onChange, onSubmit }: AnsweringPro
       <p role="status" className="sr-only">
         {moved}
       </p>
-      <Button type="submit" size="lg" className="self-start">
-        Submit answer
-      </Button>
+      <SubmitAnswerButton />
     </form>
   )
 }

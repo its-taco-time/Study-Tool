@@ -6,14 +6,7 @@ import { newStopwatch } from './stopwatch'
 /** How often the time used is saved, in milliseconds, in case the app is killed without warning. */
 const SAVE_EVERY = 10_000
 
-/** A Mock Exam being taken: the clock, where the learner is, and what they have answered and marked. */
-export function useMockExamRun({
-  questions,
-  progressAtStart,
-  timeLimit,
-  onProgress,
-  onFinish,
-}: {
+export interface MockExamRunOptions {
   questions: Question[]
   progressAtStart: MockExamProgress
   /** In milliseconds. */
@@ -21,7 +14,10 @@ export function useMockExamRun({
   /** Called whenever there is progress to save, until the Mock Exam finishes. */
   onProgress: (progress: MockExamProgress) => void
   onFinish: (answers: MockExamAnswer[], timedOut: boolean) => void
-}) {
+}
+
+/** A Mock Exam being taken: the clock, where the learner is, and what they have answered and marked. */
+export function useMockExamRun({ questions, progressAtStart, timeLimit, onProgress, onFinish }: MockExamRunOptions) {
   const [progress, setProgress] = useState<Omit<MockExamProgress, 'timeUsed'>>(progressAtStart)
   const { position, answers, marked } = progress
   const [reviewing, setReviewing] = useState(false)

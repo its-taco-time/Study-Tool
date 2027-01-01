@@ -1,11 +1,11 @@
 import { useId, useState } from 'react'
 import { cn } from 'cn'
-import { Button } from '@/components/ui/button'
 import { initialValue, isCorrect, type FieldValue, valueMismatch } from '@/content/configSettings'
 import type { ConfigField, SimulatedConfigForm } from '@/content/questions'
 import { isRecord } from '@/content/shapes'
 import type { AnsweringProps, InteractionType } from './interactionType'
 import { ScoredRow, Verdict } from './scoredRow'
+import { SubmitAnswerButton } from './submitAnswerButton'
 
 /** What every field on the form holds, by field id. */
 type FieldValues = Record<string, FieldValue>
@@ -77,9 +77,7 @@ function Answering({ question, initialAnswer, onChange, onSubmit }: AnsweringPro
           ))}
         </div>
       </div>
-      <Button type="submit" size="lg" className="self-start">
-        Submit answer
-      </Button>
+      <SubmitAnswerButton />
     </form>
   )
 }

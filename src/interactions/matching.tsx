@@ -8,6 +8,7 @@ import { isRecord } from '@/content/shapes'
 import type { AnsweringProps, InteractionType } from './interactionType'
 import { ScoredRow, Verdict } from './scoredRow'
 import { useDragSensors } from './useDragSensors'
+import { SubmitAnswerButton } from './submitAnswerButton'
 
 /** Where the learner placed options: target id → option id. */
 type Placements = Record<string, string>
@@ -180,9 +181,7 @@ function Answering({ question, initialAnswer, onChange, onSubmit }: AnsweringPro
           })}
         </ul>
 
-        <Button type="submit" size="lg" className="self-start" disabled={!canSubmit}>
-          Submit answer
-        </Button>
+        <SubmitAnswerButton disabled={!canSubmit} />
       </form>
 
       <DragOverlay>{dragging !== undefined && <Chip className="shadow-lg">{optionText(dragging)}</Chip>}</DragOverlay>

@@ -7,6 +7,7 @@ import type { Hotspot, HotspotImage, HotspotRegion } from '@/content/questions'
 import { isRecord } from '@/content/shapes'
 import type { AnsweringProps, InteractionType } from './interactionType'
 import { ScoredRow } from './scoredRow'
+import { SubmitAnswerButton } from './submitAnswerButton'
 
 /** A place the learner marked, in whole units of the image's size, measured from its top left. */
 interface Mark {
@@ -157,9 +158,7 @@ function Answering({ question, initialAnswer, onChange, onSubmit }: AnsweringPro
           ))}
       </div>
 
-      <Button type="submit" size="lg" className="self-start" disabled={!canSubmit}>
-        Submit answer
-      </Button>
+      <SubmitAnswerButton disabled={!canSubmit} />
     </form>
   )
 }

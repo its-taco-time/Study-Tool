@@ -5,10 +5,10 @@ import { Card, CardContent } from '@/components/ui/card'
 import type { Question } from '@/content/questions'
 import { interactionTypeFor } from '@/interactions'
 import { clock } from '@/mockExam/stopwatch'
-import { useMockExamRun } from '@/mockExam/useMockExamRun'
+import { type MockExamRunOptions, useMockExamRun } from '@/mockExam/useMockExamRun'
 
 /** The Questions in any order, with no feedback, against the clock. A review screen comes before submitting. */
-export function MockExamRun(options: Parameters<typeof useMockExamRun>[0]) {
+export function MockExamRun(options: MockExamRunOptions) {
   const { questions } = options
   const {
     position,
