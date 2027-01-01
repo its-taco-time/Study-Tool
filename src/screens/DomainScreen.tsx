@@ -19,17 +19,17 @@ export function DomainScreen() {
 
   return (
     <>
-      <PageHeader
-        trail={trailTo(certification, exam)}
-        title={`${domain.number} ${domain.name}`}
-      >
+      <PageHeader trail={trailTo(certification, exam)} title={`${domain.number} ${domain.name}`}>
         <p className="text-sm text-muted-foreground">{domain.weighting}% of the Exam</p>
         <section aria-label="Domain progress">
           {attempts && <ProgressSummary progress={domainProgress(domain, attempts)} />}
         </section>
         {domain.objectives.some((objective) => objective.questions.length > 0) && (
           <Button asChild className="self-start">
-            <Link to={paths.practice(certification, exam, { domains: [domain.number], objectives: [] })} state={returnHere}>
+            <Link
+              to={paths.practice(certification, exam, { domains: [domain.number], objectives: [] })}
+              state={returnHere}
+            >
               Practise this Domain
             </Link>
           </Button>
@@ -41,7 +41,9 @@ export function DomainScreen() {
           <ul className="flex flex-col divide-y" aria-label="Objectives">
             {domain.objectives.map((objective) => (
               <li key={objective.number} className="flex items-baseline gap-3 py-3 first:pt-0 last:pb-0">
-                <Badge variant="secondary" className="shrink-0 font-mono">{objective.number}</Badge>
+                <Badge variant="secondary" className="shrink-0 font-mono">
+                  {objective.number}
+                </Badge>
                 <div className="flex flex-1 flex-col gap-1">
                   <span>{objective.text}</span>
                   {attempts && <ProgressSummary progress={objectiveProgress(objective, attempts)} />}

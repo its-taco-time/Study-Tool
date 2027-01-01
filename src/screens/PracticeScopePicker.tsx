@@ -18,7 +18,9 @@ export function PracticeScopePicker({ certification, exam }: { certification: Ce
 
   return (
     <section aria-labelledby="practice-heading" className="flex flex-col gap-3">
-      <h2 id="practice-heading" className="font-heading text-lg font-medium">Practice</h2>
+      <h2 id="practice-heading" className="font-heading text-lg font-medium">
+        Practice
+      </h2>
       <Card>
         <CardContent>
           <form
@@ -29,7 +31,9 @@ export function PracticeScopePicker({ certification, exam }: { certification: Ce
             }}
           >
             <Button asChild className="self-start">
-              <Link to={paths.practice(certification, exam)} state={returnHere}>Practise the whole Exam</Link>
+              <Link to={paths.practice(certification, exam)} state={returnHere}>
+                Practise the whole Exam
+              </Link>
             </Button>
 
             <fieldset className="flex flex-col gap-3">
@@ -61,7 +65,12 @@ export function PracticeScopePicker({ certification, exam }: { certification: Ce
               })}
             </fieldset>
 
-            <Button type="submit" variant="outline" className="self-start" disabled={domains.length + objectives.length === 0}>
+            <Button
+              type="submit"
+              variant="outline"
+              className="self-start"
+              disabled={domains.length + objectives.length === 0}
+            >
               Practise chosen
             </Button>
           </form>

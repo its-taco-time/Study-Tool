@@ -78,15 +78,18 @@ test.each([
   { chosen: 'System', device: 'light', shown: 'light' },
   { chosen: 'Dark', device: 'light', shown: 'dark' },
   { chosen: 'Light', device: 'dark', shown: 'light' },
-])('with $chosen chosen on a $device device, the page is $shown before the app has loaded', async ({ chosen, device, shown }) => {
-  const { user, unmount } = renderApp()
-  await user.click(await screen.findByRole('radio', { name: chosen }))
-  unmount()
-  setDeviceToDark(device === 'dark')
-  // The opposite of what is expected, so that only the page's own script can put it right.
-  page.classList.toggle('dark', shown === 'light')
+])(
+  'with $chosen chosen on a $device device, the page is $shown before the app has loaded',
+  async ({ chosen, device, shown }) => {
+    const { user, unmount } = renderApp()
+    await user.click(await screen.findByRole('radio', { name: chosen }))
+    unmount()
+    setDeviceToDark(device === 'dark')
+    // The opposite of what is expected, so that only the page's own script can put it right.
+    page.classList.toggle('dark', shown === 'light')
 
-  runPageScript()
+    runPageScript()
 
-  expect(page.classList.contains('dark')).toBe(shown === 'dark')
-})
+    expect(page.classList.contains('dark')).toBe(shown === 'dark')
+  },
+)

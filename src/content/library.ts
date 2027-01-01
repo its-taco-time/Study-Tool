@@ -112,7 +112,9 @@ export function loadLibrary(files: Record<string, unknown>, imageAddresses: Reco
       if (!exam) throw new Error(`Exam ${code} is listed in ${path} but ${folder}${code}/exam.json is missing`)
       return withQuestions(exam, (objective) => {
         const questionFile = files[`${folder}${code}/questions/${objective}.json`] as QuestionFile | undefined
-        return questionFile?.questions.map((question) => withImageAddresses(question, `${folder}${code}/`, imageAddresses))
+        return questionFile?.questions.map((question) =>
+          withImageAddresses(question, `${folder}${code}/`, imageAddresses),
+        )
       })
     })
 

@@ -58,7 +58,9 @@ test('an item scores only in its exact position, and the learner sees the right 
   const feedback = screen.getByRole('region', { name: 'Feedback' })
   expect(within(feedback).getByText('Incorrect')).toBeInTheDocument()
   expect(within(feedback).getByText('1 of 4 Points')).toBeInTheDocument()
-  const [first, second, third, fourth] = within(within(feedback).getByRole('list', { name: 'Order' })).getAllByRole('listitem')
+  const [first, second, third, fourth] = within(within(feedback).getByRole('list', { name: 'Order' })).getAllByRole(
+    'listitem',
+  )
   expect(within(first!).getByText('Unpack the widget')).toBeInTheDocument()
   expect(within(first!).getByText('Correct position')).toBeInTheDocument()
   expect(within(second!).getByText('Your answer: Tighten the flange')).toBeInTheDocument()

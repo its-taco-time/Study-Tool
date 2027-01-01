@@ -54,9 +54,12 @@ test('every answer is recorded as an Attempt, with IDs for its session and devic
 
 test('the app asks the browser to keep its storage once the learner has answered', async () => {
   const persist = vi.fn(async () => true)
-  vi.stubGlobal('navigator', Object.assign(Object.create(navigator), {
-    storage: { persist, persisted: async () => false },
-  }))
+  vi.stubGlobal(
+    'navigator',
+    Object.assign(Object.create(navigator), {
+      storage: { persist, persisted: async () => false },
+    }),
+  )
 
   const { user } = renderApp()
   await practiseFirstQuestionOf1_1(user, 'It widgets')

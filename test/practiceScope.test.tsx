@@ -133,8 +133,16 @@ test('learner ends Practice at any time and sees Points earned, Questions answer
   const summary = await screen.findByRole('region', { name: 'Practice summary' })
   expect(within(summary).getByText('2 of 4 Points earned')).toBeInTheDocument()
   expect(within(summary).getByText('3 Questions answered')).toBeInTheDocument()
-  const rows = within(within(summary).getByRole('table', { name: 'By Objective' })).getAllByRole('row').slice(1)
-  expect(rows.map((row) => within(row).getAllByRole('cell').map((cell) => cell.textContent))).toEqual([
+  const rows = within(within(summary).getByRole('table', { name: 'By Objective' }))
+    .getAllByRole('row')
+    .slice(1)
+  expect(
+    rows.map((row) =>
+      within(row)
+        .getAllByRole('cell')
+        .map((cell) => cell.textContent),
+    ),
+  ).toEqual([
     ['2', '1 of 2'],
     ['1', '1 of 2'],
   ])

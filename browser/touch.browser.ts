@@ -12,27 +12,30 @@ async function openOrderingQuestion(page: Page, url: string) {
   await page.goto(url)
   // The app makes its database when it first opens.
   await expect(page.getByRole('heading', { name: 'Certifications' })).toBeVisible()
-  await page.evaluate(async (questionId) => {
-    const db = await new Promise<IDBDatabase>((resolve, reject) => {
-      const opening = indexedDB.open('study-tool')
-      opening.addEventListener('success', () => resolve(opening.result))
-      opening.addEventListener('error', () => reject(opening.error))
-    })
-    const transaction = db.transaction('practice', 'readwrite')
-    transaction.objectStore('practice').put(
-      {
-        sessionId: 'browser-test',
-        certificationId: 'comptia-a-plus',
-        examCode: '220-1201',
-        scope: { domains: [], objectives: ['2.1'] },
-        questionIds: [questionId],
-        position: 0,
-      },
-      'unfinished',
-    )
-    await new Promise((resolve) => transaction.addEventListener('complete', resolve))
-    db.close()
-  }, questions.find((question) => question.type === 'ordering')!.id)
+  await page.evaluate(
+    async (questionId) => {
+      const db = await new Promise<IDBDatabase>((resolve, reject) => {
+        const opening = indexedDB.open('study-tool')
+        opening.addEventListener('success', () => resolve(opening.result))
+        opening.addEventListener('error', () => reject(opening.error))
+      })
+      const transaction = db.transaction('practice', 'readwrite')
+      transaction.objectStore('practice').put(
+        {
+          sessionId: 'browser-test',
+          certificationId: 'comptia-a-plus',
+          examCode: '220-1201',
+          scope: { domains: [], objectives: ['2.1'] },
+          questionIds: [questionId],
+          position: 0,
+        },
+        'unfinished',
+      )
+      await new Promise((resolve) => transaction.addEventListener('complete', resolve))
+      db.close()
+    },
+    questions.find((question) => question.type === 'ordering')!.id,
+  )
   await page.reload()
   await page.getByRole('button', { name: 'Resume' }).click()
   const rows = page.getByRole('list', { name: 'Items' }).getByRole('listitem')
@@ -50,7 +53,10 @@ async function drag(page: Page, row: Locator, distance: number, { hold }: { hold
   await page.waitForTimeout(hold)
   const steps = 10
   for (let step = 1; step <= steps; step++) {
-    await touch.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x, y: y + (distance * step) / steps }] })
+    await touch.send('Input.dispatchTouchEvent', {
+      type: 'touchMove',
+      touchPoints: [{ x, y: y + (distance * step) / steps }],
+    })
     await page.waitForTimeout(20)
   }
   await touch.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })

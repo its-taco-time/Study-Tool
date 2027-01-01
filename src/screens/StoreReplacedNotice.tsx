@@ -12,8 +12,14 @@ export function StoreReplacedNotice() {
   if (!replaced) return null
 
   return (
-    <div role="alert" className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-destructive p-3 text-sm">
-      <p>Your saved data is now in use by a newer version of the app in another tab, so this one can no longer save your answers.</p>
+    <div
+      role="alert"
+      className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-destructive p-3 text-sm"
+    >
+      <p>
+        Your saved data is now in use by a newer version of the app in another tab, so this one can no longer save your
+        answers.
+      </p>
       <Button variant="outline" onClick={() => window.location.reload()}>
         Reload
       </Button>

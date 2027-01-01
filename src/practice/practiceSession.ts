@@ -78,7 +78,9 @@ export function resumedPractice(practice: ResumablePractice, attempts: Attempt[]
 }
 
 /** The Questions answered and their Points, for each Objective in the order the learner met them. */
-export function resultsByObjective(results: PracticeResult[]): (Points & { objective: Objective; questions: number })[] {
+export function resultsByObjective(
+  results: PracticeResult[],
+): (Points & { objective: Objective; questions: number })[] {
   const byObjective = new Map<Objective, PracticeResult[]>()
   for (const result of results) {
     byObjective.set(result.item.objective, [...(byObjective.get(result.item.objective) ?? []), result])

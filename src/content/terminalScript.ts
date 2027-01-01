@@ -6,7 +6,10 @@
 import type { SimulatedTerminal, TerminalCommand, TerminalShell } from './questions'
 
 /** Each shell the terminal can imitate. */
-export const terminalShells: Record<TerminalShell, { normalise: (line: string) => string; unknown: (program: string) => string }> = {
+export const terminalShells: Record<
+  TerminalShell,
+  { normalise: (line: string) => string; unknown: (program: string) => string }
+> = {
   windows: {
     // The Windows command prompt ignores case, and needs no space before a switch: "ipconfig/all".
     normalise: (line) => collapseSpaces(line.replaceAll('/', ' /')).toLowerCase(),

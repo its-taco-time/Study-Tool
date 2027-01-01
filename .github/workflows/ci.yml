@@ -1,6 +1,6 @@
 name: Check pull request
 
-# Runs the deploy's checks and more (lint, and tests in a browser), before merging, so a PR that breaks
+# Runs the deploy's checks and more (format, lint, and tests in a browser), before merging, so a PR that breaks
 # main (alone or together with another merged PR) is caught early.
 on:
   pull_request:
@@ -23,6 +23,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - run: npm run format:check
       - run: npm run lint
       - run: npm run typecheck
       - run: npm test

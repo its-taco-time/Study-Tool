@@ -30,7 +30,8 @@ export const hotspot: InteractionType<Hotspot, Mark[]> = {
   isComplete,
   parts: (question) => question.regions.length,
   // The marks are in no order, and two marks in one region find it only once.
-  score: (question, answer) => question.regions.filter((region) => answer.some((mark) => isInside(mark, region))).length,
+  score: (question, answer) =>
+    question.regions.filter((region) => answer.some((mark) => isInside(mark, region))).length,
 }
 
 function isMark(value: unknown): value is Mark {
@@ -75,7 +76,8 @@ function Answering({ question, initialAnswer, onChange, onSubmit }: AnsweringPro
     // A lone mark moves to the new place. With more, the learner chooses which one to remove.
     if (regions.length === 1) change([mark])
     // A double-click, or Enter held down, must not use up a second mark on the same place.
-    else if (marks.length < regions.length && !marks.some((other) => isSamePlace(image, mark, other))) change([...marks, mark])
+    else if (marks.length < regions.length && !marks.some((other) => isSamePlace(image, mark, other)))
+      change([...marks, mark])
   }
 
   function moveCrosshair(event: KeyboardEvent) {
@@ -207,7 +209,9 @@ function Feedback({ question, answer }: { question: Hotspot; answer?: Mark[] }) 
             <span className="font-medium text-muted-foreground">{regionLetter(index)}.</span>
             <span>{region.text}</span>
             {answer && (
-              <Badge variant={isFound(region) ? 'default' : 'destructive'}>{isFound(region) ? 'Found' : 'Not found'}</Badge>
+              <Badge variant={isFound(region) ? 'default' : 'destructive'}>
+                {isFound(region) ? 'Found' : 'Not found'}
+              </Badge>
             )}
           </li>
         ))}
@@ -231,7 +235,17 @@ function Picture({ image }: { image: HotspotImage }) {
 }
 
 /** One of the learner's marks, centred on its place. */
-function MarkPin({ image, mark, number, className }: { image: HotspotImage; mark: Mark; number: number; className?: string }) {
+function MarkPin({
+  image,
+  mark,
+  number,
+  className,
+}: {
+  image: HotspotImage
+  mark: Mark
+  number: number
+  className?: string
+}) {
   return (
     <span
       aria-hidden

@@ -1,5 +1,10 @@
 # Study Tool
 
+## Before you push
+
+Run `npm run format`, then `npm run lint`. The pull request check fails on an unformatted file.
+Prettier does not format the Question Bank in `content`. Match the files that are there.
+
 ## Agent skills
 
 ### Issue tracker

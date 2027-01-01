@@ -69,7 +69,6 @@ async function startPractice(questions: Question[] = [brokenWidget]) {
   return app
 }
 
-
 /** Earns 1 of 1, then 1 of 2, then 1 of 3 Points. */
 async function answerTasks(user: User) {
   await user.click(screen.getByRole('radio', { name: 'The sprocket' }))
@@ -109,7 +108,7 @@ test('the learner sees the scenario and works through each Task in turn', async 
   expect(within(feedback).getByText('6 of 6 Points')).toBeInTheDocument()
 })
 
-test('Points are the total of all the Tasks\' Parts, and the feedback goes through each Task', async () => {
+test("Points are the total of all the Tasks' Parts, and the feedback goes through each Task", async () => {
   const { user, unmount } = await startPractice()
   await answerTasks(user)
 
@@ -144,7 +143,9 @@ test('Performance-Based Questions come first in a Mock Exam', async () => {
   // Shuffled, the two would come first by chance only once in 45 times.
   const second: PerformanceBasedQuestion = { ...brokenWidget, id: 'pbq-2' }
   const choices = Array.from({ length: 8 }, (_, index) => choice(index + 1))
-  const { user } = renderApp({ library: libraryWith([...choices.slice(0, 4), brokenWidget, ...choices.slice(4), second]) })
+  const { user } = renderApp({
+    library: libraryWith([...choices.slice(0, 4), brokenWidget, ...choices.slice(4), second]),
+  })
   await openExam(user)
   await user.click(await screen.findByRole('link', { name: 'Mock Exam' }))
   await user.click(await screen.findByRole('button', { name: 'Start Mock Exam' }))

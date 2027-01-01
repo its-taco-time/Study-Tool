@@ -22,7 +22,9 @@ test('learner picks every correct option of a "Choose 2" Question and earns both
   expect(within(feedback).getByText('Correct')).toBeInTheDocument()
   expect(within(feedback).getByText('2 of 2 Points')).toBeInTheDocument()
   expect(
-    within(feedback).getByText('A widget is bolted on with a spanner and its cover is screwed down with a screwdriver.'),
+    within(feedback).getByText(
+      'A widget is bolted on with a spanner and its cover is screwed down with a screwdriver.',
+    ),
   ).toBeInTheDocument()
   expect(within(feedback).getByText('Objective 1.2: Given a scenario, install a widget')).toBeInTheDocument()
 })

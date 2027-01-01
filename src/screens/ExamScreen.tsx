@@ -18,14 +18,17 @@ export function ExamScreen() {
 
   return (
     <>
-      <PageHeader
-        trail={trailTo(certification)}
-        title={exam.name}
-      >
+      <PageHeader trail={trailTo(certification)} title={exam.name}>
         <ul className="flex flex-wrap gap-2" aria-label="Exam facts">
-          <li><Badge>{exam.code}</Badge></li>
-          <li><Badge variant="outline">{exam.questionLimit} Questions</Badge></li>
-          <li><Badge variant="outline">{exam.timeLimitMinutes} minutes</Badge></li>
+          <li>
+            <Badge>{exam.code}</Badge>
+          </li>
+          <li>
+            <Badge variant="outline">{exam.questionLimit} Questions</Badge>
+          </li>
+          <li>
+            <Badge variant="outline">{exam.timeLimitMinutes} minutes</Badge>
+          </li>
           <li>
             <Badge variant="outline">
               Pass mark {exam.passMark} (scale {exam.scale.min}–{exam.scale.max})
@@ -49,7 +52,11 @@ export function ExamScreen() {
                 to={paths.domain(certification, exam, domain)}
                 title={domain.name}
                 description={attempts && <ProgressSummary progress={domainProgress(domain, attempts)} />}
-                leading={<Badge variant="secondary" className="font-mono">{domain.number}</Badge>}
+                leading={
+                  <Badge variant="secondary" className="font-mono">
+                    {domain.number}
+                  </Badge>
+                }
                 trailing={<span className="text-sm font-medium tabular-nums">{domain.weighting}%</span>}
               />
             </li>

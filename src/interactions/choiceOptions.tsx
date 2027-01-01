@@ -83,9 +83,7 @@ export function ChoiceFeedback({
               {isCorrect && <Badge>Correct answer</Badge>}
               {isChosen && <Badge variant={isCorrect ? 'secondary' : 'destructive'}>Your answer</Badge>}
             </div>
-            {!isCorrect && option.explanation && (
-              <p className="text-sm text-muted-foreground">{option.explanation}</p>
-            )}
+            {!isCorrect && option.explanation && <p className="text-sm text-muted-foreground">{option.explanation}</p>}
           </li>
         )
       })}

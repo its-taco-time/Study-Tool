@@ -14,7 +14,7 @@ function singleAnswer(overrides: Record<string, unknown> = {}) {
     type: 'single-answer-choice',
     prompt: 'What does a widget do?',
     options: [
-      { id: 'a', text: 'It widgets', },
+      { id: 'a', text: 'It widgets' },
       { id: 'b', text: 'It gadgets', explanation: 'Gadgets are a different thing.' },
       { id: 'c', text: 'Nothing', explanation: 'Widgets do something.' },
     ],
@@ -103,7 +103,8 @@ function ordering(overrides: Record<string, unknown> = {}) {
 }
 
 const WIDGET_IMAGE = 'content/example-certification/EXM-100/images/widget.svg'
-const WIDGET_SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 100"><circle cx="40" cy="40" r="20"/></svg>'
+const WIDGET_SVG =
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 100"><circle cx="40" cy="40" r="20"/></svg>'
 
 function hotspot(overrides: Record<string, unknown> = {}) {
   return {
@@ -206,9 +207,7 @@ test('accepts well-formed Questions of every supported Interaction Type', () => 
 
 test('rejects a Question with no explanation', () => {
   const files = contentWith({ [QUESTIONS_1_1]: { questions: [singleAnswer({ explanation: undefined })] } })
-  expect(messages(files)).toEqual([
-    `${QUESTIONS_1_1}: Question exm-100-1.1-001: needs an explanation`,
-  ])
+  expect(messages(files)).toEqual([`${QUESTIONS_1_1}: Question exm-100-1.1-001: needs an explanation`])
 })
 
 test('rejects a choice Question with a wrong option that has no explanation', () => {
@@ -218,9 +217,7 @@ test('rejects a choice Question with a wrong option that has no explanation', ()
       questions: [{ ...question, options: [...question.options.slice(0, 3), { id: 'd', text: 'A doohickey' }] }],
     },
   })
-  expect(messages(files)).toEqual([
-    `${QUESTIONS_1_1}: Question exm-100-1.1-002: wrong option d needs an explanation`,
-  ])
+  expect(messages(files)).toEqual([`${QUESTIONS_1_1}: Question exm-100-1.1-002: wrong option d needs an explanation`])
 })
 
 test('rejects answer keys that refer to options that do not exist', () => {
@@ -432,10 +429,22 @@ test('rejects a Question file with no list of Questions', () => {
 
 test.each([
   ['an ID', singleAnswer({ id: undefined }), 'Question #1: needs an ID'],
-  ['an Objective reference', singleAnswer({ objective: undefined }), 'Question exm-100-1.1-001: needs an Objective reference'],
-  ['a known Interaction Type', singleAnswer({ type: 'essay' }), 'Question exm-100-1.1-001: has unknown Interaction Type "essay"'],
+  [
+    'an Objective reference',
+    singleAnswer({ objective: undefined }),
+    'Question exm-100-1.1-001: needs an Objective reference',
+  ],
+  [
+    'a known Interaction Type',
+    singleAnswer({ type: 'essay' }),
+    'Question exm-100-1.1-001: has unknown Interaction Type "essay"',
+  ],
   ['a prompt', singleAnswer({ prompt: '' }), 'Question exm-100-1.1-001: needs a prompt'],
-  ['options', singleAnswer({ options: undefined }), 'Question exm-100-1.1-001: needs a list of options, each with an ID and text'],
+  [
+    'options',
+    singleAnswer({ options: undefined }),
+    'Question exm-100-1.1-001: needs a list of options, each with an ID and text',
+  ],
   [
     'options with text',
     singleAnswer({ options: [{ id: 'a' }, { id: 'b', text: 'B', explanation: 'No.' }] }),
@@ -443,16 +452,38 @@ test.each([
   ],
   [
     'unique option IDs',
-    singleAnswer({ options: [{ id: 'a', text: 'A' }, { id: 'a', text: 'Also A', explanation: 'No.' }] }),
+    singleAnswer({
+      options: [
+        { id: 'a', text: 'A' },
+        { id: 'a', text: 'Also A', explanation: 'No.' },
+      ],
+    }),
     'Question exm-100-1.1-001: has more than one option with ID a',
   ],
-  ['a single answer key', singleAnswer({ answer: ['a'] }), 'Question exm-100-1.1-001: needs an answer key naming one option'],
-  ['a list answer key', multipleAnswer({ answer: 'a' }), 'Question exm-100-1.1-002: needs an answer key listing the correct options'],
-  ['a "Choose N"', multipleAnswer({ choose: undefined }), 'Question exm-100-1.1-002: needs a "Choose N" that is a whole number of 2 or more'],
+  [
+    'a single answer key',
+    singleAnswer({ answer: ['a'] }),
+    'Question exm-100-1.1-001: needs an answer key naming one option',
+  ],
+  [
+    'a list answer key',
+    multipleAnswer({ answer: 'a' }),
+    'Question exm-100-1.1-002: needs an answer key listing the correct options',
+  ],
+  [
+    'a "Choose N"',
+    multipleAnswer({ choose: undefined }),
+    'Question exm-100-1.1-002: needs a "Choose N" that is a whole number of 2 or more',
+  ],
   ['targets', matching({ targets: [] }), 'Question exm-100-1.1-003: needs a list of targets, each with an ID and text'],
   [
     'unique target IDs',
-    matching({ targets: [{ id: 'turns', text: 'Turns' }, { id: 'turns', text: 'Also turns' }] }),
+    matching({
+      targets: [
+        { id: 'turns', text: 'Turns' },
+        { id: 'turns', text: 'Also turns' },
+      ],
+    }),
     'Question exm-100-1.1-003: has more than one target with ID turns',
   ],
   [
@@ -460,10 +491,19 @@ test.each([
     matching({ answer: ['sprocket', 'flange'] }),
     'Question exm-100-1.1-003: needs an answer key listing pairs, each with a target and an option',
   ],
-  ['items', ordering({ items: [{ id: 'unpack', text: 'Unpack' }] }), 'Question exm-100-1.1-005: needs a list of items, each with an ID and text'],
+  [
+    'items',
+    ordering({ items: [{ id: 'unpack', text: 'Unpack' }] }),
+    'Question exm-100-1.1-005: needs a list of items, each with an ID and text',
+  ],
   [
     'unique item IDs',
-    ordering({ items: [{ id: 'unpack', text: 'Unpack' }, { id: 'unpack', text: 'Also unpack' }] }),
+    ordering({
+      items: [
+        { id: 'unpack', text: 'Unpack' },
+        { id: 'unpack', text: 'Also unpack' },
+      ],
+    }),
     'Question exm-100-1.1-005: has more than one item with ID unpack',
   ],
   [
@@ -600,12 +640,16 @@ test.each([
 })
 
 test('accepts regions that only touch', () => {
-  const files = contentWith({ [QUESTIONS_1_1]: { questions: [hotspot({ regions: [region(), region({ id: 'flange', x: 40 })] })] } })
+  const files = contentWith({
+    [QUESTIONS_1_1]: { questions: [hotspot({ regions: [region(), region({ id: 'flange', x: 40 })] })] },
+  })
   expect(messages(files)).toEqual([])
 })
 
 test('checks the image and regions of a hotspot Task', () => {
-  const find = task(hotspot({ id: 'find', image: { ...hotspot().image, src: 'images/gadget.svg' }, regions: [region({ x: 190 })] }))
+  const find = task(
+    hotspot({ id: 'find', image: { ...hotspot().image, src: 'images/gadget.svg' }, regions: [region({ x: 190 })] }),
+  )
   const files = contentWith({ [QUESTIONS_1_1]: { questions: [performanceBased({ tasks: [find] })] } })
   expect(messages(files)).toEqual([
     `${QUESTIONS_1_1}: Question exm-100-1.1-007: Task find: refers to image images/gadget.svg, which does not exist`,
@@ -645,7 +689,11 @@ test.each([
   ['any fields', configForm({ fields: [] }), [NEEDS_FIELDS]],
   ['a label on every field', configForm({ fields: [{ id: 'lock', type: 'toggle' }] }), [NEEDS_FIELDS]],
   ['known field types', configForm({ fields: [{ id: 'lock', type: 'slider', label: 'Lock' }] }), [NEEDS_FIELDS]],
-  ['unique field IDs', configForm({ fields: [...configFields, configFields[2]] }), ['has more than one field with ID lock']],
+  [
+    'unique field IDs',
+    configForm({ fields: [...configFields, configFields[2]] }),
+    ['has more than one field with ID lock'],
+  ],
   [
     'options in a dropdown',
     configForm({ fields: [{ id: 'speed', type: 'dropdown', label: 'Speed' }] }),
@@ -725,11 +773,17 @@ test('names the Task when a config form in it is broken', () => {
 
 test('rejects a multiple-answer key that names one option twice', () => {
   const files = contentWith({ [QUESTIONS_1_1]: { questions: [multipleAnswer({ answer: ['a', 'a', 'b'] })] } })
-  expect(messages(files)).toEqual([`${QUESTIONS_1_1}: Question exm-100-1.1-002: option a is in the answer key more than once`])
+  expect(messages(files)).toEqual([
+    `${QUESTIONS_1_1}: Question exm-100-1.1-002: option a is in the answer key more than once`,
+  ])
 })
 
 test.each([
-  ['names an Exam that does not exist', { exams: ['EXM-100', 'EXM-300'] }, 'lists Exam EXM-300, but content/example-certification/EXM-300/exam.json is missing'],
+  [
+    'names an Exam that does not exist',
+    { exams: ['EXM-100', 'EXM-300'] },
+    'lists Exam EXM-300, but content/example-certification/EXM-300/exam.json is missing',
+  ],
   ['lists an Exam twice', { exams: ['EXM-100', 'EXM-100'] }, 'lists Exam EXM-100 more than once'],
   ['has no Exams', { exams: [] }, 'needs a list of one or more Exam codes'],
   ['has no ID', { id: '' }, 'needs an ID'],
@@ -741,12 +795,17 @@ test.each([
 
 test('rejects two Certifications with the same ID', () => {
   const copy = 'content/copy/certification.json'
-  const files = contentWith({ [copy]: { ...certification, exams: ['EXM-100'] }, 'content/copy/EXM-100/exam.json': exam })
+  const files = contentWith({
+    [copy]: { ...certification, exams: ['EXM-100'] },
+    'content/copy/EXM-100/exam.json': exam,
+  })
   expect(messages(files)).toEqual([`${copy}: ID is already used in ${CERTIFICATION}`])
 })
 
 test('rejects a Certification file that is not valid JSON', () => {
-  expect(messages(contentWith({ [CERTIFICATION]: '{' }))).toEqual([expect.stringContaining(`${CERTIFICATION}: is not valid JSON`)])
+  expect(messages(contentWith({ [CERTIFICATION]: '{' }))).toEqual([
+    expect.stringContaining(`${CERTIFICATION}: is not valid JSON`),
+  ])
 })
 
 const [widgets, ...otherDomains] = exam.domains
@@ -754,15 +813,39 @@ const [widgets, ...otherDomains] = exam.domains
 test.each([
   ['whose code is not its folder', { code: 'EXM-999' }, 'has code EXM-999, but its folder is EXM-100'],
   ['with no name', { name: ' ' }, 'needs a name'],
-  ['with a Question limit that is not a number', { questionLimit: '90' }, 'needs a Question limit that is a whole number above zero'],
-  ['with a time limit of zero', { timeLimitMinutes: 0 }, 'needs a time limit in minutes that is a whole number above zero'],
+  [
+    'with a Question limit that is not a number',
+    { questionLimit: '90' },
+    'needs a Question limit that is a whole number above zero',
+  ],
+  [
+    'with a time limit of zero',
+    { timeLimitMinutes: 0 },
+    'needs a time limit in minutes that is a whole number above zero',
+  ],
   ['with a scale that goes down', { scale: { min: 900, max: 100 } }, 'needs a scale with a min below its max'],
   ['with a pass mark off its scale', { passMark: 5000 }, 'needs a pass mark on its scale'],
   ['with no Domains', { domains: [] }, 'needs a list of one or more Domains'],
-  ['with a weighting that is not a number', { domains: [{ ...widgets, weighting: '60' }, ...otherDomains] }, 'Domain 1.0: needs a weighting above zero'],
-  ['with a Domain that has no Objectives', { domains: [widgets, { ...otherDomains[0], objectives: [] }] }, 'Domain 2.0: needs a list of Objectives, each with a number and text'],
-  ['with two Domains of the same number', { domains: [widgets, { ...otherDomains[0], number: '1.0' }] }, 'has more than one Domain with number 1.0'],
-  ['with two Objectives of the same number', { domains: [widgets, { ...otherDomains[0], objectives: widgets!.objectives.slice(0, 1) }] }, 'has more than one Objective with number 1.1'],
+  [
+    'with a weighting that is not a number',
+    { domains: [{ ...widgets, weighting: '60' }, ...otherDomains] },
+    'Domain 1.0: needs a weighting above zero',
+  ],
+  [
+    'with a Domain that has no Objectives',
+    { domains: [widgets, { ...otherDomains[0], objectives: [] }] },
+    'Domain 2.0: needs a list of Objectives, each with a number and text',
+  ],
+  [
+    'with two Domains of the same number',
+    { domains: [widgets, { ...otherDomains[0], number: '1.0' }] },
+    'has more than one Domain with number 1.0',
+  ],
+  [
+    'with two Objectives of the same number',
+    { domains: [widgets, { ...otherDomains[0], objectives: widgets!.objectives.slice(0, 1) }] },
+    'has more than one Objective with number 1.1',
+  ],
 ])('rejects an Exam %s', (_, overrides, rule) => {
   const files = contentWith({ [EXAM]: { ...exam, ...overrides } })
   expect(messages(files)).toEqual([expect.stringContaining(`${EXAM}: ${rule}`)])

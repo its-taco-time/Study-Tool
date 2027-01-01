@@ -58,7 +58,7 @@ test('learner answers some Questions, the app is closed, then resumes at the sam
   expect(screen.queryByRole('region', { name: 'Unfinished Practice' })).not.toBeInTheDocument()
 })
 
-test('a session closed straight after an answer resumes on that answer\'s feedback, without a second Attempt', async () => {
+test("a session closed straight after an answer resumes on that answer's feedback, without a second Attempt", async () => {
   const first = renderApp()
   await startPracticeOnObjective1_1(first.user)
   await answer(first.user, 'Nothing at all')
@@ -132,7 +132,11 @@ test('reloading a resumed session keeps the latest Question, so no Attempt is re
   await screen.findByRole('region', { name: 'Feedback' })
 
   const attempts = await openLearnerStore().attempts()
-  expect(attempts.map((attempt) => attempt.questionId)).toEqual(['exm-100-1.1-001', 'exm-100-1.1-002', 'exm-100-1.2-001'])
+  expect(attempts.map((attempt) => attempt.questionId)).toEqual([
+    'exm-100-1.1-001',
+    'exm-100-1.1-002',
+    'exm-100-1.2-001',
+  ])
   expect(new Set(attempts.map((attempt) => attempt.sessionId)).size).toBe(1)
 })
 
@@ -272,7 +276,18 @@ test('a Question is asked again if an app update changed how it is answered', as
     type: 'performance-based',
     prompt: 'A widget has stopped.',
     explanation: 'It needs a push.',
-    tasks: [{ id: 'push', type: 'single-answer-choice', prompt: 'What now?', options: [{ id: 'a', text: 'Push it' }, { id: 'b', text: 'Wait', explanation: 'No.' }], answer: 'a' }],
+    tasks: [
+      {
+        id: 'push',
+        type: 'single-answer-choice',
+        prompt: 'What now?',
+        options: [
+          { id: 'a', text: 'Push it' },
+          { id: 'b', text: 'Wait', explanation: 'No.' },
+        ],
+        answer: 'a',
+      },
+    ],
   }
   const second = renderApp({ library })
   await second.user.click(within(await resumeOffer()).getByRole('button', { name: 'Resume' }))

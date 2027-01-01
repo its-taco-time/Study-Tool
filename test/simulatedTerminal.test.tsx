@@ -25,7 +25,11 @@ const terminal: SimulatedTerminal = {
   ],
 }
 
-const standalone: Question = { ...terminal, objective: '1.1', explanation: 'The /all switch adds the physical address.' }
+const standalone: Question = {
+  ...terminal,
+  objective: '1.1',
+  explanation: 'The /all switch adds the physical address.',
+}
 
 const choice = rightOrWrong('choice-1', 'Which one is right?')
 

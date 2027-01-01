@@ -1,12 +1,5 @@
 import { useState } from 'react'
-import {
-  DndContext,
-  DragOverlay,
-  pointerWithin,
-  useDraggable,
-  useDroppable,
-  type Announcements,
-} from '@dnd-kit/core'
+import { DndContext, DragOverlay, pointerWithin, useDraggable, useDroppable, type Announcements } from '@dnd-kit/core'
 import { XIcon } from 'lucide-react'
 import { cn } from 'cn'
 import { Badge } from '@/components/ui/badge'
@@ -192,16 +185,20 @@ function Answering({ question, initialAnswer, onChange, onSubmit }: AnsweringPro
         </Button>
       </form>
 
-      <DragOverlay>
-        {dragging !== undefined && <Chip className="shadow-lg">{optionText(dragging)}</Chip>}
-      </DragOverlay>
+      <DragOverlay>{dragging !== undefined && <Chip className="shadow-lg">{optionText(dragging)}</Chip>}</DragOverlay>
     </DndContext>
   )
 }
 
 function DropZone({ id, className, ...props }: { id: string } & React.ComponentProps<'div'>) {
   const { setNodeRef, isOver } = useDroppable({ id })
-  return <div ref={setNodeRef} className={cn(className, 'transition-colors', isOver && 'border-primary bg-muted')} {...props} />
+  return (
+    <div
+      ref={setNodeRef}
+      className={cn(className, 'transition-colors', isOver && 'border-primary bg-muted')}
+      {...props}
+    />
+  )
 }
 
 function OptionChip({
@@ -255,7 +252,10 @@ function Feedback({ question, answer }: { question: Matching; answer?: Placement
         return (
           <li
             key={target.id}
-            className={cn('flex flex-col gap-1 rounded-lg border p-3', isCorrect ? 'border-primary' : 'border-destructive')}
+            className={cn(
+              'flex flex-col gap-1 rounded-lg border p-3',
+              isCorrect ? 'border-primary' : 'border-destructive',
+            )}
           >
             <span className="font-medium">{target.text}</span>
             {isCorrect ? (
