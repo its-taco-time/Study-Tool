@@ -1,5 +1,5 @@
 import type { Certification, DomainOutline, ExamOutline } from '@/content/library'
-import { type PracticeScope, scopeSearch } from '@/practice/practiceScope'
+import { type PracticeScope, scopeSearch, WHOLE_EXAM } from '@/practice/practiceScope'
 import type { Crumb } from './PageHeader'
 
 export const paths = {
@@ -12,7 +12,7 @@ export const paths = {
     `${paths.exam(certification, exam)}/${encodeURIComponent(domain.number)}`,
   progress: (certification: Certification, exam: ExamOutline) => `${paths.exam(certification, exam)}/progress`,
   /** Practice on the Exam, or only on the Domains and Objectives in `scope`. */
-  practice: (certification: Certification, exam: ExamOutline, scope: PracticeScope = { domains: [], objectives: [] }) =>
+  practice: (certification: Certification, exam: ExamOutline, scope: PracticeScope = WHOLE_EXAM) =>
     `${paths.exam(certification, exam)}/practice${scopeSearch(scope)}`,
   mockExam: (certification: Certification, exam: ExamOutline) => `${paths.exam(certification, exam)}/mock-exam`,
   mockExamResult: (certification: Certification, exam: ExamOutline, mockExamId: string) =>

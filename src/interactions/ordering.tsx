@@ -3,11 +3,11 @@ import { DndContext, closestCenter, type Announcements } from '@dnd-kit/core'
 import { SortableContext, useSortable, verticalListSortingStrategy } from '@dnd-kit/sortable'
 import { ArrowDownIcon, ArrowUpIcon } from 'lucide-react'
 import { cn } from 'cn'
-import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import type { Ordering } from '@/content/questions'
 import { isListOfStrings } from '@/content/shapes'
 import type { AnsweringProps, InteractionType } from './interactionType'
+import { ScoredRow, Verdict } from './scoredRow'
 import { useDragSensors } from './useDragSensors'
 
 /** The ids of all the items, in the order the learner put them. */
@@ -176,23 +176,18 @@ function Feedback({ question, answer }: { question: Ordering; answer?: ItemIds }
         const givenId = answer?.[position]
         const isCorrect = givenId === correctId
         return (
-          <li
-            key={correctId}
-            className={cn('flex gap-3 rounded-lg border p-3', isCorrect ? 'border-primary' : 'border-destructive')}
-          >
+          <ScoredRow key={correctId} isCorrect={isCorrect} className="gap-3">
             <PositionNumber position={position} />
-            {isCorrect ? (
-              <div className="flex flex-wrap items-center gap-2">
-                <span>{itemText(givenId)}</span>
-                <Badge>Correct position</Badge>
-              </div>
-            ) : (
-              <div className="flex flex-col gap-1">
-                {answer && <span className="text-destructive">{`Your answer: ${itemText(givenId)}`}</span>}
-                <span>{`Correct answer: ${itemText(correctId)}`}</span>
-              </div>
-            )}
-          </li>
+            <div className="flex flex-col gap-1">
+              <Verdict
+                isCorrect={isCorrect}
+                badge="Correct position"
+                given={itemText(givenId)}
+                wrong={answer && `Your answer: ${itemText(givenId)}`}
+                expected={`Correct answer: ${itemText(correctId)}`}
+              />
+            </div>
+          </ScoredRow>
         )
       })}
     </ol>

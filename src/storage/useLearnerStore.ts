@@ -1,5 +1,12 @@
 import { createContext, use, useEffect, useEffectEvent, useState } from 'react'
-import type { Attempt, LearnerStore, MockExamRecord, Report, UnfinishedPractice } from './learnerStore'
+import type {
+  Attempt,
+  LearnerStore,
+  MockExamRecord,
+  Report,
+  UnfinishedMockExam,
+  UnfinishedPractice,
+} from './learnerStore'
 
 export const LearnerStoreContext = createContext<LearnerStore | null>(null)
 
@@ -60,4 +67,9 @@ export function useMockExams(): Stored<MockExamRecord[]> {
 /** The Practice session the learner has not finished or discarded, as it was saved, if any, read when the screen opens. */
 export function useSavedPractice(): Stored<UnfinishedPractice | undefined> {
   return useStored((store) => store.unfinishedPractice(), 'the unfinished Practice session')
+}
+
+/** The Mock Exam the learner has not submitted or discarded, as it was saved, if any, read when the screen opens. */
+export function useSavedMockExam(): Stored<UnfinishedMockExam | undefined> {
+  return useStored((store) => store.unfinishedMockExam(), 'the unfinished Mock Exam')
 }

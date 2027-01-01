@@ -21,3 +21,8 @@ export const interactionTypes: { [T in Interaction['type']]: InteractionType<Int
   'simulated-terminal': simulatedTerminal,
   'simulated-config-form': simulatedConfigForm,
 }
+
+/** The Interaction Type that presents and scores `interaction`. Its answers are opaque outside the module. */
+export function forInteraction<I extends Interaction>(interaction: I): InteractionType<I, unknown> {
+  return interactionTypes[interaction.type] as InteractionType<I, unknown>
+}

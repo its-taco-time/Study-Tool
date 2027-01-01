@@ -7,7 +7,15 @@
  * except that Performance-Based Questions come first.
  */
 
-import { type Certification, type Domain, type Exam, type ExamOutline, findExam, type Library } from '@/content/library'
+import {
+  type Certification,
+  type Domain,
+  type Exam,
+  type ExamOutline,
+  findExam,
+  type Library,
+  questionsIn,
+} from '@/content/library'
 import type { Question } from '@/content/questions'
 import { answerFits, interactionTypeFor, scoreAnswer } from '@/interactions'
 import { type Points, totalPoints } from '@/scoring/points'
@@ -97,7 +105,7 @@ export function resumableMockExam(library: Library, saved: UnfinishedMockExam): 
   const exam = outline && library.loadedExam(outline)
   if (!certification || !exam) return undefined
 
-  const byId = new Map(exam.domains.flatMap(questionsIn).map((question) => [question.id, question]))
+  const byId = new Map(questionsIn(exam).map((question) => [question.id, question]))
   if (!saved.questionIds.every((id) => byId.has(id))) return undefined
 
   return {
@@ -182,10 +190,6 @@ export function mockExamResultByDomain(exam: Exam, questions: ScoredQuestion[]):
     const ofDomain = questions.filter((question) => question.domainNumber === domain.number)
     return ofDomain.length > 0 ? [{ domain, ...totalPoints(ofDomain) }] : []
   })
-}
-
-function questionsIn(domain: Domain): Question[] {
-  return domain.objectives.flatMap((objective) => objective.questions)
 }
 
 /**

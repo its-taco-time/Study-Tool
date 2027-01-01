@@ -1,8 +1,8 @@
 import { Link } from 'react-router'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
-import type { Certification, Exam } from '@/content/library'
-import { itemsInScope, practiceItems } from '@/practice/practiceScope'
+import { type Certification, type Exam, questionsIn } from '@/content/library'
+import { WHOLE_EXAM } from '@/practice/practiceScope'
 import { weakSpots } from '@/progress/progress'
 import { missedQuestions } from '@/review/missedQuestions'
 import type { Attempt } from '@/storage/learnerStore'
@@ -20,14 +20,14 @@ export function ReviewSection({
   exam: Exam
   attempts: Attempt[]
 }) {
-  const inExam = new Set(itemsInScope(exam, { domains: [], objectives: [] }).map((item) => item.question.id))
+  const inExam = new Set(questionsIn(exam).map((question) => question.id))
   // A new learner has nothing to review.
   if (!attempts.some((attempt) => inExam.has(attempt.questionId))) return null
 
   const missed = missedQuestions(attempts).filter((question) => inExam.has(question.questionId))
-  // Counted as the session picks them, so the button never promises more or fewer.
-  const due = practiceItems(exam, { domains: [], objectives: [], review: true }, attempts).length
   const waiting = missed.filter((question) => question.daysLeft > 0)
+  // The rest are due, and are what a mistake review serves.
+  const due = missed.length - waiting.length
   const weak = weakSpots(exam, attempts)
   const returnHere: PracticeLinkState = { returnTo: paths.exam(certification, exam) }
 
@@ -41,10 +41,7 @@ export function ReviewSection({
           <div className="flex flex-col items-start gap-2">
             {due > 0 && (
               <Button asChild>
-                <Link
-                  to={paths.practice(certification, exam, { domains: [], objectives: [], review: true })}
-                  state={returnHere}
-                >
+                <Link to={paths.practice(certification, exam, { ...WHOLE_EXAM, review: true })} state={returnHere}>
                   Review {missedText(due)}
                 </Link>
               </Button>
@@ -73,7 +70,7 @@ export function ReviewSection({
                 <Button asChild variant="outline">
                   <Link
                     to={paths.practice(certification, exam, {
-                      domains: [],
+                      ...WHOLE_EXAM,
                       objectives: weak.map(({ objective }) => objective.number),
                     })}
                     state={returnHere}

@@ -4,7 +4,7 @@ import type { PerformanceBasedQuestion, Task } from '@/content/questions'
 import { pointsText } from '@/scoring/points'
 import { isRecord } from '@/content/shapes'
 import type { AnsweringProps, InteractionType } from './interactionType'
-import { interactionTypes } from './interactionTypes'
+import { forInteraction } from './interactionTypes'
 
 /** The learner's answer to each Task, by Task id, in the form the Task's Interaction Type captures it. */
 type TaskAnswers = Record<string, unknown>
@@ -17,24 +17,20 @@ export const performanceBased: InteractionType<PerformanceBasedQuestion, TaskAns
   fits: (question, answer) => {
     if (!isRecord(answer)) return false
     const answered = question.tasks.filter((task) => task.id in answer)
-    return answered.length > 0 && answered.every((task) => interactionTypeOf(task).fits(task, answer[task.id]))
+    return answered.length > 0 && answered.every((task) => forInteraction(task).fits(task, answer[task.id]))
   },
   isComplete: (question, answer) => question.tasks.every((task) => isTaskComplete(task, answer)),
-  parts: (question) => sum(question.tasks.map((task) => interactionTypeOf(task).parts(task))),
+  parts: (question) => sum(question.tasks.map((task) => forInteraction(task).parts(task))),
   score: (question, answer) => sum(question.tasks.map((task) => taskScore(task, answer))),
 }
 
 function isTaskComplete(task: Task, answers: TaskAnswers) {
-  return task.id in answers && interactionTypeOf(task).isComplete(task, answers[task.id])
+  return task.id in answers && forInteraction(task).isComplete(task, answers[task.id])
 }
 
 /** A Task with no answer earns nothing. An older Attempt has none for a Task added to the Question since. */
 function taskScore(task: Task, answers: TaskAnswers) {
-  return task.id in answers ? interactionTypeOf(task).score(task, answers[task.id]) : 0
-}
-
-function interactionTypeOf(task: Task) {
-  return interactionTypes[task.type] as InteractionType<Task, unknown>
+  return task.id in answers ? forInteraction(task).score(task, answers[task.id]) : 0
 }
 
 function sum(numbers: number[]) {
@@ -59,7 +55,7 @@ function Answering({
   )
 
   const task = tasks[position]!
-  const { Answering: TaskAnswering } = interactionTypeOf(task)
+  const { Answering: TaskAnswering } = forInteraction(task)
 
   function keep(updated: TaskAnswers) {
     setAnswers(updated)
@@ -105,7 +101,7 @@ function Feedback({ question, answer }: { question: PerformanceBasedQuestion; an
   return (
     <ol className="flex flex-col gap-4" aria-label="Tasks">
       {question.tasks.map((task, position) => {
-        const { Feedback: TaskFeedback, parts } = interactionTypeOf(task)
+        const { Feedback: TaskFeedback, parts } = forInteraction(task)
         return (
           <li key={task.id}>
             <section aria-labelledby={`${headingId}-${position}`} className="flex flex-col gap-2 border-t pt-4">

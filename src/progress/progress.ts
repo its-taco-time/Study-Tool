@@ -10,7 +10,7 @@
  * Objective counts, however recently it was practised.
  */
 
-import type { Domain, Exam, Objective } from '@/content/library'
+import { type Domain, type Exam, type Objective, objectivesOf, questionsIn } from '@/content/library'
 import { totalPoints } from '@/scoring/points'
 import type { Attempt } from '@/storage/learnerStore'
 
@@ -45,7 +45,7 @@ export function domainProgress(domain: Domain, attempts: Attempt[]): Progress {
 }
 
 export function examProgress(exam: Exam, attempts: Attempt[]): Progress {
-  return progressOf(exam.domains.flatMap((domain) => domain.objectives.map((objective) => tally(objective, attempts))))
+  return progressOf(objectivesOf(exam).map((objective) => tally(objective, attempts)))
 }
 
 /** An Objective the learner is doing well in, with its Domain. */
@@ -83,8 +83,7 @@ const wholePercent = ({ mastery = 0 }: Progress) => Math.round(mastery * 100)
 
 /** Points on each day the learner answered this Exam's Questions, from Attempts given oldest first. */
 export function dailyPoints(exam: Exam, attempts: Attempt[]): Day[] {
-  const objectives = exam.domains.flatMap((domain) => domain.objectives)
-  const onExam = new Set(objectives.flatMap((objective) => objective.questions.map((question) => question.id)))
+  const onExam = new Set(questionsIn(exam).map((question) => question.id))
   const days = new Map<number, Attempt[]>()
   for (const attempt of attempts) {
     if (!onExam.has(attempt.questionId)) continue
@@ -105,8 +104,7 @@ const WEAK_SPOTS = 3
  */
 export function weakSpots(exam: Exam, attempts: Attempt[]): { objective: Objective; mastery: number }[] {
   const strong = new Set(strengths(exam, attempts).map((each) => each.objective))
-  return exam.domains
-    .flatMap((domain) => domain.objectives)
+  return objectivesOf(exam)
     .flatMap((objective) => {
       const { mastery } = objectiveProgress(objective, attempts)
       return mastery === undefined || mastery === 1 || strong.has(objective) ? [] : [{ objective, mastery }]

@@ -99,6 +99,17 @@ export function findQuestion(
   return undefined
 }
 
+/** The Exam's Objectives, in Exam order. */
+export function objectivesOf(exam: Exam): Objective[] {
+  return exam.domains.flatMap((domain) => domain.objectives)
+}
+
+/** Every Question of an Exam or a Domain, in Question Bank order. */
+export function questionsIn(part: Exam | Domain): Question[] {
+  const objectives = 'domains' in part ? objectivesOf(part) : part.objectives
+  return objectives.flatMap((objective) => objective.questions)
+}
+
 interface QuestionFile {
   questions: Question[]
 }
