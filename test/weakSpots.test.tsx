@@ -59,3 +59,12 @@ test('with every Objective at full Mastery there are no weak spots', async () =>
   expect(await screen.findByText('No weak spots in the Objectives you have practised.')).toBeInTheDocument()
   expect(screen.queryByRole('link', { name: 'Practise weak spots' })).not.toBeInTheDocument()
 })
+
+test('an Objective the learner is doing well in is not a weak spot', async () => {
+  const { user } = renderApp({ library: fiveObjectives() })
+  await openExam(user)
+  await practise(user, '1.1', 'Wrong')
+  for (let time = 0; time < 4; time++) await practise(user, '1.1', 'Right')
+
+  expect(await screen.findByText('No weak spots in the Objectives you have practised.')).toBeInTheDocument()
+})

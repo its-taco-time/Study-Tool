@@ -8,7 +8,7 @@ import { missedQuestions } from '@/review/missedQuestions'
 import type { Attempt } from '@/storage/learnerStore'
 import { paths } from './paths'
 import type { PracticeLinkState } from './PracticeScreen'
-import { percent } from './ProgressSummary'
+import { percent } from './percent'
 
 /** Practice on what went wrong: the missed Questions that are due, and the Exam's weak spots. */
 export function ReviewSection({

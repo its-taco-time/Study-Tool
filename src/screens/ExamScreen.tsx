@@ -39,9 +39,14 @@ export function ExamScreen() {
         <section aria-label="Exam progress">
           {attempts && <ProgressSummary progress={examProgress(exam, attempts)} />}
         </section>
-        <Button asChild className="self-start">
-          <Link to={paths.mockExam(certification, exam)}>Mock Exam</Link>
-        </Button>
+        <div className="flex flex-wrap gap-2">
+          <Button asChild>
+            <Link to={paths.mockExam(certification, exam)}>Mock Exam</Link>
+          </Button>
+          <Button asChild variant="outline">
+            <Link to={paths.progress(certification, exam)}>Progress</Link>
+          </Button>
+        </div>
       </PageHeader>
 
       {attempts && <ReviewSection certification={certification} exam={exam} attempts={attempts} />}

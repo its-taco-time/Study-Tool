@@ -67,7 +67,7 @@ Practice on the missed Questions that are due. A Question is missed while its la
 _Avoid_: Spaced repetition, revision
 
 **Weak spots**:
-The three Objectives of an Exam with the lowest Mastery, among those attempted and below full Mastery.
+The three Objectives of an Exam with the lowest Mastery, among those attempted, below full Mastery and not shown as doing well on the Progress screen.
 _Avoid_: Weaknesses, gaps
 
 ## Scoring

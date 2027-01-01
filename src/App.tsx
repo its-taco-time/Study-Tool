@@ -12,6 +12,7 @@ import { MockExamScreen } from '@/screens/MockExamScreen'
 import { PastMockExamScreen } from '@/screens/PastMockExamScreen'
 import { NotFoundScreen } from '@/screens/NotFoundScreen'
 import { PracticeScreen } from '@/screens/PracticeScreen'
+import { ProgressScreen } from '@/screens/ProgressScreen'
 import type { AppUpdate } from '@/pwa/appUpdate'
 import { UpdatePrompt } from '@/pwa/UpdatePrompt'
 import { ReportsScreen } from '@/screens/ReportsScreen'
@@ -50,6 +51,7 @@ export function App({ library, store, update }: { library: Library; store: Learn
                   <Route path="reports" element={<ReportsScreen />} />
                   <Route path=":certificationId" element={<CertificationScreen />} />
                   <Route path=":certificationId/:examCode" element={<ExamScreen />} />
+                  <Route path=":certificationId/:examCode/progress" element={<ProgressScreen />} />
                   <Route path=":certificationId/:examCode/practice" element={<PracticeScreen />} />
                   <Route path=":certificationId/:examCode/mock-exam" element={<MockExamScreen />} />
                   <Route path=":certificationId/:examCode/mock-exam/:mockExamId" element={<PastMockExamScreen />} />
