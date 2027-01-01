@@ -2,21 +2,16 @@ import { screen, within } from '@testing-library/react'
 import { expect, test } from 'vitest'
 import type { Library } from '@/content/library'
 import { openLearnerStore } from '@/storage/learnerStore'
-import { renderApp, testLibrary } from './renderApp'
-
-type User = ReturnType<typeof renderApp>['user']
+import { answer as chooseAndSubmit, findFeedback, follow } from './learner'
+import { renderApp, testLibrary, type User } from './renderApp'
 
 async function startPracticeOnObjective1_1(user: User) {
-  await user.click(await screen.findByRole('link', { name: /Example Certification/ }))
-  await user.click(await screen.findByRole('link', { name: /Example Exam One/ }))
-  await user.click(await screen.findByRole('link', { name: /Widgets/ }))
-  await user.click(await screen.findByRole('link', { name: 'Practise 1.1' }))
+  await follow(user, 'Example Certification', 'Example Exam One', 'Widgets', 'Practise 1.1')
 }
 
 async function answer(user: User, option: string) {
-  await user.click(await screen.findByRole('radio', { name: option }))
-  await user.click(screen.getByRole('button', { name: 'Submit answer' }))
-  await screen.findByRole('region', { name: 'Feedback' })
+  await chooseAndSubmit(user, option)
+  await findFeedback()
 }
 
 /** The offer to resume an unfinished Practice session, shown when the app opens. */
@@ -110,9 +105,7 @@ test('discarding an unfinished session starts fresh and keeps the Attempts alrea
 /** Closes Practice on the whole Exam at its second Question, reopens the app, resumes, and moves on to the third. */
 async function resumeAndReachThirdQuestion() {
   const first = renderApp()
-  await first.user.click(await screen.findByRole('link', { name: /Example Certification/ }))
-  await first.user.click(await screen.findByRole('link', { name: /Example Exam One/ }))
-  await first.user.click(await screen.findByRole('link', { name: 'Practise the whole Exam' }))
+  await follow(first.user, 'Example Certification', 'Example Exam One', 'Practise the whole Exam')
   await answer(first.user, 'It widgets')
   await first.user.click(screen.getByRole('button', { name: 'Next Question' }))
   first.unmount()

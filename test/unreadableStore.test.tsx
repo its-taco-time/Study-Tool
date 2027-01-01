@@ -1,5 +1,6 @@
 import { screen, within } from '@testing-library/react'
 import { beforeEach, expect, test, vi } from 'vitest'
+import { follow } from './learner'
 import { renderApp } from './renderApp'
 
 beforeEach(async () => {
@@ -19,9 +20,7 @@ beforeEach(async () => {
 
 test('the learner is told that saved data cannot be read, and can still practise', async () => {
   const { user } = renderApp()
-  await user.click(await screen.findByRole('link', { name: /Example Certification/ }))
-  await user.click(await screen.findByRole('link', { name: /Example Exam One/ }))
-  await user.click(await screen.findByRole('link', { name: 'Practise the whole Exam' }))
+  await follow(user, 'Example Certification', 'Example Exam One', 'Practise the whole Exam')
 
   expect(await screen.findByRole('alert')).toHaveTextContent('Your saved data could not be read on this device.')
   expect(screen.queryByText('Loading…')).not.toBeInTheDocument()

@@ -1,6 +1,7 @@
 import { screen } from '@testing-library/react'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import type { Question } from '@/content/questions'
+import { follow } from './learner'
 import { renderApp, testLibrary } from './renderApp'
 
 beforeEach(() => {
@@ -17,9 +18,7 @@ test('an error on one screen shows a message and a way home, and the rest of the
   // No Interaction Type can show this Question, so drawing it fails.
   Object.assign(first as Question, { type: 'mind-reading' })
   const { user } = renderApp({ library })
-  await user.click(await screen.findByRole('link', { name: /Example Certification/ }))
-  await user.click(await screen.findByRole('link', { name: /Example Exam One/ }))
-  await user.click(await screen.findByRole('link', { name: 'Practise the whole Exam' }))
+  await follow(user, 'Example Certification', 'Example Exam One', 'Practise the whole Exam')
 
   expect(await screen.findByRole('heading', { name: 'Something went wrong' })).toBeInTheDocument()
   await user.click(screen.getByRole('link', { name: 'Go to Certifications' }))

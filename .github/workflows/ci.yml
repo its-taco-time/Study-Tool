@@ -28,3 +28,6 @@ jobs:
       - run: npm test
       # The build also runs the Question Bank check.
       - run: npm run build
+      # These use the built app, in a real browser.
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:browser

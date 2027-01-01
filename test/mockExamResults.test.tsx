@@ -2,25 +2,10 @@ import { act, screen, within } from '@testing-library/react'
 import { afterEach, describe, expect, test, vi } from 'vitest'
 import type { Exam, Library } from '@/content/library'
 import type { Question } from '@/content/questions'
-import { renderApp } from './renderApp'
+import { rightOrWrong } from './libraries'
+import { renderApp, type User } from './renderApp'
 
-type User = ReturnType<typeof renderApp>['user']
-
-/** A single-answer choice Question with the options "Right" and "Wrong". */
-function choice(name: string): Question {
-  return {
-    id: name.toLowerCase().replaceAll(' ', '-'),
-    objective: '1.1',
-    type: 'single-answer-choice',
-    prompt: `${name}?`,
-    explanation: `Why ${name} is so.`,
-    options: [
-      { id: 'right', text: 'Right' },
-      { id: 'wrong', text: 'Wrong', explanation: `Not ${name}.` },
-    ],
-    answer: 'right',
-  }
-}
+const choice = (name: string) => rightOrWrong(name.toLowerCase().replaceAll(' ', '-'), `${name}?`)
 
 /** A Library with two Exams, each asking every Question given: half from Widgets and half from Gadgets. */
 function libraryOf(widgets: Question[], gadgets: Question[]): Library {
@@ -97,7 +82,7 @@ test('every Question can be reviewed in the order asked, with the given answer, 
     const name = order[index]!
     const [right, wrong] = within(within(item).getByRole('list', { name: 'Options' })).getAllByRole('listitem')
     expect(within(item).getByText(`${index + 1}. ${name}?`)).toBeVisible()
-    expect(within(item).getByText(`Why ${name} is so.`)).toBeVisible()
+    expect(within(item).getByText(`Why: ${name}?`)).toBeVisible()
     expect(right).toHaveTextContent('Correct answer')
     if (name === 'Gadget one') {
       expect(wrong).toHaveTextContent('Your answer')
@@ -282,7 +267,7 @@ describe('past results', () => {
     await takeMockExam(first.user, { wrong: ['Gadget one'] })
     first.unmount()
 
-    const corrected: Question = { ...(choice('Gadget one') as Extract<Question, { type: 'single-answer-choice' }>), answer: 'wrong' }
+    const corrected: Question = { ...choice('Gadget one'), answer: 'wrong' }
     const { user } = renderApp({
       library: libraryOf([choice('Widget one'), choice('Widget two')], [corrected, choice('Gadget two')]),
     })

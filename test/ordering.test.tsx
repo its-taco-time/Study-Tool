@@ -1,16 +1,12 @@
 import { act, fireEvent, screen, within } from '@testing-library/react'
 import { expect, test } from 'vitest'
-import { renderApp } from './renderApp'
-
-type User = ReturnType<typeof renderApp>['user']
+import { follow } from './learner'
+import { renderApp, type User } from './renderApp'
 
 /** The items start in this order: Tighten, Test, Unpack, Align. The correct order is Unpack, Align, Tighten, Test. */
 async function startPracticeOnExamTwoObjective1_2() {
   const { user } = renderApp()
-  await user.click(await screen.findByRole('link', { name: /Example Certification/ }))
-  await user.click(await screen.findByRole('link', { name: /Example Exam Two/ }))
-  await user.click(await screen.findByRole('link', { name: /Widget parts/ }))
-  await user.click(await screen.findByRole('link', { name: 'Practise 1.2' }))
+  await follow(user, 'Example Certification', 'Example Exam Two', 'Widget parts', 'Practise 1.2')
   expect(await screen.findByText('Put the steps for fitting a widget in order.')).toBeInTheDocument()
   return { user }
 }

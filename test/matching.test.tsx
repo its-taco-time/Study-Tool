@@ -1,15 +1,11 @@
 import { screen, within } from '@testing-library/react'
 import { expect, test } from 'vitest'
-import { renderApp } from './renderApp'
-
-type User = ReturnType<typeof renderApp>['user']
+import { follow } from './learner'
+import { renderApp, type User } from './renderApp'
 
 async function startPracticeOnExamTwoObjective1_1() {
   const { user } = renderApp()
-  await user.click(await screen.findByRole('link', { name: /Example Certification/ }))
-  await user.click(await screen.findByRole('link', { name: /Example Exam Two/ }))
-  await user.click(await screen.findByRole('link', { name: /Widget parts/ }))
-  await user.click(await screen.findByRole('link', { name: 'Practise 1.1' }))
+  await follow(user, 'Example Certification', 'Example Exam Two', 'Widget parts', 'Practise 1.1')
   expect(await screen.findByText('Match each widget part to its job.')).toBeInTheDocument()
   return { user }
 }

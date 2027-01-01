@@ -1,11 +1,10 @@
 import { screen, within } from '@testing-library/react'
 import { expect, test } from 'vitest'
-import type { Exam, Library } from '@/content/library'
 import type { PerformanceBasedQuestion, Question } from '@/content/questions'
 import { openLearnerStore } from '@/storage/learnerStore'
-import { renderApp } from './renderApp'
-
-type User = ReturnType<typeof renderApp>['user']
+import { follow, submit } from './learner'
+import { libraryWith as subjectLibrary, rightOrWrong } from './libraries'
+import { renderApp, type User } from './renderApp'
 
 const SCENARIO = 'A customer brings in a widget that has stopped turning.'
 
@@ -53,51 +52,23 @@ const brokenWidget: PerformanceBasedQuestion = {
   ],
 }
 
-function choice(number: number): Question {
-  return {
-    id: `choice-${number}`,
-    objective: '1.1',
-    type: 'single-answer-choice',
-    prompt: `Choice question ${number}`,
-    explanation: 'The right one is right.',
-    options: [
-      { id: 'right', text: 'Right' },
-      { id: 'wrong', text: 'Wrong', explanation: 'It is wrong.' },
-    ],
-    answer: 'right',
-  }
-}
+const choice = (number: number) => rightOrWrong(`choice-${number}`, `Choice question ${number}`)
 
-function libraryWith(questions: Question[]): Library {
-  const exam: Exam = {
-    code: 'PBQ-100',
-    name: 'Repair Subject',
-    questionLimit: questions.length,
-    timeLimitMinutes: 90,
-    passMark: 500,
-    scale: { min: 100, max: 900 },
-    domains: [
-      { number: '1.0', name: 'Repairs', weighting: 100, objectives: [{ number: '1.1', text: 'Repair widgets', questions }] },
-    ],
-  }
-  return { certifications: [{ id: 'repair', name: 'Repair Certification', exams: [exam] }] }
-}
+const libraryWith = (questions: Question[]) =>
+  subjectLibrary({ certification: 'Repair Certification', exam: 'Repair Subject', domain: 'Repairs' }, questions)
 
 async function openExam(user: User) {
-  await user.click(await screen.findByRole('link', { name: /Repair Certification/ }))
-  await user.click(await screen.findByRole('link', { name: /Repair Subject/ }))
+  await follow(user, 'Repair Certification', 'Repair Subject')
 }
 
 async function startPractice(questions: Question[] = [brokenWidget]) {
   const app = renderApp({ library: libraryWith(questions) })
   await openExam(app.user)
-  await app.user.click(await screen.findByRole('link', { name: /Repairs/ }))
-  await app.user.click(await screen.findByRole('link', { name: 'Practise 1.1' }))
+  await follow(app.user, 'Repairs', 'Practise 1.1')
   expect(await screen.findByText(SCENARIO)).toBeInTheDocument()
   return app
 }
 
-const submit = (user: User) => user.click(screen.getByRole('button', { name: 'Submit answer' }))
 
 /** Earns 1 of 1, then 1 of 2, then 1 of 3 Points. */
 async function answerTasks(user: User) {
