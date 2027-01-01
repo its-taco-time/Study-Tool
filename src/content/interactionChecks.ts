@@ -307,10 +307,14 @@ function checkSettings(question: SimulatedConfigForm): string[] {
     const mismatch = valueMismatch(field, value)
     if (mismatch) problems.push(`answer key gives field ${id} the value ${JSON.stringify(value)}, which ${mismatch}`)
   }
-  for (const id of repeated(question.answer.map((setting) => setting.field))) problems.push(`field ${id} is in the answer key more than once`)
+  for (const id of repeated(question.answer.map((setting) => setting.field)))
+    problems.push(`field ${id} is in the answer key more than once`)
 
   // Submitted as it is first shown, the form would earn every Point.
-  if (problems.length === 0 && question.answer.every((setting) => isCorrect(setting, initialValue(fields.get(setting.field)!)))) {
+  if (
+    problems.length === 0 &&
+    question.answer.every((setting) => isCorrect(setting, initialValue(fields.get(setting.field)!)))
+  ) {
     problems.push('starts with every scored field already correct')
   }
 

@@ -108,7 +108,8 @@ function checkExam(exam: unknown, folder: string): string[] {
     problems.push('needs a pass mark on its scale')
   }
 
-  if (!Array.isArray(exam.domains) || exam.domains.length === 0) return [...problems, 'needs a list of one or more Domains']
+  if (!Array.isArray(exam.domains) || exam.domains.length === 0)
+    return [...problems, 'needs a list of one or more Domains']
   const domains: unknown[] = exam.domains
   domains.forEach((domain, index) => {
     const name = isRecord(domain) && isText(domain.number) ? domain.number : `#${index + 1}`
@@ -260,7 +261,8 @@ function checkRules(question: Question, exam: ExamFile, fileObjective: string, i
   }
 
   if (question.type === 'performance-based') {
-    for (const task of question.tasks) problems.push(...checkAnswerKey(task, imageText).map((rule) => `Task ${task.id}: ${rule}`))
+    for (const task of question.tasks)
+      problems.push(...checkAnswerKey(task, imageText).map((rule) => `Task ${task.id}: ${rule}`))
   } else {
     problems.push(...checkAnswerKey(question, imageText))
   }
@@ -279,7 +281,9 @@ function readExam(files: Record<string, string>, path: string): ExamFile | undef
   if (text === undefined) return undefined
   const { content } = parse(text)
   const isUsable =
-    isRecord(content) && Array.isArray(content.domains) && content.domains.every((domain) => checkDomain(domain).length === 0)
+    isRecord(content) &&
+    Array.isArray(content.domains) &&
+    content.domains.every((domain) => checkDomain(domain).length === 0)
   return isUsable ? (content as unknown as ExamFile) : undefined
 }
 

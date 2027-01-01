@@ -214,7 +214,8 @@ export interface SimulatedConfigForm extends InteractionBase {
 }
 
 /** Anything answered through one Interaction Type. */
-export type Interaction = SingleAnswerChoice | MultipleAnswerChoice | Matching | Ordering | Hotspot | SimulatedTerminal | SimulatedConfigForm
+export type Interaction =
+  SingleAnswerChoice | MultipleAnswerChoice | Matching | Ordering | Hotspot | SimulatedTerminal | SimulatedConfigForm
 
 /** What a Question or Task of one Interaction Type holds, by its `type`. */
 export type InteractionOfType<T extends Interaction['type']> = Extract<Interaction, { type: T }>
