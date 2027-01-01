@@ -182,6 +182,62 @@
         }
       ],
       "explanation": "Follow the incident plan and inform the right people without changing the evidence. Chain of custody records each handover. Matching hash values show that the copy is the same as the original. Card numbers are payment card data and have their own rules."
+    },
+    {
+      "id": "220-1202-4.6-010",
+      "objective": "4.6",
+      "type": "single-answer-choice",
+      "prompt": "A technician finds signs that a PC was used to break into another system. The PC is still on. Which data should be collected FIRST?",
+      "options": [
+        {"id": "a", "text": "The printed logs", "explanation": "Paper does not disappear."},
+        {"id": "b", "text": "The contents of memory"},
+        {"id": "c", "text": "The backup tapes", "explanation": "They change the least."},
+        {"id": "d", "text": "The files on the hard drive", "explanation": "The drive keeps its data without power."}
+      ],
+      "answer": "b",
+      "explanation": "Order of volatility: collect what is lost first, and memory is lost at power off."
+    },
+    {
+      "id": "220-1202-4.6-011",
+      "objective": "4.6",
+      "type": "single-answer-choice",
+      "prompt": "A company buys a licence that lets it use an app with no end date, but updates stop after one year. What kind of licence is this?",
+      "options": [
+        {"id": "a", "text": "Subscription", "explanation": "A subscription ends when payment stops."},
+        {"id": "b", "text": "Perpetual"},
+        {"id": "c", "text": "Trial", "explanation": "A trial ends after a short time."},
+        {"id": "d", "text": "Open source", "explanation": "Open source is about access to and rights over the code."}
+      ],
+      "answer": "b",
+      "explanation": "A perpetual licence does not expire, even if support does."
+    },
+    {
+      "id": "220-1202-4.6-012",
+      "objective": "4.6",
+      "type": "single-answer-choice",
+      "prompt": "A firm wants a partner company to see plans for a new product, and neither side may share what it learns. What should both sign first?",
+      "options": [
+        {"id": "a", "text": "A service level agreement", "explanation": "It sets service targets."},
+        {"id": "b", "text": "A mutual non-disclosure agreement"},
+        {"id": "c", "text": "An acceptable use policy", "explanation": "It governs use of company systems."},
+        {"id": "d", "text": "An end user licence agreement", "explanation": "It governs use of software."}
+      ],
+      "answer": "b",
+      "explanation": "An MNDA binds both parties to secrecy."
+    },
+    {
+      "id": "220-1202-4.6-013",
+      "objective": "4.6",
+      "type": "single-answer-choice",
+      "prompt": "A shop stores customer card numbers in a spreadsheet so that staff can reorder. Which concern applies?",
+      "options": [
+        {"id": "a", "text": "Healthcare data rules", "explanation": "No health data is involved."},
+        {"id": "b", "text": "Digital rights management", "explanation": "DRM protects media and software."},
+        {"id": "c", "text": "Open-source licence terms", "explanation": "No source code is involved."},
+        {"id": "d", "text": "Payment card data rules"}
+      ],
+      "answer": "d",
+      "explanation": "Card data is regulated, and storing it in a spreadsheet breaks its security rules."
     }
   ]
 }

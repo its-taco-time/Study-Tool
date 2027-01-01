@@ -391,6 +391,92 @@
         }
       ],
       "explanation": "A web page that claims the PC is infected and gives a number is a scam. Ending the browser closes it safely. Bad extensions, start pages or notification permissions bring such pages back. Cutting the network ends the caller's access at once."
+    },
+    {
+      "id": "220-1202-3.4-023",
+      "objective": "3.4",
+      "type": "single-answer-choice",
+      "prompt": "A user gets an email that says their own webcam recorded them, and it shows an old password of theirs. Scans of the PC are clean. What should the technician advise?",
+      "options": [
+        {"id": "a", "text": "Change that password wherever it is used"},
+        {"id": "b", "text": "Reply and ask for the recording", "explanation": "A reply confirms a live address."},
+        {"id": "c", "text": "Reinstall Windows at once", "explanation": "Nothing shows the PC is infected."},
+        {"id": "d", "text": "Pay the demand once so that the email stops", "explanation": "Payment does not prove anything and invites more demands."}
+      ],
+      "answer": "a",
+      "explanation": "Such passwords usually come from old data breaches, so replace them and use MFA."
+    },
+    {
+      "id": "220-1202-3.4-024",
+      "objective": "3.4",
+      "type": "single-answer-choice",
+      "prompt": "A PC's antivirus is turned off each time the user turns it on. Task Manager also closes as soon as it opens. What should the technician do FIRST?",
+      "options": [
+        {"id": "a", "text": "Reset the user's password", "explanation": "This does not stop the malware."},
+        {"id": "b", "text": "Update the graphics driver", "explanation": "This is unrelated."},
+        {"id": "c", "text": "Install a second antivirus in Windows", "explanation": "Active malware may stop it too, and the PC stays connected."},
+        {"id": "d", "text": "Disconnect the PC from the network"}
+      ],
+      "answer": "d",
+      "explanation": "These are strong signs of active malware, so contain it before you clean it."
+    },
+    {
+      "id": "220-1202-3.4-025",
+      "objective": "3.4",
+      "type": "single-answer-choice",
+      "prompt": "Only one PC redirects a search site to a fake page. Its hosts file is normal, and no proxy is set. Other PCs on the network are fine. What should the technician check NEXT?",
+      "options": [
+        {"id": "a", "text": "The screen resolution", "explanation": "The display does not redirect sites."},
+        {"id": "b", "text": "The router's Wi-Fi password and channel", "explanation": "Other PCs use the same router without trouble."},
+        {"id": "c", "text": "The printer's IP address", "explanation": "Printing does not affect name lookup."},
+        {"id": "d", "text": "The PC's DNS server settings"}
+      ],
+      "answer": "d",
+      "explanation": "After the hosts file and proxy, a changed DNS server on the adapter is the likely way to redirect names."
+    },
+    {
+      "id": "220-1202-3.4-026",
+      "objective": "3.4",
+      "type": "single-answer-choice",
+      "prompt": "A PC has files renamed to random names, and the technician has isolated it. There is a clean backup from last night. What is the safest way to recover?",
+      "options": [
+        {"id": "a", "text": "Rename the files back by hand", "explanation": "Renaming does not undo encryption."},
+        {"id": "b", "text": "Reimage the PC, then restore the files"},
+        {"id": "c", "text": "Restore last night's files over the infected system", "explanation": "The malware could encrypt them again."},
+        {"id": "d", "text": "Pay for the key and decrypt", "explanation": "Payment does not guarantee recovery."}
+      ],
+      "answer": "b",
+      "explanation": "Start from a clean system and then restore clean data."
+    },
+    {
+      "id": "220-1202-3.4-027",
+      "objective": "3.4",
+      "type": "single-answer-choice",
+      "prompt": "A user's mail account sent hundreds of messages they did not write. Their PC scans clean. What should the technician do FIRST?",
+      "options": [
+        {"id": "a", "text": "Empty the spam folder", "explanation": "This has no effect on access."},
+        {"id": "b", "text": "Delete the sent messages", "explanation": "This removes evidence and leaves the attacker in."},
+        {"id": "c", "text": "Reinstall the email app on the PC", "explanation": "The attacker signs in from elsewhere."},
+        {"id": "d", "text": "Reset the password and end all sessions"}
+      ],
+      "answer": "d",
+      "explanation": "Remove the attacker's access first, then add MFA and check mail rules."
+    },
+    {
+      "id": "220-1202-3.4-028",
+      "objective": "3.4",
+      "type": "multiple-answer-choice",
+      "prompt": "A PC shows fake security notices in the corner even with no browser window open. Which TWO places should the technician check?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "Browser notification permissions"},
+        {"id": "b", "text": "Installed programs list"},
+        {"id": "c", "text": "Browser pop-up blocker setting", "explanation": "It controls windows inside the browser, not system notices."},
+        {"id": "d", "text": "The proxy server setting", "explanation": "It routes web traffic and does not create notices by itself."},
+        {"id": "e", "text": "The hosts file", "explanation": "It redirects names and does not create notices."}
+      ],
+      "answer": ["a", "b"],
+      "explanation": "Notices come from a site allowed to send notifications or from an installed unwanted program."
     }
   ]
 }

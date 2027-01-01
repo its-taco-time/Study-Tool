@@ -310,6 +310,90 @@
         }
       ],
       "explanation": "Updates need free storage, so check it first. Back up and check the copy before you remove anything. A fresh install replaces damaged app files."
+    },
+    {
+      "id": "220-1202-3.2-020",
+      "objective": "3.2",
+      "type": "single-answer-choice",
+      "prompt": "One app crashes on a user's phone after an update. The same account and app version work on a colleague's identical phone. The user's data is in the cloud. What should the technician try NEXT, after a restart?",
+      "options": [
+        {"id": "a", "text": "Replace the battery", "explanation": "The symptom is limited to one app."},
+        {"id": "b", "text": "Factory reset the phone", "explanation": "This is drastic for one app."},
+        {"id": "c", "text": "Turn off Wi-Fi", "explanation": "The network is not shown to be at fault."},
+        {"id": "d", "text": "Reinstall the app"}
+      ],
+      "answer": "d",
+      "explanation": "A reinstall clears damaged app files and data, which is safe because the data is in the cloud."
+    },
+    {
+      "id": "220-1202-3.2-021",
+      "objective": "3.2",
+      "type": "single-answer-choice",
+      "prompt": "A phone's OS update fails with 'not enough space'. The user has many videos that exist nowhere else. What should the technician do FIRST?",
+      "options": [
+        {"id": "a", "text": "Install the update file from another website", "explanation": "Unofficial sources are unsafe."},
+        {"id": "b", "text": "Delete the videos to make room", "explanation": "The only copy would be lost."},
+        {"id": "c", "text": "Back up the videos, then free space"},
+        {"id": "d", "text": "Factory reset, then update", "explanation": "This erases everything."}
+      ],
+      "answer": "c",
+      "explanation": "Protect the only copy before you remove anything."
+    },
+    {
+      "id": "220-1202-3.2-022",
+      "objective": "3.2",
+      "type": "single-answer-choice",
+      "prompt": "A phone connects to the office Wi-Fi but has no internet. It works on mobile data, and other devices work on the office Wi-Fi. What should the technician do FIRST?",
+      "options": [
+        {"id": "a", "text": "Factory reset the phone", "explanation": "Try a simple network fix first."},
+        {"id": "b", "text": "Replace the office router", "explanation": "Other devices work through it."},
+        {"id": "c", "text": "Forget the network and reconnect"},
+        {"id": "d", "text": "Ask the carrier for a new SIM card", "explanation": "The fault is on Wi-Fi only."}
+      ],
+      "answer": "c",
+      "explanation": "Reconnecting renews the saved settings and address for this network."
+    },
+    {
+      "id": "220-1202-3.2-023",
+      "objective": "3.2",
+      "type": "single-answer-choice",
+      "prompt": "A user's car no longer plays audio from their phone, although it still shows as paired. It worked before the phone's update. What should the technician try FIRST?",
+      "options": [
+        {"id": "a", "text": "Remove the pairing and pair again"},
+        {"id": "b", "text": "Turn off mobile data while in the car", "explanation": "Bluetooth audio does not depend on it."},
+        {"id": "c", "text": "Replace the car's speakers", "explanation": "Nothing shows a speaker fault."},
+        {"id": "d", "text": "Reset the phone to factory settings", "explanation": "This is drastic for one connection."}
+      ],
+      "answer": "a",
+      "explanation": "A fresh pairing often fixes a connection after an update."
+    },
+    {
+      "id": "220-1202-3.2-024",
+      "objective": "3.2",
+      "type": "single-answer-choice",
+      "prompt": "A phone restarts at random, even in safe mode. Its software is up to date and a factory reset did not help. What is the most likely cause?",
+      "options": [
+        {"id": "a", "text": "A third-party app", "explanation": "Safe mode does not load third-party apps, and a reset removed them."},
+        {"id": "b", "text": "A wrong Wi-Fi password", "explanation": "This does not cause restarts."},
+        {"id": "c", "text": "A hardware fault"},
+        {"id": "d", "text": "A full photo library", "explanation": "The reset removed local photos."}
+      ],
+      "answer": "c",
+      "explanation": "When software causes are ruled out, suspect the hardware, such as the battery or board."
+    },
+    {
+      "id": "220-1202-3.2-025",
+      "objective": "3.2",
+      "type": "single-answer-choice",
+      "prompt": "A user's phone gets hot and loses charge quickly after they moved to an area with very weak mobile signal. No new apps were added. What is the most likely reason?",
+      "options": [
+        {"id": "a", "text": "Location services were switched on", "explanation": "Nothing shows that any setting changed."},
+        {"id": "b", "text": "A system update is running all day", "explanation": "Nothing shows an update, and the move is the change."},
+        {"id": "c", "text": "The radio works harder to keep signal"},
+        {"id": "d", "text": "The battery has suddenly worn out", "explanation": "The change began with the move, not with age."}
+      ],
+      "answer": "c",
+      "explanation": "A weak signal raises radio power and constant searching uses the battery."
     }
   ]
 }

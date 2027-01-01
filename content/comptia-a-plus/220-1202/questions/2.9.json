@@ -142,6 +142,48 @@
         }
       ],
       "explanation": "A secure erase clears an SSD and leaves it usable. Shredding destroys a drive completely. A certificate of destruction records which items were destroyed, how and when."
+    },
+    {
+      "id": "220-1202-2.9-008",
+      "objective": "2.9",
+      "type": "single-answer-choice",
+      "prompt": "A company will give old mechanical hard drives to a school for reuse. The drives held customer records. What should the technician do?",
+      "options": [
+        {"id": "a", "text": "Degauss each drive with a strong magnet first", "explanation": "Degaussing destroys a hard drive for further use."},
+        {"id": "b", "text": "Quick format each drive", "explanation": "Data can be recovered after a quick format."},
+        {"id": "c", "text": "Drill a hole through each drive", "explanation": "The drive could not be reused."},
+        {"id": "d", "text": "Overwrite each whole drive with a wiping tool"}
+      ],
+      "answer": "d",
+      "explanation": "A full overwrite removes the data and keeps the drive usable."
+    },
+    {
+      "id": "220-1202-2.9-009",
+      "objective": "2.9",
+      "type": "single-answer-choice",
+      "prompt": "A firm must dispose of failed SSDs that held medical data. The drives no longer respond to any computer. Which method should it use?",
+      "options": [
+        {"id": "a", "text": "Standard format the drives", "explanation": "A dead drive cannot be formatted, and formatting is weak."},
+        {"id": "b", "text": "Low-level format the drives", "explanation": "The drives do not respond."},
+        {"id": "c", "text": "Shred the drives"},
+        {"id": "d", "text": "Degauss the drives", "explanation": "SSDs do not store data magnetically."}
+      ],
+      "answer": "c",
+      "explanation": "Physical destruction into small pieces destroys the flash chips."
+    },
+    {
+      "id": "220-1202-2.9-010",
+      "objective": "2.9",
+      "type": "single-answer-choice",
+      "prompt": "An auditor asks for proof that 200 drives sent to a disposal company were destroyed. What should the company have received?",
+      "options": [
+        {"id": "a", "text": "A safety data sheet for each drive", "explanation": "It describes chemical hazards."},
+        {"id": "b", "text": "A service level agreement", "explanation": "It sets service targets."},
+        {"id": "c", "text": "A delivery note", "explanation": "It shows only that items were sent."},
+        {"id": "d", "text": "A certificate of destruction"}
+      ],
+      "answer": "d",
+      "explanation": "The certificate records what was destroyed, how and when."
     }
   ]
 }

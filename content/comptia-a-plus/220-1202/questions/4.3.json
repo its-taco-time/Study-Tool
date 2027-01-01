@@ -145,6 +145,62 @@
         {"field": "test", "value": "b"}
       ],
       "explanation": "A differential backup holds all changes since the last full backup, so a restore needs the full set and the latest differential. An off-site copy survives a fire at the office, and test restores prove that the backups work."
+    },
+    {
+      "id": "220-1202-4.3-010",
+      "objective": "4.3",
+      "type": "single-answer-choice",
+      "prompt": "A company makes a full backup on Sunday and incrementals each other night. A server fails on Thursday morning. Which set restores it?",
+      "options": [
+        {"id": "a", "text": "Wednesday only", "explanation": "An incremental holds only one day's changes."},
+        {"id": "b", "text": "Sunday, then Monday, Tuesday and Wednesday"},
+        {"id": "c", "text": "Sunday and Wednesday only", "explanation": "That would suit differential backups."},
+        {"id": "d", "text": "Monday, Tuesday and Wednesday", "explanation": "The full backup is missing."}
+      ],
+      "answer": "b",
+      "explanation": "Incrementals need the full backup and every incremental since it, in order."
+    },
+    {
+      "id": "220-1202-4.3-011",
+      "objective": "4.3",
+      "type": "single-answer-choice",
+      "prompt": "A company can lose at most one hour of work. It backs up every night. What must change?",
+      "options": [
+        {"id": "a", "text": "Use a full backup each night", "explanation": "The gap stays at one day."},
+        {"id": "b", "text": "Test restores more often", "explanation": "Testing matters but does not reduce the gap between backups."},
+        {"id": "c", "text": "Keep each set of backups for a longer time", "explanation": "Retention does not reduce lost work."},
+        {"id": "d", "text": "Back up at least every hour"}
+      ],
+      "answer": "d",
+      "explanation": "The time between backups sets the most work that can be lost."
+    },
+    {
+      "id": "220-1202-4.3-012",
+      "objective": "4.3",
+      "type": "single-answer-choice",
+      "prompt": "A company rotates daily, weekly and monthly backup sets and keeps monthly sets for a year. What is this scheme called?",
+      "options": [
+        {"id": "a", "text": "Grandfather-father-son"},
+        {"id": "b", "text": "Differential", "explanation": "That is a backup type."},
+        {"id": "c", "text": "3-2-1", "explanation": "That rule is about copies, media and location."},
+        {"id": "d", "text": "Synthetic full", "explanation": "That builds a full backup from earlier ones."}
+      ],
+      "answer": "a",
+      "explanation": "Son, father and grandfather are the daily, weekly and monthly sets."
+    },
+    {
+      "id": "220-1202-4.3-013",
+      "objective": "4.3",
+      "type": "single-answer-choice",
+      "prompt": "Nightly backups must take as little time as possible, and full backups run each weekend. Which nightly type should the company use?",
+      "options": [
+        {"id": "a", "text": "Incremental"},
+        {"id": "b", "text": "Synthetic full", "explanation": "It builds a full backup and is not the smallest nightly copy."},
+        {"id": "c", "text": "Full", "explanation": "It copies everything every night."},
+        {"id": "d", "text": "Differential", "explanation": "It grows each day because it copies all changes since the full."}
+      ],
+      "answer": "a",
+      "explanation": "An incremental copies only changes since the last backup."
     }
   ]
 }

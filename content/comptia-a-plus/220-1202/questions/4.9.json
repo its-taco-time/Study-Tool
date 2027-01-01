@@ -117,6 +117,48 @@
         {"field": "fw", "value": "b"}
       ],
       "explanation": "Network Level Authentication makes the user sign in before the full session starts. Limiting the users and the source addresses, and reaching the office through a VPN, keeps Remote Desktop off the public internet."
+    },
+    {
+      "id": "220-1202-4.9-008",
+      "objective": "4.9",
+      "type": "single-answer-choice",
+      "prompt": "A company must let a supplier maintain one server for two days. Which approach is safest?",
+      "options": [
+        {"id": "a", "text": "Leave a remote tool running for good", "explanation": "Access stays after the work ends."},
+        {"id": "b", "text": "Open RDP on the firewall to any address for two days", "explanation": "This exposes the server to everyone."},
+        {"id": "c", "text": "Time-limited VPN access with MFA to that server"},
+        {"id": "d", "text": "Give the supplier a shared admin account", "explanation": "Actions cannot be traced to a person."}
+      ],
+      "answer": "c",
+      "explanation": "Limit who, what and how long."
+    },
+    {
+      "id": "220-1202-4.9-009",
+      "objective": "4.9",
+      "type": "single-answer-choice",
+      "prompt": "A technician wants to run PowerShell commands on many Windows servers over the network without opening a desktop session. Which service is built for this?",
+      "options": [
+        {"id": "a", "text": "SPICE", "explanation": "It shows virtual machine desktops."},
+        {"id": "b", "text": "WinRM"},
+        {"id": "c", "text": "RDP", "explanation": "It opens a graphical desktop session."},
+        {"id": "d", "text": "VNC", "explanation": "It shares a graphical screen."}
+      ],
+      "answer": "b",
+      "explanation": "Windows Remote Management carries PowerShell remoting."
+    },
+    {
+      "id": "220-1202-4.9-010",
+      "objective": "4.9",
+      "type": "single-answer-choice",
+      "prompt": "A caller offers to fix a user's PC and asks them to install a screen-sharing tool. The user did not ask for help. What should the user do?",
+      "options": [
+        {"id": "a", "text": "Ask the caller for a staff number", "explanation": "A false number is easy to give."},
+        {"id": "b", "text": "Share only for five minutes", "explanation": "Harm can be done in seconds."},
+        {"id": "c", "text": "Install it but watch the screen closely the whole time", "explanation": "The caller still gets control."},
+        {"id": "d", "text": "End the call and tell the IT team"}
+      ],
+      "answer": "d",
+      "explanation": "Unasked support calls are a common way to gain remote access."
     }
   ]
 }

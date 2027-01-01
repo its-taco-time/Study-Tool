@@ -141,6 +141,48 @@
         }
       ],
       "explanation": "Drinks and electronics do not mix. Cables should be routed or covered so that nobody trips. A wrist strap connected to earth or the chassis keeps the technician and the part at the same charge. An extinguisher rated for electrical fires is needed, never water."
+    },
+    {
+      "id": "220-1202-4.4-008",
+      "objective": "4.4",
+      "type": "single-answer-choice",
+      "prompt": "A technician is about to replace a power supply. The old one shows burn marks. What should they do with the old unit?",
+      "options": [
+        {"id": "a", "text": "Open it and test each of the large capacitors", "explanation": "Capacitors can hold a dangerous charge."},
+        {"id": "b", "text": "Replace it without opening it"},
+        {"id": "c", "text": "Wear a wrist strap and repair it", "explanation": "A wrist strap connected to you is unsafe near high voltage."},
+        {"id": "d", "text": "Plug it in to confirm the fault", "explanation": "A burnt unit can catch fire or shock."}
+      ],
+      "answer": "b",
+      "explanation": "Power supplies are replaced whole because they can keep a lethal charge."
+    },
+    {
+      "id": "220-1202-4.4-009",
+      "objective": "4.4",
+      "type": "single-answer-choice",
+      "prompt": "A small electrical fire starts in a server. Power is still on. Which extinguisher type is suitable?",
+      "options": [
+        {"id": "a", "text": "Water", "explanation": "Water conducts electricity."},
+        {"id": "b", "text": "A wet chemical extinguisher", "explanation": "It is made for cooking oil fires."},
+        {"id": "c", "text": "Foam", "explanation": "Foam is water-based and conducts."},
+        {"id": "d", "text": "Carbon dioxide"}
+      ],
+      "answer": "d",
+      "explanation": "CO2 does not conduct and leaves no residue. Cut the power if it is safe."
+    },
+    {
+      "id": "220-1202-4.4-010",
+      "objective": "4.4",
+      "type": "single-answer-choice",
+      "prompt": "Cables run across the floor of a walkway to a temporary desk. What is the best fix?",
+      "options": [
+        {"id": "a", "text": "Put a warning note on the desk", "explanation": "The trip hazard stays."},
+        {"id": "b", "text": "Route them through a cable cover or tray"},
+        {"id": "c", "text": "Ask staff to step carefully", "explanation": "This relies on attention alone."},
+        {"id": "d", "text": "Tie the cables into one bundle", "explanation": "A bundle still trips people."}
+      ],
+      "answer": "b",
+      "explanation": "Remove or cover the hazard."
     }
   ]
 }

@@ -99,6 +99,48 @@
       ],
       "answer": "b",
       "explanation": "A short follow-up confirms that the fix worked and shows care. The result should go in the ticket's notes."
+    },
+    {
+      "id": "220-1202-4.7-008",
+      "objective": "4.7",
+      "type": "single-answer-choice",
+      "prompt": "A customer insists that their fault is caused by yesterday's repair. The technician thinks it is unrelated. What should the technician say FIRST?",
+      "options": [
+        {"id": "a", "text": "\"I understand. Let me check it with you.\""},
+        {"id": "b", "text": "\"Please open a new ticket, and someone will look at it.\"", "explanation": "This delays and sounds dismissive."},
+        {"id": "c", "text": "\"That repair cannot have caused this.\"", "explanation": "This dismisses the customer."},
+        {"id": "d", "text": "\"You must have changed something.\"", "explanation": "This blames the customer."}
+      ],
+      "answer": "a",
+      "explanation": "Acknowledge the concern and investigate without arguing."
+    },
+    {
+      "id": "220-1202-4.7-009",
+      "objective": "4.7",
+      "type": "single-answer-choice",
+      "prompt": "A repair will take two days longer than promised because a part is late. What should the technician do?",
+      "options": [
+        {"id": "a", "text": "Wait until the customer calls to ask about progress", "explanation": "The customer's plans may depend on the date."},
+        {"id": "b", "text": "Close the ticket for now", "explanation": "The fault is not fixed."},
+        {"id": "c", "text": "Tell the customer now and agree a new date"},
+        {"id": "d", "text": "Fit a used part without telling them", "explanation": "This breaks trust and may break policy."}
+      ],
+      "answer": "c",
+      "explanation": "Set expectations early and offer options."
+    },
+    {
+      "id": "220-1202-4.7-010",
+      "objective": "4.7",
+      "type": "single-answer-choice",
+      "prompt": "While fixing a PC, a technician sees a document about staff salaries open on the screen. What should they do?",
+      "options": [
+        {"id": "a", "text": "Read a little of it to check that the file opens well", "explanation": "This is not needed for the repair."},
+        {"id": "b", "text": "Take a photo for the ticket", "explanation": "This copies private data."},
+        {"id": "c", "text": "Tell a colleague what it said", "explanation": "This breaks confidentiality."},
+        {"id": "d", "text": "Avoid reading it and ask the user to close it"}
+      ],
+      "answer": "d",
+      "explanation": "Treat confidential material with discretion."
     }
   ]
 }

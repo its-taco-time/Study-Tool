@@ -83,6 +83,48 @@
       ],
       "answer": "d",
       "explanation": "With a private system, the hospital decides where the data is stored and who can use it. This helps it to meet healthcare privacy rules."
+    },
+    {
+      "id": "220-1202-4.10-006",
+      "objective": "4.10",
+      "type": "single-answer-choice",
+      "prompt": "A company tool built on a public AI service will answer staff questions about HR records. What should be checked FIRST?",
+      "options": [
+        {"id": "a", "text": "How accurate its answers are", "explanation": "Accuracy matters, but private records must be protected before any are sent."},
+        {"id": "b", "text": "What each question will cost", "explanation": "Cost matters less than data protection."},
+        {"id": "c", "text": "Where the data goes and how it is used"},
+        {"id": "d", "text": "Which staff will use the tool most", "explanation": "Usage does not decide whether the data is safe."}
+      ],
+      "answer": "c",
+      "explanation": "Private data sent to a public service may be stored or used for training."
+    },
+    {
+      "id": "220-1202-4.10-007",
+      "objective": "4.10",
+      "type": "single-answer-choice",
+      "prompt": "An AI hiring tool ranks people from one area lower although their skills match. What limitation is this?",
+      "options": [
+        {"id": "a", "text": "Encryption", "explanation": "Encryption protects data."},
+        {"id": "b", "text": "Latency", "explanation": "Latency is delay."},
+        {"id": "c", "text": "Bias"},
+        {"id": "d", "text": "Hallucination", "explanation": "A hallucination is an invented fact."}
+      ],
+      "answer": "c",
+      "explanation": "Patterns in the training data can produce unfair results."
+    },
+    {
+      "id": "220-1202-4.10-008",
+      "objective": "4.10",
+      "type": "single-answer-choice",
+      "prompt": "A student submits an essay that an AI tool wrote and says it is their own. Which policy area is this?",
+      "options": [
+        {"id": "a", "text": "Software licensing", "explanation": "No licence is the issue here."},
+        {"id": "b", "text": "Data retention and secure disposal", "explanation": "This is about how long data is kept."},
+        {"id": "c", "text": "Plagiarism and appropriate use"},
+        {"id": "d", "text": "Change management", "explanation": "No system change is involved."}
+      ],
+      "answer": "c",
+      "explanation": "Presenting generated work as your own breaks appropriate-use rules."
     }
   ]
 }

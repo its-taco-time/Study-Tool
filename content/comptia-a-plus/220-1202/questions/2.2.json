@@ -266,6 +266,62 @@
         }
       ],
       "explanation": "Share permissions apply only over the network, so at the server only NTFS permissions count. Inherited entries can be removed only after inheritance is turned off on that folder. Groups make rights easy to manage, and Group Policy can map drives at sign-in."
+    },
+    {
+      "id": "220-1202-2.2-015",
+      "objective": "2.2",
+      "type": "single-answer-choice",
+      "prompt": "A user has Modify through one group and an explicit Deny of Write through another on the same NTFS folder. Both entries are set directly on the folder. What can the user do with the files?",
+      "options": [
+        {"id": "a", "text": "Read them, but not change their contents"},
+        {"id": "b", "text": "Read them and change their contents as normal", "explanation": "The explicit Deny of Write overrides the Allow."},
+        {"id": "c", "text": "Nothing, because a Deny entry blocks the folder", "explanation": "Only Write is denied, so reading still works."},
+        {"id": "d", "text": "Only see the file names", "explanation": "Read access from Modify still applies."}
+      ],
+      "answer": "a",
+      "explanation": "An explicit Deny beats an Allow at the same level, but only for the permission it names."
+    },
+    {
+      "id": "220-1202-2.2-016",
+      "objective": "2.2",
+      "type": "single-answer-choice",
+      "prompt": "A share gives Everyone Change. NTFS gives the Sales group Read and the Managers group Modify. A user is in both groups. What can they do over the network?",
+      "options": [
+        {"id": "a", "text": "Take full control", "explanation": "Neither level grants Full Control."},
+        {"id": "b", "text": "Read the files only", "explanation": "NTFS allows add up across groups, so the user also has Modify."},
+        {"id": "c", "text": "Modify the files"},
+        {"id": "d", "text": "Open nothing", "explanation": "Both levels allow access."}
+      ],
+      "answer": "c",
+      "explanation": "NTFS permissions from both groups combine to Modify, and share Change allows that."
+    },
+    {
+      "id": "220-1202-2.2-017",
+      "objective": "2.2",
+      "type": "single-answer-choice",
+      "prompt": "A user encrypted files with EFS. IT then reset the user's local password from another administrator account, and the files no longer open. What could have prevented the loss?",
+      "options": [
+        {"id": "a", "text": "A copy of the files on the same drive", "explanation": "Copies stay encrypted with the same key."},
+        {"id": "b", "text": "A backup of the EFS certificate and key"},
+        {"id": "c", "text": "A much longer local password set before the reset", "explanation": "Password length does not protect the key from a forced reset."},
+        {"id": "d", "text": "A BitLocker recovery key for the drive", "explanation": "BitLocker keys do not open EFS files."}
+      ],
+      "answer": "b",
+      "explanation": "A forced reset of a local password cuts access to the EFS key, so export the certificate and key beforehand."
+    },
+    {
+      "id": "220-1202-2.2-018",
+      "objective": "2.2",
+      "type": "single-answer-choice",
+      "prompt": "A standard user needs to install one approved app. The technician is beside them and has an administrator account. What is the best way?",
+      "options": [
+        {"id": "a", "text": "Tell the user the administrator password", "explanation": "The user could then use it at any time."},
+        {"id": "b", "text": "Add the user to the local Administrators group", "explanation": "This gives lasting rights for one task."},
+        {"id": "c", "text": "Enter administrator details at the UAC prompt"},
+        {"id": "d", "text": "Turn off UAC for the whole PC", "explanation": "This weakens security for everything."}
+      ],
+      "answer": "c",
+      "explanation": "UAC allows one approved action without giving the user lasting rights."
     }
   ]
 }

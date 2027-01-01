@@ -185,6 +185,62 @@
         }
       ],
       "explanation": "A change starts with a request that states purpose and scope. A sandbox shows problems safely. A backup and a rollback plan let the team return to the working state. The change board weighs the risk and approves."
+    },
+    {
+      "id": "220-1202-4.2-010",
+      "objective": "4.2",
+      "type": "single-answer-choice",
+      "prompt": "A change to the mail server is approved for tonight. One hour before, the technician finds that last night's backup failed. What should they do?",
+      "options": [
+        {"id": "a", "text": "Hold the change until a good backup exists"},
+        {"id": "b", "text": "Go ahead and take a new backup straight afterwards", "explanation": "The old state would be lost by then."},
+        {"id": "c", "text": "Go ahead with extra care", "explanation": "Care does not give a way back."},
+        {"id": "d", "text": "Go ahead because it was approved", "explanation": "Approval assumed that the backup plan would work."}
+      ],
+      "answer": "a",
+      "explanation": "Without a working backup the rollback plan cannot be trusted."
+    },
+    {
+      "id": "220-1202-4.2-011",
+      "objective": "4.2",
+      "type": "single-answer-choice",
+      "prompt": "A technician implements an approved change and, half way through, sees that a second server also needs a change that was not in the request. What should they do?",
+      "options": [
+        {"id": "a", "text": "Change the second server too, as it is closely related", "explanation": "This goes beyond the approved scope."},
+        {"id": "b", "text": "Leave the notes blank", "explanation": "This breaks documentation."},
+        {"id": "c", "text": "Change it and record it next week", "explanation": "Unapproved work hides risk."},
+        {"id": "d", "text": "Stop and get approval for the extra change"}
+      ],
+      "answer": "d",
+      "explanation": "Work outside the approved scope needs its own review."
+    },
+    {
+      "id": "220-1202-4.2-012",
+      "objective": "4.2",
+      "type": "single-answer-choice",
+      "prompt": "Where should a change to a payroll system be tried before the change board approves it for live use?",
+      "options": [
+        {"id": "a", "text": "The finance manager's own laptop with live data", "explanation": "This still risks real data."},
+        {"id": "b", "text": "A sandbox copy of the system"},
+        {"id": "c", "text": "The live system at night", "explanation": "It is still the live system."},
+        {"id": "d", "text": "The live system during the quiet lunch hour", "explanation": "Users and data would be at risk."}
+      ],
+      "answer": "b",
+      "explanation": "A sandbox shows the effects without risk to production."
+    },
+    {
+      "id": "220-1202-4.2-013",
+      "objective": "4.2",
+      "type": "ordering",
+      "prompt": "Put these change steps in order, from first to last.",
+      "items": [
+        {"id": "a", "text": "Get the end user to accept the result"},
+        {"id": "b", "text": "Submit the change request"},
+        {"id": "c", "text": "Have the change board approve it"},
+        {"id": "d", "text": "Carry out the change"}
+      ],
+      "answer": ["b", "c", "d", "a"],
+      "explanation": "A change is requested, approved, done and then accepted."
     }
   ]
 }

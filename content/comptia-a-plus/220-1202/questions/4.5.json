@@ -96,6 +96,48 @@
       ],
       "answer": "b",
       "explanation": "Servers need a steady temperature, moderate humidity and moving air. Heat and moisture shorten the life of the parts."
+    },
+    {
+      "id": "220-1202-4.5-007",
+      "objective": "4.5",
+      "type": "single-answer-choice",
+      "prompt": "A lithium-ion battery in a laptop has swollen and lifts the keyboard. What should the technician do?",
+      "options": [
+        {"id": "a", "text": "Power off and remove it for proper recycling"},
+        {"id": "b", "text": "Pierce it to let the gas out", "explanation": "This can cause fire and toxic gas."},
+        {"id": "c", "text": "Charge it fully to test it", "explanation": "Charging a swollen cell is dangerous."},
+        {"id": "d", "text": "Press it flat gently and close the laptop case", "explanation": "Pressure can start a fire."}
+      ],
+      "answer": "a",
+      "explanation": "A swollen cell is unsafe. Handle it carefully and dispose of it by the rules for batteries."
+    },
+    {
+      "id": "220-1202-4.5-008",
+      "objective": "4.5",
+      "type": "single-answer-choice",
+      "prompt": "A UPS keeps a server running for only two minutes in a power cut. A clean shutdown takes five minutes. What should the company do?",
+      "options": [
+        {"id": "a", "text": "Restart the server each night", "explanation": "This does not help in a power cut."},
+        {"id": "b", "text": "Add a good surge suppressor in front of the server", "explanation": "It gives no power in a cut."},
+        {"id": "c", "text": "Fit a UPS with more capacity for the load"},
+        {"id": "d", "text": "Lower the room temperature", "explanation": "This does not add run time for the shutdown."}
+      ],
+      "answer": "c",
+      "explanation": "The UPS must power the load long enough for a clean shutdown."
+    },
+    {
+      "id": "220-1202-4.5-009",
+      "objective": "4.5",
+      "type": "single-answer-choice",
+      "prompt": "PCs in a dry office have many static faults in winter. Which change to the room helps MOST?",
+      "options": [
+        {"id": "a", "text": "Raise the humidity to a moderate level"},
+        {"id": "b", "text": "Add more carpet", "explanation": "Carpet can increase static."},
+        {"id": "c", "text": "Lower the temperature to near freezing", "explanation": "This brings other risks."},
+        {"id": "d", "text": "Lower the humidity further", "explanation": "Dry air makes static worse."}
+      ],
+      "answer": "a",
+      "explanation": "Moderate humidity lets charge leak away."
     }
   ]
 }

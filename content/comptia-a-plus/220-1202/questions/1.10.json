@@ -85,6 +85,50 @@
       ],
       "answer": "b",
       "explanation": "A technician builds one PC with Windows and the apps, then captures it as an image. The server can copy that image to many PCs at the same time."
+    },
+    {
+      "id": "220-1202-1.10-007",
+      "objective": "1.10",
+      "type": "single-answer-choice",
+      "prompt": "A firm plans to install a new app on all PCs on Monday morning. The app changes how staff save orders. What should the technician do BEFORE the rollout to reduce the effect on the business?",
+      "options": [
+        {"id": "a", "text": "Remove the old app from all PCs first", "explanation": "Staff would have no fallback."},
+        {"id": "b", "text": "Email the installer to every user", "explanation": "This gives no test and no control."},
+        {"id": "c", "text": "Pilot it with a small group of users"},
+        {"id": "d", "text": "Install it on every PC on Sunday night", "explanation": "A hidden fault would then hit all staff at once."}
+      ],
+      "answer": "c",
+      "explanation": "A pilot finds technical and workflow problems while most of the business is unaffected."
+    },
+    {
+      "id": "220-1202-1.10-008",
+      "objective": "1.10",
+      "type": "single-answer-choice",
+      "prompt": "A download page offers an app with a published hash value. The technician's file has a different hash. What should they do?",
+      "options": [
+        {"id": "a", "text": "Delete it and download it again from the vendor"},
+        {"id": "b", "text": "Rename the file and check the hash", "explanation": "The name does not change the contents or the hash."},
+        {"id": "c", "text": "Install it in compatibility mode", "explanation": "This does not check the file."},
+        {"id": "d", "text": "Install it and scan the PC afterwards", "explanation": "Running a changed file may already do harm."}
+      ],
+      "answer": "a",
+      "explanation": "A different hash means the file is damaged or altered, so do not run it."
+    },
+    {
+      "id": "220-1202-1.10-009",
+      "objective": "1.10",
+      "type": "multiple-answer-choice",
+      "prompt": "A user's PC has a 64-bit CPU, 8 GB of RAM, 20 GB of free space and integrated graphics. An app needs a 64-bit system, 16 GB of RAM, 50 GB of space and integrated or better graphics. Which TWO upgrades are needed?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "Add an external hardware token", "explanation": "The requirements do not list one."},
+        {"id": "b", "text": "Fit a dedicated graphics card", "explanation": "Integrated graphics meets the requirement."},
+        {"id": "c", "text": "Replace the CPU", "explanation": "The CPU is already 64-bit."},
+        {"id": "d", "text": "Add more RAM"},
+        {"id": "e", "text": "Free or add storage space"}
+      ],
+      "answer": ["d", "e"],
+      "explanation": "RAM and free space are the only items below the requirements."
     }
   ]
 }

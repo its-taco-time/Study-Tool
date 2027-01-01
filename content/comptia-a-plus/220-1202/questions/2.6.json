@@ -172,6 +172,77 @@
         }
       ],
       "explanation": "The process starts with checking the symptoms, then isolating the PC, turning off System Restore and remediating. Old restore points can bring malware back. A preinstallation environment scans while the installed Windows is not running. A new restore point is made only when the system is clean."
+    },
+    {
+      "id": "220-1202-2.6-010",
+      "objective": "2.6",
+      "type": "single-answer-choice",
+      "prompt": "A user reports pop-ups and a slow PC. The technician has not yet looked at the PC. What is the FIRST step in the official removal process?",
+      "options": [
+        {"id": "a", "text": "Update the anti-malware software", "explanation": "This comes after quarantine and System Restore."},
+        {"id": "b", "text": "Verify the symptoms of malware"},
+        {"id": "c", "text": "Quarantine the PC", "explanation": "Quarantine comes after you confirm the symptoms."},
+        {"id": "d", "text": "Disable System Restore", "explanation": "This is the third step."}
+      ],
+      "answer": "b",
+      "explanation": "First investigate and confirm that the signs point to malware."
+    },
+    {
+      "id": "220-1202-2.6-011",
+      "objective": "2.6",
+      "type": "single-answer-choice",
+      "prompt": "A technician confirms ransomware symptoms on an office PC with a mapped drive to the file server. What should they do NEXT?",
+      "options": [
+        {"id": "a", "text": "Restore the files from backup", "explanation": "Restoring before containment can lose the restored files too."},
+        {"id": "b", "text": "Disable System Restore", "explanation": "Isolation comes first, so the malware cannot spread."},
+        {"id": "c", "text": "Disconnect the PC from the network"},
+        {"id": "d", "text": "Run a full scan at once", "explanation": "The PC could keep encrypting server files during the scan."}
+      ],
+      "answer": "c",
+      "explanation": "Quarantine the infected system straight after you verify the symptoms."
+    },
+    {
+      "id": "220-1202-2.6-012",
+      "objective": "2.6",
+      "type": "single-answer-choice",
+      "prompt": "A technician has quarantined an infected Windows Home PC. What comes NEXT in the official process?",
+      "options": [
+        {"id": "a", "text": "Disable System Restore"},
+        {"id": "b", "text": "Scan and remove the malware", "explanation": "Removal comes later, after updates."},
+        {"id": "c", "text": "Educate the user", "explanation": "This is the last step."},
+        {"id": "d", "text": "Update the anti-malware software", "explanation": "This comes after System Restore is disabled."}
+      ],
+      "answer": "a",
+      "explanation": "System Restore is turned off so that infected restore points are not kept."
+    },
+    {
+      "id": "220-1202-2.6-013",
+      "objective": "2.6",
+      "type": "single-answer-choice",
+      "prompt": "A scan has removed the malware and the PC now works. Which step comes NEXT?",
+      "options": [
+        {"id": "a", "text": "Reinstall Windows", "explanation": "The removal worked."},
+        {"id": "b", "text": "Disable System Restore", "explanation": "It was disabled earlier in the process."},
+        {"id": "c", "text": "Enable System Restore and make a restore point", "explanation": "Scheduling scans and updates comes before a new restore point."},
+        {"id": "d", "text": "Schedule scans and run updates"}
+      ],
+      "answer": "d",
+      "explanation": "After removal, schedule scans and install updates, then enable System Restore and create a restore point."
+    },
+    {
+      "id": "220-1202-2.6-014",
+      "objective": "2.6",
+      "type": "ordering",
+      "prompt": "Put these malware removal steps in the official order, from first to last.",
+      "items": [
+        {"id": "a", "text": "Update the anti-malware software"},
+        {"id": "b", "text": "Quarantine the infected system"},
+        {"id": "c", "text": "Disable System Restore"},
+        {"id": "d", "text": "Create a new restore point"},
+        {"id": "e", "text": "Scan and remove the malware"}
+      ],
+      "answer": ["b", "c", "a", "e", "d"],
+      "explanation": "Contain, stop restore points, update, clean, and only then save a clean restore point."
     }
   ]
 }

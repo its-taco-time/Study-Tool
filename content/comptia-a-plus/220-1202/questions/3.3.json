@@ -289,6 +289,78 @@
         }
       ],
       "explanation": "A torch needs no large data use, contacts or messages, so this points to a malicious app. Apps from unofficial stores are not checked in the same way. The Settings app lists permissions. Removing the app ends its access."
+    },
+    {
+      "id": "220-1202-3.3-018",
+      "objective": "3.3",
+      "type": "single-answer-choice",
+      "prompt": "A phone shows heavy data use at night. The user installed a 'cleaner' app from an advert last week. What should the technician do FIRST?",
+      "options": [
+        {"id": "a", "text": "Factory reset the phone", "explanation": "Find the cause first."},
+        {"id": "b", "text": "Turn off the screen lock", "explanation": "This weakens security."},
+        {"id": "c", "text": "Check data use by app"},
+        {"id": "d", "text": "Buy a larger data plan", "explanation": "This hides the problem."}
+      ],
+      "answer": "c",
+      "explanation": "Confirm which app sends the data before you remove it or act further."
+    },
+    {
+      "id": "220-1202-3.3-019",
+      "objective": "3.3",
+      "type": "single-answer-choice",
+      "prompt": "A technician removed a malicious app from a phone. The user had typed their email password into it. What should the technician advise NEXT?",
+      "options": [
+        {"id": "a", "text": "Reinstall the app from the same site", "explanation": "This brings the malware back."},
+        {"id": "b", "text": "Keep the password and watch for sign-in alerts", "explanation": "The attacker may already have it."},
+        {"id": "c", "text": "Clear the browser history", "explanation": "This does not protect the stolen password."},
+        {"id": "d", "text": "Change the password from a clean device"}
+      ],
+      "answer": "d",
+      "explanation": "The password must be treated as stolen."
+    },
+    {
+      "id": "220-1202-3.3-020",
+      "objective": "3.3",
+      "type": "single-answer-choice",
+      "prompt": "A user's Android phone installs apps that they did not choose. Developer options are on, and installs from unknown sources are allowed for the browser. The user writes no software. Which change helps MOST to stop new installs?",
+      "options": [
+        {"id": "a", "text": "Clear the browser's cache and history", "explanation": "This does not take away the right to install."},
+        {"id": "b", "text": "Turn off developer options", "explanation": "It is good practice, but the browser keeps its permission to install."},
+        {"id": "c", "text": "Turn on automatic system updates", "explanation": "Updates do not withdraw the permission."},
+        {"id": "d", "text": "Remove the browser's permission to install apps"}
+      ],
+      "answer": "d",
+      "explanation": "Without that permission the browser cannot install apps from outside the store."
+    },
+    {
+      "id": "220-1202-3.3-021",
+      "objective": "3.3",
+      "type": "multiple-answer-choice",
+      "prompt": "A user's iPhone shows a configuration profile that nobody at the company installed. Web traffic goes to strange pages. Which TWO actions should the technician take?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "Forget the current Wi-Fi network", "explanation": "The profile stays in place on every network."},
+        {"id": "b", "text": "Clear Safari's history and website data", "explanation": "The profile would still redirect traffic."},
+        {"id": "c", "text": "Update iOS and keep the profile", "explanation": "An update does not remove a profile that someone installed."},
+        {"id": "d", "text": "Change passwords used since it appeared"},
+        {"id": "e", "text": "Remove the unknown profile"}
+      ],
+      "answer": ["d", "e"],
+      "explanation": "A rogue profile can redirect or inspect traffic, so remove it and protect exposed accounts."
+    },
+    {
+      "id": "220-1202-3.3-022",
+      "objective": "3.3",
+      "type": "single-answer-choice",
+      "prompt": "An app store copy of a game works well. A 'free coins' copy from a website asks for accessibility access and permission to read messages. What is the main risk of that access?",
+      "options": [
+        {"id": "a", "text": "The app can read and control other apps"},
+        {"id": "b", "text": "The app can show extra adverts", "explanation": "Adverts do not need this access, and the risk is far wider."},
+        {"id": "c", "text": "The app can use more mobile data", "explanation": "Any app with network access can use data."},
+        {"id": "d", "text": "The app can drain the battery faster", "explanation": "This is minor beside control of the phone."}
+      ],
+      "answer": "a",
+      "explanation": "Accessibility access lets an app see the screen and act for the user, which malware abuses."
     }
   ]
 }

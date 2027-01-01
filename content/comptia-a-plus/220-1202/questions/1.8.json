@@ -230,6 +230,48 @@
         }
       ],
       "explanation": "Opening a .dmg mounts a disk image, and the app is then copied to Applications. Force Quit ends an app that does not respond. FileVault encrypts the startup disk. Time Machine keeps dated backups."
+    },
+    {
+      "id": "220-1202-1.8-011",
+      "objective": "1.8",
+      "type": "single-answer-choice",
+      "prompt": "A user deleted an important document from a Mac last week and emptied the Bin. Time Machine has run on an external drive each day for months. What should the technician do?",
+      "options": [
+        {"id": "a", "text": "Search for the file with Spotlight", "explanation": "Spotlight finds only files that still exist."},
+        {"id": "b", "text": "Restore the file from Time Machine"},
+        {"id": "c", "text": "Open the file from Keychain Access", "explanation": "Keychain stores passwords and keys."},
+        {"id": "d", "text": "Repair the disk with Disk Utility", "explanation": "Disk repair does not bring back deleted files."}
+      ],
+      "answer": "b",
+      "explanation": "Time Machine keeps earlier versions, including files deleted since the backup."
+    },
+    {
+      "id": "220-1202-1.8-012",
+      "objective": "1.8",
+      "type": "single-answer-choice",
+      "prompt": "A company Mac asks for a Wi-Fi password again after each restart, although the user typed it correctly. Which built-in tool should the technician check for the saved entry?",
+      "options": [
+        {"id": "a", "text": "Keychain Access"},
+        {"id": "b", "text": "Finder", "explanation": "It browses files and does not manage saved passwords."},
+        {"id": "c", "text": "Disk Utility", "explanation": "It manages disks and volumes."},
+        {"id": "d", "text": "Mission Control", "explanation": "It shows open windows and desktops."}
+      ],
+      "answer": "a",
+      "explanation": "macOS stores Wi-Fi passwords in the keychain, where a damaged or missing entry can be checked."
+    },
+    {
+      "id": "220-1202-1.8-013",
+      "objective": "1.8",
+      "type": "single-answer-choice",
+      "prompt": "A manager's Mac laptop goes on business trips with private company files. The files must stay unreadable if the laptop is stolen while it is shut down. Which setting should the technician turn on?",
+      "options": [
+        {"id": "a", "text": "iCloud Drive", "explanation": "It syncs files and does not encrypt the local disk by itself."},
+        {"id": "b", "text": "Rapid Security Response", "explanation": "It delivers quick security fixes."},
+        {"id": "c", "text": "Gatekeeper", "explanation": "It controls which apps may open."},
+        {"id": "d", "text": "FileVault"}
+      ],
+      "answer": "d",
+      "explanation": "FileVault encrypts the Mac's startup disk."
     }
   ]
 }

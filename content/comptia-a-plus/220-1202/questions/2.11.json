@@ -144,6 +144,64 @@
         }
       ],
       "explanation": "The address bar shows the warning and the real domain, which is not the bank that the page claims to be. Unexpected prize windows are a common trap. Blocking pop-ups and notifications, using secure connections and updating the browser reduce these risks."
+    },
+    {
+      "id": "220-1202-2.11-008",
+      "objective": "2.11",
+      "type": "single-answer-choice",
+      "prompt": "A user visits their bank and the browser warns that the certificate is for a different website name. What should the user do?",
+      "options": [
+        {"id": "a", "text": "Clear the browser cache and then sign in", "explanation": "The name mismatch is not a cache problem to ignore."},
+        {"id": "b", "text": "Accept the warning and sign in", "explanation": "The connection may go to an impostor."},
+        {"id": "c", "text": "Leave the site and do not sign in"},
+        {"id": "d", "text": "Turn off the certificate checks", "explanation": "This removes the protection."}
+      ],
+      "answer": "c",
+      "explanation": "A name mismatch means the site cannot prove it is the bank."
+    },
+    {
+      "id": "220-1202-2.11-009",
+      "objective": "2.11",
+      "type": "single-answer-choice",
+      "prompt": "A user wants DNS lookups from their browser to be hidden from others on public Wi-Fi. Which browser setting does this?",
+      "options": [
+        {"id": "a", "text": "The pop-up blocker", "explanation": "It blocks windows."},
+        {"id": "b", "text": "Secure DNS"},
+        {"id": "c", "text": "Private browsing", "explanation": "It limits local history and does not encrypt lookups."},
+        {"id": "d", "text": "Password manager", "explanation": "It stores passwords."}
+      ],
+      "answer": "b",
+      "explanation": "Secure DNS encrypts name lookups."
+    },
+    {
+      "id": "220-1202-2.11-010",
+      "objective": "2.11",
+      "type": "single-answer-choice",
+      "prompt": "A user signs in to the browser on a shared kiosk PC and turns on sync. What is the main risk?",
+      "options": [
+        {"id": "a", "text": "Their saved data is copied to that PC"},
+        {"id": "b", "text": "The kiosk PC's clock will drift out of time", "explanation": "Sync does not affect time."},
+        {"id": "c", "text": "The browser stops getting updates", "explanation": "Sync does not stop updates."},
+        {"id": "d", "text": "Web pages load without HTTPS", "explanation": "Sync does not change encryption of sites."}
+      ],
+      "answer": "a",
+      "explanation": "Sync brings bookmarks, history and often passwords onto a machine that others use."
+    },
+    {
+      "id": "220-1202-2.11-011",
+      "objective": "2.11",
+      "type": "multiple-answer-choice",
+      "prompt": "Before a technician installs a browser extension for a company, which TWO checks matter MOST?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "It has many five-star reviews", "explanation": "Reviews can be faked."},
+        {"id": "b", "text": "It works in private windows", "explanation": "This says nothing about what it does with data."},
+        {"id": "c", "text": "The publisher is trusted"},
+        {"id": "d", "text": "The permissions fit its purpose"},
+        {"id": "e", "text": "It was updated this week", "explanation": "A recent update can itself add harmful code."}
+      ],
+      "answer": ["c", "d"],
+      "explanation": "A known publisher and limited permissions reduce the risk of a harmful extension."
     }
   ]
 }

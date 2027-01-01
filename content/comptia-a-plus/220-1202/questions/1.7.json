@@ -260,6 +260,62 @@
         }
       ],
       "explanation": "A 169.254 address is an automatic private address, which Windows uses when DHCP does not answer. If addresses work and names do not, the fault is in DNS. A mapped drive gives a share a letter and can reconnect at each sign-in. The public profile hides the laptop from other devices."
+    },
+    {
+      "id": "220-1202-1.7-013",
+      "objective": "1.7",
+      "type": "single-answer-choice",
+      "prompt": "A PC shows the address 169.254.23.7. Other PCs on the same switch get normal addresses. What should the technician check FIRST?",
+      "options": [
+        {"id": "a", "text": "The proxy setting in the browser", "explanation": "A proxy does not affect address assignment."},
+        {"id": "b", "text": "The PC's network cable and link light"},
+        {"id": "c", "text": "The default gateway set on the office router", "explanation": "Other PCs use the same network without trouble."},
+        {"id": "d", "text": "The DNS server address that the PC uses", "explanation": "DNS does not give out IP addresses."}
+      ],
+      "answer": "b",
+      "explanation": "A 169.254 address means no DHCP answer, and with others working the fault is likely local to this PC's connection."
+    },
+    {
+      "id": "220-1202-1.7-014",
+      "objective": "1.7",
+      "type": "single-answer-choice",
+      "prompt": "A PC with a static IP address works until a new laptop joins the network. Then both lose connection at times and Windows reports an address conflict. What is the best lasting fix?",
+      "options": [
+        {"id": "a", "text": "Turn off the firewall on the new laptop for good", "explanation": "The firewall does not cause duplicate addresses."},
+        {"id": "b", "text": "Restart both computers each morning", "explanation": "The conflict can return at any time."},
+        {"id": "c", "text": "Change the DNS server on the PC", "explanation": "DNS has no part in address conflicts."},
+        {"id": "d", "text": "Give the PC an address outside the DHCP range"}
+      ],
+      "answer": "d",
+      "explanation": "The DHCP server handed out the static address, so the static address must be excluded or moved outside the pool."
+    },
+    {
+      "id": "220-1202-1.7-015",
+      "objective": "1.7",
+      "type": "single-answer-choice",
+      "prompt": "On a company laptop, all sites fail in the browser at home, but ping to public addresses and names works. At work the browser is fine. What is the most likely cause?",
+      "options": [
+        {"id": "a", "text": "The work proxy is still set"},
+        {"id": "b", "text": "The network card is disabled", "explanation": "A disabled card could not ping anything."},
+        {"id": "c", "text": "The DNS server does not answer", "explanation": "Names resolve at home, so DNS works."},
+        {"id": "d", "text": "The gateway address is wrong", "explanation": "Pings to public addresses reach the internet."}
+      ],
+      "answer": "a",
+      "explanation": "Ping does not use the proxy, but the browser does, and the work proxy is not reachable from home."
+    },
+    {
+      "id": "220-1202-1.7-016",
+      "objective": "1.7",
+      "type": "single-answer-choice",
+      "prompt": "A user can open \\\\192.168.1.20\\data but not \\\\FS1\\data. Both are the same server. What should the technician test NEXT?",
+      "options": [
+        {"id": "a", "text": "The network cable of the PC", "explanation": "The network link is clearly working."},
+        {"id": "b", "text": "The firewall on the server", "explanation": "The server answers on the same connection by address."},
+        {"id": "c", "text": "The user's NTFS permissions", "explanation": "Access by address shows that the user has rights."},
+        {"id": "d", "text": "Name resolution for FS1"}
+      ],
+      "answer": "d",
+      "explanation": "The share works by address but not by name, which points to name resolution."
     }
   ]
 }

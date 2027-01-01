@@ -83,6 +83,50 @@
       ],
       "answer": ["b", "d"],
       "explanation": "The change must leave the user's laptop first. A paused sync app or a file saved outside the synced folder keeps it on the laptop only."
+    },
+    {
+      "id": "220-1202-1.11-006",
+      "objective": "1.11",
+      "type": "single-answer-choice",
+      "prompt": "A user's calendar on their phone shows meetings that are missing from the desktop email app. Webmail shows all the meetings. What should the technician check FIRST?",
+      "options": [
+        {"id": "a", "text": "Whether the phone needs a factory reset", "explanation": "The phone shows the correct data."},
+        {"id": "b", "text": "Whether the meeting invites are spam", "explanation": "The meetings exist on the server."},
+        {"id": "c", "text": "Whether the mailbox licence expired", "explanation": "Webmail and phone work with the account."},
+        {"id": "d", "text": "Whether the desktop app is syncing"}
+      ],
+      "answer": "d",
+      "explanation": "The server has the data, so the fault lies in how the desktop app syncs."
+    },
+    {
+      "id": "220-1202-1.11-007",
+      "objective": "1.11",
+      "type": "single-answer-choice",
+      "prompt": "A company deletes the account of an employee who left. The team still needs the files in that person's cloud storage. What should the administrator do FIRST?",
+      "options": [
+        {"id": "a", "text": "Remove the licence from the account", "explanation": "This can start the removal of the data."},
+        {"id": "b", "text": "Delete the account and restore later", "explanation": "Restore may be limited in time and is a needless risk."},
+        {"id": "c", "text": "Transfer ownership of the files"},
+        {"id": "d", "text": "Ask the team to email the files", "explanation": "The team may not have access to all of them."}
+      ],
+      "answer": "c",
+      "explanation": "Move ownership or back up the data before you remove the account or its licence."
+    },
+    {
+      "id": "220-1202-1.11-008",
+      "objective": "1.11",
+      "type": "multiple-answer-choice",
+      "prompt": "A video meeting app on a new PC joins calls, but others cannot see or hear the user. The camera and microphone work in the Windows Settings tests. Which TWO settings should the technician check?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "The firewall rule for the app", "explanation": "The app already joins calls, so its traffic gets through."},
+        {"id": "b", "text": "The privacy permission for the app"},
+        {"id": "c", "text": "The camera driver version", "explanation": "The Settings test shows that the driver works."},
+        {"id": "d", "text": "The default audio output device", "explanation": "Output controls what the user hears, not what others get."},
+        {"id": "e", "text": "The app's selected camera and microphone"}
+      ],
+      "answer": ["b", "e"],
+      "explanation": "The hardware works, so check that the app uses the right devices and is allowed to use them."
     }
   ]
 }
