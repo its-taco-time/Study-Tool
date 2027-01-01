@@ -3,7 +3,7 @@
  * unfinished one is matched to the Library's content when it is resumed.
  */
 
-import type { Certification, Exam, Library, Objective } from '@/content/library'
+import { type Certification, type Exam, findExam, type Library, type Objective } from '@/content/library'
 import { answerFits } from '@/interactions'
 import { type Points, totalPoints } from '@/scoring/points'
 import { type Attempt, newId, type UnfinishedPractice } from '@/storage/learnerStore'
@@ -43,8 +43,7 @@ export interface ResumablePractice extends Omit<PracticeSession, 'results'> {
  * if the Library no longer holds the Exam, or if there is no Question left to go on at.
  */
 export function resumablePractice(library: Library, saved: UnfinishedPractice): ResumablePractice | undefined {
-  const certification = library.certifications.find((c) => c.id === saved.certificationId)
-  const exam = certification?.exams.find((e) => e.code === saved.examCode)
+  const { certification, exam } = findExam(library, saved.certificationId, saved.examCode)
   if (!certification || !exam) return undefined
 
   const { sessionId, scope, questionIds } = saved
@@ -65,14 +64,16 @@ export function resumablePractice(library: Library, saved: UnfinishedPractice): 
 /** The session to go on with. Its earlier answers come from the Attempts it recorded, for the summary. */
 export function resumedPractice(practice: ResumablePractice, attempts: Attempt[]): PracticeSession {
   const { sessionId, items, position, answer } = practice
-  const results = attempts
-    .filter((attempt) => attempt.sessionId === sessionId)
-    .flatMap(({ questionId, pointsEarned, pointsAvailable }) => {
-      const index = items.findIndex((item) => item.question.id === questionId)
-      // The Question on screen counts once it is answered.
-      if (index === -1 || (index === position && !answer)) return []
-      return [{ item: items[index]!, pointsEarned, pointsAvailable }]
-    })
+  // A Question that an app update changed may have been asked twice. Only its latest Attempt counts.
+  const latest = new Map(
+    attempts.filter((attempt) => attempt.sessionId === sessionId).map((attempt) => [attempt.questionId, attempt]),
+  )
+  const results = [...latest.values()].flatMap(({ questionId, pointsEarned, pointsAvailable }) => {
+    const index = items.findIndex((item) => item.question.id === questionId)
+    // The Question on screen counts once it is answered.
+    if (index === -1 || (index === position && !answer)) return []
+    return [{ item: items[index]!, pointsEarned, pointsAvailable }]
+  })
   return { sessionId, items, position, answer, results }
 }
 

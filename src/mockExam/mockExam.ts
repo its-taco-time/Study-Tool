@@ -7,7 +7,7 @@
  * except that Performance-Based Questions come first.
  */
 
-import type { Certification, Domain, Exam, Library } from '@/content/library'
+import { type Certification, type Domain, type Exam, findExam, type Library } from '@/content/library'
 import type { Question } from '@/content/questions'
 import { answerFits, interactionTypeFor, scoreAnswer } from '@/interactions'
 import { type Points, totalPoints } from '@/scoring/points'
@@ -93,8 +93,7 @@ export interface ResumableMockExam extends MockExamSession {
 
 /** Undefined if an app update removed the Exam or any of the Questions, as it is then no longer the same Mock Exam. */
 export function resumableMockExam(library: Library, saved: UnfinishedMockExam): ResumableMockExam | undefined {
-  const certification = library.certifications.find((c) => c.id === saved.certificationId)
-  const exam = certification?.exams.find((e) => e.code === saved.examCode)
+  const { certification, exam } = findExam(library, saved.certificationId, saved.examCode)
   if (!certification || !exam) return undefined
 
   const byId = new Map(exam.domains.flatMap(questionsIn).map((question) => [question.id, question]))
@@ -107,10 +106,15 @@ export function resumableMockExam(library: Library, saved: UnfinishedMockExam): 
     questions: saved.questionIds.map((id) => byId.get(id)!),
     progress: {
       position: saved.position,
-      // An answer that its Question no longer takes, after an app update, is dropped. The Question is then unanswered.
+      // An app update may have changed a Question since. An answer that no longer fits it is dropped, and
+      // one that is now only part-way, such as in a scenario that gained a Task, no longer counts as answered.
       answers: saved.answers
-        .map(({ questionId, complete = true, ...given }) => ({ question: byId.get(questionId)!, complete, ...given }))
-        .filter(({ question, answer }) => answerFits(question, answer)),
+        .map(({ questionId, ...given }) => ({ question: byId.get(questionId)!, ...given }))
+        .filter(({ question, answer }) => answerFits(question, answer))
+        .map(({ complete = true, ...given }) => ({
+          ...given,
+          complete: complete && interactionTypeFor(given.question).isComplete(given.question, given.answer),
+        })),
       marked: saved.marked ?? [],
       timeUsed: saved.timeUsed,
     },

@@ -17,6 +17,7 @@ import { UpdatePrompt } from '@/pwa/UpdatePrompt'
 import { ReportsScreen } from '@/screens/ReportsScreen'
 import { ResumeMockExamOffer } from '@/screens/ResumeMockExamOffer'
 import { ResumePracticeOffer } from '@/screens/ResumePracticeOffer'
+import { StoreReplacedNotice } from '@/screens/StoreReplacedNotice'
 
 // Hash routing works on GitHub Pages and offline without server rewrites.
 export function App({ library, store, update }: { library: Library; store: LearnerStore; update?: AppUpdate }) {
@@ -26,6 +27,7 @@ export function App({ library, store, update }: { library: Library; store: Learn
         <HashRouter>
           <div className="min-h-svh bg-background text-foreground">
             <main className="mx-auto flex max-w-3xl flex-col gap-6 p-4 sm:p-6">
+              <StoreReplacedNotice />
               {/* An offer that fails must not take the screen below it away. */}
               <ErrorBoundary fallback={null}>
                 <ResumePracticeOffer />

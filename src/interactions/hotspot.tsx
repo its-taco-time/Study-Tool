@@ -25,7 +25,8 @@ const ARROWS: Partial<Record<string, Mark>> = {
 export const hotspot: InteractionType<Hotspot, Mark[]> = {
   Answering,
   Feedback,
-  fits: (_, answer) => Array.isArray(answer) && answer.every(isMark),
+  fits: (question, answer) =>
+    Array.isArray(answer) && answer.every((mark) => isMark(mark) && isInside(mark, { x: 0, y: 0, ...question.image })),
   isComplete,
   parts: (question) => question.regions.length,
   // The marks are in no order, and two marks in one region find it only once.
@@ -40,7 +41,7 @@ function isComplete(question: Hotspot, answer: Mark[]) {
   return answer.length === question.regions.length
 }
 
-function isInside(mark: Mark, region: HotspotRegion) {
+function isInside(mark: Mark, region: Pick<HotspotRegion, 'x' | 'y' | 'width' | 'height'>) {
   return (
     mark.x >= region.x && mark.x < region.x + region.width && mark.y >= region.y && mark.y < region.y + region.height
   )

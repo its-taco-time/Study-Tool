@@ -1,7 +1,7 @@
 import type { Page } from '@playwright/test'
 import { expect, test } from './builtApp'
 
-/** Waits until the service worker has stored every file of the app on the device. */
+/** Waits until the service worker has stored the app's files on the device. */
 async function stored(page: Page) {
   await page.evaluate(() => navigator.serviceWorker.ready)
 }

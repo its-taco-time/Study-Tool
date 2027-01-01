@@ -30,3 +30,8 @@ export function isPositive(value: unknown): value is number {
 export function isCount(value: unknown): value is number {
   return isPositive(value) && Number.isInteger(value)
 }
+
+/** The values that are in the list more than once, each given once. */
+export function repeated(values: string[]): string[] {
+  return [...new Set(values.filter((value, index) => values.indexOf(value) !== index))]
+}

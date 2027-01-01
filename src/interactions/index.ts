@@ -11,8 +11,8 @@ export function interactionTypeFor(question: Question): InteractionType<Question
 }
 
 /**
- * Whether a saved answer is in the form the Question takes now. An app update can change a Question's
- * Interaction Type and keep its ID, and an answer in another form cannot be shown or scored.
+ * Whether a saved answer can still be given to the Question. An app update can change a Question
+ * and keep its ID, and an answer that no longer fits cannot be shown or scored.
  */
 export function answerFits(question: Question, answer: unknown): boolean {
   return interactionTypeFor(question).fits(question, answer)

@@ -22,7 +22,7 @@ import type {
   TerminalCommand,
   TerminalGoal,
 } from './questions'
-import { isCount, isRecord, isText, isTextList } from './shapes.ts'
+import { isCount, isRecord, isText, isTextList, repeated } from './shapes.ts'
 import { terminalShells } from './terminalScript.ts'
 
 /** The raw text of an image file, by its path from the Exam's folder. Undefined if there is no such file. */
@@ -82,15 +82,9 @@ function checkChoiceAnswerKey(question: SingleAnswerChoice | MultipleAnswerChoic
 /** Each correct option is one Part, so the learner must choose as many as there are, and none can be named twice. */
 function checkMultipleAnswerKey(question: MultipleAnswerChoice): string[] {
   const problems = checkChoiceAnswerKey(question)
-  const correct = new Set(question.answer)
-  if (question.choose !== correct.size) {
-    problems.push(`says "Choose ${question.choose}" but has ${correct.size} correct options`)
-  }
-  for (const id of correct) {
-    if (question.answer.filter((other) => other === id).length > 1) {
-      problems.push(`option ${id} is in the answer key more than once`)
-    }
-  }
+  const correct = new Set(question.answer).size
+  if (question.choose !== correct) problems.push(`says "Choose ${question.choose}" but has ${correct} correct options`)
+  for (const id of repeated(question.answer)) problems.push(`option ${id} is in the answer key more than once`)
   return problems
 }
 
@@ -303,9 +297,7 @@ function checkSettings(question: SimulatedConfigForm): string[] {
   }
 
   const scored = new Set<string>()
-  const repeated = new Set<string>()
   for (const { field: id, value } of question.answer) {
-    if (scored.has(id)) repeated.add(id)
     scored.add(id)
     const field = fields.get(id)
     if (!field) {
@@ -315,7 +307,7 @@ function checkSettings(question: SimulatedConfigForm): string[] {
     const mismatch = valueMismatch(field, value)
     if (mismatch) problems.push(`answer key gives field ${id} the value ${JSON.stringify(value)}, which ${mismatch}`)
   }
-  for (const id of repeated) problems.push(`field ${id} is in the answer key more than once`)
+  for (const id of repeated(question.answer.map((setting) => setting.field))) problems.push(`field ${id} is in the answer key more than once`)
 
   // Submitted as it is first shown, the form would earn every Point.
   if (problems.length === 0 && question.answer.every((setting) => isCorrect(setting, initialValue(fields.get(setting.field)!)))) {

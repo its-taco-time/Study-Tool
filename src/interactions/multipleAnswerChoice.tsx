@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import type { MultipleAnswerChoice } from '@/content/questions'
-import { ChoiceFeedback, ChoiceForm } from './choiceOptions'
 import { isListOfStrings } from '@/content/shapes'
+import { ChoiceFeedback, ChoiceForm } from './choiceOptions'
 import type { AnsweringProps, InteractionType } from './interactionType'
 
 /** The ids of the options the learner chose. */
@@ -11,7 +11,8 @@ type OptionIds = string[]
 export const multipleAnswerChoice: InteractionType<MultipleAnswerChoice, OptionIds> = {
   Answering,
   Feedback,
-  fits: (_, answer) => isListOfStrings(answer),
+  fits: (question, answer) =>
+    isListOfStrings(answer) && answer.every((id) => question.options.some((option) => option.id === id)),
   isComplete,
   parts: (question) => question.answer.length,
   score: (question, answer) => answer.filter((id) => question.answer.includes(id)).length,

@@ -316,6 +316,7 @@ describe('past results', () => {
     const scenario = items.find((item) => item.textContent!.includes('Widget one'))!
     expect(within(scenario).getByText(/your answer cannot be shown/)).toBeInTheDocument()
     expect(within(within(scenario).getByRole('region', { name: 'Feedback' })).getByText('Correct')).toBeInTheDocument()
+    expect(scenario).not.toHaveTextContent('You did not answer this Task')
     const order = items.find((item) => item.textContent!.includes('Gadget one'))!
     expect(within(order).getByText(/your answer cannot be shown/)).toBeInTheDocument()
     expect(order).toHaveTextContent('Correct answer: First')

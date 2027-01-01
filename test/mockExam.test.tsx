@@ -328,19 +328,32 @@ describe('answers of every Interaction Type are kept when the learner moves on w
     expect(screen.getByRole('button', { name: 'Question 2, unanswered' })).toBeInTheDocument()
   })
 
-  test('a resumed Mock Exam drops an answer that an app update no longer allows, so the Question is unanswered', async () => {
+  const entries = (...ids: string[]) => ids.map((id) => ({ id, text: `Entry ${id}`, explanation: 'No.' }))
+  const multiple: Question = { ...base, type: 'multiple-answer-choice', prompt: 'Changed?', choose: 2, options: entries('b', 'c', 'd'), answer: ['b', 'c'] }
+  const ordered: Question = { ...base, type: 'ordering', prompt: 'Changed?', items: entries('b', 'a', 'c'), answer: ['a', 'b', 'c'] }
+  const task = (id: string) => ({ id, type: 'single-answer-choice' as const, prompt: `Task ${id}?`, options: entries('x', 'y'), answer: 'x' })
+  const scenario: Question = { ...base, type: 'performance-based', prompt: 'Changed?', tasks: [task('t1'), task('t2')] }
+
+  test.each([
+    ['is now of another Interaction Type', ordered, 'a'],
+    ['lost an option that was chosen', multiple, ['a', 'b']],
+    ['gained an item to put in order', ordered, ['a', 'b']],
+    ['is now a scenario with other Tasks', scenario, { other: 'x' }],
+    ['gained a Task', scenario, { t1: 'x' }],
+  ])('a Question is unanswered in a resumed Mock Exam if an app update means that it %s', async (_, question, given) => {
     const library = libraryWith(12, 8)
     await openLearnerStore().saveMockExam({
       sessionId: 'before', certificationId: 'mock', examCode: 'MCK-100', questionIds: ['Widgets-1', 'Gadgets-1'],
-      answers: ['Widgets-1', 'Gadgets-1'].map((questionId) => ({ questionId, answer: 'right', answeredAt: new Date().toISOString() })),
+      answers: [
+        { questionId: 'Widgets-1', answer: given, complete: true, answeredAt: new Date().toISOString() },
+        { questionId: 'Gadgets-1', answer: 'right', complete: true, answeredAt: new Date().toISOString() },
+      ],
       position: 0, timeUsed: 1000,
     })
-    library.certifications[0]!.exams[0]!.domains[0]!.objectives[0]!.questions[0] = { ...base, type: 'ordering', id: 'Widgets-1',
-      prompt: 'Put the numbers in order.', items: [{ id: 'two', text: 'Two' }, { id: 'one', text: 'One' }], answer: ['one', 'two'],
-    }
+    library.certifications[0]!.exams[0]!.domains[0]!.objectives[0]!.questions[0] = { ...question, id: 'Widgets-1' }
     const { user } = renderApp({ library })
     await user.click(await screen.findByRole('button', { name: 'Resume' }))
-    expect(await screen.findByText('Put the numbers in order.')).toBeInTheDocument()
+    expect(await screen.findByText('Changed?')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Question 1, unanswered' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Question 2, answered' })).toBeInTheDocument()
   })

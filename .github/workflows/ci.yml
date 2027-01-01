@@ -1,6 +1,6 @@
 name: Check pull request
 
-# Runs the same checks as the deploy, before merging, so a PR that breaks
+# Runs the deploy's checks and more (lint, and tests in a browser), before merging, so a PR that breaks
 # main (alone or together with another merged PR) is caught early.
 on:
   pull_request:

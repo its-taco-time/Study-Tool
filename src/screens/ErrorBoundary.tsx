@@ -8,9 +8,10 @@ import { paths } from './paths'
  * in their place, and tries them again once the learner goes somewhere else.
  */
 export function ErrorBoundary({ children, fallback }: { children: ReactNode; fallback: ReactNode }) {
-  const { key } = useLocation()
+  // An address typed by hand has no key of its own, so the path and search count too.
+  const { key, pathname, search } = useLocation()
   return (
-    <Boundary locationKey={key} fallback={fallback}>
+    <Boundary locationKey={`${key}|${pathname}${search}`} fallback={fallback}>
       {children}
     </Boundary>
   )

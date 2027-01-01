@@ -25,10 +25,13 @@ export interface InteractionType<Q extends Interaction | PerformanceBasedQuestio
   Answering: ComponentType<AnsweringProps<Q, Answer>>
   /**
    * Shows the given answer against the answer key, with why each wrong choice is wrong.
-   * Without an answer, for a Question left unanswered, it shows only the answer key.
+   * Without an answer, because the learner gave none or it no longer fits, it shows only the answer key.
    */
   Feedback: ComponentType<{ question: Q; answer?: Answer }>
-  /** Whether a saved answer is in the form this Interaction Type captures. It may come from before an app update changed the Question. */
+  /**
+   * Whether a saved answer can still be given to the Question: it is in the form this Interaction Type
+   * captures, and everything it refers to is there. An app update may have changed the Question since.
+   */
   fits: (question: Q, answer: unknown) => boolean
   /** Whether an answer could be submitted, rather than being only part-way. */
   isComplete: (question: Q, answer: Answer) => boolean

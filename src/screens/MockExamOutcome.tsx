@@ -177,7 +177,7 @@ function ReviewedQuestion({ scored, number }: { scored: ScoredQuestion; number: 
               {correctedSince && (
                 <p role="note" className="rounded-lg border p-3 text-sm">
                   This Question was corrected after this Mock Exam. It is shown as it is now, but your Points stay as they were.
-                  {!isReadable && ' It is now answered in another way, so your answer cannot be shown.'}
+                  {!isReadable && ' Because of the change, your answer cannot be shown.'}
                 </p>
               )}
               <QuestionFeedback question={found.question} objective={found.objective} scored={scored} />

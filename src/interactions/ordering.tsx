@@ -21,7 +21,11 @@ type ItemIds = string[]
 export const ordering: InteractionType<Ordering, ItemIds> = {
   Answering,
   Feedback,
-  fits: (_, answer) => isListOfStrings(answer),
+  // An order is whole: it has every item once.
+  fits: (question, answer) =>
+    isListOfStrings(answer) &&
+    answer.length === question.items.length &&
+    question.items.every((item) => answer.includes(item.id)),
   // The items are in some order from the start.
   isComplete: () => true,
   parts: (question) => question.answer.length,

@@ -13,9 +13,12 @@ type TaskAnswers = Record<string, unknown>
 export const performanceBased: InteractionType<PerformanceBasedQuestion, TaskAnswers> = {
   Answering,
   Feedback,
-  // A Task added or removed since is no problem, but each Task answered must still take that answer.
-  fits: (question, answer) =>
-    isRecord(answer) && question.tasks.every((task) => !(task.id in answer) || interactionTypeOf(task).fits(task, answer[task.id])),
+  // A Task added or removed since is no problem, but the others must still take the answer they were given.
+  fits: (question, answer) => {
+    if (!isRecord(answer)) return false
+    const answered = question.tasks.filter((task) => task.id in answer)
+    return answered.length > 0 && answered.every((task) => interactionTypeOf(task).fits(task, answer[task.id]))
+  },
   isComplete: (question, answer) => question.tasks.every((task) => isTaskComplete(task, answer)),
   parts: (question) => sum(question.tasks.map((task) => interactionTypeOf(task).parts(task))),
   score: (question, answer) => sum(question.tasks.map((task) => taskScore(task, answer))),
@@ -92,8 +95,8 @@ function Answering({
   )
 }
 
-/** Each Task with its Points, and the answer given against the answer key. */
-function Feedback({ question, answer = {} }: { question: PerformanceBasedQuestion; answer?: TaskAnswers }) {
+/** Each Task with its Points, and the answer given against the answer key. Without an answer, only the answer key. */
+function Feedback({ question, answer }: { question: PerformanceBasedQuestion; answer?: TaskAnswers }) {
   const headingId = useId()
 
   return (
@@ -106,11 +109,15 @@ function Feedback({ question, answer = {} }: { question: PerformanceBasedQuestio
               <h2 id={`${headingId}-${position}`} className="font-medium">
                 Task {position + 1}: {task.prompt}
               </h2>
-              <p className="text-sm tabular-nums">
-                {pointsText({ pointsEarned: taskScore(task, answer), pointsAvailable: parts(task) })}
-              </p>
-              {!(task.id in answer) && <p className="text-sm text-muted-foreground">You did not answer this Task.</p>}
-              <TaskFeedback question={task} answer={answer[task.id]} />
+              {answer && (
+                <p className="text-sm tabular-nums">
+                  {pointsText({ pointsEarned: taskScore(task, answer), pointsAvailable: parts(task) })}
+                </p>
+              )}
+              {answer && !(task.id in answer) && (
+                <p className="text-sm text-muted-foreground">You did not answer this Task.</p>
+              )}
+              <TaskFeedback question={task} answer={answer?.[task.id]} />
             </section>
           </li>
         )

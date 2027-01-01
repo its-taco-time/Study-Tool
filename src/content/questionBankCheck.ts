@@ -8,7 +8,7 @@
 import { type ImageText, type InteractionCheck, interactionChecks } from './interactionChecks.ts'
 import type { ExamFile } from './library'
 import type { Interaction, Question } from './questions'
-import { isCount, isPositive, isRecord, isText, isTextList } from './shapes.ts'
+import { isCount, isPositive, isRecord, isText, isTextList, repeated } from './shapes.ts'
 
 export interface ContentProblem {
   /** The content file, as given to the check. */
@@ -290,9 +290,4 @@ function parse(text: string): { content?: unknown; problem?: string } {
   } catch (error) {
     return { problem: `is not valid JSON (${(error as Error).message})` }
   }
-}
-
-/** The values that are in the list more than once, each given once. */
-function repeated(values: string[]): string[] {
-  return [...new Set(values.filter((value, index) => values.indexOf(value) !== index))]
 }

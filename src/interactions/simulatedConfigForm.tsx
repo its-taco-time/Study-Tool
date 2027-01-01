@@ -14,12 +14,23 @@ type FieldValues = Record<string, FieldValue>
 export const simulatedConfigForm: InteractionType<SimulatedConfigForm, FieldValues> = {
   Answering,
   Feedback,
-  fits: (_, answer) =>
-    isRecord(answer) && Object.values(answer).every((value) => typeof value === 'string' || typeof value === 'boolean'),
+  // A field added or removed since is no problem, but the others must still take what they were given.
+  fits: (question, answer) => {
+    if (!isRecord(answer)) return false
+    const given = question.fields.filter((field) => field.id in answer)
+    return given.length > 0 && given.every((field) => canHold(field, answer[field.id]))
+  },
   // Like a real settings screen, the form can be saved at any time, even with fields left empty.
   isComplete: () => true,
   parts: (question) => question.answer.length,
   score: (question, answer) => question.answer.filter((setting) => isCorrect(setting, answer[setting.field])).length,
+}
+
+function canHold(field: ConfigField, value: unknown) {
+  if (field.type === 'toggle') return typeof value === 'boolean'
+  if (field.type === 'text') return typeof value === 'string'
+  // A dropdown holds empty text until the learner picks an option.
+  return value === '' || field.options.some((option) => option.id === value)
 }
 
 function Answering({ question, initialAnswer, onChange, onSubmit }: AnsweringProps<SimulatedConfigForm, FieldValues>) {

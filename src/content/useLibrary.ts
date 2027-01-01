@@ -1,6 +1,6 @@
 import { createContext, use } from 'react'
 import { useParams } from 'react-router'
-import type { Certification, Domain, Exam, Library } from './library'
+import { type Certification, type Domain, type Exam, findExam, type Library } from './library'
 
 export const LibraryContext = createContext<Library | null>(null)
 
@@ -18,8 +18,7 @@ export function useRouteContent(): {
 } {
   const { certificationId, examCode, domainNumber } = useParams()
   const library = useLibrary()
-  const certification = library.certifications.find((c) => c.id === certificationId)
-  const exam = certification?.exams.find((e) => e.code === examCode)
+  const { certification, exam } = findExam(library, certificationId, examCode)
   const domain = exam?.domains.find((d) => d.number === domainNumber)
   return { certification, exam, domain }
 }

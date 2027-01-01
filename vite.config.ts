@@ -30,7 +30,7 @@ function questionBankCheck(): Plugin {
 
 /**
  * Makes the app installable and fully usable offline. The service worker pre-caches every built
- * file, which includes the whole Question Bank (it is bundled into the JavaScript). A new version
+ * file that the app uses, which includes the whole Question Bank (it is bundled into the JavaScript). A new version
  * waits until the learner accepts the update prompt.
  */
 function offlineApp() {

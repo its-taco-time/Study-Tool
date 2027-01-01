@@ -274,10 +274,15 @@ test('a Question is asked again if an app update changed how it is answered', as
     explanation: 'It needs a push.',
     tasks: [{ id: 'push', type: 'single-answer-choice', prompt: 'What now?', options: [{ id: 'a', text: 'Push it' }, { id: 'b', text: 'Wait', explanation: 'No.' }], answer: 'a' }],
   }
+  const second = renderApp({ library })
+  await second.user.click(within(await resumeOffer()).getByRole('button', { name: 'Resume' }))
+  expect(await screen.findByText('A widget has stopped.')).toBeInTheDocument()
+  await answer(second.user, 'Push it')
+  second.unmount()
+
   const { user } = renderApp({ library })
   await user.click(within(await resumeOffer()).getByRole('button', { name: 'Resume' }))
-  expect(await screen.findByText('A widget has stopped.')).toBeInTheDocument()
-  await answer(user, 'Push it')
+  await findFeedback()
   await user.click(screen.getByRole('button', { name: 'End Practice' }))
   // The earlier answer was to another form of the same Question, so it is not counted as well.
   expect(await screen.findByText('1 Question answered')).toBeInTheDocument()
