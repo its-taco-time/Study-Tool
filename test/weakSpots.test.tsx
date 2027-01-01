@@ -31,7 +31,7 @@ async function practise(user: User, number: string, option: 'Right' | 'Wrong') {
   await user.click(await screen.findByRole('link', { name: 'Subject Exam' }))
 }
 
-test('one button practises the three lowest-scoring Objectives', async () => {
+test('one button practises the three lowest-Mastery Objectives', async () => {
   const { user } = renderApp({ library: fiveObjectives() })
   await openExam(user)
   await practise(user, '1.1', 'Right')

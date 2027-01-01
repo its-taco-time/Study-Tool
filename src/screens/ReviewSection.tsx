@@ -2,7 +2,7 @@ import { Link } from 'react-router'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import type { Certification, Exam } from '@/content/library'
-import { itemsInScope } from '@/practice/practiceScope'
+import { itemsInScope, practiceItems } from '@/practice/practiceScope'
 import { weakSpots } from '@/progress/progress'
 import { missedQuestions } from '@/review/missedQuestions'
 import type { Attempt } from '@/storage/learnerStore'
@@ -25,7 +25,8 @@ export function ReviewSection({
   if (!attempts.some((attempt) => inExam.has(attempt.questionId))) return null
 
   const missed = missedQuestions(attempts).filter((question) => inExam.has(question.questionId))
-  const due = missed.filter((question) => question.daysLeft === 0).length
+  // Counted as the session picks them, so the button never promises more or fewer.
+  const due = practiceItems(exam, { domains: [], objectives: [], review: true }, attempts).length
   const waiting = missed.filter((question) => question.daysLeft > 0)
   const weak = weakSpots(exam, attempts)
   const returnHere: PracticeLinkState = { returnTo: paths.exam(certification, exam) }
