@@ -9,6 +9,7 @@ import { PageHeader } from './PageHeader'
 import { paths, trailTo } from './paths'
 import { percent } from './percent'
 import { ProgressGraph } from './ProgressGraph'
+import { ProgressSummary } from './ProgressSummary'
 import { SavedDataUnavailable } from './SavedDataUnavailable'
 
 /** How the learner's answers on one Exam have gone over time, and what they are doing well in. */
@@ -56,7 +57,7 @@ export function ProgressScreen() {
               <Card>
                 <CardContent>
                   <ul className="flex flex-col divide-y">
-                    {strong.map(({ domain, objective, mastery }) => (
+                    {strong.map(({ domain, objective, progress }) => (
                       <li key={objective.number} className="flex items-baseline gap-3 py-3 first:pt-0 last:pb-0">
                         <Badge variant="secondary" className="shrink-0 font-mono">
                           {objective.number}
@@ -68,7 +69,7 @@ export function ProgressScreen() {
                           >
                             {objective.text}
                           </Link>
-                          <span className="text-sm text-muted-foreground tabular-nums">Mastery {percent(mastery)}</span>
+                          <ProgressSummary progress={progress} />
                         </div>
                       </li>
                     ))}

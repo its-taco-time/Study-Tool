@@ -89,4 +89,5 @@ test('an Objective shows as doing well from 80% Mastery over at least 3 Attempts
   const [row] = await within(await screen.findByRole('region', { name: 'Doing well' })).findAllByRole('listitem')
   expect(row).toHaveTextContent('1.1')
   expect(row).toHaveTextContent('Mastery 100%')
+  expect(row).toHaveTextContent('Coverage 100%')
 })

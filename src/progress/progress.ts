@@ -52,7 +52,7 @@ export function examProgress(exam: Exam, attempts: Attempt[]): Progress {
 export interface Strength {
   domain: Domain
   objective: Objective
-  mastery: number
+  progress: Progress
 }
 
 /** The Exam's Objectives the learner is doing well in, highest Mastery first. */
@@ -62,12 +62,12 @@ export function strengths(exam: Exam, attempts: Attempt[]): Strength[] {
       domain.objectives.map((objective) => ({
         domain,
         objective,
-        mastery: objectiveProgress(objective, attempts).mastery ?? 0,
+        progress: objectiveProgress(objective, attempts),
         attempted: attemptsOn(objective, attempts).length,
       })),
     )
-    .filter((each) => each.attempted >= STRONG_ATTEMPTS && each.mastery >= STRONG_MASTERY)
-    .sort((a, b) => b.mastery - a.mastery)
+    .filter((each) => each.attempted >= STRONG_ATTEMPTS && wholePercent(each.progress) >= STRONG_MASTERY * 100)
+    .sort((a, b) => wholePercent(b.progress) - wholePercent(a.progress))
 }
 
 /** The Points from one day's Attempts. */
@@ -78,6 +78,9 @@ export interface Day {
   pointsAvailable: number
 }
 
+/** Mastery as the learner reads it, so that a figure shown as 80% counts as 80%. */
+const wholePercent = ({ mastery = 0 }: Progress) => Math.round(mastery * 100)
+
 /** Points on each day the learner answered this Exam's Questions, from Attempts given oldest first. */
 export function dailyPoints(exam: Exam, attempts: Attempt[]): Day[] {
   const objectives = exam.domains.flatMap((domain) => domain.objectives)
@@ -86,7 +89,9 @@ export function dailyPoints(exam: Exam, attempts: Attempt[]): Day[] {
   for (const attempt of attempts) {
     if (!onExam.has(attempt.questionId)) continue
     const day = new Date(attempt.answeredAt).setHours(0, 0, 0, 0)
-    days.set(day, [...(days.get(day) ?? []), attempt])
+    const onDay = days.get(day)
+    if (onDay) onDay.push(attempt)
+    else days.set(day, [attempt])
   }
   return [...days].map(([day, onDay]) => ({ date: new Date(day), ...totalPoints(onDay) }))
 }

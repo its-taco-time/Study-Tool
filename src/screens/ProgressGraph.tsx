@@ -2,14 +2,11 @@ import { useState } from 'react'
 import type { Day } from '@/progress/progress'
 import { percent } from './percent'
 
-/** The graph shows no more days than this, so that each one can still be tapped on a phone. */
-const DAYS_SHOWN = 60
-/** Beyond this many days, only the chosen day keeps its dot, so that dots do not run together. */
-const DOTTED_DAYS = 31
+/** The graph shows no more days than this, so that the dots do not run together on a phone. */
+const DAYS_SHOWN = 30
 
 const GRIDLINES = [1, 0.5, 0]
 
-const shortDate = (date: Date) => date.toLocaleDateString(undefined, { day: 'numeric', month: 'short' })
 const share = (day: Day) => day.pointsEarned / day.pointsAvailable
 
 /**
@@ -21,6 +18,9 @@ export function ProgressGraph({ days }: { days: Day[] }) {
   const [chosen, setChosen] = useState<number>()
   const selected = chosen ?? shown.length - 1
   const day = shown[selected]!
+  // The year is only worth its space once the days fall in more than one.
+  const year = days[0]!.date.getFullYear() === days.at(-1)!.date.getFullYear() ? undefined : 'numeric'
+  const shortDate = (date: Date) => date.toLocaleDateString(undefined, { day: 'numeric', month: 'short', year })
   const x = (index: number) => ((index + 0.5) / shown.length) * 100
 
   return (
@@ -68,20 +68,18 @@ export function ProgressGraph({ days }: { days: Day[] }) {
                 <button
                   key={each.date.getTime()}
                   type="button"
-                  className="relative h-full min-w-0 flex-1 cursor-pointer rounded-sm outline-none focus-visible:bg-muted/60"
+                  className="relative h-full min-w-0 flex-1 cursor-pointer rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   aria-label={`${shortDate(each.date)}: ${percent(share(each))} correct, ${each.pointsEarned} of ${each.pointsAvailable} Points`}
                   aria-pressed={index === selected}
                   onClick={() => setChosen(index)}
                   onFocus={() => setChosen(index)}
                   onPointerEnter={() => setChosen(index)}
                 >
-                  {(shown.length <= DOTTED_DAYS || index === selected) && (
-                    <span
-                      aria-hidden
-                      className={`absolute left-1/2 -translate-x-1/2 translate-y-1/2 rounded-full bg-current ring-2 ring-card ${index === selected ? 'size-3' : 'size-2'}`}
-                      style={{ bottom: percent(share(each)) }}
-                    />
-                  )}
+                  <span
+                    aria-hidden
+                    className={`absolute left-1/2 -translate-x-1/2 translate-y-1/2 rounded-full bg-current ring-2 ring-card ${index === selected ? 'size-3' : 'size-2'}`}
+                    style={{ bottom: percent(share(each)) }}
+                  />
                 </button>
               ))}
             </div>
@@ -94,7 +92,7 @@ export function ProgressGraph({ days }: { days: Day[] }) {
       </div>
 
       <p className="text-sm text-muted-foreground">
-        Each point is one day you answered Questions
+        Each dot is one day you answered Questions
         {days.length > DAYS_SHOWN && `. The graph shows your last ${DAYS_SHOWN} days`}.
       </p>
 
