@@ -19,7 +19,7 @@ import {
 import type { Question } from '@/content/questions'
 import { answerFits, interactionTypeFor, scoreAnswer } from '@/interactions'
 import { type Points, totalPoints } from '@/scoring/points'
-import type { ScoredQuestion, UnfinishedMockExam } from '@/storage/learnerStore'
+import type { NewAttempt, NewMockExamRecord, ScoredQuestion, UnfinishedMockExam } from '@/storage/learnerStore'
 
 /** How big a Mock Exam the Question Bank allows. */
 export interface MockExamPlan {
@@ -91,6 +91,58 @@ export interface MockExamSession {
 
 export function newMockExam(exam: Exam, sessionId: string): MockExamSession {
   return { sessionId, questions: drawMockExam(exam), progress: { position: 0, answers: [], marked: [], timeUsed: 0 } }
+}
+
+/** The Exam's time limit, in milliseconds. */
+export const timeLimitOf = (exam: ExamOutline) => exam.timeLimitMinutes * 60_000
+
+/** The answers with this one in place of any earlier one to the same Question. The latest change comes last. */
+export function answersWith(
+  answers: AnswerSoFar[],
+  question: Question,
+  answer: unknown,
+  complete: boolean,
+): AnswerSoFar[] {
+  const others = answers.filter((given) => given.question.id !== question.id)
+  return [...others, { question, answer, complete, answeredAt: new Date().toISOString() }]
+}
+
+/** How far the learner is, as it is saved so the Mock Exam can be resumed. `resumableMockExam` reads it back. */
+export function savedMockExam(
+  certification: Certification,
+  exam: ExamOutline,
+  { sessionId, questions }: Pick<MockExamSession, 'sessionId' | 'questions'>,
+  { position, answers, marked, timeUsed }: MockExamProgress,
+): UnfinishedMockExam {
+  return {
+    sessionId,
+    certificationId: certification.id,
+    examCode: exam.code,
+    questionIds: questions.map((question) => question.id),
+    marked,
+    answers: answers.map(({ question, ...given }) => ({ questionId: question.id, ...given })),
+    position,
+    timeUsed,
+  }
+}
+
+/** What a finished Mock Exam records: its result, and an Attempt for each answered Question. An unanswered one is not an Attempt, so it does not affect progress. */
+export function mockExamSubmission(
+  exam: Exam,
+  { sessionId, questions }: Pick<MockExamSession, 'sessionId' | 'questions'>,
+  answers: MockExamAnswer[],
+  timedOut: boolean,
+): { record: NewMockExamRecord; attempts: NewAttempt[] } {
+  return {
+    record: { sessionId, examCode: exam.code, questions: scoreMockExam(exam, questions, answers), timedOut },
+    attempts: answers.map(({ question, answer, answeredAt }) => ({
+      questionId: question.id,
+      answer,
+      answeredAt,
+      ...scoreAnswer(question, answer),
+      sessionId,
+    })),
+  }
 }
 
 /** An unfinished Mock Exam, matched to the Library's content. */

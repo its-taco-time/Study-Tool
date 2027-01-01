@@ -1,7 +1,7 @@
 import { screen, within } from '@testing-library/react'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import { loadLibrary } from '@/content/library'
-import { follow } from './learner'
+import { follow, startMockExamAt } from './learner'
 import { renderApp, type User } from './renderApp'
 
 const ALT = 'Diagram of a widget'
@@ -199,8 +199,7 @@ test('hotspots work as Tasks, and keep their marks when the learner goes back', 
 
 test('the Mock Exam review of an unanswered hotspot shows the correct place', async () => {
   const { user } = renderApp({ library: libraryWith(findSprocket) })
-  await follow(user, 'Hotspot Certification', 'Hotspot Subject', 'Mock Exam')
-  await user.click(await screen.findByRole('button', { name: 'Start Mock Exam' }))
+  await startMockExamAt(user, 'Hotspot Certification', 'Hotspot Subject', 'Mock Exam')
   await user.click(screen.getByRole('button', { name: 'Review answers' }))
   await user.click(screen.getByRole('button', { name: 'Submit Mock Exam' }))
   await user.click(await screen.findByText('1. Click the sprocket.'))
@@ -227,8 +226,7 @@ test('arrow keys with Alt are left to the browser', async () => {
 
 test('a resumed Mock Exam keeps the marks and scores them', async () => {
   const { user, unmount } = renderApp({ library: libraryWith(findBoth) })
-  await follow(user, 'Hotspot Certification', 'Hotspot Subject', 'Mock Exam')
-  await user.click(await screen.findByRole('button', { name: 'Start Mock Exam' }))
+  await startMockExamAt(user, 'Hotspot Certification', 'Hotspot Subject', 'Mock Exam')
   await press(user, ON_SPROCKET)
   unmount()
 

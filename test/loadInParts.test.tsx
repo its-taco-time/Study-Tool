@@ -2,7 +2,7 @@ import { screen, within } from '@testing-library/react'
 import { expect, test, vi } from 'vitest'
 import { loadLibraryInParts } from '@/content/library'
 import { openLearnerStore } from '@/storage/learnerStore'
-import { answer, findFeedback, follow } from './learner'
+import { answer, findFeedback, follow, startMockExamAt } from './learner'
 import { renderApp } from './renderApp'
 
 const outlineFiles = import.meta.glob(['./content/*/certification.json', './content/*/*/exam.json'], {
@@ -83,8 +83,7 @@ test('a Report shows its Question, whichever Exam holds it', async () => {
 test('a Mock Exam that could not be loaded is not replaced by a new one', async () => {
   vi.spyOn(console, 'error').mockImplementation(() => {})
   const first = renderApp({ library: libraryInParts().library })
-  await follow(first.user, 'Example Certification', 'Example Exam One', 'Mock Exam')
-  await first.user.click(await screen.findByRole('button', { name: 'Start Mock Exam' }))
+  await startMockExamAt(first.user, 'Example Certification', 'Example Exam One', 'Mock Exam')
   await screen.findByRole('timer')
   first.unmount()
 

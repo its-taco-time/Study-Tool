@@ -1,11 +1,12 @@
 import { Link } from 'react-router'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
-import { type Certification, type Exam, questionsIn } from '@/content/library'
+import type { Certification, Exam } from '@/content/library'
 import { WHOLE_EXAM } from '@/practice/practiceScope'
-import { weakSpots } from '@/progress/progress'
+import { attemptsOn, weakSpots } from '@/progress/progress'
 import { missedQuestions } from '@/review/missedQuestions'
 import type { Attempt } from '@/storage/learnerStore'
+import { countText } from './countText'
 import { paths } from './paths'
 import type { PracticeLinkState } from './PracticeScreen'
 import { percent } from './percent'
@@ -20,15 +21,15 @@ export function ReviewSection({
   exam: Exam
   attempts: Attempt[]
 }) {
-  const inExam = new Set(questionsIn(exam).map((question) => question.id))
+  const ofExam = attemptsOn(exam, attempts)
   // A new learner has nothing to review.
-  if (!attempts.some((attempt) => inExam.has(attempt.questionId))) return null
+  if (ofExam.length === 0) return null
 
-  const missed = missedQuestions(attempts).filter((question) => inExam.has(question.questionId))
+  const missed = missedQuestions(ofExam)
   const waiting = missed.filter((question) => question.daysLeft > 0)
   // The rest are due, and are what a mistake review serves.
   const due = missed.length - waiting.length
-  const weak = weakSpots(exam, attempts)
+  const weak = weakSpots(exam, ofExam)
   const returnHere: PracticeLinkState = { returnTo: paths.exam(certification, exam) }
 
   return (
@@ -42,14 +43,14 @@ export function ReviewSection({
             {due > 0 && (
               <Button asChild>
                 <Link to={paths.practice(certification, exam, { ...WHOLE_EXAM, review: true })} state={returnHere}>
-                  Review {missedText(due)}
+                  Review {countText(due, 'missed Question')}
                 </Link>
               </Button>
             )}
             {waiting.length > 0 && (
               <p className="text-sm text-muted-foreground">
-                {missedText(waiting.length)} {waiting.length === 1 ? 'comes' : 'come'} back later. The next is due in{' '}
-                {days(Math.min(...waiting.map((question) => question.daysLeft)))}.
+                {countText(waiting.length, 'missed Question')} {waiting.length === 1 ? 'comes' : 'come'} back later. The
+                next is due in {countText(Math.min(...waiting.map((question) => question.daysLeft)), 'day')}.
               </p>
             )}
             {missed.length === 0 && <p className="text-sm text-muted-foreground">No missed Questions to review.</p>}
@@ -85,12 +86,4 @@ export function ReviewSection({
       </Card>
     </section>
   )
-}
-
-function missedText(count: number) {
-  return `${count} missed Question${count === 1 ? '' : 's'}`
-}
-
-function days(count: number) {
-  return `${count} day${count === 1 ? '' : 's'}`
 }

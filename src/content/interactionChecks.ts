@@ -4,7 +4,7 @@
  * Keep this module free of browser and Vite APIs: the build runs it from vite.config.ts.
  */
 
-import { initialValue, isCorrect } from './configSettings.ts'
+import { initialValue, isCorrect, valueMismatch } from './configSettings.ts'
 import type {
   ConfigField,
   ConfigSetting,
@@ -319,13 +319,6 @@ function checkSettings(question: SimulatedConfigForm): string[] {
   }
 
   return problems
-}
-
-/** Why a field cannot hold a value, or undefined if it can. */
-function valueMismatch(field: ConfigField, value: unknown): string | undefined {
-  if (field.type === 'toggle') return typeof value === 'boolean' ? undefined : 'is not true or false'
-  if (field.type === 'text') return typeof value === 'string' ? undefined : 'is not text'
-  return field.options.some((option) => option.id === value) ? undefined : 'is not one of its options'
 }
 
 /** Checks a list of options, targets or items: each needs an ID and text, and IDs must not repeat. */

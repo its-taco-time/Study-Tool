@@ -18,6 +18,13 @@ export function isCorrect(setting: ConfigSetting, given: FieldValue | undefined)
   return trimmed(given) === trimmed(setting.value)
 }
 
+/** Why a field cannot hold a value, or undefined if it can. */
+export function valueMismatch(field: ConfigField, value: unknown): string | undefined {
+  if (field.type === 'toggle') return typeof value === 'boolean' ? undefined : 'is not true or false'
+  if (field.type === 'text') return typeof value === 'string' ? undefined : 'is not text'
+  return field.options.some((option) => option.id === value) ? undefined : 'is not one of its options'
+}
+
 function trimmed(value: FieldValue | undefined) {
   return typeof value === 'string' ? value.trim() : value
 }

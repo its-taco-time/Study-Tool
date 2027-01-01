@@ -1,7 +1,7 @@
 import { useId, useState } from 'react'
 import { cn } from 'cn'
 import { Button } from '@/components/ui/button'
-import { initialValue, isCorrect, type FieldValue } from '@/content/configSettings'
+import { initialValue, isCorrect, type FieldValue, valueMismatch } from '@/content/configSettings'
 import type { ConfigField, SimulatedConfigForm } from '@/content/questions'
 import { isRecord } from '@/content/shapes'
 import type { AnsweringProps, InteractionType } from './interactionType'
@@ -27,10 +27,8 @@ export const simulatedConfigForm: InteractionType<SimulatedConfigForm, FieldValu
 }
 
 function canHold(field: ConfigField, value: unknown) {
-  if (field.type === 'toggle') return typeof value === 'boolean'
-  if (field.type === 'text') return typeof value === 'string'
   // A dropdown holds empty text until the learner picks an option.
-  return value === '' || field.options.some((option) => option.id === value)
+  return (field.type === 'dropdown' && value === '') || valueMismatch(field, value) === undefined
 }
 
 function Answering({ question, initialAnswer, onChange, onSubmit }: AnsweringProps<SimulatedConfigForm, FieldValues>) {

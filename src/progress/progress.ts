@@ -83,10 +83,8 @@ const wholePercent = ({ mastery = 0 }: Progress) => Math.round(mastery * 100)
 
 /** Points on each day the learner answered this Exam's Questions, from Attempts given oldest first. */
 export function dailyPoints(exam: Exam, attempts: Attempt[]): Day[] {
-  const onExam = new Set(questionsIn(exam).map((question) => question.id))
   const days = new Map<number, Attempt[]>()
-  for (const attempt of attempts) {
-    if (!onExam.has(attempt.questionId)) continue
+  for (const attempt of attemptsOn(exam, attempts)) {
     const day = new Date(attempt.answeredAt).setHours(0, 0, 0, 0)
     const onDay = days.get(day)
     if (onDay) onDay.push(attempt)
@@ -134,7 +132,9 @@ function tally(objective: Objective, attempts: Attempt[]): Tally {
   }
 }
 
-function attemptsOn(objective: Objective, attempts: Attempt[]): Attempt[] {
-  const questionIds = new Set(objective.questions.map((question) => question.id))
+/** The Attempts on the Questions of an Objective or a whole Exam. */
+export function attemptsOn(part: Objective | Exam, attempts: Attempt[]): Attempt[] {
+  const questions = 'questions' in part ? part.questions : questionsIn(part)
+  const questionIds = new Set(questions.map((question) => question.id))
   return attempts.filter((attempt) => questionIds.has(attempt.questionId))
 }

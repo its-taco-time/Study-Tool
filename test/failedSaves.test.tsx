@@ -1,7 +1,7 @@
 import { screen, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import { openLearnerStore } from '@/storage/learnerStore'
-import { answer, follow } from './learner'
+import { answer, follow, startMockExamAt } from './learner'
 import { libraryWith, rightOrWrong } from './libraries'
 import { renderApp } from './renderApp'
 
@@ -44,8 +44,7 @@ test('the learner is told when an answer in Practice could not be saved, until o
 
 test('the learner is told when a Mock Exam could not be saved, and still sees the result', async () => {
   const { user } = renderApp({ library: library() })
-  await follow(user, 'Full Certification', 'Full Subject', 'Mock Exam')
-  await user.click(await screen.findByRole('button', { name: 'Start Mock Exam' }))
+  await startMockExamAt(user, 'Full Certification', 'Full Subject', 'Mock Exam')
   await answer(user, 'Right')
   await answer(user, 'Right')
   fillDevice()

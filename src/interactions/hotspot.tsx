@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button'
 import type { Hotspot, HotspotImage, HotspotRegion } from '@/content/questions'
 import { isRecord } from '@/content/shapes'
 import type { AnsweringProps, InteractionType } from './interactionType'
+import { ScoredRow } from './scoredRow'
 
 /** A place the learner marked, in whole units of the image's size, measured from its top left. */
 interface Mark {
@@ -199,13 +200,7 @@ function Feedback({ question, answer }: { question: Hotspot; answer?: Mark[] }) 
 
       <ul className="flex flex-col gap-2" aria-label="Correct places">
         {regions.map((region, index) => (
-          <li
-            key={region.id}
-            className={cn(
-              'flex flex-wrap items-center gap-2 rounded-lg border p-3',
-              isFound(region) ? 'border-primary' : 'border-destructive',
-            )}
-          >
+          <ScoredRow key={region.id} isCorrect={!!isFound(region)} className="flex-wrap items-center gap-2">
             <span className="font-medium text-muted-foreground">{regionLetter(index)}.</span>
             <span>{region.text}</span>
             {answer && (
@@ -213,7 +208,7 @@ function Feedback({ question, answer }: { question: Hotspot; answer?: Mark[] }) 
                 {isFound(region) ? 'Found' : 'Not found'}
               </Badge>
             )}
-          </li>
+          </ScoredRow>
         ))}
       </ul>
     </div>

@@ -1,5 +1,5 @@
 import { useLocation, useNavigate } from 'react-router'
-import type { ResumableMockExam } from '@/mockExam/mockExam'
+import { type ResumableMockExam, timeLimitOf } from '@/mockExam/mockExam'
 import { clock } from '@/mockExam/stopwatch'
 import { paths } from './paths'
 import { ResumeCard } from './ResumeCard'
@@ -34,7 +34,7 @@ export function UnfinishedMockExamCard({
       description={
         <>
           {exam.name}. Question {progress.position + 1} of {questions.length}, with{' '}
-          {clock(exam.timeLimitMinutes * 60_000 - progress.timeUsed)} left.
+          {clock(timeLimitOf(exam) - progress.timeUsed)} left.
         </>
       }
       onResume={resume}
