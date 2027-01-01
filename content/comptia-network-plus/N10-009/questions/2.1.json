@@ -1,0 +1,313 @@
+{
+  "questions": [
+    {
+      "id": "N10-009-2.1-001",
+      "objective": "2.1",
+      "type": "single-answer-choice",
+      "prompt": "A router has three routes that match the destination 10.5.5.9: 10.0.0.0/8, 10.5.0.0/16 and 10.5.5.0/24. Which route does it use?",
+      "options": [
+        {"id": "a", "text": "10.5.5.0/24, because it has the longest prefix"},
+        {"id": "b", "text": "All three, because each of them matches the packet", "explanation": "Routers share traffic only between routes with the same prefix, not between these three."},
+        {"id": "c", "text": "10.0.0.0/8, because it covers the most addresses", "explanation": "A wide route is less specific, so it is used only when no better match exists."},
+        {"id": "d", "text": "10.5.0.0/16, because it is in the middle of the list", "explanation": "The position in the list does not matter."}
+      ],
+      "answer": "a",
+      "explanation": "A router always chooses the most specific match, which is the route with the longest prefix. It does this before it compares anything else."
+    },
+    {
+      "id": "N10-009-2.1-002",
+      "objective": "2.1",
+      "type": "ordering",
+      "prompt": "A Cisco router learns the same network in several ways. Put the sources in order of default trust, from most trusted to least trusted.",
+      "items": [
+        {"id": "a", "text": "External BGP"},
+        {"id": "b", "text": "OSPF"},
+        {"id": "c", "text": "Directly connected"},
+        {"id": "d", "text": "Static route"},
+        {"id": "e", "text": "EIGRP (internal)"}
+      ],
+      "answer": ["c", "d", "a", "e", "b"],
+      "explanation": "The default administrative distances are 0 for connected, 1 for static, 20 for external BGP, 90 for internal EIGRP and 110 for OSPF. The lowest value is the most trusted."
+    },
+    {
+      "id": "N10-009-2.1-003",
+      "objective": "2.1",
+      "type": "matching",
+      "prompt": "Match each routing protocol or route type to its description.",
+      "options": [
+        {"id": "a", "text": "EIGRP"},
+        {"id": "b", "text": "Static route"},
+        {"id": "c", "text": "OSPF"},
+        {"id": "d", "text": "BGP"}
+      ],
+      "targets": [
+        {"id": "1", "text": "Exchanges routes between autonomous systems on the internet"},
+        {"id": "2", "text": "Open link-state protocol that uses cost and areas"},
+        {"id": "3", "text": "Uses bandwidth and delay, and was first made by Cisco"},
+        {"id": "4", "text": "Typed in by an administrator and does not change by itself"}
+      ],
+      "answer": [
+        {"target": "1", "option": "d"},
+        {"target": "2", "option": "c"},
+        {"target": "3", "option": "a"},
+        {"target": "4", "option": "b"}
+      ],
+      "explanation": "BGP joins autonomous systems. OSPF is a link-state protocol with a cost metric, and EIGRP uses bandwidth and delay. A static route stays until an administrator changes it."
+    },
+    {
+      "id": "N10-009-2.1-004",
+      "objective": "2.1",
+      "type": "single-answer-choice",
+      "prompt": "An office has 200 PCs with private addresses and one public IPv4 address. All the PCs must use the internet at the same time. What should the router do?",
+      "options": [
+        {"id": "a", "text": "Static one-to-one NAT", "explanation": "One-to-one NAT needs a public address for each PC."},
+        {"id": "b", "text": "Port address translation"},
+        {"id": "c", "text": "Route summarisation", "explanation": "Summarisation joins several routes into one. It does not change addresses."},
+        {"id": "d", "text": "Inter-VLAN routing", "explanation": "This passes traffic between VLANs. It does not give private hosts a public address."}
+      ],
+      "answer": "b",
+      "explanation": "PAT gives each connection a different source port on the one public address. Many hosts can then share that address."
+    },
+    {
+      "id": "N10-009-2.1-005",
+      "objective": "2.1",
+      "type": "single-answer-choice",
+      "prompt": "Two routers share the address 10.1.1.1, which PCs use as their default gateway. When one router fails, the other takes over and the PCs need no change. What gives this service?",
+      "options": [
+        {"id": "a", "text": "A dynamic routing protocol such as OSPF", "explanation": "OSPF shares routes between routers. PCs with a fixed gateway do not use it."},
+        {"id": "b", "text": "A DHCP relay agent on each router", "explanation": "A relay passes on DHCP requests. It does not move a gateway address."},
+        {"id": "c", "text": "A first hop redundancy protocol"},
+        {"id": "d", "text": "A spanning tree protocol on each switch", "explanation": "Spanning tree stops layer 2 loops. It does not share a gateway address."}
+      ],
+      "answer": "c",
+      "explanation": "An FHRP, such as VRRP or HSRP, lets routers share a virtual IP address. If the active router fails, a standby router answers for that address."
+    },
+    {
+      "id": "N10-009-2.1-006",
+      "objective": "2.1",
+      "type": "single-answer-choice",
+      "prompt": "A router has one physical port to a switch. It must route between VLANs 10, 20 and 30 through this port. What should the engineer configure on the router?",
+      "options": [
+        {"id": "a", "text": "Three static routes, each with a different metric", "explanation": "Static routes need interfaces in those VLANs first."},
+        {"id": "b", "text": "Three default routes, each to a different VLAN gateway", "explanation": "Default routes do not put the router in the VLANs."},
+        {"id": "c", "text": "Three loopback addresses, each in its own subnet", "explanation": "Loopback interfaces are not attached to the VLANs on the switch."},
+        {"id": "d", "text": "Three subinterfaces, each with an 802.1Q tag"}
+      ],
+      "answer": "d",
+      "explanation": "This design is called router on a stick. Each subinterface handles one VLAN tag and has the gateway address for that VLAN."
+    },
+    {
+      "id": "N10-009-2.1-007",
+      "objective": "2.1",
+      "type": "single-answer-choice",
+      "prompt": "What is the purpose of a default route?",
+      "options": [
+        {"id": "a", "text": "It replaces the routing table after a restart", "explanation": "The default route is one entry in the table, not a copy of the table."},
+        {"id": "b", "text": "It gives the lowest metric to a busy network", "explanation": "The default route does not change metrics."},
+        {"id": "c", "text": "It carries packets for the router's own interfaces", "explanation": "Connected routes describe the router's own networks."},
+        {"id": "d", "text": "It carries packets that match no other route"}
+      ],
+      "answer": "d",
+      "explanation": "The default route, 0.0.0.0/0, matches every address but is the least specific. The router uses it only when nothing else matches."
+    },
+    {
+      "id": "N10-009-2.1-008",
+      "objective": "2.1",
+      "type": "single-answer-choice",
+      "prompt": "A router learns 10.20.0.0/16 from OSPF and also from EIGRP. Both routes are valid. Which value does the router compare to choose between the two?",
+      "options": [
+        {"id": "a", "text": "Administrative distance"},
+        {"id": "b", "text": "Prefix length", "explanation": "Both routes have the same prefix, /16."},
+        {"id": "c", "text": "Hop count", "explanation": "OSPF and EIGRP do not use hop count as their metric."},
+        {"id": "d", "text": "Route metric", "explanation": "A metric compares routes from the same protocol. These come from two protocols."}
+      ],
+      "answer": "a",
+      "explanation": "Different protocols use different metrics, so the router cannot compare them. It uses administrative distance, and the lower value wins."
+    },
+    {
+      "id": "N10-009-2.1-009",
+      "objective": "2.1",
+      "type": "single-answer-choice",
+      "prompt": "A router learns two paths to the same network through OSPF. What does it use to choose between them?",
+      "options": [
+        {"id": "a", "text": "The newest route to arrive", "explanation": "The age of a route does not decide which path OSPF uses."},
+        {"id": "b", "text": "The highest port speed on the first router", "explanation": "OSPF adds the cost of the whole path, not only of the first link."},
+        {"id": "c", "text": "The fewest routers in the path", "explanation": "A count of routers is the method of RIP, not of OSPF."},
+        {"id": "d", "text": "The lowest total cost"}
+      ],
+      "answer": "d",
+      "explanation": "OSPF gives each link a cost based on bandwidth and adds the costs along the path. The path with the lowest total is used."
+    },
+    {
+      "id": "N10-009-2.1-010",
+      "objective": "2.1",
+      "type": "single-answer-choice",
+      "prompt": "A company connects to two internet providers and announces its own public address block to both. Which protocol does it need?",
+      "options": [
+        {"id": "a", "text": "OSPF", "explanation": "OSPF is for routes inside one organisation."},
+        {"id": "b", "text": "BGP"},
+        {"id": "c", "text": "VRRP", "explanation": "VRRP shares a gateway address on a LAN. It does not announce routes to providers."},
+        {"id": "d", "text": "EIGRP", "explanation": "EIGRP is for routes inside one organisation."}
+      ],
+      "answer": "b",
+      "explanation": "BGP exchanges routes between separate autonomous systems. A company that announces its own addresses to two providers normally uses it."
+    },
+    {
+      "id": "N10-009-2.1-011",
+      "objective": "2.1",
+      "type": "multiple-answer-choice",
+      "prompt": "A small branch has one router and one link to head office. Which TWO are good reasons to use a static route there?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "There is only one path, so it never has to choose"},
+        {"id": "b", "text": "It uses no bandwidth for routing updates"},
+        {"id": "c", "text": "It learns new networks at head office by itself", "explanation": "An administrator must add each static route by hand."},
+        {"id": "d", "text": "It finds a new path if the link fails", "explanation": "A plain static route does not adapt. A dynamic protocol does."},
+        {"id": "e", "text": "It shares its table with other routers at all times", "explanation": "Routers do not share static routes unless someone configures this."}
+      ],
+      "answer": ["a", "b"],
+      "explanation": "A static route is simple and sends no updates. With only one path, a dynamic protocol gives little benefit."
+    },
+    {
+      "id": "N10-009-2.1-012",
+      "objective": "2.1",
+      "type": "single-answer-choice",
+      "prompt": "A network administrator writes this on a router: ip route 0.0.0.0 0.0.0.0 203.0.113.1. What does it do?",
+      "options": [
+        {"id": "a", "text": "It sends traffic for unknown networks to 203.0.113.1"},
+        {"id": "b", "text": "It gives the address 203.0.113.1 to one router interface", "explanation": "An interface command sets an address. This command sets a next hop."},
+        {"id": "c", "text": "It blocks all the traffic that comes from 203.0.113.1", "explanation": "Blocking needs an access control list, not a route."},
+        {"id": "d", "text": "It changes private addresses to the address 203.0.113.1", "explanation": "Address translation needs NAT commands, not a route."}
+      ],
+      "answer": "a",
+      "explanation": "A route to 0.0.0.0 with mask 0.0.0.0 is the default route. The last address is the next hop."
+    },
+    {
+      "id": "N10-009-2.1-013",
+      "objective": "2.1",
+      "type": "single-answer-choice",
+      "prompt": "A mail server with the private address 10.0.0.25 must always appear on the internet as 198.51.100.25, in both directions. Which translation fits?",
+      "options": [
+        {"id": "a", "text": "Port address translation", "explanation": "PAT shares one address between many hosts. It does not keep one address for the server."},
+        {"id": "b", "text": "IPv6 to IPv4 tunnelling", "explanation": "Tunnelling carries one IP version in another. It does not translate this address."},
+        {"id": "c", "text": "Static NAT"},
+        {"id": "d", "text": "Dynamic NAT from a pool", "explanation": "A dynamic pool can give the server a different address each time."}
+      ],
+      "answer": "c",
+      "explanation": "Static NAT makes a fixed one-to-one link between a private and a public address. Hosts on the internet can then always reach the server at the same address."
+    },
+    {
+      "id": "N10-009-2.1-014",
+      "objective": "2.1",
+      "type": "single-answer-choice",
+      "prompt": "In a VRRP group, router A has priority 120 and router B has priority 100. Both work normally. Which router forwards the traffic that PCs send to the virtual IP address?",
+      "options": [
+        {"id": "a", "text": "Router B", "explanation": "Router B has the lower priority, so it is the backup."},
+        {"id": "b", "text": "Both, packet by packet", "explanation": "In one VRRP group, only the active (master) router forwards traffic for the virtual address."},
+        {"id": "c", "text": "Neither, until a fault occurs", "explanation": "The virtual address is always in use, not only after a fault."},
+        {"id": "d", "text": "Router A"}
+      ],
+      "answer": "d",
+      "explanation": "In VRRP, the router with the highest priority becomes the active router, which older documents call the master. The backup takes over only if the active router fails."
+    },
+    {
+      "id": "N10-009-2.1-015",
+      "objective": "2.1",
+      "type": "single-answer-choice",
+      "prompt": "An engineer sets up OSPF between two routers. What does a link-state protocol such as OSPF do?",
+      "options": [
+        {"id": "a", "text": "It sends its complete routing table to each neighbour every 30 seconds", "explanation": "This describes RIP, a distance-vector protocol."},
+        {"id": "b", "text": "It builds a map of the network and calculates the best paths"},
+        {"id": "c", "text": "It chooses paths by a list of the autonomous systems along the way", "explanation": "This describes BGP."},
+        {"id": "d", "text": "It waits until an administrator types in each remote network", "explanation": "This describes static routing."}
+      ],
+      "answer": "b",
+      "explanation": "OSPF routers share the state of their links. Each router then has the same map and works out the shortest paths for itself."
+    },
+    {
+      "id": "N10-009-2.1-016",
+      "objective": "2.1",
+      "type": "single-answer-choice",
+      "prompt": "An engineer adds a static route as a backup for an OSPF route on a Cisco router. The static route must be used only if OSPF loses the network. What should the engineer do?",
+      "options": [
+        {"id": "a", "text": "Give the static route a longer prefix than the OSPF route", "explanation": "The router always prefers the more specific route, so it would use the static route even while OSPF works."},
+        {"id": "b", "text": "Give the static route an administrative distance above 110"},
+        {"id": "c", "text": "Give the static route an administrative distance of 1", "explanation": "A distance of 1 is the default, and it would win over OSPF."},
+        {"id": "d", "text": "Give the static route the same next hop as the OSPF route", "explanation": "It would then fail together with the main path."}
+      ],
+      "answer": "b",
+      "explanation": "This is called a floating static route. OSPF has a distance of 110, so a static route with a higher value stays out of the table until OSPF loses the route."
+    },
+    {
+      "id": "N10-009-2.1-017",
+      "objective": "2.1",
+      "type": "performance-based",
+      "prompt": "An engineer sets up the router of a new branch. Its LAN is 10.20.0.0/24. It has one WAN link to head office and one link to an internet provider.",
+      "explanation": "A static route needs the network, its mask and the next hop. The route 0.0.0.0 with mask 0.0.0.0 is the default route and matches everything. PAT lets many hosts share one public address. When two routes match, the router uses the one with the longest prefix.",
+      "tasks": [
+        {
+          "id": "task-1",
+          "type": "simulated-config-form",
+          "prompt": "Add a static route on the branch router to the head office network, 10.10.0.0/16. The head office router is at 172.16.0.1 on the WAN link.",
+          "title": "Static route 1",
+          "fields": [
+            {"id": "net", "label": "Destination network", "type": "text"},
+            {"id": "mask", "label": "Subnet mask", "type": "dropdown", "options": [{"id": "a", "text": "0.0.0.0"}, {"id": "b", "text": "255.0.0.0"}, {"id": "c", "text": "255.255.0.0"}, {"id": "d", "text": "255.255.255.0"}]},
+            {"id": "hop", "label": "Next hop", "type": "text"}
+          ],
+          "answer": [
+            {"field": "net", "value": "10.10.0.0"},
+            {"field": "mask", "value": "c"},
+            {"field": "hop", "value": "172.16.0.1"}
+          ]
+        },
+        {
+          "id": "task-2",
+          "type": "simulated-config-form",
+          "prompt": "All other outside traffic must go to the internet provider at 203.0.113.1. Add one route for it.",
+          "title": "Static route 2",
+          "fields": [
+            {"id": "net", "label": "Destination network", "type": "text"},
+            {"id": "mask", "label": "Subnet mask", "type": "dropdown", "options": [{"id": "a", "text": "0.0.0.0"}, {"id": "b", "text": "255.0.0.0"}, {"id": "c", "text": "255.255.0.0"}, {"id": "d", "text": "255.255.255.0"}]},
+            {"id": "hop", "label": "Next hop", "type": "text"}
+          ],
+          "answer": [
+            {"field": "net", "value": "0.0.0.0"},
+            {"field": "mask", "value": "a"},
+            {"field": "hop", "value": "203.0.113.1"}
+          ]
+        },
+        {
+          "id": "task-3",
+          "type": "simulated-config-form",
+          "prompt": "The branch has one public address, 203.0.113.2, on the interface WAN1. All 40 PCs in 10.20.0.0/24 must share it for internet access. Set up the translation.",
+          "title": "Address translation",
+          "fields": [
+            {"id": "type", "label": "Type", "type": "dropdown", "options": [{"id": "a", "text": "Static NAT"}, {"id": "b", "text": "Dynamic NAT"}, {"id": "c", "text": "PAT (overload)"}]},
+            {"id": "in", "label": "Inside network", "type": "text"},
+            {"id": "mask", "label": "Inside mask", "type": "dropdown", "options": [{"id": "a", "text": "255.0.0.0"}, {"id": "b", "text": "255.255.0.0"}, {"id": "c", "text": "255.255.255.0"}]},
+            {"id": "out", "label": "Outside interface", "type": "dropdown", "options": [{"id": "a", "text": "LAN1"}, {"id": "b", "text": "WAN1"}, {"id": "c", "text": "WAN2"}]}
+          ],
+          "answer": [
+            {"field": "type", "value": "c"},
+            {"field": "in", "value": "10.20.0.0"},
+            {"field": "mask", "value": "c"},
+            {"field": "out", "value": "b"}
+          ]
+        },
+        {
+          "id": "task-4",
+          "type": "single-answer-choice",
+          "prompt": "The branch router now has both routes. A PC sends a packet to 10.10.7.9. Where does the router send it?",
+          "options": [
+            {"id": "a", "text": "To 172.16.0.1, because that route is more specific"},
+            {"id": "b", "text": "To 203.0.113.1, because that route was added last", "explanation": "The order in which routes are added does not matter."},
+            {"id": "c", "text": "To both next hops, because both routes match", "explanation": "The router uses only the longest matching prefix."},
+            {"id": "d", "text": "To neither, because 10.10.7.0 has no route of its own", "explanation": "The /16 route covers 10.10.7.9."}
+          ],
+          "answer": "a"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640" font-family="Arial, Helvetica, sans-serif">
+<rect x="0" y="0" width="1000" height="640" rx="0" fill="#fff" stroke="#fff" stroke-width="2"/>
+<rect x="30" y="30" width="300" height="260" rx="0" fill="#9ed8a0" stroke="#333" stroke-width="5"/>
+<text x="180.0" y="75" font-size="26" fill="#222" text-anchor="middle" font-weight="bold">Reception</text>
+<text x="180.0" y="262" font-size="26" fill="#222" text-anchor="middle" font-weight="normal">-52 dBm</text>
+<rect x="330" y="30" width="340" height="260" rx="0" fill="#9ed8a0" stroke="#333" stroke-width="5"/>
+<text x="500.0" y="75" font-size="26" fill="#222" text-anchor="middle" font-weight="bold">Sales</text>
+<text x="500.0" y="262" font-size="26" fill="#222" text-anchor="middle" font-weight="normal">-48 dBm</text>
+<rect x="670" y="30" width="300" height="260" rx="0" fill="#cfe8a0" stroke="#333" stroke-width="5"/>
+<text x="820.0" y="75" font-size="26" fill="#222" text-anchor="middle" font-weight="bold">Design</text>
+<text x="820.0" y="262" font-size="26" fill="#222" text-anchor="middle" font-weight="normal">-60 dBm</text>
+<rect x="30" y="290" width="300" height="260" rx="0" fill="#cfe8a0" stroke="#333" stroke-width="5"/>
+<text x="180.0" y="335" font-size="26" fill="#222" text-anchor="middle" font-weight="bold">Store room</text>
+<text x="180.0" y="522" font-size="26" fill="#222" text-anchor="middle" font-weight="normal">-63 dBm</text>
+<rect x="330" y="290" width="340" height="260" rx="0" fill="#cfe8a0" stroke="#333" stroke-width="5"/>
+<text x="500.0" y="335" font-size="26" fill="#222" text-anchor="middle" font-weight="bold">Kitchen</text>
+<text x="500.0" y="522" font-size="26" fill="#222" text-anchor="middle" font-weight="normal">-61 dBm</text>
+<rect x="670" y="290" width="300" height="260" rx="0" fill="#f0a8a0" stroke="#333" stroke-width="5"/>
+<text x="820.0" y="335" font-size="26" fill="#222" text-anchor="middle" font-weight="bold">Meeting room</text>
+<text x="820.0" y="522" font-size="26" fill="#222" text-anchor="middle" font-weight="normal">-84 dBm</text>
+<circle cx="180" cy="150" r="38" fill="#fff" stroke="#223" stroke-width="4"/>
+<text x="180" y="158" font-size="22" fill="#222" text-anchor="middle" font-weight="bold">AP 1</text>
+<circle cx="500" cy="150" r="38" fill="#fff" stroke="#223" stroke-width="4"/>
+<text x="500" y="158" font-size="22" fill="#222" text-anchor="middle" font-weight="bold">AP 2</text>
+<text x="500" y="605" font-size="24" fill="#333" text-anchor="middle" font-weight="normal">Signal strength measured in each room</text>
+</svg>

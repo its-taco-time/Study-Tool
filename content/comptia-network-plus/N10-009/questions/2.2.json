@@ -1,0 +1,329 @@
+{
+  "questions": [
+    {
+      "id": "N10-009-2.2-001",
+      "objective": "2.2",
+      "type": "single-answer-choice",
+      "prompt": "A port between two switches must carry traffic for VLANs 10, 20 and 30 on one cable. How should the administrator set the port?",
+      "options": [
+        {"id": "a", "text": "As a routed port with one IP address", "explanation": "A routed port works at layer 3 and does not carry VLANs between switches."},
+        {"id": "b", "text": "As a trunk port with 802.1Q tagging"},
+        {"id": "c", "text": "As a mirror port for the three VLANs", "explanation": "A mirror port copies traffic to a monitoring tool."},
+        {"id": "d", "text": "As an access port in VLAN 10", "explanation": "An access port carries one data VLAN only."}
+      ],
+      "answer": "b",
+      "explanation": "A trunk port carries many VLANs. The 802.1Q tag in each frame tells the other switch which VLAN the frame belongs to."
+    },
+    {
+      "id": "N10-009-2.2-002",
+      "objective": "2.2",
+      "type": "single-answer-choice",
+      "prompt": "A frame arrives on an 802.1Q trunk with no VLAN tag. Where does the switch put it?",
+      "options": [
+        {"id": "a", "text": "In every VLAN on the trunk", "explanation": "A frame belongs to one VLAN only."},
+        {"id": "b", "text": "In the management VLAN", "explanation": "Untagged frames do not go to the management VLAN because of its role."},
+        {"id": "c", "text": "In the native VLAN"},
+        {"id": "d", "text": "In the voice VLAN", "explanation": "The voice VLAN is for IP phones on access ports."}
+      ],
+      "answer": "c",
+      "explanation": "The native VLAN carries the untagged frames on a trunk. Both ends of the trunk must use the same native VLAN."
+    },
+    {
+      "id": "N10-009-2.2-003",
+      "objective": "2.2",
+      "type": "single-answer-choice",
+      "prompt": "An IP phone connects to a switch port, and a PC connects through the phone. Phone traffic must be in VLAN 50 and PC traffic in VLAN 10. How should the switch port be set?",
+      "options": [
+        {"id": "a", "text": "VLAN 50 for data and no voice VLAN on the port", "explanation": "The PC would then be in the phone VLAN."},
+        {"id": "b", "text": "VLAN 10 for data and VLAN 50 as the voice VLAN"},
+        {"id": "c", "text": "VLAN 10 for data, with a second cable for the phone", "explanation": "A second cable is not needed, because the port can carry both VLANs."},
+        {"id": "d", "text": "VLAN 50 as the native VLAN on a routed interface", "explanation": "A routed interface does not give access to these VLANs."}
+      ],
+      "answer": "b",
+      "explanation": "The voice VLAN feature lets one access port carry the PC's untagged traffic and the phone's tagged traffic. Voice can then have its own priority."
+    },
+    {
+      "id": "N10-009-2.2-004",
+      "objective": "2.2",
+      "type": "single-answer-choice",
+      "prompt": "Two switches have two cables between them for redundancy. What does spanning tree do with this?",
+      "options": [
+        {"id": "a", "text": "It turns off both ports until an administrator chooses one", "explanation": "Spanning tree chooses by itself and keeps one path open."},
+        {"id": "b", "text": "It sends broadcasts around the loop to test the cables", "explanation": "Spanning tree prevents the loop."},
+        {"id": "c", "text": "It blocks one path until the other path fails"},
+        {"id": "d", "text": "It uses both paths together as one faster logical link", "explanation": "This is link aggregation, not spanning tree."}
+      ],
+      "answer": "c",
+      "explanation": "Spanning tree finds layer 2 loops and blocks the extra links. If the active link fails, it opens a blocked one."
+    },
+    {
+      "id": "N10-009-2.2-005",
+      "objective": "2.2",
+      "type": "single-answer-choice",
+      "prompt": "A company wants the two 10 Gbps cables between its switches to act as one link, with both cables in use. What should the engineer configure?",
+      "options": [
+        {"id": "a", "text": "Port mirroring from one cable to the other", "explanation": "Port mirroring copies traffic for monitoring."},
+        {"id": "b", "text": "Jumbo frames on both ends of each cable", "explanation": "Jumbo frames change the frame size. They do not join links."},
+        {"id": "c", "text": "Spanning tree on both cables", "explanation": "Spanning tree alone would block one of the cables."},
+        {"id": "d", "text": "Link aggregation with LACP"}
+      ],
+      "answer": "d",
+      "explanation": "Link aggregation joins several physical ports into one logical link. It gives more bandwidth, and the link stays up if one cable fails."
+    },
+    {
+      "id": "N10-009-2.2-006",
+      "objective": "2.2",
+      "type": "ordering",
+      "prompt": "A switch uses classic spanning tree (802.1D). One port is a blocked backup, and then the active link fails. Put the states of the backup port in order, from first to last.",
+      "items": [
+        {"id": "a", "text": "Listening"},
+        {"id": "b", "text": "Forwarding"},
+        {"id": "c", "text": "Learning"},
+        {"id": "d", "text": "Blocking"}
+      ],
+      "answer": ["d", "a", "c", "b"],
+      "explanation": "The backup port is in blocking until the active link fails. It then listens for other switches, learns MAC addresses and forwards traffic."
+    },
+    {
+      "id": "N10-009-2.2-007",
+      "objective": "2.2",
+      "type": "single-answer-choice",
+      "prompt": "A layer 3 switch must route between VLAN 10 and VLAN 20 without an external router. What does each VLAN need on the switch?",
+      "options": [
+        {"id": "a", "text": "A trunk port with a different native VLAN", "explanation": "A trunk carries VLANs between devices. It does not route between them."},
+        {"id": "b", "text": "A switch virtual interface with an IP address"},
+        {"id": "c", "text": "A voice VLAN with the same number", "explanation": "A voice VLAN separates phone traffic. It does not route."},
+        {"id": "d", "text": "A physical port with a fixed speed", "explanation": "The speed of a port has no link to routing."}
+      ],
+      "answer": "b",
+      "explanation": "An SVI is a virtual layer 3 interface for a VLAN. Hosts in the VLAN use its IP address as their default gateway."
+    },
+    {
+      "id": "N10-009-2.2-008",
+      "objective": "2.2",
+      "type": "single-answer-choice",
+      "prompt": "A storage network uses jumbo frames. What is the usual MTU value for them?",
+      "options": [
+        {"id": "a", "text": "1500 bytes", "explanation": "1500 bytes is the standard Ethernet MTU."},
+        {"id": "b", "text": "9000 bytes"},
+        {"id": "c", "text": "1518 bytes", "explanation": "1518 bytes is the largest standard frame with its header and check value."},
+        {"id": "d", "text": "4096 bytes", "explanation": "Jumbo frames normally carry about 9000 bytes."}
+      ],
+      "answer": "b",
+      "explanation": "Jumbo frames carry about 9000 bytes of data instead of 1500. Fewer frames are needed for large transfers."
+    },
+    {
+      "id": "N10-009-2.2-009",
+      "objective": "2.2",
+      "type": "multiple-answer-choice",
+      "prompt": "An engineer turns on jumbo frames for traffic between a server and its storage. Which TWO conditions must be true?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "The server and the storage are in different VLANs", "explanation": "They can be in the same VLAN. It does not affect jumbo frames."},
+        {"id": "b", "text": "The link between the two runs at half duplex", "explanation": "Modern fast links run at full duplex."},
+        {"id": "c", "text": "The switches in the path support the larger MTU"},
+        {"id": "d", "text": "The spanning tree root is turned off in the path", "explanation": "Spanning tree has no link to the frame size."},
+        {"id": "e", "text": "The server and the storage use the same MTU"}
+      ],
+      "answer": ["c", "e"],
+      "explanation": "Every device in the path must accept the larger frames. If one does not, it drops the frames or must divide the packets."
+    },
+    {
+      "id": "N10-009-2.2-010",
+      "objective": "2.2",
+      "type": "matching",
+      "prompt": "Match each switch feature to the need that it meets.",
+      "options": [
+        {"id": "a", "text": "Spanning tree"},
+        {"id": "b", "text": "SVI"},
+        {"id": "c", "text": "VLAN"},
+        {"id": "d", "text": "Port mirroring"},
+        {"id": "e", "text": "Link aggregation"}
+      ],
+      "targets": [
+        {"id": "1", "text": "Keep finance and guest broadcasts apart on one switch"},
+        {"id": "2", "text": "Join four ports to act as one faster link"},
+        {"id": "3", "text": "Stop frames going round a loop of switches"},
+        {"id": "4", "text": "Give a VLAN its own gateway address on a layer 3 switch"}
+      ],
+      "answer": [
+        {"target": "1", "option": "c"},
+        {"target": "2", "option": "e"},
+        {"target": "3", "option": "a"},
+        {"target": "4", "option": "b"}
+      ],
+      "explanation": "A VLAN makes a separate broadcast domain, and link aggregation joins ports. Spanning tree stops loops, and an SVI gives a VLAN an IP address. Port mirroring, which is not needed, copies traffic for monitoring."
+    },
+    {
+      "id": "N10-009-2.2-011",
+      "objective": "2.2",
+      "type": "single-answer-choice",
+      "prompt": "How many bytes does an 802.1Q tag add to an Ethernet frame?",
+      "options": [
+        {"id": "a", "text": "20", "explanation": "Twenty bytes is the smallest IPv4 header."},
+        {"id": "b", "text": "2", "explanation": "The VLAN ID is part of a 2-byte field, but the full tag is larger."},
+        {"id": "c", "text": "12", "explanation": "Twelve is the number of bits in the VLAN ID, not the number of bytes in the tag."},
+        {"id": "d", "text": "4"}
+      ],
+      "answer": "d",
+      "explanation": "The 802.1Q tag has 4 bytes. It includes 12 bits for the VLAN ID and 3 bits for priority."
+    },
+    {
+      "id": "N10-009-2.2-012",
+      "objective": "2.2",
+      "type": "single-answer-choice",
+      "prompt": "All switches in a network have the same spanning tree priority. An engineer wants the large core switch to become the root bridge. What should the engineer do?",
+      "options": [
+        {"id": "a", "text": "Set a higher priority value on the core switch", "explanation": "A higher value makes the switch less likely to win."},
+        {"id": "b", "text": "Give the core switch a higher IP address", "explanation": "Spanning tree does not compare IP addresses."},
+        {"id": "c", "text": "Set a lower priority value on the core switch"},
+        {"id": "d", "text": "Connect more cables to the core switch", "explanation": "The number of cables does not decide the root bridge."}
+      ],
+      "answer": "c",
+      "explanation": "The switch with the lowest bridge ID becomes the root. The bridge ID starts with the priority, so a lower priority wins."
+    },
+    {
+      "id": "N10-009-2.2-013",
+      "objective": "2.2",
+      "type": "single-answer-choice",
+      "prompt": "One side of a link is set by hand to 100 Mbps full duplex. The other side is set to auto-negotiate, and it chooses half duplex. What should the technician do?",
+      "options": [
+        {"id": "a", "text": "Set both sides to the same speed and duplex method"},
+        {"id": "b", "text": "Put both of the ports in the same native VLAN", "explanation": "VLANs do not affect duplex."},
+        {"id": "c", "text": "Turn on spanning tree at both ends of the link", "explanation": "Spanning tree stops loops. It does not set duplex."},
+        {"id": "d", "text": "Replace the cable with one of a higher category", "explanation": "The cable is not the cause. The settings do not match."}
+      ],
+      "answer": "a",
+      "explanation": "When one side does not negotiate, the other cannot learn the duplex and uses half at 100 Mbps. Both sides should auto-negotiate, or both should be fixed to the same values."
+    },
+    {
+      "id": "N10-009-2.2-014",
+      "objective": "2.2",
+      "type": "single-answer-choice",
+      "prompt": "An administrator types a command that puts a port into VLAN 40, but VLAN 40 does not exist on the switch. What should the administrator do so that the port can pass traffic?",
+      "options": [
+        {"id": "a", "text": "Change the port to half duplex mode", "explanation": "Duplex has no link to the missing VLAN."},
+        {"id": "b", "text": "Raise the MTU of the port to 9000", "explanation": "The frame size has no link to the missing VLAN."},
+        {"id": "c", "text": "Make VLAN 40 the root bridge", "explanation": "A switch becomes a root bridge, not a VLAN."},
+        {"id": "d", "text": "Add VLAN 40 to the VLAN database"}
+      ],
+      "answer": "d",
+      "explanation": "A switch passes traffic only for VLANs in its VLAN database. The port stays inactive until the VLAN exists."
+    },
+    {
+      "id": "N10-009-2.2-015",
+      "objective": "2.2",
+      "type": "multiple-answer-choice",
+      "prompt": "Why does a network team put guests and staff in separate VLANs? Choose the TWO best reasons.",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "Each of the groups can use faster cables than before", "explanation": "VLANs are logical. The cable speed stays the same."},
+        {"id": "b", "text": "Traffic between the groups can be filtered at layer 3"},
+        {"id": "c", "text": "Broadcasts from one group do not reach the other"},
+        {"id": "d", "text": "Both groups can share one subnet with no router", "explanation": "Separate VLANs normally use separate subnets with a router between them."},
+        {"id": "e", "text": "The switch no longer needs a MAC address table", "explanation": "The switch still learns MAC addresses in each VLAN."}
+      ],
+      "answer": ["b", "c"],
+      "explanation": "Each VLAN is its own broadcast domain. Traffic between VLANs must pass a router or firewall, which can apply rules."
+    },
+    {
+      "id": "N10-009-2.2-016",
+      "objective": "2.2",
+      "type": "single-answer-choice",
+      "prompt": "In spanning tree, which port on a switch has the best path to the root bridge?",
+      "options": [
+        {"id": "a", "text": "The root port"},
+        {"id": "b", "text": "The mirror port", "explanation": "A mirror port copies traffic and is not a spanning tree role."},
+        {"id": "c", "text": "The alternate port", "explanation": "An alternate port is a blocked backup path to the root."},
+        {"id": "d", "text": "The designated port", "explanation": "A designated port is the best port for one network segment. It points away from the root."}
+      ],
+      "answer": "a",
+      "explanation": "Each switch that is not the root has one root port. It is the port with the lowest path cost to the root bridge."
+    },
+    {
+      "id": "N10-009-2.2-017",
+      "objective": "2.2",
+      "type": "single-answer-choice",
+      "prompt": "Users say that their PCs take about 30 seconds to get network access after they plug in. The switch uses classic spanning tree. Which change on the user ports is best?",
+      "options": [
+        {"id": "a", "text": "Turn off spanning tree on the switch", "explanation": "This leaves the network open to loops."},
+        {"id": "b", "text": "Change the ports to 802.1Q trunks", "explanation": "PCs need access ports, and a trunk would still go through the states."},
+        {"id": "c", "text": "Turn on PortFast, or edge port mode"},
+        {"id": "d", "text": "Raise the bridge priority of the switch", "explanation": "The priority chooses the root bridge. It does not shorten the wait on a port."}
+      ],
+      "answer": "c",
+      "explanation": "An edge port skips the listening and learning states and forwards at once. Use it only for ports with end devices, not for links to switches."
+    },
+    {
+      "id": "N10-009-2.2-018",
+      "objective": "2.2",
+      "type": "performance-based",
+      "prompt": "A technician sets up a new access switch. VLANs 10, 50 and 99 are already in its VLAN database.",
+      "explanation": "An access port with a voice VLAN carries the PC and the phone on one cable. A trunk carries several VLANs with 802.1Q tags, but only those on its allowed list. An unused native VLAN reduces the risk of VLAN hopping. LACP joins cables into one logical link.",
+      "tasks": [
+        {
+          "id": "task-1",
+          "type": "simulated-config-form",
+          "prompt": "Port 5 has an IP phone, and a PC connects through the phone. PCs use VLAN 10 and phones use VLAN 50. Set up the port. It must start to forward as soon as the devices connect.",
+          "title": "Port 5",
+          "fields": [
+            {"id": "mode", "label": "Mode", "type": "dropdown", "options": [{"id": "a", "text": "Access"}, {"id": "b", "text": "Trunk"}, {"id": "c", "text": "Routed"}], "initial": "c"},
+            {"id": "data", "label": "Data VLAN", "type": "dropdown", "options": [{"id": "a", "text": "1"}, {"id": "b", "text": "10"}, {"id": "c", "text": "50"}, {"id": "d", "text": "99"}], "initial": "a"},
+            {"id": "voice", "label": "Voice VLAN", "type": "dropdown", "options": [{"id": "a", "text": "None"}, {"id": "b", "text": "10"}, {"id": "c", "text": "50"}, {"id": "d", "text": "99"}], "initial": "a"},
+            {"id": "edge", "label": "Edge port (PortFast)", "type": "toggle", "initial": false},
+            {"id": "on", "label": "Port enabled", "type": "toggle", "initial": false}
+          ],
+          "answer": [
+            {"field": "mode", "value": "a"},
+            {"field": "data", "value": "b"},
+            {"field": "voice", "value": "c"},
+            {"field": "edge", "value": true},
+            {"field": "on", "value": true}
+          ]
+        },
+        {
+          "id": "task-2",
+          "type": "simulated-config-form",
+          "prompt": "Port 24 connects to the core switch. It must carry only the PC and phone VLANs with tags. Untagged frames must go to the unused VLAN 99, and the port must never act as an edge port.",
+          "title": "Port 24",
+          "fields": [
+            {"id": "mode", "label": "Mode", "type": "dropdown", "options": [{"id": "a", "text": "Access"}, {"id": "b", "text": "Trunk"}, {"id": "c", "text": "Routed"}], "initial": "a"},
+            {"id": "native", "label": "Native VLAN", "type": "dropdown", "options": [{"id": "a", "text": "1"}, {"id": "b", "text": "10"}, {"id": "c", "text": "50"}, {"id": "d", "text": "99"}], "initial": "a"},
+            {"id": "allow", "label": "Allowed tagged VLANs", "type": "dropdown", "options": [{"id": "a", "text": "1-4094"}, {"id": "b", "text": "10,50"}, {"id": "c", "text": "10 only"}, {"id": "d", "text": "50 only"}], "initial": "a"},
+            {"id": "edge", "label": "Edge port (PortFast)", "type": "toggle", "initial": true}
+          ],
+          "answer": [
+            {"field": "mode", "value": "b"},
+            {"field": "native", "value": "d"},
+            {"field": "allow", "value": "b"},
+            {"field": "edge", "value": false}
+          ]
+        },
+        {
+          "id": "task-3",
+          "type": "single-answer-choice",
+          "prompt": "Later, VLAN 30 is added for cameras on this switch. Cameras reach each other but not the camera server on the core switch, where VLAN 30 also exists. What is the cause?",
+          "options": [
+            {"id": "a", "text": "VLAN 30 is not allowed on the trunk"},
+            {"id": "b", "text": "VLAN 30 has no voice VLAN setting", "explanation": "Cameras do not need a voice VLAN."},
+            {"id": "c", "text": "VLAN 30 is the native VLAN at both of the ends", "explanation": "The trunk still uses VLAN 99 as its native VLAN."},
+            {"id": "d", "text": "VLAN 30 needs its own cable to the core", "explanation": "A trunk can carry many VLANs on one cable."}
+          ],
+          "answer": "a"
+        },
+        {
+          "id": "task-4",
+          "type": "single-answer-choice",
+          "prompt": "A second cable is added between the two switches. The link must become faster, and it must stay up if one cable fails. What should the engineer set up?",
+          "options": [
+            {"id": "a", "text": "Two separate trunks with spanning tree", "explanation": "Spanning tree would block one cable, so the link would not be faster."},
+            {"id": "b", "text": "Edge port mode on both of the cables", "explanation": "Edge ports between switches can cause a loop."},
+            {"id": "c", "text": "A different native VLAN on each cable", "explanation": "This does not join the cables and causes VLAN faults."},
+            {"id": "d", "text": "An LACP group on both switches"}
+          ],
+          "answer": "d"
+        }
+      ]
+    }
+  ]
+}

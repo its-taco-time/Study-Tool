@@ -1,0 +1,175 @@
+{
+  "questions": [
+    {
+      "id": "N10-009-3.1-001",
+      "objective": "3.1",
+      "type": "matching",
+      "prompt": "Match each document to what it shows.",
+      "options": [
+        {"id": "a", "text": "SLA"},
+        {"id": "b", "text": "Rack diagram"},
+        {"id": "c", "text": "Logical diagram"},
+        {"id": "d", "text": "Physical diagram"},
+        {"id": "e", "text": "Heat map"}
+      ],
+      "targets": [
+        {"id": "1", "text": "Where the devices and cables are in the building"},
+        {"id": "2", "text": "Subnets, VLANs and how traffic flows"},
+        {"id": "3", "text": "Which device is in each rack unit"},
+        {"id": "4", "text": "Wi-Fi signal strength across a floor plan"},
+        {"id": "5", "text": "Service levels that a provider promises"}
+      ],
+      "answer": [
+        {"target": "1", "option": "d"},
+        {"target": "2", "option": "c"},
+        {"target": "3", "option": "b"},
+        {"target": "4", "option": "e"},
+        {"target": "5", "option": "a"}
+      ],
+      "explanation": "A physical diagram shows places and cables, and a logical diagram shows addressing and traffic flow. A rack diagram shows rack positions. A heat map shows wireless coverage, and an SLA records promised service levels."
+    },
+    {
+      "id": "N10-009-3.1-002",
+      "objective": "3.1",
+      "type": "single-answer-choice",
+      "prompt": "Two engineers gave the same static address to two servers, because their lists did not agree. Which tool prevents this?",
+      "options": [
+        {"id": "a", "text": "IP address management software"},
+        {"id": "b", "text": "A rack diagram for each network room", "explanation": "A rack diagram shows device positions, not addresses."},
+        {"id": "c", "text": "A wireless site survey", "explanation": "A survey shows Wi-Fi coverage, not address use."},
+        {"id": "d", "text": "A service-level agreement", "explanation": "An SLA sets service targets. It does not record addresses."}
+      ],
+      "answer": "a",
+      "explanation": "IPAM keeps one central record of address ranges and which addresses are in use. It can also connect to DHCP and DNS."
+    },
+    {
+      "id": "N10-009-3.1-003",
+      "objective": "3.1",
+      "type": "single-answer-choice",
+      "prompt": "A switch maker says that it will stop all support and security updates for a model next June. What is this date called?",
+      "options": [
+        {"id": "a", "text": "End of sale", "explanation": "End of sale is when the maker stops selling the model. Support normally goes on after it."},
+        {"id": "b", "text": "End of support"},
+        {"id": "c", "text": "Warranty start", "explanation": "The warranty starts at purchase. It does not end updates for a model."},
+        {"id": "d", "text": "Change window", "explanation": "A change window is a planned time for work on the network."}
+      ],
+      "answer": "b",
+      "explanation": "End of support is the date when the maker stops updates and help. The company should replace the switch before then."
+    },
+    {
+      "id": "N10-009-3.1-004",
+      "objective": "3.1",
+      "type": "ordering",
+      "prompt": "An engineer wants to change a firewall rule in production. Put these change management steps in order, from first to last.",
+      "items": [
+        {"id": "a", "text": "Make the change in the agreed window"},
+        {"id": "b", "text": "Get approval for the change"},
+        {"id": "c", "text": "Submit a change request"},
+        {"id": "d", "text": "Assess the risk and impact"},
+        {"id": "e", "text": "Record the result and close the request"}
+      ],
+      "answer": ["c", "d", "b", "a", "e"],
+      "explanation": "Assessment needs a request, and approval needs the assessment. Work starts only after approval, and the record comes last."
+    },
+    {
+      "id": "N10-009-3.1-005",
+      "objective": "3.1",
+      "type": "single-answer-choice",
+      "prompt": "After an engineer's change, the network has problems. The team must put the last known good settings back quickly. What does it need?",
+      "options": [
+        {"id": "a", "text": "A new baseline of network traffic", "explanation": "A traffic baseline shows normal use. It does not hold settings."},
+        {"id": "b", "text": "The asset inventory of the switches", "explanation": "An inventory lists devices, not their full settings."},
+        {"id": "c", "text": "The physical network diagram", "explanation": "A diagram shows cables and devices. It cannot put settings back."},
+        {"id": "d", "text": "A backup of the earlier configuration"}
+      ],
+      "answer": "d",
+      "explanation": "A backup configuration lets the team return to the state before the change. Take one before each change."
+    },
+    {
+      "id": "N10-009-3.1-006",
+      "objective": "3.1",
+      "type": "single-answer-choice",
+      "prompt": "A company keeps one approved, tested configuration that every new access switch must start from. What is it called?",
+      "options": [
+        {"id": "a", "text": "Golden configuration"},
+        {"id": "b", "text": "Change request", "explanation": "A change request asks for approval to change something."},
+        {"id": "c", "text": "Traffic baseline", "explanation": "A traffic baseline records normal performance, not device settings."},
+        {"id": "d", "text": "Running configuration", "explanation": "The running configuration is what one device uses now. It can be different on each switch."}
+      ],
+      "answer": "a",
+      "explanation": "A golden, or baseline, configuration is the approved standard. Teams compare devices with it to find differences."
+    },
+    {
+      "id": "N10-009-3.1-007",
+      "objective": "3.1",
+      "type": "multiple-answer-choice",
+      "prompt": "A company removes an old router from service and will send it for recycling. Which TWO steps should the technician do first?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "Update the asset inventory"},
+        {"id": "b", "text": "Install the newest version of the firmware", "explanation": "New firmware has no use on a device that is leaving."},
+        {"id": "c", "text": "Extend the support contract for one year", "explanation": "The company no longer needs support for it."},
+        {"id": "d", "text": "Give the router a new static address", "explanation": "The router is leaving the network."},
+        {"id": "e", "text": "Erase the configuration and stored keys"}
+      ],
+      "answer": ["a", "e"],
+      "explanation": "The old configuration can contain passwords, keys and addresses, so the technician must erase it. The inventory must show that the router is no longer in use."
+    },
+    {
+      "id": "N10-009-3.1-008",
+      "objective": "3.1",
+      "type": "single-answer-choice",
+      "prompt": "A user asks for a standard item: access to a shared printer. Nothing is broken. How should the help desk record this?",
+      "options": [
+        {"id": "a", "text": "As a major incident", "explanation": "An incident is an unplanned fault. Nothing is broken here."},
+        {"id": "b", "text": "As a service request"},
+        {"id": "c", "text": "As a root cause report", "explanation": "A root cause report explains a fault that occurred."},
+        {"id": "d", "text": "As an emergency change", "explanation": "An emergency change is for an urgent fix to a serious problem."}
+      ],
+      "answer": "b",
+      "explanation": "A service request is a normal request for something standard, such as access. An incident is for something that is broken."
+    },
+    {
+      "id": "N10-009-3.1-009",
+      "objective": "3.1",
+      "type": "single-answer-choice",
+      "prompt": "An engineer must find which patch panel port goes to a wall socket on the third floor. Which document should the engineer check?",
+      "options": [
+        {"id": "a", "text": "The software licence list", "explanation": "Licences have no link to cable positions."},
+        {"id": "b", "text": "The layer 3 network diagram", "explanation": "This shows subnets and routers, not each cable."},
+        {"id": "c", "text": "The SLA with the provider", "explanation": "An SLA lists service targets."},
+        {"id": "d", "text": "The cable map"}
+      ],
+      "answer": "d",
+      "explanation": "A cable map records where each cable starts and ends. It links wall sockets to patch panel ports."
+    },
+    {
+      "id": "N10-009-3.1-010",
+      "objective": "3.1",
+      "type": "single-answer-choice",
+      "prompt": "Which information belongs in an asset inventory record for a firewall?",
+      "options": [
+        {"id": "a", "text": "Steps to take when a user forgets their password", "explanation": "This belongs in a procedure document."},
+        {"id": "b", "text": "Serial number, warranty end date and licence details"},
+        {"id": "c", "text": "Names of all the websites that each user opened", "explanation": "This is log data, not asset data."},
+        {"id": "d", "text": "Number of packets that it dropped in the last full hour", "explanation": "This is monitoring data that changes all the time."}
+      ],
+      "answer": "b",
+      "explanation": "An asset inventory records what the company owns. It includes hardware, software, licences and warranty or support dates."
+    },
+    {
+      "id": "N10-009-3.1-011",
+      "objective": "3.1",
+      "type": "single-answer-choice",
+      "prompt": "A maker releases new firmware that fixes a security flaw in core switches. What is the best way to install it?",
+      "options": [
+        {"id": "a", "text": "Wait for the switches to reach their end of support", "explanation": "The flaw would stay open for a long time."},
+        {"id": "b", "text": "Install it on all of the switches at once during work hours", "explanation": "A fault could stop the full network while staff work."},
+        {"id": "c", "text": "Install it only on switches that have already been attacked", "explanation": "The other switches would still have the flaw."},
+        {"id": "d", "text": "Test it, then install it in an approved window"}
+      ],
+      "answer": "d",
+      "explanation": "Testing finds problems before they reach the live network. An approved window limits the effect on users."
+    }
+  ]
+}

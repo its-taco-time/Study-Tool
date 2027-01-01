@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 720" font-family="Arial, Helvetica, sans-serif">
+<rect x="0" y="0" width="1000" height="720" rx="0" fill="#fbfcfd" stroke="#fbfcfd" stroke-width="2"/>
+<line x1="390" y1="170" x2="220" y2="450" stroke="#555" stroke-width="5"/>
+<line x1="610" y1="170" x2="780" y2="450" stroke="#555" stroke-width="5"/>
+<line x1="360" y1="520" x2="640" y2="520" stroke="#555" stroke-width="5"/>
+<rect x="330" y="50" width="340" height="120" rx="8" fill="#dbe7f5" stroke="#34506e" stroke-width="2"/><text x="500.0" y="110.0" font-size="22" fill="#222" text-anchor="middle" font-weight="bold">Switch A</text><text x="500.0" y="136.0" font-size="18" fill="#444" text-anchor="middle" font-weight="normal">Priority 32768</text>
+<rect x="40" y="450" width="320" height="140" rx="8" fill="#dbe7f5" stroke="#34506e" stroke-width="2"/><text x="200.0" y="520.0" font-size="22" fill="#222" text-anchor="middle" font-weight="bold">Switch B</text><text x="200.0" y="546.0" font-size="18" fill="#444" text-anchor="middle" font-weight="normal">Priority 24576</text>
+<rect x="640" y="450" width="320" height="140" rx="8" fill="#dbe7f5" stroke="#34506e" stroke-width="2"/><text x="800.0" y="520.0" font-size="22" fill="#222" text-anchor="middle" font-weight="bold">Switch C</text><text x="800.0" y="546.0" font-size="18" fill="#444" text-anchor="middle" font-weight="normal">Priority 32768</text>
+<text x="500" y="205" font-size="20" fill="#444" text-anchor="middle" font-weight="normal">MAC ends in 0A</text>
+<text x="200" y="625" font-size="20" fill="#444" text-anchor="middle" font-weight="normal">MAC ends in 1F</text>
+<text x="800" y="625" font-size="20" fill="#444" text-anchor="middle" font-weight="normal">MAC ends in 2C</text>
+<text x="215" y="310" font-size="24" fill="#a33" text-anchor="middle" font-weight="bold">Cost 4</text>
+<text x="785" y="310" font-size="24" fill="#a33" text-anchor="middle" font-weight="bold">Cost 4</text>
+<text x="500" y="565" font-size="24" fill="#a33" text-anchor="middle" font-weight="bold">Cost 4</text>
+<circle cx="390" cy="170" r="27" fill="#fff3b0" stroke="#7a6200" stroke-width="3"/><text x="390" y="177" font-size="20" fill="#222" text-anchor="middle" font-weight="bold">A1</text>
+<circle cx="610" cy="170" r="27" fill="#fff3b0" stroke="#7a6200" stroke-width="3"/><text x="610" y="177" font-size="20" fill="#222" text-anchor="middle" font-weight="bold">A2</text>
+<circle cx="220" cy="450" r="27" fill="#fff3b0" stroke="#7a6200" stroke-width="3"/><text x="220" y="457" font-size="20" fill="#222" text-anchor="middle" font-weight="bold">B1</text>
+<circle cx="360" cy="520" r="27" fill="#fff3b0" stroke="#7a6200" stroke-width="3"/><text x="360" y="527" font-size="20" fill="#222" text-anchor="middle" font-weight="bold">B2</text>
+<circle cx="780" cy="450" r="27" fill="#fff3b0" stroke="#7a6200" stroke-width="3"/><text x="780" y="457" font-size="20" fill="#222" text-anchor="middle" font-weight="bold">C1</text>
+<circle cx="640" cy="520" r="27" fill="#fff3b0" stroke="#7a6200" stroke-width="3"/><text x="640" y="527" font-size="20" fill="#222" text-anchor="middle" font-weight="bold">C2</text>
+<text x="500" y="690" font-size="22" fill="#444" text-anchor="middle" font-weight="normal">All links have the same cost</text>
+</svg>

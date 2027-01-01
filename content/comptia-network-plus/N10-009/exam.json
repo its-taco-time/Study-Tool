@@ -1,0 +1,70 @@
+{
+  "code": "N10-009",
+  "name": "Network+",
+  "questionLimit": 90,
+  "timeLimitMinutes": 90,
+  "passMark": 720,
+  "scale": { "min": 100, "max": 900 },
+  "domains": [
+    {
+      "number": "1.0",
+      "name": "Networking Concepts",
+      "weighting": 23,
+      "objectives": [
+        { "number": "1.1", "text": "Explain concepts related to the Open Systems Interconnection (OSI) reference model" },
+        { "number": "1.2", "text": "Compare and contrast networking appliances, applications, and functions" },
+        { "number": "1.3", "text": "Summarize cloud concepts and connectivity options" },
+        { "number": "1.4", "text": "Explain common networking ports, protocols, services, and traffic types" },
+        { "number": "1.5", "text": "Compare and contrast transmission media and transceivers" },
+        { "number": "1.6", "text": "Compare and contrast network topologies, architectures, and types" },
+        { "number": "1.7", "text": "Given a scenario, use appropriate IPv4 network addressing" },
+        { "number": "1.8", "text": "Summarize evolving use cases for modern network environments" }
+      ]
+    },
+    {
+      "number": "2.0",
+      "name": "Network Implementation",
+      "weighting": 20,
+      "objectives": [
+        { "number": "2.1", "text": "Explain characteristics of routing technologies" },
+        { "number": "2.2", "text": "Given a scenario, configure switching technologies and features" },
+        { "number": "2.3", "text": "Given a scenario, select and configure wireless devices and technologies" },
+        { "number": "2.4", "text": "Explain important factors of physical installations" }
+      ]
+    },
+    {
+      "number": "3.0",
+      "name": "Network Operations",
+      "weighting": 19,
+      "objectives": [
+        { "number": "3.1", "text": "Explain the purpose of organizational processes and procedures" },
+        { "number": "3.2", "text": "Given a scenario, use network monitoring technologies" },
+        { "number": "3.3", "text": "Explain disaster recovery (DR) concepts" },
+        { "number": "3.4", "text": "Given a scenario, implement IPv4 and IPv6 network services" },
+        { "number": "3.5", "text": "Compare and contrast network access and management methods" }
+      ]
+    },
+    {
+      "number": "4.0",
+      "name": "Network Security",
+      "weighting": 14,
+      "objectives": [
+        { "number": "4.1", "text": "Explain the importance of basic network security concepts" },
+        { "number": "4.2", "text": "Summarize various types of attacks and their impact to the network" },
+        { "number": "4.3", "text": "Given a scenario, apply network security features, defense techniques, and solutions" }
+      ]
+    },
+    {
+      "number": "5.0",
+      "name": "Network Troubleshooting",
+      "weighting": 24,
+      "objectives": [
+        { "number": "5.1", "text": "Explain the troubleshooting methodology" },
+        { "number": "5.2", "text": "Given a scenario, troubleshoot common cabling and physical interface issues" },
+        { "number": "5.3", "text": "Given a scenario, troubleshoot common issues with network services" },
+        { "number": "5.4", "text": "Given a scenario, troubleshoot common performance issues" },
+        { "number": "5.5", "text": "Given a scenario, use the appropriate tool or protocol to solve networking issues" }
+      ]
+    }
+  ]
+}

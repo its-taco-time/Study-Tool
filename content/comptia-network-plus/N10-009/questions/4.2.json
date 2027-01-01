@@ -1,0 +1,259 @@
+{
+  "questions": [
+    {
+      "id": "N10-009-4.2-001",
+      "objective": "4.2",
+      "type": "matching",
+      "prompt": "Match each attack to its description.",
+      "options": [
+        {"id": "a", "text": "MAC flooding"},
+        {"id": "b", "text": "ARP poisoning"},
+        {"id": "c", "text": "Evil twin"},
+        {"id": "d", "text": "DNS poisoning"},
+        {"id": "e", "text": "VLAN hopping"}
+      ],
+      "targets": [
+        {"id": "1", "text": "False replies link the attacker's MAC address to the gateway's IP"},
+        {"id": "2", "text": "Thousands of false addresses fill a switch's table"},
+        {"id": "3", "text": "Traffic crosses to another VLAN without permission"},
+        {"id": "4", "text": "False records send users to the wrong server"},
+        {"id": "5", "text": "A false access point copies a real network's name"}
+      ],
+      "answer": [
+        {"target": "1", "option": "b"},
+        {"target": "2", "option": "a"},
+        {"target": "3", "option": "e"},
+        {"target": "4", "option": "d"},
+        {"target": "5", "option": "c"}
+      ],
+      "explanation": "ARP poisoning corrupts the table that maps IP to MAC addresses, and MAC flooding fills the switch's table. VLAN hopping crosses VLANs. DNS poisoning gives false addresses, and an evil twin copies an SSID."
+    },
+    {
+      "id": "N10-009-4.2-002",
+      "objective": "4.2",
+      "type": "single-answer-choice",
+      "prompt": "Thousands of infected home devices send requests to one website at the same time. The site stops responding. Which attack is this?",
+      "options": [
+        {"id": "a", "text": "Distributed denial of service"},
+        {"id": "b", "text": "Brute-force attack", "explanation": "A brute-force attack tries many passwords."},
+        {"id": "c", "text": "On-path attack with a false ARP reply", "explanation": "An on-path attacker sits between two parties and reads or changes traffic."},
+        {"id": "d", "text": "DNS poisoning", "explanation": "DNS poisoning sends users to a false address. The site itself would still work."}
+      ],
+      "answer": "a",
+      "explanation": "Many sources make the attack distributed. The flood of requests uses up the site's bandwidth or processing power."
+    },
+    {
+      "id": "N10-009-4.2-003",
+      "objective": "4.2",
+      "type": "single-answer-choice",
+      "prompt": "After MAC flooding fills a switch's address table, what does the switch do with frames for addresses that it cannot store?",
+      "options": [
+        {"id": "a", "text": "It changes them into broadcast IP packets", "explanation": "A switch does not change the packet type."},
+        {"id": "b", "text": "It sends them only to the default gateway", "explanation": "A switch does not choose the gateway for unknown addresses."},
+        {"id": "c", "text": "It sends them out of all ports in the VLAN"},
+        {"id": "d", "text": "It drops them until the table has free space", "explanation": "The switch still tries to deliver the frames."}
+      ],
+      "answer": "c",
+      "explanation": "A switch floods frames for unknown destinations. The attacker can then capture traffic that is meant for other hosts."
+    },
+    {
+      "id": "N10-009-4.2-004",
+      "objective": "4.2",
+      "type": "single-answer-choice",
+      "prompt": "Some PCs suddenly get addresses from 192.168.0.0/24 and cannot open company systems. The company's DHCP server gives addresses only from 10.5.0.0/16. What is the most likely cause?",
+      "options": [
+        {"id": "a", "text": "An evil twin access point in the car park", "explanation": "The PCs are on the company network. The address range shows another DHCP server."},
+        {"id": "b", "text": "A rogue DHCP server on the network"},
+        {"id": "c", "text": "A DNS server with poisoned records", "explanation": "False DNS records do not change the PC's IP address."},
+        {"id": "d", "text": "An exhausted pool on the DHCP server", "explanation": "PCs would then get APIPA addresses or none, not 192.168.0.x."}
+      ],
+      "answer": "b",
+      "explanation": "The wrong address range shows that another device answers DHCP requests. It can be an attack or a home router that someone plugged in."
+    },
+    {
+      "id": "N10-009-4.2-005",
+      "objective": "4.2",
+      "type": "single-answer-choice",
+      "prompt": "In a café, a user joins Cafe-Guest, a network with the usual name. An attacker nearby runs it and reads the traffic. What type of attack is this?",
+      "options": [
+        {"id": "a", "text": "Rogue DHCP server", "explanation": "The main method here is a false wireless network, not a false address server."},
+        {"id": "b", "text": "Evil twin"},
+        {"id": "c", "text": "VLAN hopping", "explanation": "VLAN hopping crosses between VLANs on switches."},
+        {"id": "d", "text": "MAC flooding", "explanation": "MAC flooding fills a switch's address table."}
+      ],
+      "answer": "b",
+      "explanation": "An evil twin is an access point that copies the name of a real network. Users join it and send their traffic through the attacker."
+    },
+    {
+      "id": "N10-009-4.2-006",
+      "objective": "4.2",
+      "type": "single-answer-choice",
+      "prompt": "A person in a delivery uniform follows an employee through a locked door without using a badge. What is this called?",
+      "options": [
+        {"id": "a", "text": "Shoulder surfing", "explanation": "Shoulder surfing is watching a person type or read private information."},
+        {"id": "b", "text": "Phishing", "explanation": "Phishing uses false messages."},
+        {"id": "c", "text": "Tailgating"},
+        {"id": "d", "text": "Dumpster diving", "explanation": "This is looking for information in waste."}
+      ],
+      "answer": "c",
+      "explanation": "Tailgating is following an authorised person into a secure area. Training and access control vestibules reduce it."
+    },
+    {
+      "id": "N10-009-4.2-007",
+      "objective": "4.2",
+      "type": "single-answer-choice",
+      "prompt": "An attacker sends false ARP replies so that traffic between a PC and the router passes through the attacker's laptop. What can the attacker do next?",
+      "options": [
+        {"id": "a", "text": "Read or change the traffic as an on-path attacker"},
+        {"id": "b", "text": "Find the router's password in its configuration file", "explanation": "ARP replies do not give access to the router's files."},
+        {"id": "c", "text": "Turn off the switch that joins the two devices", "explanation": "False ARP replies do not control the switch."},
+        {"id": "d", "text": "Increase the speed of the link between both devices", "explanation": "The extra hop can only slow the traffic."}
+      ],
+      "answer": "a",
+      "explanation": "Both victims send their frames to the attacker's MAC address. The attacker passes them on and can see or change data that is not encrypted."
+    },
+    {
+      "id": "N10-009-4.2-008",
+      "objective": "4.2",
+      "type": "single-answer-choice",
+      "prompt": "An employee finds an access point under a desk. A colleague connected it to the office LAN to get better Wi-Fi, without permission. What is it?",
+      "options": [
+        {"id": "a", "text": "A rogue access point"},
+        {"id": "b", "text": "A honeypot", "explanation": "A honeypot is a trap that the security team sets."},
+        {"id": "c", "text": "A wireless controller", "explanation": "A controller manages approved access points."},
+        {"id": "d", "text": "An evil twin", "explanation": "An evil twin copies a real network's name to trick users. This device was only for convenience."}
+      ],
+      "answer": "a",
+      "explanation": "A rogue access point is any access point on the network without approval. It can let outsiders past the firewall."
+    },
+    {
+      "id": "N10-009-4.2-009",
+      "objective": "4.2",
+      "type": "single-answer-choice",
+      "prompt": "How does a double-tagging VLAN hopping attack work?",
+      "options": [
+        {"id": "a", "text": "The attacker puts two VLAN tags in one frame"},
+        {"id": "b", "text": "The attacker sends two DHCP requests at one time", "explanation": "DHCP requests do not move traffic between VLANs."},
+        {"id": "c", "text": "The attacker joins two switches with two cables", "explanation": "This makes a loop, not access to another VLAN."},
+        {"id": "d", "text": "The attacker uses two MAC addresses on one card", "explanation": "Extra MAC addresses do not change the VLAN."}
+      ],
+      "answer": "a",
+      "explanation": "The first switch removes the outer tag, which matches the native VLAN. The next switch reads the inner tag and puts the frame in the target VLAN."
+    },
+    {
+      "id": "N10-009-4.2-010",
+      "objective": "4.2",
+      "type": "multiple-answer-choice",
+      "prompt": "Which TWO steps protect best against VLAN hopping attacks?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "Increase the DHCP lease time on the user subnet", "explanation": "The lease time does not affect VLAN tags."},
+        {"id": "b", "text": "Use a native VLAN that no user port belongs to"},
+        {"id": "c", "text": "Put all users in the native VLAN of the trunks", "explanation": "This makes double tagging possible."},
+        {"id": "d", "text": "Turn off automatic trunk negotiation on user ports"},
+        {"id": "e", "text": "Give each user a longer password for the Wi-Fi", "explanation": "The attack uses a switch port, not the Wi-Fi password."}
+      ],
+      "answer": ["b", "d"],
+      "explanation": "Double tagging needs an attacker in the native VLAN. User ports that cannot become trunks also stop switch spoofing, the other type of VLAN hopping."
+    },
+    {
+      "id": "N10-009-4.2-011",
+      "objective": "4.2",
+      "type": "single-answer-choice",
+      "prompt": "A DNS resolver has a false record in its cache. What is the effect on its users?",
+      "options": [
+        {"id": "a", "text": "They lose the connection to their default gateway", "explanation": "A DNS record does not change the gateway."},
+        {"id": "b", "text": "They get an address conflict message when they start the PC", "explanation": "This comes from a duplicate IP address."},
+        {"id": "c", "text": "They go to the attacker's server when they type a real name"},
+        {"id": "d", "text": "They see every file server on the network as full", "explanation": "A DNS record does not affect storage."}
+      ],
+      "answer": "c",
+      "explanation": "The users trust the resolver's answer. The name looks correct, but the address belongs to the attacker."
+    },
+    {
+      "id": "N10-009-4.2-012",
+      "objective": "4.2",
+      "type": "single-answer-choice",
+      "prompt": "Malware encrypts a file server and shows a message that asks for money. Which part of the CIA triad does this attack mainly affect?",
+      "options": [
+        {"id": "a", "text": "Non-repudiation", "explanation": "Non-repudiation is not a part of the CIA triad."},
+        {"id": "b", "text": "Availability"},
+        {"id": "c", "text": "Authentication", "explanation": "Authentication is not a part of the CIA triad."},
+        {"id": "d", "text": "Confidentiality", "explanation": "The main effect described is that staff cannot use the files. The message does not say that data was copied."}
+      ],
+      "answer": "b",
+      "explanation": "Ransomware stops people from using their own data, so availability is lost. Good offline backups reduce the effect."
+    },
+    {
+      "id": "N10-009-4.2-013",
+      "objective": "4.2",
+      "type": "single-answer-choice",
+      "prompt": "An email says that it comes from the IT team and asks staff to enter their password on a linked page. What type of attack is this?",
+      "options": [
+        {"id": "a", "text": "Tailgating", "explanation": "Tailgating is following a person into a building."},
+        {"id": "b", "text": "Phishing"},
+        {"id": "c", "text": "ARP spoofing", "explanation": "ARP spoofing changes address tables on a LAN."},
+        {"id": "d", "text": "Shoulder surfing", "explanation": "Shoulder surfing is watching a person enter information."}
+      ],
+      "answer": "b",
+      "explanation": "Phishing uses a false message to trick people into giving information. Staff should report it and not open the link."
+    },
+    {
+      "id": "N10-009-4.2-014",
+      "objective": "4.2",
+      "type": "performance-based",
+      "prompt": "Users in an office say that secure websites suddenly show certificate warnings. You work at one of the PCs, which has the address 192.168.1.21. Its gateway is 192.168.1.1.",
+      "explanation": "arp -a shows the ARP table, and tracert shows each router on the path. The extra first hop, 192.168.1.66, shows that traffic goes through another host before the gateway. That host answers for the gateway's IP address with its own MAC address, so it is an on-path attack. Dynamic ARP inspection drops false ARP replies.",
+      "tasks": [
+        {
+          "id": "task-1",
+          "type": "simulated-terminal",
+          "prompt": "Show the table that links IP addresses to MAC addresses on this PC. Then show the path that packets take to the internet address 198.51.100.20.",
+          "shell": "windows",
+          "shellPrompt": "C:\\>",
+          "commands": [
+            {"id": "arp", "accepts": ["arp -a", "arp /a", "arp -g", "arp /g"], "output": "\nInterface: 192.168.1.21 --- 0x4\n  Internet Address      Physical Address      Type\n  192.168.1.1           00-00-5e-00-53-66     dynamic\n  192.168.1.10          00-00-5e-00-53-10     dynamic\n  192.168.1.66          00-00-5e-00-53-66     dynamic\n  192.168.1.255         ff-ff-ff-ff-ff-ff     static"},
+            {"id": "tr", "accepts": ["tracert 198.51.100.20", "tracert -d 198.51.100.20", "tracert /d 198.51.100.20"], "output": "\nTracing route to 198.51.100.20 over a maximum of 30 hops\n\n  1     2 ms     2 ms     2 ms  192.168.1.66\n  2     3 ms     3 ms     3 ms  192.168.1.1\n  3     9 ms     9 ms     9 ms  203.0.113.1\n  4    14 ms    14 ms    14 ms  198.51.100.20\n\nTrace complete."},
+            {"id": "pp", "accepts": ["pathping 198.51.100.20", "pathping -n 198.51.100.20"], "output": "\nTracing route to 198.51.100.20 over a maximum of 30 hops\n\n  0  192.168.1.21\n  1  192.168.1.66\n  2  192.168.1.1\n  3  203.0.113.1\n  4  198.51.100.20"},
+            {"id": "ip", "accepts": ["ipconfig"], "output": "\nWindows IP Configuration\n\nEthernet adapter Ethernet:\n\n   Connection-specific DNS Suffix  . :\n   IPv4 Address. . . . . . . . . . . : 192.168.1.21\n   Subnet Mask . . . . . . . . . . . : 255.255.255.0\n   Default Gateway . . . . . . . . . : 192.168.1.1"},
+            {"id": "al", "accepts": ["ipconfig /all"], "output": "\nWindows IP Configuration\n\n   Host Name . . . . . . . . . . . . : OFFICE-PC\n   Node Type . . . . . . . . . . . . : Hybrid\n   IP Routing Enabled. . . . . . . . : No\n   WINS Proxy Enabled. . . . . . . . : No\n\nEthernet adapter Ethernet:\n\n   Connection-specific DNS Suffix  . :\n   Description . . . . . . . . . . . : Gigabit Network Connection\n   Physical Address. . . . . . . . . : 00-00-5E-00-53-1A\n   DHCP Enabled. . . . . . . . . . . : Yes\n   IPv4 Address. . . . . . . . . . . : 192.168.1.21(Preferred)\n   Subnet Mask . . . . . . . . . . . : 255.255.255.0\n   Default Gateway . . . . . . . . . : 192.168.1.1\n   DHCP Server . . . . . . . . . . . : 192.168.1.10\n   DNS Servers . . . . . . . . . . . : 192.168.1.10"},
+            {"id": "p1", "accepts": ["ping 192.168.1.1"], "output": "\nPinging 192.168.1.1 with 32 bytes of data:\nReply from 192.168.1.1: bytes=32 time=2ms TTL=63\nReply from 192.168.1.1: bytes=32 time=2ms TTL=63\nReply from 192.168.1.1: bytes=32 time=2ms TTL=63\nReply from 192.168.1.1: bytes=32 time=2ms TTL=63\n\nPing statistics for 192.168.1.1:\n    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),\nApproximate round trip times in milli-seconds:\n    Minimum = 2ms, Maximum = 2ms, Average = 2ms"},
+            {"id": "p2", "accepts": ["ping 198.51.100.20"], "output": "\nPinging 198.51.100.20 with 32 bytes of data:\nReply from 198.51.100.20: bytes=32 time=14ms TTL=61\nReply from 198.51.100.20: bytes=32 time=14ms TTL=61\nReply from 198.51.100.20: bytes=32 time=14ms TTL=61\nReply from 198.51.100.20: bytes=32 time=14ms TTL=61\n\nPing statistics for 198.51.100.20:\n    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),\nApproximate round trip times in milli-seconds:\n    Minimum = 14ms, Maximum = 14ms, Average = 14ms"},
+            {"id": "ns", "accepts": ["nslookup 198.51.100.20"], "output": "Server:  dns.example.net\nAddress:  192.168.1.10\n\n*** dns.example.net can't find 198.51.100.20: Non-existent domain"},
+            {"id": "hn", "accepts": ["hostname"], "output": "OFFICE-PC"}
+          ],
+          "answer": [
+            {"id": "g1", "text": "Show the ARP table", "commands": ["arp"]},
+            {"id": "g2", "text": "Show the path to 198.51.100.20", "commands": ["tr", "pp"]}
+          ]
+        },
+        {
+          "id": "task-2",
+          "type": "single-answer-choice",
+          "prompt": "In the ARP table, 192.168.1.1 (the gateway) and 192.168.1.66 have the same MAC address. The gateway's label shows a different address, 00-00-5E-00-53-01. What is happening?",
+          "options": [
+            {"id": "a", "text": "The DHCP server gave the address .66 to two PCs", "explanation": "A double address would show one IP address with two MAC addresses."},
+            {"id": "b", "text": "A host at .66 uses ARP poisoning to read traffic"},
+            {"id": "c", "text": "A DNS server sends users to a false website", "explanation": "The ARP table and path show a local problem. DNS is not part of this evidence."},
+            {"id": "d", "text": "The switch has a loop that copies every frame", "explanation": "A loop floods the network but does not change ARP entries."}
+          ],
+          "answer": "b"
+        },
+        {
+          "id": "task-3",
+          "type": "multiple-answer-choice",
+          "prompt": "Which TWO actions should the security team take?",
+          "choose": 2,
+          "options": [
+            {"id": "a", "text": "Turn on ARP inspection on the switches"},
+            {"id": "b", "text": "Disconnect the host at 192.168.1.66"},
+            {"id": "c", "text": "Give the gateway the address 192.168.1.66", "explanation": "This causes an address conflict and does not remove the attacker."},
+            {"id": "d", "text": "Increase the MTU on the office switches", "explanation": "The frame size has no link to this attack."},
+            {"id": "e", "text": "Turn off DHCP for all of the office PCs", "explanation": "The PCs would lose their addresses, and the attack would continue."}
+          ],
+          "answer": ["a", "b"]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,240 @@
+{
+  "questions": [
+    {
+      "id": "N10-009-4.1-001",
+      "objective": "4.1",
+      "type": "matching",
+      "prompt": "Match each security term to its example.",
+      "options": [
+        {"id": "a", "text": "Risk"},
+        {"id": "b", "text": "Exploit"},
+        {"id": "c", "text": "Threat"},
+        {"id": "d", "text": "Vulnerability"}
+      ],
+      "targets": [
+        {"id": "1", "text": "A router runs firmware with a known flaw"},
+        {"id": "2", "text": "A criminal group attacks companies like this one"},
+        {"id": "3", "text": "Code that uses the router's flaw to get in"},
+        {"id": "4", "text": "The chance and cost of an attack through the flaw"}
+      ],
+      "answer": [
+        {"target": "1", "option": "d"},
+        {"target": "2", "option": "c"},
+        {"target": "3", "option": "b"},
+        {"target": "4", "option": "a"}
+      ],
+      "explanation": "A vulnerability is a weakness, and a threat is something that could use it. An exploit is the method that uses the weakness. Risk joins the chance of harm with its effect."
+    },
+    {
+      "id": "N10-009-4.1-002",
+      "objective": "4.1",
+      "type": "single-answer-choice",
+      "prompt": "A backup disk is stolen from a van. The thief cannot read the files because the company encrypted the whole disk. Which type of protection worked?",
+      "options": [
+        {"id": "a", "text": "A digital signature on the disk", "explanation": "A signature proves who made the data. It does not hide the contents."},
+        {"id": "b", "text": "Encryption of data in transit", "explanation": "This protects data while it crosses a network. The disk held stored data."},
+        {"id": "c", "text": "Encryption of data at rest"},
+        {"id": "d", "text": "A hash of each file on the disk", "explanation": "A hash shows if a file changed. It does not hide the contents."}
+      ],
+      "answer": "c",
+      "explanation": "Data at rest is stored data, such as files on a disk. Encryption keeps it secret even when someone steals the disk."
+    },
+    {
+      "id": "N10-009-4.1-003",
+      "objective": "4.1",
+      "type": "single-answer-choice",
+      "prompt": "A user opens an internal web page and the browser warns that it does not trust the certificate. The server made and signed the certificate itself. What is the best fix for a company with many internal servers?",
+      "options": [
+        {"id": "a", "text": "Tell users to ignore the warning on every internal web page", "explanation": "Users would also ignore a warning about a real attack."},
+        {"id": "b", "text": "Change all the internal web pages from HTTPS to plain HTTP", "explanation": "This removes encryption from the traffic."},
+        {"id": "c", "text": "Issue certificates from an internal CA that PCs trust"},
+        {"id": "d", "text": "Make a new self-signed certificate on each server every month", "explanation": "Browsers do not trust any self-signed certificate by default."}
+      ],
+      "answer": "c",
+      "explanation": "A certificate authority signs certificates for many servers. If the PCs trust the CA, they trust each certificate that it signs."
+    },
+    {
+      "id": "N10-009-4.1-004",
+      "objective": "4.1",
+      "type": "matching",
+      "prompt": "Match each identity term to its description.",
+      "options": [
+        {"id": "a", "text": "LDAP"},
+        {"id": "b", "text": "RADIUS"},
+        {"id": "c", "text": "SAML"},
+        {"id": "d", "text": "TACACS+"}
+      ],
+      "targets": [
+        {"id": "1", "text": "Central sign-in for Wi-Fi and VPN; encrypts only the password"},
+        {"id": "2", "text": "Device administration; encrypts the full message body"},
+        {"id": "3", "text": "Looks up users and groups in a directory"},
+        {"id": "4", "text": "Lets a web app trust a sign-in from an identity provider"}
+      ],
+      "answer": [
+        {"target": "1", "option": "b"},
+        {"target": "2", "option": "d"},
+        {"target": "3", "option": "a"},
+        {"target": "4", "option": "c"}
+      ],
+      "explanation": "RADIUS uses UDP and hides only the password, while TACACS+ uses TCP and encrypts the full body. LDAP queries a directory, and SAML carries sign-in results between web services."
+    },
+    {
+      "id": "N10-009-4.1-005",
+      "objective": "4.1",
+      "type": "single-answer-choice",
+      "prompt": "A user signs in with a password and then a code from an app on their phone. Which principle is this?",
+      "options": [
+        {"id": "a", "text": "Single sign-on", "explanation": "Single sign-on means one sign-in gives access to many systems."},
+        {"id": "b", "text": "Least privilege", "explanation": "Least privilege limits the rights of a user after sign-in."},
+        {"id": "c", "text": "Multifactor authentication"},
+        {"id": "d", "text": "Role-based access control", "explanation": "Role-based access gives rights by job role. It does not prove identity."}
+      ],
+      "answer": "c",
+      "explanation": "A password is something that the user knows, and the phone is something that the user has. Two different factors make this multifactor."
+    },
+    {
+      "id": "N10-009-4.1-006",
+      "objective": "4.1",
+      "type": "single-answer-choice",
+      "prompt": "A company gives rights to groups such as Help desk and Network team. Each new member of staff joins the group for their job. What is this method?",
+      "options": [
+        {"id": "a", "text": "Role-based access control"},
+        {"id": "b", "text": "Multifactor authentication", "explanation": "This asks for more than one proof of identity."},
+        {"id": "c", "text": "Geofencing", "explanation": "Geofencing uses the user's location."},
+        {"id": "d", "text": "Time-based authentication", "explanation": "This uses the time to make a code or to limit sign-in."}
+      ],
+      "answer": "a",
+      "explanation": "RBAC links rights to roles. When a person changes job, the administrator changes the group and not each single right."
+    },
+    {
+      "id": "N10-009-4.1-007",
+      "objective": "4.1",
+      "type": "single-answer-choice",
+      "prompt": "A company puts a false file server on its network. Nobody has a reason to use it, so any connection to it raises an alert. What is it?",
+      "options": [
+        {"id": "a", "text": "A honeypot"},
+        {"id": "b", "text": "A proxy server", "explanation": "A proxy passes on real requests from users."},
+        {"id": "c", "text": "A screened subnet", "explanation": "A screened subnet holds real public servers."},
+        {"id": "d", "text": "A jump box", "explanation": "Administrators use a jump box for real access."}
+      ],
+      "answer": "a",
+      "explanation": "A honeypot is a trap that looks like a real system. It shows that an attacker is present and gives information about their methods."
+    },
+    {
+      "id": "N10-009-4.1-008",
+      "objective": "4.1",
+      "type": "single-answer-choice",
+      "prompt": "An attacker changes the bank details in a supplier's record. Nobody stole the data, and the system stayed online. Which part of the CIA triad did the attack damage?",
+      "options": [
+        {"id": "a", "text": "Confidentiality", "explanation": "Confidentiality is lost when the wrong people see data. The attack here is the change."},
+        {"id": "b", "text": "Integrity"},
+        {"id": "c", "text": "Authentication", "explanation": "Authentication is not one of the three parts of the triad."},
+        {"id": "d", "text": "Availability", "explanation": "Availability is lost when users cannot reach the system. It stayed online."}
+      ],
+      "answer": "b",
+      "explanation": "Integrity means that data is correct and that nobody changed it without permission. The triad is confidentiality, integrity and availability."
+    },
+    {
+      "id": "N10-009-4.1-009",
+      "objective": "4.1",
+      "type": "single-answer-choice",
+      "prompt": "A shop stores and sends payment card details. Which standard must it follow?",
+      "options": [
+        {"id": "a", "text": "802.1X", "explanation": "802.1X controls access to network ports."},
+        {"id": "b", "text": "SAML", "explanation": "SAML is a sign-in protocol."},
+        {"id": "c", "text": "PCI DSS"},
+        {"id": "d", "text": "GDPR", "explanation": "GDPR covers personal data of people in the EU in general. It is not the card standard."}
+      ],
+      "answer": "c",
+      "explanation": "The Payment Card Industry Data Security Standard sets rules for all who store, process or send card data. It includes network rules, such as the use of firewalls and strong encryption."
+    },
+    {
+      "id": "N10-009-4.1-010",
+      "objective": "4.1",
+      "type": "single-answer-choice",
+      "prompt": "A law says that citizens' health records must stay on servers inside the country. Which idea does this describe?",
+      "options": [
+        {"id": "a", "text": "Data in transit", "explanation": "This is data that moves across a network."},
+        {"id": "b", "text": "Least privilege", "explanation": "Least privilege limits what each user can do."},
+        {"id": "c", "text": "Data locality"},
+        {"id": "d", "text": "Geofencing", "explanation": "Geofencing allows or blocks an action by the user's location, not by where data is stored."}
+      ],
+      "answer": "c",
+      "explanation": "Data locality rules control the country or region where data is stored. They affect which cloud regions a company can use."
+    },
+    {
+      "id": "N10-009-4.1-011",
+      "objective": "4.1",
+      "type": "multiple-answer-choice",
+      "prompt": "A factory has machines with old controllers that cannot be updated. Which TWO steps reduce the risk most?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "Use the same password on every controller", "explanation": "One stolen password would then open all of them."},
+        {"id": "b", "text": "Put the controllers in their own network segment"},
+        {"id": "c", "text": "Give the controllers public IP addresses", "explanation": "This lets the internet reach devices with known flaws."},
+        {"id": "d", "text": "Join the controllers to the guest Wi-Fi", "explanation": "Guests would then be able to reach the machines."},
+        {"id": "e", "text": "Allow only the needed traffic through a firewall"}
+      ],
+      "answer": ["b", "e"],
+      "explanation": "Industrial devices often cannot be patched, so the network must protect them. Segmentation and strict rules limit who can reach them."
+    },
+    {
+      "id": "N10-009-4.1-012",
+      "objective": "4.1",
+      "type": "single-answer-choice",
+      "prompt": "Staff use their own phones for work. The phones must get internet and email but must not reach servers directly. What should the network team do?",
+      "options": [
+        {"id": "a", "text": "Give each of the phones a static public address", "explanation": "This exposes the phones and does not protect the servers."},
+        {"id": "b", "text": "Share the staff PCs' Wi-Fi password with the phones", "explanation": "The phones would then be in the same network as staff PCs."},
+        {"id": "c", "text": "Put the phones in a separate BYOD segment"},
+        {"id": "d", "text": "Put the phones in the server VLAN with a filter", "explanation": "The phones would be in the same segment as the servers."}
+      ],
+      "answer": "c",
+      "explanation": "The company does not fully control personal devices. A separate segment with limited access keeps a harmful phone away from internal systems."
+    },
+    {
+      "id": "N10-009-4.1-013",
+      "objective": "4.1",
+      "type": "single-answer-choice",
+      "prompt": "An app blocks sign-in when a user is outside the country where the company works. What is this control?",
+      "options": [
+        {"id": "a", "text": "Single sign-on", "explanation": "Single sign-on gives one sign-in for many systems."},
+        {"id": "b", "text": "Port security", "explanation": "Port security limits the MAC addresses on a switch port."},
+        {"id": "c", "text": "Geofencing"},
+        {"id": "d", "text": "Deception technology", "explanation": "Deception uses traps such as honeypots."}
+      ],
+      "answer": "c",
+      "explanation": "Geofencing uses location, such as GPS or the IP address, to allow or block an action."
+    },
+    {
+      "id": "N10-009-4.1-014",
+      "objective": "4.1",
+      "type": "single-answer-choice",
+      "prompt": "What does a public key infrastructure (PKI) do?",
+      "options": [
+        {"id": "a", "text": "It finds and blocks harmful traffic at the network edge", "explanation": "An IPS or firewall does this."},
+        {"id": "b", "text": "It gives each network device a private IP address", "explanation": "DHCP gives addresses."},
+        {"id": "c", "text": "It issues and manages certificates that prove identity"},
+        {"id": "d", "text": "It stores the passwords of all the users in one directory", "explanation": "A directory service stores user accounts."}
+      ],
+      "answer": "c",
+      "explanation": "A PKI uses certificate authorities to issue, renew and revoke digital certificates. A certificate links a public key to an owner."
+    },
+    {
+      "id": "N10-009-4.1-015",
+      "objective": "4.1",
+      "type": "multiple-answer-choice",
+      "prompt": "Which TWO are physical security controls for a network room?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "A password on the router", "explanation": "A password is a logical control."},
+        {"id": "b", "text": "A camera above the door"},
+        {"id": "c", "text": "A rule in the firewall", "explanation": "A firewall rule is a logical control."},
+        {"id": "d", "text": "A VLAN for the servers", "explanation": "A VLAN is a logical control."},
+        {"id": "e", "text": "A lock that needs a badge"}
+      ],
+      "answer": ["b", "e"],
+      "explanation": "Physical controls stop or record people. Logical controls, such as rules and passwords, work in software."
+    }
+  ]
+}

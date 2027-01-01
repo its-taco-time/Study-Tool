@@ -1,0 +1,284 @@
+{
+  "questions": [
+    {
+      "id": "N10-009-4.3-001",
+      "objective": "4.3",
+      "type": "single-answer-choice",
+      "prompt": "Only known office PCs must be able to use a switch port. If another device connects, the port must turn off. What should the administrator configure?",
+      "options": [
+        {"id": "a", "text": "Port mirroring", "explanation": "Port mirroring copies traffic for monitoring."},
+        {"id": "b", "text": "Port aggregation", "explanation": "Aggregation joins ports for more bandwidth."},
+        {"id": "c", "text": "Port forwarding", "explanation": "Port forwarding sends internet traffic to an internal host."},
+        {"id": "d", "text": "Port security"}
+      ],
+      "answer": "d",
+      "explanation": "Port security limits a port to certain MAC addresses or to a number of addresses. It can shut down the port when the rule is broken."
+    },
+    {
+      "id": "N10-009-4.3-002",
+      "objective": "4.3",
+      "type": "matching",
+      "prompt": "Match each role in 802.1X to its part.",
+      "options": [
+        {"id": "a", "text": "Authentication server"},
+        {"id": "b", "text": "Certificate authority"},
+        {"id": "c", "text": "Authenticator"},
+        {"id": "d", "text": "Supplicant"}
+      ],
+      "targets": [
+        {"id": "1", "text": "Software on the PC that asks for access"},
+        {"id": "2", "text": "Switch or access point that blocks the port until approval"},
+        {"id": "3", "text": "RADIUS server that checks the identity"}
+      ],
+      "answer": [
+        {"target": "1", "option": "d"},
+        {"target": "2", "option": "c"},
+        {"target": "3", "option": "a"}
+      ],
+      "explanation": "The supplicant sends its identity through the authenticator to the authentication server. The server decides, and the authenticator opens or blocks the port. A certificate authority, which is not needed, issues certificates."
+    },
+    {
+      "id": "N10-009-4.3-003",
+      "objective": "4.3",
+      "type": "single-answer-choice",
+      "prompt": "A company has a public web server and a private database server. Where should the web server be?",
+      "options": [
+        {"id": "a", "text": "In the same subnet as the database", "explanation": "An attacker who takes over the web server could reach the database directly."},
+        {"id": "b", "text": "On the internet side of the firewall", "explanation": "The firewall would not protect the server."},
+        {"id": "c", "text": "In a screened subnet"},
+        {"id": "d", "text": "In the trusted LAN with staff PCs", "explanation": "An attacker who takes over the web server could then reach the LAN."}
+      ],
+      "answer": "c",
+      "explanation": "A screened subnet is a separate zone for public servers. The firewall filters traffic from the internet to it and from it to the internal network."
+    },
+    {
+      "id": "N10-009-4.3-004",
+      "objective": "4.3",
+      "type": "single-answer-choice",
+      "prompt": "An ACL has these rules in order: 1) deny TCP from any to 10.0.0.5 port 22; 2) permit IP from any to any. An administrator at 10.0.9.9 tries SSH to 10.0.0.5. What happens?",
+      "options": [
+        {"id": "a", "text": "Rule 2 allows the connection", "explanation": "The router stops at the first rule that matches, which is rule 1."},
+        {"id": "b", "text": "Rule 1 blocks the connection"},
+        {"id": "c", "text": "The implicit deny blocks the connection", "explanation": "The packet matches rule 1 before it can reach the end of the list."},
+        {"id": "d", "text": "Both rules apply, so the router asks for a password", "explanation": "An ACL never asks for a password, and only one rule applies."}
+      ],
+      "answer": "b",
+      "explanation": "An ACL is read from top to bottom, and the first match decides. To allow this administrator, put a permit rule above rule 1."
+    },
+    {
+      "id": "N10-009-4.3-005",
+      "objective": "4.3",
+      "type": "single-answer-choice",
+      "prompt": "An ACL contains only this rule: permit TCP from 10.1.0.0/16 to any port 443. What happens to a DNS query from 10.1.2.3?",
+      "options": [
+        {"id": "a", "text": "The router drops it"},
+        {"id": "b", "text": "The router allows it", "explanation": "The rule allows only TCP port 443. DNS normally uses UDP port 53."},
+        {"id": "c", "text": "The router changes it to port 443", "explanation": "An ACL does not change ports."},
+        {"id": "d", "text": "The router logs it and allows it", "explanation": "No rule permits it, so the router does not forward it."}
+      ],
+      "answer": "a",
+      "explanation": "Most ACLs end with an implicit deny. Traffic that matches no permit rule is dropped."
+    },
+    {
+      "id": "N10-009-4.3-006",
+      "objective": "4.3",
+      "type": "multiple-answer-choice",
+      "prompt": "A technician hardens a new switch. Which TWO steps should be included?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "Shut down the ports that are not in use"},
+        {"id": "b", "text": "Turn on Telnet as a backup for SSH", "explanation": "Telnet sends passwords as plain text."},
+        {"id": "c", "text": "Use the community string public for SNMP", "explanation": "This is a well-known default value."},
+        {"id": "d", "text": "Change the default administrator password"},
+        {"id": "e", "text": "Leave all the services on for later use", "explanation": "Each extra service gives an attacker another way in."}
+      ],
+      "answer": ["a", "d"],
+      "explanation": "Hardening removes easy ways in. Unused ports, unused services and default passwords are the most common ones."
+    },
+    {
+      "id": "N10-009-4.3-007",
+      "objective": "4.3",
+      "type": "single-answer-choice",
+      "prompt": "A school wants to block gambling sites for students by category. Students use many different sites, and addresses change often. Which control fits?",
+      "options": [
+        {"id": "a", "text": "MAC address filtering", "explanation": "This controls which devices can connect, not which sites they open."},
+        {"id": "b", "text": "URL or content filtering"},
+        {"id": "c", "text": "An ACL with each site's IP address", "explanation": "The addresses change often, so the list would soon be wrong."},
+        {"id": "d", "text": "Port security on the switches", "explanation": "This limits devices on switch ports."}
+      ],
+      "answer": "b",
+      "explanation": "A content filter sorts websites into categories and blocks them by name, URL or type. The supplier keeps the lists up to date."
+    },
+    {
+      "id": "N10-009-4.3-008",
+      "objective": "4.3",
+      "type": "single-answer-choice",
+      "prompt": "Why is MAC filtering a weak control for a Wi-Fi network?",
+      "options": [
+        {"id": "a", "text": "It works only for devices with a static IP", "explanation": "MAC filtering does not depend on the IP address."},
+        {"id": "b", "text": "It blocks the access point from using WPA3", "explanation": "MAC filtering and WPA3 can work together."},
+        {"id": "c", "text": "An attacker can copy an allowed MAC address"},
+        {"id": "d", "text": "Every device changes to the same MAC address", "explanation": "Devices do not all use the same address."}
+      ],
+      "answer": "c",
+      "explanation": "MAC addresses are sent without encryption, even on a protected network. An attacker can see one and set it on their own device."
+    },
+    {
+      "id": "N10-009-4.3-009",
+      "objective": "4.3",
+      "type": "single-answer-choice",
+      "prompt": "A firewall has the zones Inside (trusted), Outside (untrusted) and Screened. Which default rule is normal?",
+      "options": [
+        {"id": "a", "text": "Block all connections from Inside to Outside", "explanation": "Staff normally need to open connections to the internet."},
+        {"id": "b", "text": "Allow new connections from Outside to Inside", "explanation": "This removes the protection of the firewall."},
+        {"id": "c", "text": "Allow new connections from Screened to Inside", "explanation": "Public servers should not freely open connections to the trusted zone."},
+        {"id": "d", "text": "Block new connections from Outside to Inside"}
+      ],
+      "answer": "d",
+      "explanation": "Traffic that starts in an untrusted zone must not enter a trusted zone unless a rule allows it. Replies to inside users are allowed."
+    },
+    {
+      "id": "N10-009-4.3-010",
+      "objective": "4.3",
+      "type": "single-answer-choice",
+      "prompt": "A company encrypts backups and keeps the key in a text file in the same folder. What is wrong?",
+      "options": [
+        {"id": "a", "text": "The backups should not have any encryption", "explanation": "Backups need encryption to stay secret."},
+        {"id": "b", "text": "The key is not kept apart from the data"},
+        {"id": "c", "text": "The key should be stored only as a hash", "explanation": "A hash cannot be turned back into the key, so nobody could decrypt the backups."},
+        {"id": "d", "text": "The key should be shared with all the staff", "explanation": "More people with the key means more risk."}
+      ],
+      "answer": "b",
+      "explanation": "A person who steals the backup also gets the key. Good key management stores keys in a separate, protected place, limits access and changes the keys on a schedule."
+    },
+    {
+      "id": "N10-009-4.3-011",
+      "objective": "4.3",
+      "type": "single-answer-choice",
+      "prompt": "A company wants each wired port to stay closed until the user proves their identity with their own account. What should the engineer set up?",
+      "options": [
+        {"id": "a", "text": "A captive portal on the guest VLAN", "explanation": "A portal controls guests in a browser. It does not close the wired port."},
+        {"id": "b", "text": "802.1Q with a native VLAN", "explanation": "802.1Q adds VLAN tags. It does not check identity."},
+        {"id": "c", "text": "802.1X with a RADIUS server"},
+        {"id": "d", "text": "MAC filtering with a fixed list", "explanation": "This checks the device address, not the user account."}
+      ],
+      "answer": "c",
+      "explanation": "802.1X keeps the port closed for normal traffic until the authentication server accepts the user or device."
+    },
+    {
+      "id": "N10-009-4.3-012",
+      "objective": "4.3",
+      "type": "ordering",
+      "prompt": "A PC connects to a switch port that uses 802.1X. Put the steps in order, from first to last.",
+      "items": [
+        {"id": "a", "text": "The switch asks the PC for its identity"},
+        {"id": "b", "text": "The RADIUS server tells the switch to accept the PC"},
+        {"id": "c", "text": "The switch opens the port for normal traffic"},
+        {"id": "d", "text": "The switch passes the identity to the RADIUS server"},
+        {"id": "e", "text": "The PC sends its identity to the switch"}
+      ],
+      "answer": ["a", "e", "d", "b", "c"],
+      "explanation": "The switch is the authenticator, so it stands between the PC and the server. The port opens only after the server accepts the PC."
+    },
+    {
+      "id": "N10-009-4.3-013",
+      "objective": "4.3",
+      "type": "single-answer-choice",
+      "prompt": "Guests in a meeting room can plug laptops into wall sockets and reach internal servers. What is the best first step?",
+      "options": [
+        {"id": "a", "text": "Give the internal servers new IP addresses each week", "explanation": "The servers can still be found and reached."},
+        {"id": "b", "text": "Disable unused sockets' ports or put them in a guest VLAN"},
+        {"id": "c", "text": "Put a notice on the wall to ask guests not to use them", "explanation": "A notice does not stop anyone."},
+        {"id": "d", "text": "Change the speed of the wall ports to 10 Mbps", "explanation": "Slower ports still reach the servers."}
+      ],
+      "answer": "b",
+      "explanation": "A live port in a public room gives access to the internal network. The team should shut it down or limit it to a guest network."
+    },
+    {
+      "id": "N10-009-4.3-014",
+      "objective": "4.3",
+      "type": "single-answer-choice",
+      "prompt": "Security staff want to check the health of each laptop, such as its updates and antivirus, before it joins the network. Which solution does this?",
+      "options": [
+        {"id": "a", "text": "Network access control"},
+        {"id": "b", "text": "Port address translation", "explanation": "PAT shares a public address."},
+        {"id": "c", "text": "Port security", "explanation": "Port security checks only the MAC address, not the health of the laptop."},
+        {"id": "d", "text": "URL filtering", "explanation": "URL filtering controls which websites users open. It does not check laptops."}
+      ],
+      "answer": "a",
+      "explanation": "NAC checks the identity and condition of a device before it gives access. A device that fails can go to a quarantine network for repair."
+    },
+    {
+      "id": "N10-009-4.3-015",
+      "objective": "4.3",
+      "type": "performance-based",
+      "prompt": "A company has one firewall with three connections. Zone 1 is the screened subnet, and Zone 2 is the trusted LAN. The firewall blocks all traffic that no rule allows, and it lets replies return.",
+      "explanation": "Public servers belong in the screened subnet, which here is Zone 1. An attacker who takes over the web server is still outside the trusted LAN. Each rule opens one port between exact addresses. The firewall reads rules from the top and stops at the first match, so a rule after \"deny any\" has no effect.",
+      "tasks": [
+        {
+          "id": "task-1",
+          "type": "hotspot",
+          "prompt": "The company adds a public web server. Mark the free place where it should go.",
+          "image": {"src": "images/firewall-zones.svg", "alt": "A firewall joins the internet, Zone 1 and Zone 2. Zone 1 holds a mail gateway, a public DNS server and a free place. Zone 2 holds a database, staff PCs and a free place.", "width": 1000, "height": 700},
+          "regions": [
+            {"id": "a", "text": "Free place in the screened subnet", "x": 50, "y": 500, "width": 200, "height": 75}
+          ]
+        },
+        {
+          "id": "task-2",
+          "type": "simulated-config-form",
+          "prompt": "The web server is 172.16.1.80. Everyone on the internet must reach it with HTTPS and with no other protocol. Set up the rule.",
+          "title": "Firewall rule: internet to web server",
+          "fields": [
+            {"id": "from", "label": "From zone", "type": "dropdown", "options": [{"id": "a", "text": "Internet"}, {"id": "b", "text": "Screened subnet"}, {"id": "c", "text": "Trusted LAN"}]},
+            {"id": "to", "label": "To zone", "type": "dropdown", "options": [{"id": "a", "text": "Internet"}, {"id": "b", "text": "Screened subnet"}, {"id": "c", "text": "Trusted LAN"}]},
+            {"id": "dst", "label": "Destination address", "type": "text"},
+            {"id": "port", "label": "Service", "type": "dropdown", "options": [{"id": "a", "text": "Any"}, {"id": "b", "text": "TCP 22"}, {"id": "c", "text": "TCP 80"}, {"id": "d", "text": "TCP 443"}, {"id": "e", "text": "TCP 1433"}], "initial": "a"},
+            {"id": "act", "label": "Action", "type": "dropdown", "options": [{"id": "a", "text": "Allow"}, {"id": "b", "text": "Deny"}], "initial": "b"}
+          ],
+          "answer": [
+            {"field": "from", "value": "a"},
+            {"field": "to", "value": "b"},
+            {"field": "dst", "value": "172.16.1.80"},
+            {"field": "port", "value": "d"},
+            {"field": "act", "value": "a"}
+          ]
+        },
+        {
+          "id": "task-3",
+          "type": "simulated-config-form",
+          "prompt": "The web server must read the Microsoft SQL Server database at 10.0.0.40. No other host in its zone may do this. Set up the rule.",
+          "title": "Firewall rule: web server to database",
+          "fields": [
+            {"id": "from", "label": "From zone", "type": "dropdown", "options": [{"id": "a", "text": "Internet"}, {"id": "b", "text": "Screened subnet"}, {"id": "c", "text": "Trusted LAN"}]},
+            {"id": "src", "label": "Source address", "type": "text", "initial": "any"},
+            {"id": "to", "label": "To zone", "type": "dropdown", "options": [{"id": "a", "text": "Internet"}, {"id": "b", "text": "Screened subnet"}, {"id": "c", "text": "Trusted LAN"}]},
+            {"id": "dst", "label": "Destination address", "type": "text"},
+            {"id": "port", "label": "Service", "type": "dropdown", "options": [{"id": "a", "text": "Any"}, {"id": "b", "text": "TCP 22"}, {"id": "c", "text": "TCP 80"}, {"id": "d", "text": "TCP 443"}, {"id": "e", "text": "TCP 1433"}], "initial": "a"},
+            {"id": "act", "label": "Action", "type": "dropdown", "options": [{"id": "a", "text": "Allow"}, {"id": "b", "text": "Deny"}], "initial": "b"}
+          ],
+          "answer": [
+            {"field": "from", "value": "b"},
+            {"field": "src", "value": "172.16.1.80"},
+            {"field": "to", "value": "c"},
+            {"field": "dst", "value": "10.0.0.40"},
+            {"field": "port", "value": "e"},
+            {"field": "act", "value": "a"}
+          ]
+        },
+        {
+          "id": "task-4",
+          "type": "single-answer-choice",
+          "prompt": "The last rule in the list is \"deny any to any\". An engineer adds a new allow rule after it. What is the result?",
+          "options": [
+            {"id": "a", "text": "The new rule replaces the deny rule before it", "explanation": "Rules do not replace each other. Each one stays in the list."},
+            {"id": "b", "text": "The new rule never matches any traffic"},
+            {"id": "c", "text": "The new rule works for the internet zone only", "explanation": "The position in the list affects all zones."},
+            {"id": "d", "text": "The new rule is used first because it is the newest", "explanation": "The firewall reads from the top down, not by age."}
+          ],
+          "answer": "b"
+        }
+      ]
+    }
+  ]
+}

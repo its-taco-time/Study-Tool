@@ -1,0 +1,248 @@
+{
+  "questions": [
+    {
+      "id": "N10-009-2.4-001",
+      "objective": "2.4",
+      "type": "single-answer-choice",
+      "prompt": "What is the difference between an MDF and an IDF?",
+      "options": [
+        {"id": "a", "text": "The MDF holds only power equipment, and IDFs hold only switches", "explanation": "Both can hold switches, patch panels and power equipment."},
+        {"id": "b", "text": "The MDF is for wireless, and IDFs are for wired devices", "explanation": "Neither is limited to one type of device."},
+        {"id": "c", "text": "The MDF is outdoors, and IDFs are inside the building", "explanation": "Both are normally indoors."},
+        {"id": "d", "text": "The MDF is the main room, and IDFs link back to it"}
+      ],
+      "answer": "d",
+      "explanation": "The main distribution frame is where the provider's lines and the core equipment usually are. Intermediate distribution frames serve floors or areas and connect to the MDF."
+    },
+    {
+      "id": "N10-009-2.4-002",
+      "objective": "2.4",
+      "type": "single-answer-choice",
+      "prompt": "A switch with port-side exhaust goes into a rack. In which direction does its air move?",
+      "options": [
+        {"id": "a", "text": "In through the side that has the network ports", "explanation": "This describes port-side intake."},
+        {"id": "b", "text": "Out through the side that has the network ports"},
+        {"id": "c", "text": "Up through the top cover of the switch case", "explanation": "Rack switches move air from front to back or back to front."},
+        {"id": "d", "text": "In through both ends and out at the centre", "explanation": "Rack switches do not move air in this way."}
+      ],
+      "answer": "b",
+      "explanation": "Port-side exhaust sends hot air out at the port side. The installer must match it to the hot aisle, so that hot air does not go back into the equipment."
+    },
+    {
+      "id": "N10-009-2.4-003",
+      "objective": "2.4",
+      "type": "single-answer-choice",
+      "prompt": "A server room must have protection from fire. The equipment must not be damaged when the system operates. Which fire suppression type is best?",
+      "options": [
+        {"id": "a", "text": "Wet pipe sprinklers", "explanation": "Water damages electrical equipment."},
+        {"id": "b", "text": "Foam sprayed from the ceiling", "explanation": "Foam contains water and damages electronics."},
+        {"id": "c", "text": "Dry chemical powder", "explanation": "Powder leaves a residue that can damage electronics."},
+        {"id": "d", "text": "Clean agent gas"}
+      ],
+      "answer": "d",
+      "explanation": "A clean agent puts out a fire without water or residue. Electronics can normally survive its release."
+    },
+    {
+      "id": "N10-009-2.4-004",
+      "objective": "2.4",
+      "type": "matching",
+      "prompt": "Match each item in a network room to its purpose.",
+      "options": [
+        {"id": "a", "text": "Locking rack door"},
+        {"id": "b", "text": "Fibre distribution panel"},
+        {"id": "c", "text": "Patch panel"},
+        {"id": "d", "text": "PDU"},
+        {"id": "e", "text": "UPS"}
+      ],
+      "targets": [
+        {"id": "1", "text": "Keeps equipment on for a short time when mains power fails"},
+        {"id": "2", "text": "Shares power between the devices in a rack"},
+        {"id": "3", "text": "Ends the copper cables that come from the wall sockets"},
+        {"id": "4", "text": "Ends and protects the fibre cables in one place"},
+        {"id": "5", "text": "Stops people from touching the equipment"}
+      ],
+      "answer": [
+        {"target": "1", "option": "e"},
+        {"target": "2", "option": "d"},
+        {"target": "3", "option": "c"},
+        {"target": "4", "option": "b"},
+        {"target": "5", "option": "a"}
+      ],
+      "explanation": "A UPS gives battery power, and a PDU distributes power. A patch panel ends copper cables, and a fibre distribution panel ends fibre cables. A locked rack limits physical access."
+    },
+    {
+      "id": "N10-009-2.4-005",
+      "objective": "2.4",
+      "type": "single-answer-choice",
+      "prompt": "The humidity in a server room falls to a very low level. Which risk increases?",
+      "options": [
+        {"id": "a", "text": "Mould", "explanation": "Mould grows in damp air."},
+        {"id": "b", "text": "Corrosion", "explanation": "Corrosion is more likely when the air is damp."},
+        {"id": "c", "text": "Condensation", "explanation": "Condensation comes from high humidity, not low humidity."},
+        {"id": "d", "text": "Static electricity"}
+      ],
+      "answer": "d",
+      "explanation": "Dry air lets static charge build up, and a discharge can damage components. High humidity has the opposite risk: water and corrosion."
+    },
+    {
+      "id": "N10-009-2.4-006",
+      "objective": "2.4",
+      "type": "single-answer-choice",
+      "prompt": "How tall is a 2U switch?",
+      "options": [
+        {"id": "a", "text": "1.75 inches (44 mm)", "explanation": "This is the height of one rack unit."},
+        {"id": "b", "text": "5.25 inches (133 mm)", "explanation": "This is the height of three rack units."},
+        {"id": "c", "text": "19 inches (483 mm)", "explanation": "This is the width of a standard rack."},
+        {"id": "d", "text": "3.5 inches (89 mm)"}
+      ],
+      "answer": "d",
+      "explanation": "One rack unit is 1.75 inches high, so 2U is 3.5 inches."
+    },
+    {
+      "id": "N10-009-2.4-007",
+      "objective": "2.4",
+      "type": "single-answer-choice",
+      "prompt": "A rack has equipment that draws 2,400 W. A technician wants to add a 900 W server to the rack's UPS, which supports 3,000 W. What is the result?",
+      "options": [
+        {"id": "a", "text": "The load goes above what the UPS supports"},
+        {"id": "b", "text": "The load stays within what the UPS supports", "explanation": "The total is 3,300 W, which is more than 3,000 W."},
+        {"id": "c", "text": "The server needs a higher voltage than the UPS gives", "explanation": "The problem is total power, not voltage."},
+        {"id": "d", "text": "The UPS gives more time on battery than before", "explanation": "A higher load gives less time on battery."}
+      ],
+      "answer": "a",
+      "explanation": "The total load is 2,400 + 900 = 3,300 W, which is over the 3,000 W limit. The technician must use a larger UPS or move some load."
+    },
+    {
+      "id": "N10-009-2.4-008",
+      "objective": "2.4",
+      "type": "multiple-answer-choice",
+      "prompt": "A new rack holds critical switches, each with two power supplies. Which TWO steps give the best protection from a power fault?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "Connect both supplies to the same PDU", "explanation": "One PDU fault would then stop the switch."},
+        {"id": "b", "text": "Connect each supply to a different PDU"},
+        {"id": "c", "text": "Put both supplies on one extension lead", "explanation": "The lead would be a single point of failure."},
+        {"id": "d", "text": "Feed the PDUs from separate circuits"},
+        {"id": "e", "text": "Leave one of the supplies without a cable", "explanation": "The switch would then have no backup supply."}
+      ],
+      "answer": ["b", "d"],
+      "explanation": "Two supplies help only if their power comes from different places. Separate PDUs and circuits remove the single point of failure."
+    },
+    {
+      "id": "N10-009-2.4-009",
+      "objective": "2.4",
+      "type": "single-answer-choice",
+      "prompt": "Two rows of racks stand in a data centre. How should they be placed for good cooling?",
+      "options": [
+        {"id": "a", "text": "With both backs close against the walls of the room", "explanation": "Hot air could not leave the racks."},
+        {"id": "b", "text": "With the fronts of the two rows facing each other"},
+        {"id": "c", "text": "With the two rows joined together and no aisle", "explanation": "No space would remain for cold air or for staff."},
+        {"id": "d", "text": "With the front of one row facing the back of the other", "explanation": "The second row would then take in hot air from the first."}
+      ],
+      "answer": "b",
+      "explanation": "When fronts face each other, both rows take cold air from one cold aisle. Hot air leaves into separate hot aisles."
+    },
+    {
+      "id": "N10-009-2.4-010",
+      "objective": "2.4",
+      "type": "single-answer-choice",
+      "prompt": "Cable runs from the wall sockets on the fifth floor to the switch in the basement would be 130 metres. What is the best solution?",
+      "options": [
+        {"id": "a", "text": "Put an IDF with a switch on or near the fifth floor"},
+        {"id": "b", "text": "Set the basement switch ports to half duplex", "explanation": "Duplex does not extend the distance limit."},
+        {"id": "c", "text": "Use the same copper cable but with better connectors", "explanation": "The limit is the length, not the connectors."},
+        {"id": "d", "text": "Put a second patch panel in the basement room", "explanation": "A patch panel does not shorten the cable or repeat the signal."}
+      ],
+      "answer": "a",
+      "explanation": "Copper Ethernet has a limit of 100 metres. An IDF on the floor keeps the copper runs short, and a backbone cable links it to the MDF."
+    },
+    {
+      "id": "N10-009-2.4-011",
+      "objective": "2.4",
+      "type": "single-answer-choice",
+      "prompt": "A company's switches are in an open area that visitors can walk through. There is no spare room. What is the best way to protect the switches?",
+      "options": [
+        {"id": "a", "text": "Put them on a higher shelf with longer cables", "explanation": "A shelf does not prevent access."},
+        {"id": "b", "text": "Put a warning sign on top of each of the switches", "explanation": "A sign does not stop anyone."},
+        {"id": "c", "text": "Put a label on each port with the name of the user", "explanation": "Labels help staff, but they also help an attacker."},
+        {"id": "d", "text": "Put them in a locked rack or cabinet"}
+      ],
+      "answer": "d",
+      "explanation": "A lockable rack or cabinet stops people from touching ports, cables and power. This is the usual answer when equipment cannot be in a locked room."
+    },
+    {
+      "id": "N10-009-2.4-012",
+      "objective": "2.4",
+      "type": "single-answer-choice",
+      "prompt": "Before an engineer installs a large chassis switch, they check that its plug and the rack's supply match. The switch needs 208 V, but the rack supplies 120 V. What should the engineer do?",
+      "options": [
+        {"id": "a", "text": "Use a plug adapter to connect it to the 120 V supply", "explanation": "An adapter changes the plug shape, not the voltage."},
+        {"id": "b", "text": "Connect it to two 120 V sockets with two leads", "explanation": "Two normal sockets do not safely give the required supply."},
+        {"id": "c", "text": "Add a UPS that gives 120 V to the same rack", "explanation": "The voltage would still be wrong."},
+        {"id": "d", "text": "Arrange a supply that gives the correct voltage"}
+      ],
+      "answer": "d",
+      "explanation": "Equipment must have the voltage that its maker states. Large switches often need a higher-voltage circuit, and an electrician must supply it."
+    },
+    {
+      "id": "N10-009-2.4-013",
+      "objective": "2.4",
+      "type": "performance-based",
+      "prompt": "A technician works on a rack in an IDF. The picture shows the front of the rack. The numbers on the left are the rack units.",
+      "explanation": "Duplex fibre adapters are on the panel in unit 12, and RJ45 sockets are on the patch panel in unit 11. The UPS has batteries, so it is heavy and sits at the bottom. A 2U server needs two free units together. The total load must stay below the UPS limit, and airflow must match the hot and cold aisles.",
+      "tasks": [
+        {
+          "id": "task-1",
+          "type": "hotspot",
+          "prompt": "A new fibre cable comes in from another building. Mark the unit where the technician should end it.",
+          "image": {"src": "images/rack-front.svg", "alt": "The front of a rack with 12 numbered units and several devices. Units 9, 6, 4 and 3 are empty.", "width": 800, "height": 860},
+          "regions": [
+            {"id": "a", "text": "Fibre distribution panel, unit 12", "x": 133, "y": 40, "width": 534, "height": 65}
+          ]
+        },
+        {
+          "id": "task-2",
+          "type": "hotspot",
+          "prompt": "Mark the device that keeps the rack working for a few minutes when the mains power fails.",
+          "image": {"src": "images/rack-front.svg", "alt": "The front of a rack with 12 numbered units and several devices. Units 9, 6, 4 and 3 are empty.", "width": 800, "height": 860},
+          "regions": [
+            {"id": "a", "text": "UPS, units 1 and 2", "x": 133, "y": 690, "width": 534, "height": 130}
+          ]
+        },
+        {
+          "id": "task-3",
+          "type": "hotspot",
+          "prompt": "A new 2U server must go in the rack. Mark a place where it fits without moving any other device.",
+          "image": {"src": "images/rack-front.svg", "alt": "The front of a rack with 12 numbered units and several devices. Units 9, 6, 4 and 3 are empty.", "width": 800, "height": 860},
+          "regions": [
+            {"id": "a", "text": "Empty units 3 and 4", "x": 133, "y": 560, "width": 534, "height": 130}
+          ]
+        },
+        {
+          "id": "task-4",
+          "type": "single-answer-choice",
+          "prompt": "The UPS supports 1,500 W, and the devices now draw 1,100 W. The new server draws up to 500 W. What should the technician do first?",
+          "options": [
+            {"id": "a", "text": "Plan for more UPS capacity or less load"},
+            {"id": "b", "text": "Install the server, because 500 W is less than 1,500 W", "explanation": "The full load would be 1,600 W, which is above the limit."},
+            {"id": "c", "text": "Install the server with two cables to the same UPS", "explanation": "Two cables do not change the total load."},
+            {"id": "d", "text": "Install the server and turn off the alarm on the UPS", "explanation": "The load would still be above the limit."}
+          ],
+          "answer": "a"
+        },
+        {
+          "id": "task-5",
+          "type": "single-answer-choice",
+          "prompt": "The switch sends hot air out at its port side. The ports now face the cold aisle. What is the problem?",
+          "options": [
+            {"id": "a", "text": "Hot air cannot leave because the ports block the fans", "explanation": "Port-side exhaust is designed to send air out past the ports."},
+            {"id": "b", "text": "Cool air makes the network ports work at a lower speed", "explanation": "Cool air does not reduce port speed."},
+            {"id": "c", "text": "The cables must be fibre because copper cannot get warm", "explanation": "Copper cables can work in warm air."},
+            {"id": "d", "text": "Hot air goes to where other devices take in cool air"}
+          ],
+          "answer": "d"
+        }
+      ]
+    }
+  ]
+}

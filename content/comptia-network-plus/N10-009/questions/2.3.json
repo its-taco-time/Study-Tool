@@ -1,0 +1,296 @@
+{
+  "questions": [
+    {
+      "id": "N10-009-2.3-001",
+      "objective": "2.3",
+      "type": "single-answer-choice",
+      "prompt": "Three access points in the USA stand close together and use the 2.4 GHz band with 20 MHz channels. Which set of channels is the standard choice to avoid overlap?",
+      "options": [
+        {"id": "a", "text": "1, 6 and 11"},
+        {"id": "b", "text": "2, 6 and 10", "explanation": "These channels are only 4 apart. The signals spread a little past 20 MHz, so neighbours can still interfere."},
+        {"id": "c", "text": "3, 6 and 9", "explanation": "These channels are only 3 apart, so they overlap."},
+        {"id": "d", "text": "1, 5 and 9", "explanation": "These channels are only 4 apart. The signals spread a little past 20 MHz, so neighbours can still interfere."}
+      ],
+      "answer": "a",
+      "explanation": "Channels in the 2.4 GHz band are 5 MHz apart, and the usual plan leaves five numbers between access points. In the USA, which allows channels 1 to 11, this gives 1, 6 and 11."
+    },
+    {
+      "id": "N10-009-2.3-002",
+      "objective": "2.3",
+      "type": "matching",
+      "prompt": "Match each wireless term to its meaning.",
+      "options": [
+        {"id": "a", "text": "BSSID"},
+        {"id": "b", "text": "ESSID"},
+        {"id": "c", "text": "SSID"},
+        {"id": "d", "text": "Captive portal"}
+      ],
+      "targets": [
+        {"id": "1", "text": "The network name that users see"},
+        {"id": "2", "text": "The MAC address that identifies one access point radio"},
+        {"id": "3", "text": "One network name shared by many access points, for roaming"},
+        {"id": "4", "text": "Web page that guests must use before they get access"}
+      ],
+      "answer": [
+        {"target": "1", "option": "c"},
+        {"target": "2", "option": "a"},
+        {"target": "3", "option": "b"},
+        {"target": "4", "option": "d"}
+      ],
+      "explanation": "The SSID is the name, and the BSSID is the MAC address of one access point radio. An ESSID covers many access points with one name. A captive portal is the web page for guests."
+    },
+    {
+      "id": "N10-009-2.3-003",
+      "objective": "2.3",
+      "type": "single-answer-choice",
+      "prompt": "A company wants each member of staff to join the Wi-Fi with their own user name and password. Which security type should it choose?",
+      "options": [
+        {"id": "a", "text": "Open with a captive portal", "explanation": "An open network does not give each user secure WPA sign-in."},
+        {"id": "b", "text": "WPA3-Enterprise"},
+        {"id": "c", "text": "WPA3-Personal", "explanation": "Personal mode uses one password for everyone."},
+        {"id": "d", "text": "WPA2-PSK", "explanation": "PSK means pre-shared key, so everyone has the same password."}
+      ],
+      "answer": "b",
+      "explanation": "Enterprise mode uses 802.1X and a RADIUS server, so each user has their own account. One account can be blocked without a change for the others."
+    },
+    {
+      "id": "N10-009-2.3-004",
+      "objective": "2.3",
+      "type": "single-answer-choice",
+      "prompt": "An engineer must join two buildings with a wireless bridge. They are 600 metres apart with a clear line of sight. Which antenna is best?",
+      "options": [
+        {"id": "a", "text": "An indoor access point near each window", "explanation": "Indoor access points do not reach well over this distance."},
+        {"id": "b", "text": "An omnidirectional antenna at each end", "explanation": "It spreads the signal in all directions, so less reaches the other building."},
+        {"id": "c", "text": "A directional antenna at each end"},
+        {"id": "d", "text": "An omnidirectional antenna at one end only", "explanation": "One end still spreads its signal in all directions."}
+      ],
+      "answer": "c",
+      "explanation": "A directional antenna sends its energy in one direction. This gives more range and less interference on a point-to-point link."
+    },
+    {
+      "id": "N10-009-2.3-005",
+      "objective": "2.3",
+      "type": "single-answer-choice",
+      "prompt": "An access point serves old and new devices. Many laptops that support 5 GHz still join the busy 2.4 GHz band. Which feature helps?",
+      "options": [
+        {"id": "a", "text": "SSID hiding", "explanation": "Hiding the name does not change which band a laptop uses."},
+        {"id": "b", "text": "Band steering"},
+        {"id": "c", "text": "MAC filtering", "explanation": "A MAC filter allows or blocks devices. It does not choose a band."},
+        {"id": "d", "text": "Captive portal", "explanation": "A captive portal controls guest sign-in, not the band."}
+      ],
+      "answer": "b",
+      "explanation": "With band steering, the access point encourages devices that support 5 GHz or 6 GHz to use those bands. This frees the 2.4 GHz band for older devices."
+    },
+    {
+      "id": "N10-009-2.3-006",
+      "objective": "2.3",
+      "type": "single-answer-choice",
+      "prompt": "How does a lightweight access point differ from an autonomous one?",
+      "options": [
+        {"id": "a", "text": "It needs its own settings typed in by hand", "explanation": "This describes an autonomous access point."},
+        {"id": "b", "text": "It can offer only one network name at a time", "explanation": "Lightweight access points can offer several SSIDs, like others."},
+        {"id": "c", "text": "It gets its settings from a wireless controller"},
+        {"id": "d", "text": "It has no radio for the 5 GHz band", "explanation": "Lightweight access points support the same bands as others."}
+      ],
+      "answer": "c",
+      "explanation": "A lightweight access point depends on a controller for settings and management. An autonomous access point works alone."
+    },
+    {
+      "id": "N10-009-2.3-007",
+      "objective": "2.3",
+      "type": "single-answer-choice",
+      "prompt": "An access point on a 5 GHz channel near an airport sometimes changes channel by itself. What is the most likely reason?",
+      "options": [
+        {"id": "a", "text": "It detected radar and moved to another channel"},
+        {"id": "b", "text": "It has the wrong native VLAN on its switch port", "explanation": "A VLAN setting does not change the radio channel."},
+        {"id": "c", "text": "It has too many SSIDs for the 2.4 GHz band", "explanation": "This would not make the 5 GHz radio change channel."},
+        {"id": "d", "text": "It lost the connection to its RADIUS server", "explanation": "RADIUS affects sign-in, not the channel."}
+      ],
+      "answer": "a",
+      "explanation": "Some 5 GHz channels are shared with radar. Radio regulations require an access point to leave such a channel when it detects radar. The feature is called dynamic frequency selection (DFS), which 802.11h added to Wi-Fi."
+    },
+    {
+      "id": "N10-009-2.3-008",
+      "objective": "2.3",
+      "type": "single-answer-choice",
+      "prompt": "An office with many access points close together uses 80 MHz channels in the 5 GHz band. Users report slow Wi-Fi at busy times, and the access points interfere with each other. What is the best change?",
+      "options": [
+        {"id": "a", "text": "Use wider channels, such as 160 MHz", "explanation": "Wider channels leave fewer separate channels, so interference increases."},
+        {"id": "b", "text": "Put every access point on the same channel", "explanation": "All the access points would then share the air time of one channel."},
+        {"id": "c", "text": "Raise the transmit power of each radio", "explanation": "More power makes each access point interfere with more neighbours."},
+        {"id": "d", "text": "Use narrower channels, such as 20 or 40 MHz"}
+      ],
+      "answer": "d",
+      "explanation": "Narrower channels give more channels that do not overlap. Nearby access points can then each use a different one."
+    },
+    {
+      "id": "N10-009-2.3-009",
+      "objective": "2.3",
+      "type": "multiple-answer-choice",
+      "prompt": "A hotel sets up Wi-Fi for guests. Which TWO steps best protect the hotel's network and the guests' devices?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "Connect the guest SSID to the server subnet", "explanation": "This would give guests a path to the servers."},
+        {"id": "b", "text": "Turn on client isolation for the guest SSID"},
+        {"id": "c", "text": "Use the staff password for the guest SSID too", "explanation": "Guests would then have the key to the staff network."},
+        {"id": "d", "text": "Put the guest SSID in a separate VLAN"},
+        {"id": "e", "text": "Give the guest SSID the same name as the staff SSID", "explanation": "Guests could then try to join the staff network."}
+      ],
+      "answer": ["b", "d"],
+      "explanation": "A separate VLAN keeps guest traffic away from internal systems. Client isolation also stops guests from reaching each other's devices."
+    },
+    {
+      "id": "N10-009-2.3-010",
+      "objective": "2.3",
+      "type": "single-answer-choice",
+      "prompt": "Two laptops share files over Wi-Fi with no access point and no router. Which type of wireless network is this?",
+      "options": [
+        {"id": "a", "text": "Infrastructure", "explanation": "Infrastructure mode needs an access point."},
+        {"id": "b", "text": "Ad hoc"},
+        {"id": "c", "text": "Mesh", "explanation": "A mesh has several nodes that pass traffic for other nodes."},
+        {"id": "d", "text": "Enterprise", "explanation": "Enterprise is a type of sign-in, not a layout."}
+      ],
+      "answer": "b",
+      "explanation": "In an ad hoc network, devices connect straight to each other. An infrastructure network uses an access point."
+    },
+    {
+      "id": "N10-009-2.3-011",
+      "objective": "2.3",
+      "type": "single-answer-choice",
+      "prompt": "An old stone building needs Wi-Fi in every room, but it is not possible to run a cable to each access point. Which design fits best?",
+      "options": [
+        {"id": "a", "text": "An ad hoc network", "explanation": "Ad hoc links join devices directly. They do not cover a building."},
+        {"id": "b", "text": "An autonomous access point at the main door", "explanation": "One access point will not reach all rooms through stone walls."},
+        {"id": "c", "text": "A wireless mesh network"},
+        {"id": "d", "text": "A point-to-point wireless bridge", "explanation": "A bridge joins two places. It does not cover many rooms."}
+      ],
+      "answer": "c",
+      "explanation": "In a mesh, access points pass traffic to each other by radio. Only some of them need a cable to the network."
+    },
+    {
+      "id": "N10-009-2.3-012",
+      "objective": "2.3",
+      "type": "ordering",
+      "prompt": "Put these Wi-Fi security choices in order, from weakest to strongest.",
+      "items": [
+        {"id": "a", "text": "WPA2 with AES"},
+        {"id": "b", "text": "WPA with TKIP"},
+        {"id": "c", "text": "Open network"},
+        {"id": "d", "text": "WEP"},
+        {"id": "e", "text": "WPA3"}
+      ],
+      "answer": ["c", "d", "b", "a", "e"],
+      "explanation": "An open network has no encryption. WEP is easy to break, TKIP was a short-term repair for WEP, AES is much stronger, and WPA3 adds protection against password guessing."
+    },
+    {
+      "id": "N10-009-2.3-013",
+      "objective": "2.3",
+      "type": "single-answer-choice",
+      "prompt": "What advantage does WPA3-Personal have over WPA2-Personal?",
+      "options": [
+        {"id": "a", "text": "It gives each user a separate account on a server", "explanation": "Separate accounts are a feature of Enterprise mode."},
+        {"id": "b", "text": "It resists offline guessing of the password"},
+        {"id": "c", "text": "It needs no password for home users to join", "explanation": "WPA3-Personal still uses a password."},
+        {"id": "d", "text": "It lets old WEP devices join the same network safely", "explanation": "WEP devices cannot use WPA3."}
+      ],
+      "answer": "b",
+      "explanation": "WPA3-Personal uses a method called SAE. An attacker who records the handshake cannot test passwords against it offline."
+    },
+    {
+      "id": "N10-009-2.3-014",
+      "objective": "2.3",
+      "type": "single-answer-choice",
+      "prompt": "A company wants Wi-Fi in the 6 GHz band. Which statement is true about this band?",
+      "options": [
+        {"id": "a", "text": "It has only three channels that do not overlap", "explanation": "This describes the 2.4 GHz band in the USA."},
+        {"id": "b", "text": "It reaches farther than the 2.4 GHz band does", "explanation": "Higher frequencies have a shorter range."},
+        {"id": "c", "text": "It works with every Wi-Fi 5 laptop after an update", "explanation": "A Wi-Fi 5 laptop has no 6 GHz radio."},
+        {"id": "d", "text": "Clients must support WPA3 or Enhanced Open"}
+      ],
+      "answer": "d",
+      "explanation": "Wi-Fi in the 6 GHz band does not allow WPA2 or plain open networks. It requires WPA3, or Enhanced Open for networks with no password."
+    },
+    {
+      "id": "N10-009-2.3-015",
+      "objective": "2.3",
+      "type": "single-answer-choice",
+      "prompt": "An access point goes on the ceiling in the middle of a square, open office. It must cover the full room. Which antenna type is best?",
+      "options": [
+        {"id": "a", "text": "Parabolic dish", "explanation": "A dish sends a narrow beam over a long distance."},
+        {"id": "b", "text": "Omnidirectional"},
+        {"id": "c", "text": "Narrow-beam panel", "explanation": "A narrow panel covers one direction, not the full room."},
+        {"id": "d", "text": "Yagi", "explanation": "A Yagi antenna sends its signal mainly in one direction."}
+      ],
+      "answer": "b",
+      "explanation": "An omnidirectional antenna sends its signal in all directions around it. This suits an access point in the centre of a room."
+    },
+    {
+      "id": "N10-009-2.3-016",
+      "objective": "2.3",
+      "type": "performance-based",
+      "prompt": "A company sets up Wi-Fi in its office. The controller screens still have some wrong settings.",
+      "explanation": "Enterprise security uses a RADIUS server, and its standard authentication port is UDP 1812. A captive portal shows a web page before guests get access, and client isolation keeps guests apart. A reading nearer to zero is stronger, so -84 dBm is the weakest. In the 2.4 GHz band, channels 1, 6 and 11 do not overlap.",
+      "tasks": [
+        {
+          "id": "task-1",
+          "type": "simulated-config-form",
+          "prompt": "Set up the staff network, Harbour-Staff. Each user signs in with their own account on the RADIUS server at 10.0.0.15. All staff devices support the newest security. Use the standard RADIUS authentication port.",
+          "title": "Wireless network: Staff",
+          "fields": [
+            {"id": "ssid", "label": "Network name (SSID)", "type": "text", "initial": "Harbour-Staff"},
+            {"id": "sec", "label": "Security", "type": "dropdown", "options": [{"id": "a", "text": "Open"}, {"id": "b", "text": "WPA2-Personal"}, {"id": "c", "text": "WPA2-Enterprise"}, {"id": "d", "text": "WPA3-Personal"}, {"id": "e", "text": "WPA3-Enterprise"}], "initial": "b"},
+            {"id": "ip", "label": "RADIUS server address", "type": "text"},
+            {"id": "port", "label": "RADIUS port", "type": "dropdown", "options": [{"id": "a", "text": "49"}, {"id": "b", "text": "389"}, {"id": "c", "text": "1812"}, {"id": "d", "text": "3389"}]},
+            {"id": "vlan", "label": "VLAN", "type": "dropdown", "options": [{"id": "a", "text": "10 Staff"}, {"id": "b", "text": "20 Guest"}, {"id": "c", "text": "30 Servers"}], "initial": "b"}
+          ],
+          "answer": [
+            {"field": "ssid", "value": "Harbour-Staff"},
+            {"field": "sec", "value": "e"},
+            {"field": "ip", "value": "10.0.0.15"},
+            {"field": "port", "value": "c"},
+            {"field": "vlan", "value": "a"}
+          ]
+        },
+        {
+          "id": "task-2",
+          "type": "simulated-config-form",
+          "prompt": "Set up the guest network, Harbour-Guest. Guests must accept the rules on a web page before they get access. They must not reach each other or the staff network.",
+          "title": "Wireless network: Guest",
+          "fields": [
+            {"id": "ssid", "label": "Network name (SSID)", "type": "text", "initial": "Harbour-Guest"},
+            {"id": "portal", "label": "Captive portal", "type": "toggle", "initial": false},
+            {"id": "iso", "label": "Client isolation", "type": "toggle", "initial": false},
+            {"id": "vlan", "label": "VLAN", "type": "dropdown", "options": [{"id": "a", "text": "10 Staff"}, {"id": "b", "text": "20 Guest"}, {"id": "c", "text": "30 Servers"}], "initial": "a"}
+          ],
+          "answer": [
+            {"field": "ssid", "value": "Harbour-Guest"},
+            {"field": "portal", "value": true},
+            {"field": "iso", "value": true},
+            {"field": "vlan", "value": "b"}
+          ]
+        },
+        {
+          "id": "task-3",
+          "type": "hotspot",
+          "prompt": "Staff need good Wi-Fi in every room for voice calls, which need about -67 dBm or better. Mark the room where a third access point helps most.",
+          "image": {"src": "images/signal-survey.svg", "alt": "A floor plan with the Wi-Fi signal in each room. Reception has AP 1 and -52 dBm. Sales has AP 2 and -48 dBm. Design has -60 dBm, Store room -63 dBm, Kitchen -61 dBm and Meeting room -84 dBm.", "width": 1000, "height": 640},
+          "regions": [
+            {"id": "a", "text": "Meeting room", "x": 670, "y": 290, "width": 300, "height": 260}
+          ]
+        },
+        {
+          "id": "task-4",
+          "type": "single-answer-choice",
+          "prompt": "AP 1 uses channel 1 and AP 2 uses channel 6, both in the 2.4 GHz band with 20 MHz width. Which channel should the new access point use in this band?",
+          "options": [
+            {"id": "a", "text": "3", "explanation": "Channel 3 overlaps with channels 1 and 6."},
+            {"id": "b", "text": "6", "explanation": "AP 2 already uses channel 6 and is near the new access point."},
+            {"id": "c", "text": "8", "explanation": "Channel 8 overlaps with channel 6."},
+            {"id": "d", "text": "11"}
+          ],
+          "answer": "d"
+        }
+      ]
+    }
+  ]
+}

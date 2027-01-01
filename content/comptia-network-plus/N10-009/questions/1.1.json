@@ -1,0 +1,177 @@
+{
+  "questions": [
+    {
+      "id": "N10-009-1.1-001",
+      "objective": "1.1",
+      "type": "matching",
+      "prompt": "Match each OSI layer to its job.",
+      "options": [
+        {"id": "a", "text": "Network layer"},
+        {"id": "b", "text": "Physical layer"},
+        {"id": "c", "text": "Transport layer"},
+        {"id": "d", "text": "Data link layer"},
+        {"id": "e", "text": "Session layer"}
+      ],
+      "targets": [
+        {"id": "1", "text": "Splits data into segments and tracks ports between two hosts"},
+        {"id": "2", "text": "Chooses a path between networks by using IP addresses"},
+        {"id": "3", "text": "Moves frames between devices on the same link by MAC address"},
+        {"id": "4", "text": "Sends bits as electrical, light or radio signals"},
+        {"id": "5", "text": "Opens, manages and closes conversations between applications"}
+      ],
+      "answer": [
+        {"target": "1", "option": "c"},
+        {"target": "2", "option": "a"},
+        {"target": "3", "option": "d"},
+        {"target": "4", "option": "b"},
+        {"target": "5", "option": "e"}
+      ],
+      "explanation": "The transport layer (4) handles segments and ports, and the network layer (3) handles IP routing. The data link layer (2) handles frames, and the physical layer (1) handles signals. The session layer (5) manages conversations."
+    },
+    {
+      "id": "N10-009-1.1-002",
+      "objective": "1.1",
+      "type": "ordering",
+      "prompt": "Data goes down through the OSI model on the sending computer. Put these layers in order, from the first one that handles the data to the last.",
+      "items": [
+        {"id": "a", "text": "Application"},
+        {"id": "b", "text": "Transport"},
+        {"id": "c", "text": "Network"},
+        {"id": "d", "text": "Data link"},
+        {"id": "e", "text": "Session"},
+        {"id": "f", "text": "Presentation"}
+      ],
+      "answer": ["a", "f", "e", "b", "c", "d"],
+      "explanation": "A sender passes data from layer 7 down to layer 1: application, presentation, session, transport, network, data link, and then physical. The receiver reverses this order."
+    },
+    {
+      "id": "N10-009-1.1-003",
+      "objective": "1.1",
+      "type": "single-answer-choice",
+      "prompt": "A switch forwards a frame after it reads only the destination MAC address. At which OSI layer does the switch make this decision?",
+      "options": [
+        {"id": "a", "text": "Layer 2"},
+        {"id": "b", "text": "Layer 3", "explanation": "Layer 3 decisions use IP addresses, not MAC addresses."},
+        {"id": "c", "text": "Layer 4", "explanation": "Layer 4 decisions use TCP or UDP ports."},
+        {"id": "d", "text": "Layer 1", "explanation": "Layer 1 carries bits. It does not read addresses."}
+      ],
+      "answer": "a",
+      "explanation": "MAC addresses belong to the data link layer, which is layer 2. A basic Ethernet switch works at this layer."
+    },
+    {
+      "id": "N10-009-1.1-004",
+      "objective": "1.1",
+      "type": "single-answer-choice",
+      "prompt": "A program changes text into an encrypted, compressed form before the data goes to the session layer. Which OSI layer does this work describe?",
+      "options": [
+        {"id": "a", "text": "Presentation"},
+        {"id": "b", "text": "Application", "explanation": "The application layer gives programs access to network services. It does not set the data format."},
+        {"id": "c", "text": "Data link", "explanation": "The data link layer frames data for one link and sits far below the session layer."},
+        {"id": "d", "text": "Transport", "explanation": "The transport layer carries segments between hosts and sits below the session layer."}
+      ],
+      "answer": "a",
+      "explanation": "In the OSI model, the presentation layer formats, encrypts and compresses data so that both sides can read it."
+    },
+    {
+      "id": "N10-009-1.1-005",
+      "objective": "1.1",
+      "type": "single-answer-choice",
+      "prompt": "What does a computer add to a segment when it encapsulates the segment as a packet?",
+      "options": [
+        {"id": "a", "text": "A header with source and destination MAC addresses", "explanation": "MAC addresses are added in the next step, when the packet becomes a frame."},
+        {"id": "b", "text": "A header with source and destination IP addresses"},
+        {"id": "c", "text": "A trailer with a check value to find damaged bits", "explanation": "The frame check sequence is added when the packet becomes a frame."},
+        {"id": "d", "text": "A header with source and destination port numbers", "explanation": "Port numbers are in the transport header, which the segment already has."}
+      ],
+      "answer": "b",
+      "explanation": "The network layer puts an IP header in front of the segment. The result is a packet."
+    },
+    {
+      "id": "N10-009-1.1-006",
+      "objective": "1.1",
+      "type": "single-answer-choice",
+      "prompt": "A technician finds that a cable with a broken wire stopped a link. At which OSI layer is this fault?",
+      "options": [
+        {"id": "a", "text": "Network", "explanation": "The network layer deals with IP addressing and routing, not with cables."},
+        {"id": "b", "text": "Session", "explanation": "The session layer deals with conversations between applications."},
+        {"id": "c", "text": "Physical"},
+        {"id": "d", "text": "Data link", "explanation": "The data link layer uses the cable, but the broken part itself is not at this layer."}
+      ],
+      "answer": "c",
+      "explanation": "Cables, connectors and signals belong to the physical layer, which is layer 1."
+    },
+    {
+      "id": "N10-009-1.1-007",
+      "objective": "1.1",
+      "type": "multiple-answer-choice",
+      "prompt": "Which TWO items work mainly at layer 3 of the OSI model?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "A TCP three-way handshake", "explanation": "TCP works at layer 4, the transport layer."},
+        {"id": "b", "text": "An ICMP echo request"},
+        {"id": "c", "text": "A router that joins two subnets"},
+        {"id": "d", "text": "A MAC address table in a switch", "explanation": "MAC addresses belong to layer 2."},
+        {"id": "e", "text": "An Ethernet hub with eight ports", "explanation": "A hub only repeats signals, so it works at layer 1."}
+      ],
+      "answer": ["b", "c"],
+      "explanation": "Routers forward packets by IP address, which is a layer 3 job. ICMP is also a network layer protocol."
+    },
+    {
+      "id": "N10-009-1.1-008",
+      "objective": "1.1",
+      "type": "performance-based",
+      "prompt": "A PC opens a secure web page on a server on the internet. The picture shows the main fields of one frame that the PC sends. No other fields are shown.",
+      "explanation": "A switch works at layer 2 and reads the destination MAC address. A router works at layer 3 and reads the destination IP address. The destination port, at layer 4, names the program. The FCS is a check value for finding damaged frames. Each router puts the packet in a new frame, so the MAC addresses change on every link.",
+      "tasks": [
+        {
+          "id": "task-1",
+          "type": "hotspot",
+          "prompt": "A layer 2 switch must choose the port to send this frame out of. Mark the field that it reads for this.",
+          "image": {"src": "images/ethernet-frame.svg", "alt": "The main fields of one Ethernet frame in order. First row: destination MAC, source MAC, type. Second row: source IP, destination IP. Third row: source port, destination port, data, FCS.", "width": 900, "height": 560},
+          "regions": [
+            {"id": "a", "text": "Destination MAC address", "x": 30, "y": 65, "width": 280, "height": 130}
+          ]
+        },
+        {
+          "id": "task-2",
+          "type": "hotspot",
+          "prompt": "A router must choose the next network for the packet. Mark the field that it reads for this.",
+          "image": {"src": "images/ethernet-frame.svg", "alt": "The main fields of one Ethernet frame in order. First row: destination MAC, source MAC, type. Second row: source IP, destination IP. Third row: source port, destination port, data, FCS.", "width": 900, "height": 560},
+          "regions": [
+            {"id": "a", "text": "Destination IP address", "x": 450, "y": 215, "width": 420, "height": 130}
+          ]
+        },
+        {
+          "id": "task-3",
+          "type": "hotspot",
+          "prompt": "The server has many programs. Mark the field that tells it which program gets the data.",
+          "image": {"src": "images/ethernet-frame.svg", "alt": "The main fields of one Ethernet frame in order. First row: destination MAC, source MAC, type. Second row: source IP, destination IP. Third row: source port, destination port, data, FCS.", "width": 900, "height": 560},
+          "regions": [
+            {"id": "a", "text": "Destination port", "x": 240, "y": 365, "width": 210, "height": 130}
+          ]
+        },
+        {
+          "id": "task-4",
+          "type": "hotspot",
+          "prompt": "Mark the field that lets the receiver find out if electrical noise changed the frame on the cable.",
+          "image": {"src": "images/ethernet-frame.svg", "alt": "The main fields of one Ethernet frame in order. First row: destination MAC, source MAC, type. Second row: source IP, destination IP. Third row: source port, destination port, data, FCS.", "width": 900, "height": 560},
+          "regions": [
+            {"id": "a", "text": "Frame check sequence", "x": 660, "y": 365, "width": 210, "height": 130}
+          ]
+        },
+        {
+          "id": "task-5",
+          "type": "single-answer-choice",
+          "prompt": "The frame leaves the PC and reaches the router. The router sends the packet to the next router over Ethernet. Which field changes?",
+          "options": [
+            {"id": "a", "text": "Destination IP address", "explanation": "The IP address of the server stays the same for the full path."},
+            {"id": "b", "text": "Destination port", "explanation": "The port names the program on the server, so it stays the same."},
+            {"id": "c", "text": "Destination MAC address"},
+            {"id": "d", "text": "Encrypted data", "explanation": "Routers do not change the data."}
+          ],
+          "answer": "c"
+        }
+      ]
+    }
+  ]
+}

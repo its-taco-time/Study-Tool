@@ -1,0 +1,167 @@
+{
+  "questions": [
+    {
+      "id": "N10-009-1.6-001",
+      "objective": "1.6",
+      "type": "matching",
+      "prompt": "Match each topology to its description.",
+      "options": [
+        {"id": "a", "text": "Star"},
+        {"id": "b", "text": "Hybrid"},
+        {"id": "c", "text": "Spine and leaf"},
+        {"id": "d", "text": "Full mesh"},
+        {"id": "e", "text": "Point to point"}
+      ],
+      "targets": [
+        {"id": "1", "text": "Every node has a direct link to every other node"},
+        {"id": "2", "text": "Each device connects to one central device"},
+        {"id": "3", "text": "One link joins exactly two sites"},
+        {"id": "4", "text": "Every access switch links to every backbone switch, in two tiers"},
+        {"id": "5", "text": "Two or more different topologies joined together"}
+      ],
+      "answer": [
+        {"target": "1", "option": "d"},
+        {"target": "2", "option": "a"},
+        {"target": "3", "option": "e"},
+        {"target": "4", "option": "c"},
+        {"target": "5", "option": "b"}
+      ],
+      "explanation": "A full mesh links all nodes, a star uses a centre, and point to point joins two sites. Spine and leaf is a two-tier data centre design. A hybrid joins different topologies."
+    },
+    {
+      "id": "N10-009-1.6-002",
+      "objective": "1.6",
+      "type": "single-answer-choice",
+      "prompt": "A small campus has one pair of switches that does the work of both the core and distribution layers. Access switches connect straight to this pair. What is this design called?",
+      "options": [
+        {"id": "a", "text": "Partial mesh", "explanation": "A partial mesh is a set of nodes with some direct links. It does not merge two layers."},
+        {"id": "b", "text": "Collapsed core"},
+        {"id": "c", "text": "Spine and leaf", "explanation": "Spine and leaf is a data centre design in which every leaf links to every spine."},
+        {"id": "d", "text": "Three-tier hierarchy", "explanation": "A three-tier design keeps the core and distribution layers on separate switches."}
+      ],
+      "answer": "b",
+      "explanation": "A collapsed core joins the core and distribution layers in the same switches. It costs less and suits smaller networks."
+    },
+    {
+      "id": "N10-009-1.6-003",
+      "objective": "1.6",
+      "type": "single-answer-choice",
+      "prompt": "In a data centre, most traffic passes between servers in the same building. What is this traffic flow called?",
+      "options": [
+        {"id": "a", "text": "East-west"},
+        {"id": "b", "text": "North-south", "explanation": "North-south traffic goes in to and out of the data centre."},
+        {"id": "c", "text": "Hub-and-spoke", "explanation": "Hub and spoke is a topology, not a direction of traffic."},
+        {"id": "d", "text": "Point-to-point", "explanation": "Point to point is a link between two sites."}
+      ],
+      "answer": "a",
+      "explanation": "East-west traffic moves between servers inside the data centre. North-south traffic enters or leaves it."
+    },
+    {
+      "id": "N10-009-1.6-004",
+      "objective": "1.6",
+      "type": "single-answer-choice",
+      "prompt": "In the three-tier model, at which layer do user PCs normally connect to the network?",
+      "options": [
+        {"id": "a", "text": "Spine", "explanation": "The spine is part of a spine-and-leaf design, not of the three-tier model."},
+        {"id": "b", "text": "Core", "explanation": "The core moves traffic quickly between distribution switches. Users do not connect there."},
+        {"id": "c", "text": "Access"},
+        {"id": "d", "text": "Distribution", "explanation": "The distribution layer joins access switches and applies routing and policy."}
+      ],
+      "answer": "c",
+      "explanation": "Access switches give ports to PCs, phones and access points. They pass the traffic up to the distribution layer."
+    },
+    {
+      "id": "N10-009-1.6-005",
+      "objective": "1.6",
+      "type": "single-answer-choice",
+      "prompt": "How many links does a full mesh of 6 routers need?",
+      "options": [
+        {"id": "a", "text": "15"},
+        {"id": "b", "text": "12", "explanation": "Twelve links would leave some pairs of routers without a direct link."},
+        {"id": "c", "text": "6", "explanation": "Six links would make a ring, not a full mesh."},
+        {"id": "d", "text": "30", "explanation": "This counts each link twice, once from each end."}
+      ],
+      "answer": "a",
+      "explanation": "A full mesh needs n(n - 1) / 2 links. For 6 routers, this is 6 x 5 / 2 = 15."
+    },
+    {
+      "id": "N10-009-1.6-006",
+      "objective": "1.6",
+      "type": "single-answer-choice",
+      "prompt": "A company has one head office and 20 branches. Each branch has a single WAN link to head office, and traffic between branches goes through head office. What is the main weakness of this design?",
+      "options": [
+        {"id": "a", "text": "Each branch needs a link to all the other branches", "explanation": "This is a cost of a full mesh, not of hub and spoke."},
+        {"id": "b", "text": "A failure at head office cuts off every branch"},
+        {"id": "c", "text": "Traffic between two branches cannot pass at all", "explanation": "It can pass through head office."},
+        {"id": "d", "text": "A failure at one branch stops all the other branches", "explanation": "Each branch has its own link, so the other branches keep working."}
+      ],
+      "answer": "b",
+      "explanation": "In a hub-and-spoke design, the hub is a single point of failure. It is cheaper than a mesh but less resilient."
+    },
+    {
+      "id": "N10-009-1.6-007",
+      "objective": "1.6",
+      "type": "multiple-answer-choice",
+      "prompt": "A data centre replaces its three-tier network with a spine-and-leaf design. Which TWO results should it expect?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "It needs only one link from each leaf switch", "explanation": "Each leaf links to every spine, so it needs several links."},
+        {"id": "b", "text": "Every leaf switch links to all the other leaf switches", "explanation": "Leaf switches link to spines, not to each other."},
+        {"id": "c", "text": "Traffic between servers must leave the data centre first", "explanation": "Traffic between servers stays inside, on the spines."},
+        {"id": "d", "text": "It can add a spine switch to give more bandwidth"},
+        {"id": "e", "text": "Servers on different leaves are the same number of hops apart"}
+      ],
+      "answer": ["d", "e"],
+      "explanation": "Each leaf connects to every spine, so traffic between leaves always crosses one spine. Delay is predictable, and more spines add capacity."
+    },
+    {
+      "id": "N10-009-1.6-008",
+      "objective": "1.6",
+      "type": "performance-based",
+      "prompt": "A company uses a three-tier network on its site. The picture shows the diagram. All the devices on the site are in one address range, and routing is done only at the edge.",
+      "explanation": "Switch 1 is the core, Switches 2 and 3 are the distribution layer, and Switches 4 to 7 are the access layer. Local traffic does not need the edge router, so printing still works when it fails. PC 2 depends on Switch 5 alone. A second core switch removes the single point of failure in the middle.",
+      "tasks": [
+        {
+          "id": "task-1",
+          "type": "hotspot",
+          "prompt": "Mark the TWO switches that form the distribution layer.",
+          "image": {"src": "images/campus-network.svg", "alt": "A network diagram. The internet connects to an edge router, then to Switch 1. Switch 1 connects to Switch 2 and Switch 3. Switch 2 connects to Switches 4 and 5. Switch 3 connects to Switches 6 and 7. PC 1 is on Switch 4, PC 2 on Switch 5, PC 3 on Switch 6 and a printer on Switch 7.", "width": 1000, "height": 760},
+          "regions": [
+            {"id": "a", "text": "Switch 2", "x": 140, "y": 370, "width": 220, "height": 70},
+            {"id": "b", "text": "Switch 3", "x": 640, "y": 370, "width": 220, "height": 70}
+          ]
+        },
+        {
+          "id": "task-2",
+          "type": "hotspot",
+          "prompt": "Nobody on the site can open internet pages, but PC 1 can still print. One device has failed. Mark it.",
+          "image": {"src": "images/campus-network.svg", "alt": "A network diagram. The internet connects to an edge router, then to Switch 1. Switch 1 connects to Switch 2 and Switch 3. Switch 2 connects to Switches 4 and 5. Switch 3 connects to Switches 6 and 7. PC 1 is on Switch 4, PC 2 on Switch 5, PC 3 on Switch 6 and a printer on Switch 7.", "width": 1000, "height": 760},
+          "regions": [
+            {"id": "a", "text": "Edge router", "x": 390, "y": 120, "width": 220, "height": 70}
+          ]
+        },
+        {
+          "id": "task-3",
+          "type": "hotspot",
+          "prompt": "Another day, PC 1 can print, but PC 2 cannot reach anything. All the other devices work. One switch has failed. Mark it.",
+          "image": {"src": "images/campus-network.svg", "alt": "A network diagram. The internet connects to an edge router, then to Switch 1. Switch 1 connects to Switch 2 and Switch 3. Switch 2 connects to Switches 4 and 5. Switch 3 connects to Switches 6 and 7. PC 1 is on Switch 4, PC 2 on Switch 5, PC 3 on Switch 6 and a printer on Switch 7.", "width": 1000, "height": 760},
+          "regions": [
+            {"id": "a", "text": "Switch 5", "x": 280, "y": 500, "width": 200, "height": 70}
+          ]
+        },
+        {
+          "id": "task-4",
+          "type": "single-answer-choice",
+          "prompt": "The company wants the site to keep working if Switch 1 fails. Which change does this best?",
+          "options": [
+            {"id": "a", "text": "Add a second access switch next to each of the access switches", "explanation": "Traffic between the two halves of the site would still need Switch 1."},
+            {"id": "b", "text": "Add a second core switch with links to both distribution switches"},
+            {"id": "c", "text": "Connect PC 1 and PC 3 directly to the edge router with long cables", "explanation": "This helps only two PCs. The rest still need Switch 1."},
+            {"id": "d", "text": "Replace the link to the internet with one that has more bandwidth", "explanation": "More bandwidth does not remove the single point of failure."}
+          ],
+          "answer": "b"
+        }
+      ]
+    }
+  ]
+}

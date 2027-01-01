@@ -1,0 +1,158 @@
+{
+  "questions": [
+    {
+      "id": "N10-009-1.2-001",
+      "objective": "1.2",
+      "type": "single-answer-choice",
+      "prompt": "A company wants a device that finds attack traffic and drops it before it reaches the servers. Which device should it place in the path of the traffic?",
+      "options": [
+        {"id": "a", "text": "Intrusion detection system", "explanation": "An IDS reports an attack, but it does not block the traffic."},
+        {"id": "b", "text": "Network-attached storage", "explanation": "NAS shares files. It does not inspect traffic for attacks."},
+        {"id": "c", "text": "Intrusion prevention system"},
+        {"id": "d", "text": "Wireless LAN controller", "explanation": "A wireless controller manages access points. It does not protect servers from attacks."}
+      ],
+      "answer": "c",
+      "explanation": "An IPS sits in line with the traffic, so it can block an attack as it happens. An IDS only raises an alert."
+    },
+    {
+      "id": "N10-009-1.2-002",
+      "objective": "1.2",
+      "type": "single-answer-choice",
+      "prompt": "A video website has viewers on every continent. Viewers far from its data centre wait a long time for videos to start. Which solution puts copies of the videos near the viewers?",
+      "options": [
+        {"id": "a", "text": "Content delivery network"},
+        {"id": "b", "text": "Storage area network", "explanation": "A SAN gives servers fast access to storage inside a data centre. It does not move content near viewers."},
+        {"id": "c", "text": "Local load balancer", "explanation": "A load balancer in the same data centre spreads the work, but the distance to the viewers stays the same."},
+        {"id": "d", "text": "Site-to-site VPN tunnel", "explanation": "A VPN encrypts traffic between two sites. It does not store copies of videos."}
+      ],
+      "answer": "a",
+      "explanation": "A CDN keeps cached copies of content on servers in many places. Each viewer gets the content from a server nearby, so delay falls."
+    },
+    {
+      "id": "N10-009-1.2-003",
+      "objective": "1.2",
+      "type": "single-answer-choice",
+      "prompt": "What happens when a router reduces the TTL value of an IPv4 packet to zero?",
+      "options": [
+        {"id": "a", "text": "It drops the packet and usually tells the sender"},
+        {"id": "b", "text": "It holds the packet until a better route is available", "explanation": "Routers do not store packets to wait for a route because of TTL."},
+        {"id": "c", "text": "It sets the value back to 255 and forwards the packet", "explanation": "A reset would let packets loop for ever. Preventing that is the purpose of TTL."},
+        {"id": "d", "text": "It sends the packet to every port except the source port", "explanation": "This describes how a switch floods a frame. It has no link to TTL."}
+      ],
+      "answer": "a",
+      "explanation": "Each router lowers the TTL by one. At zero, the router discards the packet and normally sends an ICMP Time Exceeded message. This stops endless loops."
+    },
+    {
+      "id": "N10-009-1.2-004",
+      "objective": "1.2",
+      "type": "single-answer-choice",
+      "prompt": "Voice calls break up when staff copy large files over the same WAN link. The link cannot be upgraded. Which function should the administrator configure?",
+      "options": [
+        {"id": "a", "text": "Port address translation", "explanation": "PAT shares one public address. It does not set priority."},
+        {"id": "b", "text": "Content caching", "explanation": "Caching helps repeated downloads. It does not protect live voice traffic."},
+        {"id": "c", "text": "Time to live", "explanation": "TTL limits how many routers a packet can cross. It does not set priority."},
+        {"id": "d", "text": "Quality of service"}
+      ],
+      "answer": "d",
+      "explanation": "QoS marks and prioritises traffic that is sensitive to delay. Voice packets then go out before the file copies when the link is busy."
+    },
+    {
+      "id": "N10-009-1.2-005",
+      "objective": "1.2",
+      "type": "matching",
+      "prompt": "Match each appliance to the need that it meets.",
+      "options": [
+        {"id": "a", "text": "Firewall"},
+        {"id": "b", "text": "Proxy server"},
+        {"id": "c", "text": "Router"},
+        {"id": "d", "text": "NAS"},
+        {"id": "e", "text": "Load balancer"}
+      ],
+      "targets": [
+        {"id": "1", "text": "Spread web requests across six identical servers"},
+        {"id": "2", "text": "Fetch web pages on behalf of users and filter them"},
+        {"id": "3", "text": "Allow or block traffic by a set of rules"},
+        {"id": "4", "text": "Forward packets between two IP networks"}
+      ],
+      "answer": [
+        {"target": "1", "option": "e"},
+        {"target": "2", "option": "b"},
+        {"target": "3", "option": "a"},
+        {"target": "4", "option": "c"}
+      ],
+      "explanation": "A load balancer shares requests between servers, and a proxy makes requests for its clients. A firewall filters traffic by rules, and a router joins IP networks. NAS gives shared file storage, which none of these needs."
+    },
+    {
+      "id": "N10-009-1.2-006",
+      "objective": "1.2",
+      "type": "single-answer-choice",
+      "prompt": "A team wants a simple device on the LAN that shares folders with users over SMB. Users must not need special network cards or a separate network. What should the team buy?",
+      "options": [
+        {"id": "a", "text": "A content delivery network service", "explanation": "A CDN caches web content near internet users. It is not a LAN file share."},
+        {"id": "b", "text": "A network-attached storage device"},
+        {"id": "c", "text": "A next-generation firewall appliance", "explanation": "A firewall filters traffic. It does not store shared folders."},
+        {"id": "d", "text": "A Fibre Channel storage area network", "explanation": "This normally needs its own network and special adapters, and it gives block access, not shared folders."}
+      ],
+      "answer": "b",
+      "explanation": "NAS gives file-level access over the normal LAN with protocols such as SMB and NFS."
+    },
+    {
+      "id": "N10-009-1.2-007",
+      "objective": "1.2",
+      "type": "single-answer-choice",
+      "prompt": "How does a stateful firewall differ from a simple packet filter?",
+      "options": [
+        {"id": "a", "text": "It tracks connections and allows their replies"},
+        {"id": "b", "text": "It forwards frames by MAC address, like a switch does", "explanation": "Forwarding by MAC address is the job of a switch."},
+        {"id": "c", "text": "It checks each packet alone, with no memory of others", "explanation": "This describes a simple, stateless packet filter."},
+        {"id": "d", "text": "It stores web pages so that later requests are faster", "explanation": "Storing pages is the job of a caching proxy."}
+      ],
+      "answer": "a",
+      "explanation": "A stateful firewall keeps a table of active connections. It lets in the replies that belong to a connection that it has already allowed."
+    },
+    {
+      "id": "N10-009-1.2-008",
+      "objective": "1.2",
+      "type": "multiple-answer-choice",
+      "prompt": "Which TWO statements about an intrusion detection system (IDS) are true?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "It can work from a copy of the traffic"},
+        {"id": "b", "text": "It gives IP addresses to new client devices", "explanation": "A DHCP server does this."},
+        {"id": "c", "text": "It must sit in line with all the traffic", "explanation": "An IPS must be in line. An IDS can listen on a mirror port or tap."},
+        {"id": "d", "text": "It sends an alert when traffic matches an attack"},
+        {"id": "e", "text": "It drops harmful packets before they arrive", "explanation": "Dropping packets is what an IPS does."}
+      ],
+      "answer": ["a", "d"],
+      "explanation": "An IDS watches traffic, often from a mirror port or a tap, and raises alerts. It does not block the traffic itself."
+    },
+    {
+      "id": "N10-009-1.2-009",
+      "objective": "1.2",
+      "type": "single-answer-choice",
+      "prompt": "A company has one public IP address and three web servers. It wants one server to receive internet requests, hide the real servers and pass each request to the right one. What should it use?",
+      "options": [
+        {"id": "a", "text": "A reverse proxy"},
+        {"id": "b", "text": "A network tap", "explanation": "A tap copies traffic for monitoring. It does not pass on requests."},
+        {"id": "c", "text": "A forward proxy", "explanation": "A forward proxy makes requests for internal users who go out to the internet."},
+        {"id": "d", "text": "A DHCP relay", "explanation": "A DHCP relay passes address requests to a server on another subnet."}
+      ],
+      "answer": "a",
+      "explanation": "A reverse proxy stands in front of servers and accepts requests for them. Clients see only the proxy."
+    },
+    {
+      "id": "N10-009-1.2-010",
+      "objective": "1.2",
+      "type": "single-answer-choice",
+      "prompt": "Fifty access points each keep their own settings, and staff must log in to each one to make a change. Which device fixes this?",
+      "options": [
+        {"id": "a", "text": "A layer 2 PoE switch", "explanation": "A PoE switch gives power and data to access points. It does not manage their wireless settings."},
+        {"id": "b", "text": "A wireless LAN controller"},
+        {"id": "c", "text": "A network load balancer", "explanation": "A load balancer spreads requests between servers."},
+        {"id": "d", "text": "An intrusion detection system", "explanation": "An IDS looks for attacks. It does not configure access points."}
+      ],
+      "answer": "b",
+      "explanation": "A wireless LAN controller sets channels, SSIDs and security for many access points from one place."
+    }
+  ]
+}

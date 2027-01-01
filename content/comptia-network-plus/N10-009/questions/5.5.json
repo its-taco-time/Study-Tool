@@ -1,0 +1,326 @@
+{
+  "questions": [
+    {
+      "id": "N10-009-5.5-001",
+      "objective": "5.5",
+      "type": "matching",
+      "prompt": "Match each tool to the job that it does best.",
+      "options": [
+        {"id": "a", "text": "Loopback plug"},
+        {"id": "b", "text": "Wi-Fi analyser"},
+        {"id": "c", "text": "Network tap"},
+        {"id": "d", "text": "Cable tester"},
+        {"id": "e", "text": "Toner and probe"}
+      ],
+      "targets": [
+        {"id": "1", "text": "Find one cable in a large bundle"},
+        {"id": "2", "text": "Check that all eight wires are connected correctly"},
+        {"id": "3", "text": "Send a port's own signal back to it for a test"},
+        {"id": "4", "text": "See which channels are busy"},
+        {"id": "5", "text": "Copy the traffic on a link for study"}
+      ],
+      "answer": [
+        {"target": "1", "option": "e"},
+        {"target": "2", "option": "d"},
+        {"target": "3", "option": "a"},
+        {"target": "4", "option": "b"},
+        {"target": "5", "option": "c"}
+      ],
+      "explanation": "A toner puts a signal on a cable, and the probe finds it. A cable tester checks the wires. A loopback plug returns a port's signal to the same port. A Wi-Fi analyser shows channels, and a tap copies traffic."
+    },
+    {
+      "id": "N10-009-5.5-002",
+      "objective": "5.5",
+      "type": "single-answer-choice",
+      "prompt": "Traffic to a remote site fails. Which command shows the last router that answers on the path?",
+      "options": [
+        {"id": "a", "text": "show arp", "explanation": "This shows the table of IP and MAC addresses."},
+        {"id": "b", "text": "netstat", "explanation": "netstat shows connections on the local host."},
+        {"id": "c", "text": "traceroute"},
+        {"id": "d", "text": "nslookup", "explanation": "nslookup asks a DNS server about a name."}
+      ],
+      "answer": "c",
+      "explanation": "traceroute (tracert in Windows) lists each router on the path. The point where the answers stop shows where to look."
+    },
+    {
+      "id": "N10-009-5.5-003",
+      "objective": "5.5",
+      "type": "single-answer-choice",
+      "prompt": "An engineer must find which switch port a PC uses. The engineer knows the PC's MAC address. Which switch command helps?",
+      "options": [
+        {"id": "a", "text": "show mac-address-table"},
+        {"id": "b", "text": "show vlan", "explanation": "This shows VLANs and their ports, but not MAC addresses."},
+        {"id": "c", "text": "show interface status", "explanation": "This shows port states and speeds, not MAC addresses."},
+        {"id": "d", "text": "show route", "explanation": "This shows layer 3 routes, not switch ports for MAC addresses."}
+      ],
+      "answer": "a",
+      "explanation": "The MAC address table lists each learned address with its port and VLAN."
+    },
+    {
+      "id": "N10-009-5.5-004",
+      "objective": "5.5",
+      "type": "single-answer-choice",
+      "prompt": "An engineer needs to know which device is at the other end of a switch's uplink. The devices come from different makers. Which protocol gives this information?",
+      "options": [
+        {"id": "a", "text": "LACP", "explanation": "LACP joins links into a group."},
+        {"id": "b", "text": "CDP", "explanation": "CDP is Cisco's own protocol, so other makers' devices may not support it."},
+        {"id": "c", "text": "LLDP"},
+        {"id": "d", "text": "LDAP", "explanation": "LDAP asks a directory about users."}
+      ],
+      "answer": "c",
+      "explanation": "The Link Layer Discovery Protocol is an open standard. Neighbours send their name, port and abilities to each other."
+    },
+    {
+      "id": "N10-009-5.5-005",
+      "objective": "5.5",
+      "type": "single-answer-choice",
+      "prompt": "A Linux administrator wants to see the packets to and from port 53 on a server that has no graphical screen. Which tool fits?",
+      "options": [
+        {"id": "a", "text": "dig", "explanation": "dig sends one DNS query. It does not capture traffic."},
+        {"id": "b", "text": "tcpdump"},
+        {"id": "c", "text": "Nmap", "explanation": "Nmap finds hosts and open ports. It does not show the server's live traffic."},
+        {"id": "d", "text": "netstat", "explanation": "netstat lists connections but does not show packets."}
+      ],
+      "answer": "b",
+      "explanation": "tcpdump captures packets on the command line. A filter such as port 53 limits the output to DNS traffic."
+    },
+    {
+      "id": "N10-009-5.5-006",
+      "objective": "5.5",
+      "type": "single-answer-choice",
+      "prompt": "A security team wants to find which ports are open on 50 servers. They have permission to scan them. Which tool should they use?",
+      "options": [
+        {"id": "a", "text": "Nmap"},
+        {"id": "b", "text": "ipconfig", "explanation": "ipconfig shows the address settings of the local PC only."},
+        {"id": "c", "text": "Wireshark", "explanation": "Wireshark captures traffic that is already on the link. It does not scan hosts."},
+        {"id": "d", "text": "A toner probe", "explanation": "A toner finds cables."}
+      ],
+      "answer": "a",
+      "explanation": "Nmap scans hosts and reports which ports are open and which services answer. Use it only with permission."
+    },
+    {
+      "id": "N10-009-5.5-007",
+      "objective": "5.5",
+      "type": "single-answer-choice",
+      "prompt": "A PC should use a new mail server, but the name still gives the old address. Which command shows what a certain DNS server answers?",
+      "options": [
+        {"id": "a", "text": "nslookup mail.example.com 10.0.0.53"},
+        {"id": "b", "text": "tracert mail.example.com 10.0.0.53", "explanation": "tracert shows the path to one host."},
+        {"id": "c", "text": "ping 10.0.0.53 -n mail.example.com", "explanation": "This is not a correct ping command and would not ask the DNS server."},
+        {"id": "d", "text": "arp -a mail.example.com 10.0.0.53", "explanation": "arp shows local MAC addresses, not DNS answers."}
+      ],
+      "answer": "a",
+      "explanation": "The second value tells nslookup which DNS server to ask. The engineer can compare the answers of different servers."
+    },
+    {
+      "id": "N10-009-5.5-008",
+      "objective": "5.5",
+      "type": "multiple-answer-choice",
+      "prompt": "Which TWO commands show the IP address of a Linux computer's network card?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "ifconfig"},
+        {"id": "b", "text": "netstat -r", "explanation": "This shows the routing table."},
+        {"id": "c", "text": "dig localhost", "explanation": "This asks DNS for a name."},
+        {"id": "d", "text": "ip addr"},
+        {"id": "e", "text": "ipconfig", "explanation": "This is the Windows command."}
+      ],
+      "answer": ["a", "d"],
+      "explanation": "ip addr is the current tool on Linux. ifconfig is older and may need an extra package."
+    },
+    {
+      "id": "N10-009-5.5-009",
+      "objective": "5.5",
+      "type": "single-answer-choice",
+      "prompt": "A user says that a server's web service does not respond. On the server, which command shows whether a program listens on port 443?",
+      "options": [
+        {"id": "a", "text": "netstat"},
+        {"id": "b", "text": "arp", "explanation": "arp shows IP and MAC address pairs."},
+        {"id": "c", "text": "nslookup", "explanation": "nslookup asks DNS about names."},
+        {"id": "d", "text": "traceroute", "explanation": "traceroute shows the path between hosts."}
+      ],
+      "answer": "a",
+      "explanation": "netstat lists open connections and listening ports. If nothing listens on port 443, the web service is not running correctly."
+    },
+    {
+      "id": "N10-009-5.5-010",
+      "objective": "5.5",
+      "type": "single-answer-choice",
+      "prompt": "Two hosts on the same LAN cannot talk, and a technician thinks that ARP poisoning is the cause. What should the technician look for in the output of arp -a?",
+      "options": [
+        {"id": "a", "text": "Two IP addresses with the same MAC address"},
+        {"id": "b", "text": "An IP address with a low TTL value", "explanation": "The ARP table does not show TTL values."},
+        {"id": "c", "text": "A DNS record with an old address", "explanation": "The ARP table does not show DNS records."},
+        {"id": "d", "text": "Two MAC addresses with the same host name", "explanation": "arp -a shows IP and MAC addresses, and this is not the normal sign of ARP poisoning."}
+      ],
+      "answer": "a",
+      "explanation": "In ARP poisoning, the attacker's MAC address appears for the gateway's IP address as well as its own."
+    },
+    {
+      "id": "N10-009-5.5-011",
+      "objective": "5.5",
+      "type": "single-answer-choice",
+      "prompt": "A technician must check if a slow connection comes from the internet provider. Which test should the technician do first?",
+      "options": [
+        {"id": "a", "text": "Run a speed test from a phone on the office's Wi-Fi", "explanation": "The Wi-Fi itself can be the slow part, so the result would not be clear."},
+        {"id": "b", "text": "Run a speed test from a PC wired to the router"},
+        {"id": "c", "text": "Use the show vlan command on the access switch", "explanation": "This shows VLANs, not internet speed."},
+        {"id": "d", "text": "Use a toner to trace the cable to the patch panel", "explanation": "A toner finds a cable. It does not measure speed."}
+      ],
+      "answer": "b",
+      "explanation": "A wired test removes Wi-Fi and most of the LAN. Compare the result with the speed in the contract."
+    },
+    {
+      "id": "N10-009-5.5-012",
+      "objective": "5.5",
+      "type": "single-answer-choice",
+      "prompt": "Users on a switch have no network after the switch lost some power. IP phones on some ports are off. Which command helps most?",
+      "options": [
+        {"id": "a", "text": "show arp", "explanation": "This shows IP and MAC address pairs."},
+        {"id": "b", "text": "show route", "explanation": "This shows the routing table."},
+        {"id": "c", "text": "show mac-address-table", "explanation": "This shows learned addresses, not power."},
+        {"id": "d", "text": "show power inline"}
+      ],
+      "answer": "d",
+      "explanation": "The command shows the PoE budget, the power in use and the state of each port. The engineer can see which ports were refused power."
+    },
+    {
+      "id": "N10-009-5.5-013",
+      "objective": "5.5",
+      "type": "single-answer-choice",
+      "prompt": "A Wireshark capture shows a client that sends SYN packets to a server again and again and gets no answer. What does this suggest?",
+      "options": [
+        {"id": "a", "text": "The server refused the connection with a reset", "explanation": "A refusal would show an RST packet."},
+        {"id": "b", "text": "A firewall drops the packets, or the server is down"},
+        {"id": "c", "text": "The client and the server completed the full TCP handshake", "explanation": "The handshake needs a SYN-ACK from the server."},
+        {"id": "d", "text": "The client has no IP address from DHCP", "explanation": "The client needs an address to send these packets."}
+      ],
+      "answer": "b",
+      "explanation": "A closed port normally answers with RST. Silence shows that the packets, or the replies, do not get through."
+    },
+    {
+      "id": "N10-009-5.5-014",
+      "objective": "5.5",
+      "type": "single-answer-choice",
+      "prompt": "A fibre link fails. The patch cable is 20 metres long, and the technician wants a quick, cheap way to see a break or a tight bend. What should they use?",
+      "options": [
+        {"id": "a", "text": "A loopback plug for RJ45", "explanation": "This tests a copper port."},
+        {"id": "b", "text": "A tone generator and probe", "explanation": "These work on copper cable."},
+        {"id": "c", "text": "A visual fault locator"},
+        {"id": "d", "text": "A Wi-Fi analyser", "explanation": "This measures radio signals."}
+      ],
+      "answer": "c",
+      "explanation": "A visual fault locator sends bright red light into the fibre. The light comes out where the fibre is broken or bent too much."
+    },
+    {
+      "id": "N10-009-5.5-015",
+      "objective": "5.5",
+      "type": "single-answer-choice",
+      "prompt": "Two switches should have the same VLANs on a trunk, but one VLAN does not pass. Which pair of commands should the engineer use on both switches?",
+      "options": [
+        {"id": "a", "text": "show route and show arp", "explanation": "These show layer 3 information, not trunk settings."},
+        {"id": "b", "text": "show power inline and show clock detail", "explanation": "These show PoE and time."},
+        {"id": "c", "text": "show vlan and show interface trunk"},
+        {"id": "d", "text": "show arp and show version", "explanation": "These do not show VLANs or trunks."}
+      ],
+      "answer": "c",
+      "explanation": "The first command shows which VLANs exist. The second shows which VLANs the trunk allows."
+    },
+    {
+      "id": "N10-009-5.5-016",
+      "objective": "5.5",
+      "type": "single-answer-choice",
+      "prompt": "In a ping test, the first four replies come back, and then 30% of 500 pings get no reply. What does this show?",
+      "options": [
+        {"id": "a", "text": "A wrong address on the local PC", "explanation": "Replies arrive, so the address works."},
+        {"id": "b", "text": "Packet loss on the path to the host"},
+        {"id": "c", "text": "A port that is closed on the host", "explanation": "Ping does not use ports."},
+        {"id": "d", "text": "A DNS record that does not exist", "explanation": "Ping has an address, because replies arrive."}
+      ],
+      "answer": "b",
+      "explanation": "Some packets arrive and some do not, so the path works but loses traffic. Next, test each hop to find where the loss starts."
+    },
+    {
+      "id": "N10-009-5.5-017",
+      "objective": "5.5",
+      "type": "single-answer-choice",
+      "prompt": "An engineer wants to compare the settings that a router uses now with the settings that it loads at start-up. Which Cisco commands show these?",
+      "options": [
+        {"id": "a", "text": "show running-config and show startup-config"},
+        {"id": "b", "text": "show version and show inventory", "explanation": "These show software and hardware details."},
+        {"id": "c", "text": "show route and show ip protocols", "explanation": "These show routing information."},
+        {"id": "d", "text": "show interface status and show interface counters", "explanation": "These show port states and counters."}
+      ],
+      "answer": "a",
+      "explanation": "The running configuration is in memory, and the start-up configuration is saved. If they differ, unsaved changes will be lost at a restart."
+    },
+    {
+      "id": "N10-009-5.5-018",
+      "objective": "5.5",
+      "type": "performance-based",
+      "prompt": "Users cannot open an internal website at 10.0.3.80. It uses HTTPS. You are signed in to the Linux web server through SSH.",
+      "explanation": "ss or netstat shows the listening ports, and ip addr shows the address. A service on 127.0.0.1 accepts only connections from the same computer, while 0.0.0.0 means all IPv4 addresses of the server. traceroute checks the path. If the path works but TCP packets never arrive, a rule on the way probably drops them.",
+      "tasks": [
+        {
+          "id": "task-1",
+          "type": "simulated-terminal",
+          "prompt": "Show which TCP ports programs listen on, on this server. Then show the server's own IP address.",
+          "shell": "linux",
+          "shellPrompt": "admin@web1:~$ ",
+          "commands": [
+            {"id": "lsof", "accepts": ["sudo lsof -i -P -n", "sudo lsof -nP -iTCP -sTCP:LISTEN", "sudo lsof -i", "lsof -i"], "output": "COMMAND   PID   USER   FD   TYPE   NODE   NAME\nsshd      712   root   3u   IPv4   TCP    *:22 (LISTEN)\nnginx     845   root   6u   IPv4   TCP    127.0.0.1:443 (LISTEN)"},
+            {"id": "ss", "accepts": ["ss -tulnp", "ss -tnlp", "ss -nltp", "ss -ntlp", "ss -tunl", "ss -lntu", "ss -lnpt", "ss -a", "ss -an", "ss -ant", "ss -tan", "sudo ss -tulnp", "sudo ss -tnlp", "sudo ss -tuln", "sudo ss -tln", "sudo ss -lntp", "ss -tln", "ss -tlnp", "ss -ltn", "ss -lnt", "ss -tnl", "ss -ntl", "ss -nlt", "ss -tulpn", "ss -tuln", "ss -tunlp", "ss -ltnp", "ss -lntp", "ss -lt", "ss -tl", "ss -l", "ss -ln", "ss -plnt", "ss -plunt", "ss -lptn", "sudo ss -tlnp", "sudo ss -tulpn", "sudo ss -ltnp"], "output": "State    Recv-Q   Send-Q     Local Address:Port     Peer Address:Port\nLISTEN   0        128              0.0.0.0:22            0.0.0.0:*\nLISTEN   0        511            127.0.0.1:443           0.0.0.0:*"},
+            {"id": "ns", "accepts": ["netstat -tulnp", "netstat -tnlp", "netstat -nltp", "netstat -ntlp", "netstat -tunl", "netstat -ant", "netstat -antp", "netstat -anp", "netstat -tan", "sudo netstat -tulnp", "sudo netstat -tnlp", "sudo netstat -tuln", "sudo netstat -tln", "sudo netstat -lntp", "sudo netstat -antp", "netstat -tln", "netstat -tlnp", "netstat -ltn", "netstat -lnt", "netstat -tnl", "netstat -ntl", "netstat -nlt", "netstat -tulpn", "netstat -tuln", "netstat -tunlp", "netstat -ltnp", "netstat -lntp", "netstat -lt", "netstat -tl", "netstat -l", "netstat -ln", "netstat -an", "netstat -a", "netstat -plnt", "netstat -plunt", "sudo netstat -tlnp", "sudo netstat -tulpn", "sudo netstat -ltnp"], "output": "Active Internet connections (only servers)\nProto Recv-Q Send-Q Local Address           Foreign Address         State\ntcp        0      0 0.0.0.0:22              0.0.0.0:*               LISTEN\ntcp        0      0 127.0.0.1:443           0.0.0.0:*               LISTEN"},
+            {"id": "ip", "accepts": ["ip addr", "ip a", "ip address", "ip addr show", "ip a s", "ip address show", "ip -4 addr", "ip -4 a", "ip -br a", "ip -br addr", "ip addr show eth0", "ip a show eth0", "ip a s eth0", "ip addr show dev eth0", "ip address show eth0", "ip -4 addr show"], "output": "1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536\n    inet 127.0.0.1/8 scope host lo\n2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500\n    link/ether 00:00:5e:00:53:50\n    inet 10.0.3.80/24 brd 10.0.3.255 scope global eth0"},
+            {"id": "if", "accepts": ["ifconfig", "ifconfig -a", "ifconfig eth0"], "output": "eth0: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500\n        inet 10.0.3.80  netmask 255.255.255.0  broadcast 10.0.3.255\n        ether 00:00:5e:00:53:50"},
+            {"id": "hi", "accepts": ["hostname -I"], "output": "10.0.3.80"},
+            {"id": "hn", "accepts": ["hostname"], "output": "web1"},
+            {"id": "ps", "accepts": ["ping 10.0.3.80", "ping -c 4 10.0.3.80"], "output": "PING 10.0.3.80 (10.0.3.80) 56(84) bytes of data.\n64 bytes from 10.0.3.80: icmp_seq=1 ttl=64 time=0.03 ms\n64 bytes from 10.0.3.80: icmp_seq=2 ttl=64 time=0.03 ms"},
+            {"id": "ss0", "accepts": ["ss", "netstat", "ss -t", "netstat -t"], "output": "State    Recv-Q   Send-Q     Local Address:Port     Peer Address:Port\nESTAB    0        0              10.0.3.80:22           10.0.9.5:50112"},
+            {"id": "rt", "accepts": ["ip route", "ip r", "netstat -r", "netstat -rn", "route", "route -n"], "output": "default via 10.0.3.1 dev eth0\n10.0.3.0/24 dev eth0 proto kernel scope link src 10.0.3.80"}
+          ],
+          "answer": [
+            {"id": "g1", "text": "Show the ports that programs listen on", "commands": ["ss", "ns", "lsof"]},
+            {"id": "g2", "text": "Show the IP address of the server", "commands": ["ip", "if", "hi"]}
+          ]
+        },
+        {
+          "id": "task-2",
+          "type": "single-answer-choice",
+          "prompt": "The web service listens on 127.0.0.1:443, and SSH listens on 0.0.0.0:22. Why can users not open the website?",
+          "options": [
+            {"id": "a", "text": "The web service uses a port that browsers never try for HTTPS", "explanation": "Port 443 is the default port for HTTPS."},
+            {"id": "b", "text": "The server has no IP address that the other hosts can connect to", "explanation": "The server has the address 10.0.3.80, and SSH works."},
+            {"id": "c", "text": "The web service accepts connections only from the server itself"},
+            {"id": "d", "text": "The SSH service has taken the port that the web service needs", "explanation": "SSH uses port 22, and the web service uses port 443."}
+          ],
+          "answer": "c"
+        },
+        {
+          "id": "task-3",
+          "type": "single-answer-choice",
+          "prompt": "An administrator corrects the web service, but users in another building still get no answer. Users in the same subnet can open the site. Which tool should the technician use next, from the other building?",
+          "options": [
+            {"id": "a", "text": "A toner and probe on the server cable", "explanation": "The server works for local users, so its cable is good."},
+            {"id": "b", "text": "traceroute to the server"},
+            {"id": "c", "text": "show power inline on the server's switch", "explanation": "PoE has no effect on this server."},
+            {"id": "d", "text": "nslookup for the technician's own PC", "explanation": "The name of the technician's PC has no link to the fault."}
+          ],
+          "answer": "b"
+        },
+        {
+          "id": "task-4",
+          "type": "single-answer-choice",
+          "prompt": "The path is complete, but a packet capture on the server shows no SYN packets from the other building. What should the technician check?",
+          "options": [
+            {"id": "a", "text": "Firewall and ACL rules between the two networks"},
+            {"id": "b", "text": "The certificate that the web server sends to users", "explanation": "The server sends a certificate only after the TCP connection is made."},
+            {"id": "c", "text": "The speed and duplex settings of the server's port", "explanation": "Local users have no problem with the server."},
+            {"id": "d", "text": "The size of the DHCP scope in the server's subnet", "explanation": "The server has an address and works for local users."}
+          ],
+          "answer": "a"
+        }
+      ]
+    }
+  ]
+}

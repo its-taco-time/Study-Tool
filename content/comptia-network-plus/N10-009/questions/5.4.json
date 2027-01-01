@@ -1,0 +1,281 @@
+{
+  "questions": [
+    {
+      "id": "N10-009-5.4-001",
+      "objective": "5.4",
+      "type": "matching",
+      "prompt": "Match each performance term to its description.",
+      "options": [
+        {"id": "a", "text": "Bandwidth"},
+        {"id": "b", "text": "Packet loss"},
+        {"id": "c", "text": "Latency"},
+        {"id": "d", "text": "Jitter"},
+        {"id": "e", "text": "Throughput"}
+      ],
+      "targets": [
+        {"id": "1", "text": "Time that a packet takes to reach its destination"},
+        {"id": "2", "text": "Change in delay from one packet to the next"},
+        {"id": "3", "text": "Part of the traffic that never arrives"},
+        {"id": "4", "text": "Amount of data that really crosses the link each second"},
+        {"id": "5", "text": "The most data that the link can carry each second"}
+      ],
+      "answer": [
+        {"target": "1", "option": "c"},
+        {"target": "2", "option": "d"},
+        {"target": "3", "option": "b"},
+        {"target": "4", "option": "e"},
+        {"target": "5", "option": "a"}
+      ],
+      "explanation": "Latency is delay, and jitter is variation in delay. Packet loss is missing traffic. Bandwidth is the maximum, and throughput is what users really get."
+    },
+    {
+      "id": "N10-009-5.4-002",
+      "objective": "5.4",
+      "type": "single-answer-choice",
+      "prompt": "Voice calls sound broken, with words that come in bursts. Tests show no packet loss and a low average delay, but the delay changes from 10 ms to 120 ms. What is the cause?",
+      "options": [
+        {"id": "a", "text": "Attenuation", "explanation": "Attenuation is signal loss in a cable. The tests point to changing delay."},
+        {"id": "b", "text": "A full DHCP pool", "explanation": "The phones already have addresses, because calls connect."},
+        {"id": "c", "text": "Low bandwidth on the phone", "explanation": "One call needs little bandwidth, and no packets are lost."},
+        {"id": "d", "text": "Jitter"}
+      ],
+      "answer": "d",
+      "explanation": "Voice needs packets to arrive at a steady rate. Large changes in delay make the sound break up. QoS and a jitter buffer help."
+    },
+    {
+      "id": "N10-009-5.4-003",
+      "objective": "5.4",
+      "type": "single-answer-choice",
+      "prompt": "Users lose Wi-Fi for a few seconds each time they walk between two areas. Signal is strong in both areas, but the two access points have different SSIDs. What is the best fix?",
+      "options": [
+        {"id": "a", "text": "Use a captive portal on both access points", "explanation": "A portal adds another sign-in."},
+        {"id": "b", "text": "Use the same SSID and security on both"},
+        {"id": "c", "text": "Use the same channel on both access points", "explanation": "The same channel causes interference and does not help devices to move."},
+        {"id": "d", "text": "Use a lower power level on both access points", "explanation": "Lower power could leave a gap in coverage."}
+      ],
+      "answer": "b",
+      "explanation": "A device roams between access points in the same extended network. With different names, it must drop one network and join another."
+    },
+    {
+      "id": "N10-009-5.4-004",
+      "objective": "5.4",
+      "type": "single-answer-choice",
+      "prompt": "A server has a 10 Gbps card, and 40 clients have 1 Gbps cards. All of the traffic goes through one 1 Gbps link between two switches. Users complain that file copies are slow. What is the problem?",
+      "options": [
+        {"id": "a", "text": "The clients' network cards are too slow for the files", "explanation": "Each card is as fast as the full link that all the clients share."},
+        {"id": "b", "text": "The link between the switches is a bottleneck"},
+        {"id": "c", "text": "The switches have run out of DHCP addresses", "explanation": "The clients are already connected."},
+        {"id": "d", "text": "The server's network card is too slow for the clients", "explanation": "The server's card is the fastest part of the path."}
+      ],
+      "answer": "b",
+      "explanation": "The slowest shared part limits the full path. Link aggregation or a faster uplink removes the bottleneck."
+    },
+    {
+      "id": "N10-009-5.4-005",
+      "objective": "5.4",
+      "type": "single-answer-choice",
+      "prompt": "In a 2.4 GHz network, two nearby access points use channels 1 and 3. Users have slow connections. What is the cause?",
+      "options": [
+        {"id": "a", "text": "Weak encryption on the access points", "explanation": "Encryption does not cause this fault."},
+        {"id": "b", "text": "Channel overlap between the access points"},
+        {"id": "c", "text": "Too much distance between access points", "explanation": "They are near each other, which makes the overlap worse."},
+        {"id": "d", "text": "Roaming between two different networks", "explanation": "The evidence shows a channel problem, not a problem when users move."}
+      ],
+      "answer": "b",
+      "explanation": "Channels 1 and 3 share frequencies, so each access point is noise to the other. Move one to channel 6 or 11."
+    },
+    {
+      "id": "N10-009-5.4-006",
+      "objective": "5.4",
+      "type": "multiple-answer-choice",
+      "prompt": "Wi-Fi is good near the access point but fails in a meeting room 30 metres away, behind two concrete walls. Which TWO solutions are suitable?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "Increase the DHCP lease time for clients", "explanation": "The lease time does not improve the signal."},
+        {"id": "b", "text": "Hide the SSID of the wireless network", "explanation": "Hiding the name does not improve the signal."},
+        {"id": "c", "text": "Move the access point closer to the room"},
+        {"id": "d", "text": "Use the 6 GHz band for the meeting room", "explanation": "Higher frequencies pass through walls less well."},
+        {"id": "e", "text": "Add an access point near the meeting room"}
+      ],
+      "answer": ["c", "e"],
+      "explanation": "Concrete weakens radio signals. The room needs a stronger signal, so an access point must be nearer."
+    },
+    {
+      "id": "N10-009-5.4-007",
+      "objective": "5.4",
+      "type": "single-answer-choice",
+      "prompt": "Each day at 13:00 the internet becomes slow. Monitoring shows that the 200 Mbps WAN link is 98% full, mostly with cloud backups. What is the best first step?",
+      "options": [
+        {"id": "a", "text": "Move the backups to run at night"},
+        {"id": "b", "text": "Change the DNS servers of all the PCs", "explanation": "DNS does not reduce the traffic on the link."},
+        {"id": "c", "text": "Replace the switches in the office", "explanation": "The WAN link is full, not the switches."},
+        {"id": "d", "text": "Turn off spanning tree on the LAN", "explanation": "This has no effect on the WAN link and can cause loops."}
+      ],
+      "answer": "a",
+      "explanation": "The backups fill the link when users need it. A new schedule removes the congestion at no cost. QoS could also help."
+    },
+    {
+      "id": "N10-009-5.4-008",
+      "objective": "5.4",
+      "type": "single-answer-choice",
+      "prompt": "A company's link to another continent has plenty of bandwidth, and no packets are lost. But each click in an app takes a long time. What is the most likely cause?",
+      "options": [
+        {"id": "a", "text": "High latency because of the distance"},
+        {"id": "b", "text": "A wrong subnet mask on the app server", "explanation": "The app works, so the addressing is correct."},
+        {"id": "c", "text": "Low throughput because of a duplex mismatch", "explanation": "A mismatch causes errors and loss, which the tests do not show."},
+        {"id": "d", "text": "Channel overlap on the office's Wi-Fi", "explanation": "The evidence points to the long link, not to the Wi-Fi."}
+      ],
+      "answer": "a",
+      "explanation": "Signals need time to cross a long distance, and each click can need several round trips. A server nearer the users helps."
+    },
+    {
+      "id": "N10-009-5.4-009",
+      "objective": "5.4",
+      "type": "single-answer-choice",
+      "prompt": "Laptops near a door keep changing between two access points, and their connections break. Both signals are strong there. What should the engineer adjust?",
+      "options": [
+        {"id": "a", "text": "The transmit power, so the cells overlap less"},
+        {"id": "b", "text": "The DHCP scope, so that it has more addresses", "explanation": "The address pool has no effect on roaming."},
+        {"id": "c", "text": "The SSID, so that each access point has its own", "explanation": "Users would then have to change network by hand."},
+        {"id": "d", "text": "The DNS records, so the names match each other", "explanation": "DNS does not decide which access point a laptop uses."}
+      ],
+      "answer": "a",
+      "explanation": "Where two strong cells overlap too much, clients can move back and forth. Lower power or better roaming settings make the choice clear."
+    },
+    {
+      "id": "N10-009-5.4-010",
+      "objective": "5.4",
+      "type": "single-answer-choice",
+      "prompt": "Wi-Fi in an office kitchen fails for a few minutes at lunchtime. The network uses 2.4 GHz. What is the most likely cause?",
+      "options": [
+        {"id": "a", "text": "Attenuation in the access point's cable", "explanation": "A cable fault would not occur only at lunchtime."},
+        {"id": "b", "text": "A lower root bridge priority at noon", "explanation": "Priorities do not change with the time."},
+        {"id": "c", "text": "A rogue DHCP server in the kitchen", "explanation": "This would give wrong addresses, not short losses of signal."},
+        {"id": "d", "text": "Interference from a microwave oven"}
+      ],
+      "answer": "d",
+      "explanation": "Microwave ovens make noise near 2.4 GHz. Moving the clients to 5 GHz avoids it."
+    },
+    {
+      "id": "N10-009-5.4-011",
+      "objective": "5.4",
+      "type": "single-answer-choice",
+      "prompt": "Users say that the network is slow. What should an administrator compare the current measurements with?",
+      "options": [
+        {"id": "a", "text": "The values from another company", "explanation": "Another network has different traffic."},
+        {"id": "b", "text": "The baseline from normal days"},
+        {"id": "c", "text": "The speed on the switch's data sheet", "explanation": "This is a theoretical maximum, not the normal value for this network."},
+        {"id": "d", "text": "The price of the internet contract", "explanation": "The price does not show normal performance."}
+      ],
+      "answer": "b",
+      "explanation": "A baseline shows what is normal for this network. Without it, nobody can tell if a value is unusual."
+    },
+    {
+      "id": "N10-009-5.4-012",
+      "objective": "5.4",
+      "type": "single-answer-choice",
+      "prompt": "A wireless client disconnects from the network again and again. The log shows many deauthentication frames that the access point did not send. What is the most likely cause?",
+      "options": [
+        {"id": "a", "text": "The client has the wrong subnet mask", "explanation": "A wrong mask affects IP traffic, not the wireless link."},
+        {"id": "b", "text": "An attacker is sending false frames"},
+        {"id": "c", "text": "The DHCP server has a short lease time", "explanation": "A lease renewal does not disconnect the wireless link."},
+        {"id": "d", "text": "The access point has a bad uplink cable", "explanation": "A cable fault would not create these frames."}
+      ],
+      "answer": "b",
+      "explanation": "In a deauthentication attack, an attacker pretends to be the access point and tells clients to leave. Protected management frames, which WPA3 requires, stop this."
+    },
+    {
+      "id": "N10-009-5.4-013",
+      "objective": "5.4",
+      "type": "multiple-answer-choice",
+      "prompt": "A file copy over a 1 Gbps link runs at only 200 Mbps. Which TWO facts could explain why throughput is lower than bandwidth?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "The files are on a server with a static address", "explanation": "A static address does not change speed."},
+        {"id": "b", "text": "Lost packets must be sent again"},
+        {"id": "c", "text": "The link has a full-duplex setting at both ends", "explanation": "This is the correct setting and does not reduce speed."},
+        {"id": "d", "text": "Other traffic uses part of the link"},
+        {"id": "e", "text": "The cable is shorter than 100 metres", "explanation": "A short cable is within the limit."}
+      ],
+      "answer": ["b", "d"],
+      "explanation": "Bandwidth is the limit of the link. Shared use, loss, delay and protocol overhead make the real throughput lower."
+    },
+    {
+      "id": "N10-009-5.4-014",
+      "objective": "5.4",
+      "type": "single-answer-choice",
+      "prompt": "An outdoor wireless bridge between two buildings worked well all winter. In summer its signal becomes weak. Nobody changed any setting. What should the technician check first?",
+      "options": [
+        {"id": "a", "text": "The native VLAN at both ends of the bridge", "explanation": "The native VLAN does not weaken the signal."},
+        {"id": "b", "text": "The DHCP scope of the building at the far end", "explanation": "The scope does not change the radio signal."},
+        {"id": "c", "text": "The VLAN number of the bridge's switch ports", "explanation": "A wrong VLAN does not weaken the signal."},
+        {"id": "d", "text": "Trees that now have leaves in the signal's path"}
+      ],
+      "answer": "d",
+      "explanation": "Leaves hold water and weaken radio signals. A point-to-point link needs a clear line of sight all year."
+    },
+    {
+      "id": "N10-009-5.4-015",
+      "objective": "5.4",
+      "type": "performance-based",
+      "prompt": "Staff at a company complain about the quality of internet phone calls.",
+      "explanation": "The fault appears only when the link is nearly full, so congestion is the cause. The changing delay is jitter, which breaks up voice. QoS sends voice first and holds back the backups. Devices roam between access points only when the network name and security match. Measurements before and after show the real effect.",
+      "tasks": [
+        {
+          "id": "task-1",
+          "type": "single-answer-choice",
+          "prompt": "Calls are clear at 08:00 but break up at 11:00. At 11:00 the 100 Mbps WAN link is 97% full, and the delay changes between 20 ms and 180 ms. What is the cause?",
+          "options": [
+            {"id": "a", "text": "Congestion that gives the calls jitter"},
+            {"id": "b", "text": "A broken pair in the WAN cable", "explanation": "A cable fault would not appear only when the link is busy."},
+            {"id": "c", "text": "A wrong VLAN number on the phones", "explanation": "The phones work well at 08:00."},
+            {"id": "d", "text": "An empty DHCP address pool", "explanation": "The phones already have addresses, because calls connect."}
+          ],
+          "answer": "a"
+        },
+        {
+          "id": "task-2",
+          "type": "simulated-config-form",
+          "prompt": "Set up QoS on the WAN link. Calls must always go first. Web and email stay at normal priority. Backups must use only the bandwidth that nothing else needs.",
+          "title": "QoS: WAN link",
+          "fields": [
+            {"id": "on", "label": "QoS", "type": "toggle", "initial": false},
+            {"id": "v", "label": "Voice", "type": "dropdown", "options": [{"id": "a", "text": "Low"}, {"id": "b", "text": "Normal"}, {"id": "c", "text": "High"}, {"id": "d", "text": "Highest"}], "initial": "b"},
+            {"id": "w", "label": "Web and email", "type": "dropdown", "options": [{"id": "a", "text": "Low"}, {"id": "b", "text": "Normal"}, {"id": "c", "text": "High"}, {"id": "d", "text": "Highest"}], "initial": "b"},
+            {"id": "b", "label": "Backups", "type": "dropdown", "options": [{"id": "a", "text": "Low"}, {"id": "b", "text": "Normal"}, {"id": "c", "text": "High"}, {"id": "d", "text": "Highest"}], "initial": "c"}
+          ],
+          "answer": [
+            {"field": "on", "value": true},
+            {"field": "v", "value": "d"},
+            {"field": "w", "value": "b"},
+            {"field": "b", "value": "a"}
+          ]
+        },
+        {
+          "id": "task-3",
+          "type": "single-answer-choice",
+          "prompt": "Wi-Fi phones lose calls when users walk from the office to the workshop. Both areas have a strong signal. The access points use the names Work-A and Work-B. What should the engineer do?",
+          "options": [
+            {"id": "a", "text": "Put both of the access points on the same channel", "explanation": "Nearby access points on one channel interfere with each other."},
+            {"id": "b", "text": "Increase the transmit power of both access points", "explanation": "The signal is already strong in both areas."},
+            {"id": "c", "text": "Turn off QoS on the WAN link for Wi-Fi phones", "explanation": "This would make calls worse and does not affect roaming."},
+            {"id": "d", "text": "Give both access points the same name and security"}
+          ],
+          "answer": "d"
+        },
+        {
+          "id": "task-4",
+          "type": "single-answer-choice",
+          "prompt": "After the changes, how can the team prove that the network is better?",
+          "options": [
+            {"id": "a", "text": "Count the number of phones in the office", "explanation": "The number of phones does not show call quality."},
+            {"id": "b", "text": "Compare new measurements with the earlier ones"},
+            {"id": "c", "text": "Check that QoS is turned on in the settings", "explanation": "A setting does not show the result for users."},
+            {"id": "d", "text": "Ask the provider for the speed in the contract", "explanation": "The contract does not show the real performance."}
+          ],
+          "answer": "b"
+        }
+      ]
+    }
+  ]
+}
