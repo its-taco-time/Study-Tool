@@ -185,6 +185,48 @@
       ],
       "answer": ["b", "e"],
       "explanation": "An unmanaged switch needs no set-up. Like other switches, it learns the MAC addresses on each port, so it can send frames only where they need to go."
+    },
+    {
+      "id": "220-1201-2.5-013",
+      "objective": "2.5",
+      "type": "single-answer-choice",
+      "prompt": "A switch has a 60 W PoE budget and follows IEEE 802.3af, reserving the full 15.4 W for each powered port. How many such devices can it power at once?",
+      "options": [
+        {"id": "a", "text": "5", "explanation": "Five ports would need 77 W."},
+        {"id": "b", "text": "2", "explanation": "Two ports use 30.8 W, which leaves enough for one more."},
+        {"id": "c", "text": "3"},
+        {"id": "d", "text": "4", "explanation": "Four ports would need 61.6 W, just over the budget."}
+      ],
+      "answer": "c",
+      "explanation": "60 divided by 15.4 is 3.9, so only three whole ports can be supplied."
+    },
+    {
+      "id": "220-1201-2.5-014",
+      "objective": "2.5",
+      "type": "single-answer-choice",
+      "prompt": "A new pan-tilt camera needs up to 25 W. The existing switch supplies 802.3af PoE only. The cable run is fine. What is the best fix that avoids replacing the switch?",
+      "options": [
+        {"id": "a", "text": "Join two switch ports to the camera with a splitter", "explanation": "A splitter cannot combine PoE from two ports."},
+        {"id": "b", "text": "Add an 802.3af PoE injector for that cable", "explanation": "802.3af delivers at most 12.95 W to the device."},
+        {"id": "c", "text": "Replace the cable with a higher category one", "explanation": "A better cable does not raise the power the switch can supply."},
+        {"id": "d", "text": "Add an 802.3at PoE injector for that cable"}
+      ],
+      "answer": "d",
+      "explanation": "802.3at (PoE+) delivers up to 25.5 W to a device. A midspan injector adds it to a single run."
+    },
+    {
+      "id": "220-1201-2.5-015",
+      "objective": "2.5",
+      "type": "single-answer-choice",
+      "prompt": "A small office needs to keep guest devices and payment tills on separate networks using one switch. Which kind of switch is required?",
+      "options": [
+        {"id": "a", "text": "A switch with fibre uplinks", "explanation": "The type of uplink does not create separate networks."},
+        {"id": "b", "text": "A managed switch"},
+        {"id": "c", "text": "A PoE unmanaged switch", "explanation": "PoE adds power to ports but no VLAN settings."},
+        {"id": "d", "text": "An unmanaged switch", "explanation": "An unmanaged switch has no settings, so it cannot create VLANs."}
+      ],
+      "answer": "b",
+      "explanation": "Separating traffic on one switch needs VLANs, which are configured on a managed switch."
     }
   ]
 }

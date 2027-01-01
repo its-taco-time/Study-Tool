@@ -256,6 +256,48 @@
           "answer": "c"
         }
       ]
+    },
+    {
+      "id": "220-1201-2.2-016",
+      "objective": "2.2",
+      "type": "single-answer-choice",
+      "prompt": "An office's 2.4 GHz network is slow. A scan shows strong neighbouring networks on channel 1 and channel 6, and a weak one on channel 11. Laptops support only 2.4 GHz. Which channel should the technician choose?",
+      "options": [
+        {"id": "a", "text": "3", "explanation": "Channel 3 overlaps both of the strong networks on 1 and 6."},
+        {"id": "b", "text": "8", "explanation": "Channel 8 overlaps both channel 6 and channel 11."},
+        {"id": "c", "text": "11"},
+        {"id": "d", "text": "1", "explanation": "Channel 1 shares air time with a strong neighbour."}
+      ],
+      "answer": "c",
+      "explanation": "Channels 1, 6 and 11 do not overlap. Sharing with the weakest neighbour on 11 causes the least interference."
+    },
+    {
+      "id": "220-1201-2.2-017",
+      "objective": "2.2",
+      "type": "single-answer-choice",
+      "prompt": "A warehouse wants to count a whole pallet of tagged boxes as it passes through a doorway, without anyone scanning each box. Which technology suits this best?",
+      "options": [
+        {"id": "a", "text": "NFC", "explanation": "NFC needs a reader within a few centimetres of each tag."},
+        {"id": "b", "text": "Wi-Fi 6", "explanation": "Wi-Fi connects devices to a network and does not read cheap unpowered tags."},
+        {"id": "c", "text": "RFID"},
+        {"id": "d", "text": "Bluetooth", "explanation": "Each box would need a powered Bluetooth device."}
+      ],
+      "answer": "c",
+      "explanation": "UHF RFID readers can read many unpowered tags at once from several metres."
+    },
+    {
+      "id": "220-1201-2.2-018",
+      "objective": "2.2",
+      "type": "single-answer-choice",
+      "prompt": "A flat is beside many others and its Wi-Fi is crowded. The router and laptop both support Wi-Fi 6E, and they are in the same room. Which change is most likely to give the fastest, least crowded link?",
+      "options": [
+        {"id": "a", "text": "Connect on the 6 GHz band"},
+        {"id": "b", "text": "Move to channel 6 on 2.4 GHz", "explanation": "This stays in the most crowded band."},
+        {"id": "c", "text": "Use a 40 MHz channel on 2.4 GHz", "explanation": "The 2.4 GHz band is narrow and crowded, and a wider channel overlaps more neighbours."},
+        {"id": "d", "text": "Turn the transmit power up to maximum", "explanation": "More power does not remove neighbouring traffic."}
+      ],
+      "answer": "a",
+      "explanation": "Wi-Fi 6E adds the 6 GHz band, which has many wide channels and few older devices. Its short range is not a problem in one room."
     }
   ]
 }

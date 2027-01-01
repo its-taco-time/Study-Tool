@@ -298,6 +298,35 @@
           ]
         }
       ]
+    },
+    {
+      "id": "220-1201-3.8-014",
+      "objective": "3.8",
+      "type": "single-answer-choice",
+      "prompt": "A laser printer shows a maintenance message at 100,000 pages, and faint marks and jams have started. What should the technician do?",
+      "options": [
+        {"id": "a", "text": "Reset the count and keep monitoring", "explanation": "The worn parts remain, so the faults continue."},
+        {"id": "b", "text": "Fit a new toner cartridge and reset the count", "explanation": "Toner is not the part the page count refers to, and it does not cure jams."},
+        {"id": "c", "text": "Fit the maintenance kit and reset the count"},
+        {"id": "d", "text": "Run a cleaning page and reset the count", "explanation": "Cleaning does not replace worn rollers or a fuser."}
+      ],
+      "answer": "c",
+      "explanation": "A maintenance kit holds wear parts such as the fuser and rollers. The counter is reset after fitting it."
+    },
+    {
+      "id": "220-1201-3.8-015",
+      "objective": "3.8",
+      "type": "ordering",
+      "prompt": "A technician must remove a jammed sheet from the fuser area of a laser printer. Put the steps in order, from first to last.",
+      "items": [
+        {"id": "a", "text": "Open the panel and release the fuser levers"},
+        {"id": "b", "text": "Turn the printer off and unplug it"},
+        {"id": "c", "text": "Wait for the fuser to cool"},
+        {"id": "d", "text": "Close up, power on and print a test page"},
+        {"id": "e", "text": "Pull the sheet out in the paper's direction"}
+      ],
+      "answer": ["b", "c", "a", "e", "d"],
+      "explanation": "Remove power first, let the hot fuser cool, release pressure before pulling, and test last."
     }
   ]
 }

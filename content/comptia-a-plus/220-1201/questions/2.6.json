@@ -326,6 +326,48 @@
           ]
         }
       ]
+    },
+    {
+      "id": "220-1201-2.6-014",
+      "objective": "2.6",
+      "type": "single-answer-choice",
+      "prompt": "A PC is set by hand to 192.168.10.25, mask 255.255.255.0, gateway 192.168.1.1. It reaches other office PCs, which are also 192.168.10.x, but not the internet. Other PCs browse normally. What should be corrected?",
+      "options": [
+        {"id": "a", "text": "The default gateway"},
+        {"id": "b", "text": "The subnet mask", "explanation": "A /24 mask suits the other PCs, and changing it would not move the gateway into a sensible range."},
+        {"id": "c", "text": "The DNS server", "explanation": "A DNS fault may also exist, but nothing shows it, and this gateway cannot work."},
+        {"id": "d", "text": "The IP address", "explanation": "The address is in the office's range and local access works."}
+      ],
+      "answer": "a",
+      "explanation": "A gateway must be in the same subnet as the PC. 192.168.1.1 is outside 192.168.10.0/24."
+    },
+    {
+      "id": "220-1201-2.6-015",
+      "objective": "2.6",
+      "type": "single-answer-choice",
+      "prompt": "A home user set up port forwarding for a game server, but friends still cannot connect. The router's WAN address is 100.72.14.9. The server works inside the home. What is the most likely reason?",
+      "options": [
+        {"id": "a", "text": "The router's firewall blocks all replies", "explanation": "A router normally allows replies, and the forward rule opens the port."},
+        {"id": "b", "text": "The server needs a second port forwarded on the PC", "explanation": "Forwarding is done on the router, and the server already works inside."},
+        {"id": "c", "text": "The ISP uses carrier-grade NAT"},
+        {"id": "d", "text": "The router's WAN address is an RFC 1918 private one", "explanation": "100.64 to 100.127 is shared address space, not one of the RFC 1918 ranges."}
+      ],
+      "answer": "c",
+      "explanation": "100.64.0.0/10 is reserved for carrier-grade NAT. The ISP's own NAT sits in front of the router, so forwarding on the router is not enough."
+    },
+    {
+      "id": "220-1201-2.6-016",
+      "objective": "2.6",
+      "type": "single-answer-choice",
+      "prompt": "A device lists several IPv6 addresses. Which one is its own address for talking only to devices on the same network segment?",
+      "options": [
+        {"id": "a", "text": "ff02::1", "explanation": "This is a multicast group for all nodes, not an address given to one device."},
+        {"id": "b", "text": "fe80::1c2a:9bff:fe10:22"},
+        {"id": "c", "text": "2001:db8:40::22", "explanation": "This is a global-format address, reserved here for documentation."},
+        {"id": "d", "text": "::1", "explanation": "This is the loopback address, which never leaves the device."}
+      ],
+      "answer": "b",
+      "explanation": "IPv6 link-local addresses start fe80 and are not routed beyond the local segment."
     }
   ]
 }

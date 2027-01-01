@@ -359,6 +359,64 @@
       ],
       "answer": ["c", "b", "e", "a", "d"],
       "explanation": "In safe mode, Android does not run apps that the user added, so the settings can be reached. The phone does not allow the removal of an app with device admin rights, so those must go first. The check makes sense only after a normal restart."
+    },
+    {
+      "id": "220-1201-5.4-022",
+      "objective": "5.4",
+      "type": "single-answer-choice",
+      "prompt": "A user's phone charges only when the cable is held at an angle. A different cable and charger behave the same way. Lint has already been removed from the port. What is the most likely cause?",
+      "options": [
+        {"id": "a", "text": "A battery that has swollen", "explanation": "A swollen battery bulges the case and does not make charging depend on cable angle."},
+        {"id": "b", "text": "A charger with too low a wattage", "explanation": "A second charger shows the same fault."},
+        {"id": "c", "text": "A corrupted charging setting", "explanation": "Software does not make a connection depend on angle."},
+        {"id": "d", "text": "A damaged charging port"}
+      ],
+      "answer": "d",
+      "explanation": "With cables, chargers and dirt ruled out, the port itself is the fault."
+    },
+    {
+      "id": "220-1201-5.4-023",
+      "objective": "5.4",
+      "type": "single-answer-choice",
+      "prompt": "A phone was dropped in water a minute ago and still works. What should the user do first?",
+      "options": [
+        {"id": "a", "text": "Dry it with a hot hair dryer", "explanation": "Heat can damage parts and push water further in."},
+        {"id": "b", "text": "Power it off"},
+        {"id": "c", "text": "Charge it to check the port", "explanation": "Charging a wet phone can short-circuit it."},
+        {"id": "d", "text": "Restart it to check for faults", "explanation": "Starting it with water inside risks a short circuit."}
+      ],
+      "answer": "b",
+      "explanation": "Removing power quickly limits short circuits and corrosion. Then take it for inspection."
+    },
+    {
+      "id": "220-1201-5.4-024",
+      "objective": "5.4",
+      "type": "multiple-answer-choice",
+      "prompt": "A user's phone is hot, drains its battery fast and shows adverts on the home screen since they installed a free torch app. Which TWO actions should the technician take first?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "Factory reset the phone", "explanation": "This would remove the app but loses data, so it is not a first step."},
+        {"id": "b", "text": "Clear the torch app's cache", "explanation": "The app stays installed and can carry on."},
+        {"id": "c", "text": "Uninstall the torch app"},
+        {"id": "d", "text": "Replace the phone's battery", "explanation": "The timing points to software, not a worn battery."},
+        {"id": "e", "text": "Run a scan with a trusted mobile security app"}
+      ],
+      "answer": ["c", "e"],
+      "explanation": "Symptoms that start after a new free app suggest adware. Remove it and scan for anything left."
+    },
+    {
+      "id": "220-1201-5.4-025",
+      "objective": "5.4",
+      "type": "single-answer-choice",
+      "prompt": "A tablet's screen registers touches in places the user is not touching, and this began when they fitted a thick screen protector that has trapped bubbles. What should be done first?",
+      "options": [
+        {"id": "a", "text": "Run the touch calibration tool", "explanation": "Calibration with the faulty protector on would not remove false touches."},
+        {"id": "b", "text": "Update the operating system", "explanation": "The fault began with a physical change, not a software one."},
+        {"id": "c", "text": "Start the tablet in safe mode", "explanation": "Safe mode tests for apps, and the fault began with the protector."},
+        {"id": "d", "text": "Remove the protector and test again"}
+      ],
+      "answer": "d",
+      "explanation": "Bubbles and poor protectors can cause false touches. Undo the latest change first."
     }
   ]
 }
