@@ -33,10 +33,7 @@ export function MockExamScreen() {
 
   return (
     <>
-      <PageHeader
-        trail={trailTo(certification, exam)}
-        title={`Mock Exam: ${exam.name}`}
-      />
+      <PageHeader trail={trailTo(certification, exam)} title={`Mock Exam: ${exam.name}`} />
       <MockExam key={exam.code} certification={certification} exam={exam} />
     </>
   )
@@ -60,7 +57,8 @@ function MockExam({ certification, exam }: { certification: Certification; exam:
 
   // The learner chose to resume, on the offer here or the one that led here.
   const resumeAtOnce = (location.state as MockExamLinkState | null)?.resume
-  const resumed = unfinished && unfinished.exam === exam && unfinished.sessionId === resumeAtOnce ? unfinished : undefined
+  const resumed =
+    unfinished && unfinished.exam === exam && unfinished.sessionId === resumeAtOnce ? unfinished : undefined
   if (resumed && !started) setStarted(resumed)
   const session = started ?? resumed
 
@@ -72,7 +70,9 @@ function MockExam({ certification, exam }: { certification: Certification; exam:
   }, [linkIsUsed, navigate, location.pathname])
 
   if (finished) {
-    return <MockExamOutcome exam={exam} doneTo={paths.exam(certification, exam)} {...finished} saveFailed={saveFailed} />
+    return (
+      <MockExamOutcome exam={exam} doneTo={paths.exam(certification, exam)} {...finished} saveFailed={saveFailed} />
+    )
   }
   if (!session) {
     if (loading) return <p className="text-muted-foreground">Loading…</p>
@@ -145,7 +145,8 @@ function MockExamIntroduction({ exam, onStart }: { exam: Exam; onStart: () => vo
   if (size === 0) {
     return (
       <p className="text-muted-foreground">
-        You cannot take a Mock Exam for {exam.name} yet. The Question Bank has no Questions yet for: {names(emptyDomains)}.
+        You cannot take a Mock Exam for {exam.name} yet. The Question Bank has no Questions yet for:{' '}
+        {names(emptyDomains)}.
       </p>
     )
   }
@@ -154,13 +155,13 @@ function MockExamIntroduction({ exam, onStart }: { exam: Exam; onStart: () => vo
     <Card>
       <CardContent className="flex flex-col gap-4">
         <p>
-          {size} Questions in {exam.timeLimitMinutes} minutes. You get no feedback until the end. When the time runs out, the
-          Mock Exam is submitted for you.
+          {size} Questions in {exam.timeLimitMinutes} minutes. You get no feedback until the end. When the time runs
+          out, the Mock Exam is submitted for you.
         </p>
         {shortDomains.length > 0 && (
           <p role="note" aria-label="Shorter Mock Exam" className="rounded-lg border border-destructive p-3 text-sm">
-            This Mock Exam has {size} Questions instead of {exam.questionLimit}, so its result is less representative. The
-            Question Bank has too few Questions for: {names(shortDomains)}.
+            This Mock Exam has {size} Questions instead of {exam.questionLimit}, so its result is less representative.
+            The Question Bank has too few Questions for: {names(shortDomains)}.
           </p>
         )}
         <Button size="lg" className="self-start" onClick={onStart}>

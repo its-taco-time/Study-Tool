@@ -48,7 +48,9 @@ function libraryWith(question: object) {
     timeLimitMinutes: 90,
     passMark: 500,
     scale: { min: 100, max: 900 },
-    domains: [{ number: '1.0', name: 'Parts', weighting: 100, objectives: [{ number: '1.1', text: 'Find widget parts' }] }],
+    domains: [
+      { number: '1.0', name: 'Parts', weighting: 100, objectives: [{ number: '1.1', text: 'Find widget parts' }] },
+    ],
   }
   return loadLibrary(
     {
@@ -143,7 +145,9 @@ test('two marks in the same region find it only once', async () => {
   await user.click(submitButton())
 
   expect(within(feedback()).getByText('1 of 2 Points')).toBeInTheDocument()
-  const [first, second] = within(within(feedback()).getByRole('list', { name: 'Correct places' })).getAllByRole('listitem')
+  const [first, second] = within(within(feedback()).getByRole('list', { name: 'Correct places' })).getAllByRole(
+    'listitem',
+  )
   expect(first).toHaveTextContent('Sprocket')
   expect(within(first!).getByText('Found')).toBeInTheDocument()
   expect(second).toHaveTextContent('Flange')

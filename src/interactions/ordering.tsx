@@ -1,9 +1,5 @@
 import { useState } from 'react'
-import {
-  DndContext,
-  closestCenter,
-  type Announcements,
-} from '@dnd-kit/core'
+import { DndContext, closestCenter, type Announcements } from '@dnd-kit/core'
 import { SortableContext, useSortable, verticalListSortingStrategy } from '@dnd-kit/sortable'
 import { ArrowDownIcon, ArrowUpIcon } from 'lucide-react'
 import { cn } from 'cn'
@@ -62,9 +58,7 @@ function Answering({ question, initialAnswer, onChange, onSubmit }: AnsweringPro
     onDragOver: ({ active, over }) =>
       over ? `${itemText(String(active.id))} is over position ${order.indexOf(String(over.id)) + 1}.` : undefined,
     onDragEnd: ({ active, over }) =>
-      over
-        ? movedText(String(active.id), order.indexOf(String(over.id)))
-        : `${itemText(String(active.id))} dropped.`,
+      over ? movedText(String(active.id), order.indexOf(String(over.id))) : `${itemText(String(active.id))} dropped.`,
     onDragCancel: ({ active }) => `${itemText(String(active.id))} dropped.`,
   }
 
@@ -77,7 +71,8 @@ function Answering({ question, initialAnswer, onChange, onSubmit }: AnsweringPro
       }}
     >
       <p className="text-sm text-muted-foreground">
-        Drag the items into the correct order, or move them with the arrow buttons. On a touch screen, press and hold an item to drag it.
+        Drag the items into the correct order, or move them with the arrow buttons. On a touch screen, press and hold an
+        item to drag it.
       </p>
 
       <DndContext
@@ -94,7 +89,11 @@ function Answering({ question, initialAnswer, onChange, onSubmit }: AnsweringPro
             {order.map((id, position) => (
               <SortableRow key={id} id={id}>
                 <span className="flex-1">{itemText(id)}</span>
-                <MoveButton label={`Move ${itemText(id)} up`} atEnd={position === 0} onMove={() => move(id, position - 1)}>
+                <MoveButton
+                  label={`Move ${itemText(id)} up`}
+                  atEnd={position === 0}
+                  onMove={() => move(id, position - 1)}
+                >
                   <ArrowUpIcon />
                 </MoveButton>
                 <MoveButton

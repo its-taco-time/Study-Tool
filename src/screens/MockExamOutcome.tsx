@@ -34,13 +34,7 @@ export function MockExamOutcome(props: MockExamOutcomeProps) {
 }
 
 /** The result: the percentage of Points, the estimated scaled score and pass or fail. */
-function MockExamSummary({
-  exam,
-  doneTo,
-  questions,
-  timedOut,
-  saveFailed,
-}: MockExamOutcomeProps) {
+function MockExamSummary({ exam, doneTo, questions, timedOut, saveFailed }: MockExamOutcomeProps) {
   const { pointsEarned, pointsAvailable, unanswered, scaledScore, passed } = mockExamResult(exam, questions)
 
   return (
@@ -63,20 +57,20 @@ function MockExamSummary({
           <div className="flex flex-col gap-1">
             <p className="font-medium tabular-nums">Estimated score: {scaledScore}</p>
             <p className="text-sm text-muted-foreground">
-              The pass mark is {exam.passMark}, on a scale of {exam.scale.min}–{exam.scale.max}. This score is only an estimate:
-              the real Exam may turn Points into a score in another way.
+              The pass mark is {exam.passMark}, on a scale of {exam.scale.min}–{exam.scale.max}. This score is only an
+              estimate: the real Exam may turn Points into a score in another way.
             </p>
           </div>
           {unanswered > 0 && (
             <p className="text-sm">
-              {unanswered === 1 ? '1 Question was' : `${unanswered} Questions were`} not answered. Unanswered Questions score
-              zero here, but do not change your progress.
+              {unanswered === 1 ? '1 Question was' : `${unanswered} Questions were`} not answered. Unanswered Questions
+              score zero here, but do not change your progress.
             </p>
           )}
           {saveFailed && (
             <p role="alert" className="text-sm text-destructive">
-              This Mock Exam could not be saved on this device, so it does not count towards your progress or appear in your
-              past results.
+              This Mock Exam could not be saved on this device, so it does not count towards your progress or appear in
+              your past results.
             </p>
           )}
           <Button asChild size="lg" className="self-start">
@@ -98,9 +92,15 @@ function DomainBreakdown({ exam, questions }: Pick<MockExamOutcomeProps, 'exam' 
         <table className="w-full text-left text-sm tabular-nums" aria-labelledby="mock-exam-domains">
           <thead className="text-muted-foreground">
             <tr>
-              <th scope="col" className="py-1 font-medium">Domain</th>
-              <th scope="col" className="py-1 font-medium">Points</th>
-              <th scope="col" className="py-1 text-right font-medium">Share</th>
+              <th scope="col" className="py-1 font-medium">
+                Domain
+              </th>
+              <th scope="col" className="py-1 font-medium">
+                Points
+              </th>
+              <th scope="col" className="py-1 text-right font-medium">
+                Share
+              </th>
             </tr>
           </thead>
           <tbody>
@@ -159,8 +159,7 @@ function ReviewedQuestion({ scored, number }: { scored: ScoredQuestion; number: 
   const isReadable = !scored.answer || answerFits(found.question, scored.answer.value)
   const correctedSince =
     !isReadable ||
-    (scored.answer !== undefined &&
-      pointsText(scoreAnswer(found.question, scored.answer.value)) !== pointsText(scored))
+    (scored.answer !== undefined && pointsText(scoreAnswer(found.question, scored.answer.value)) !== pointsText(scored))
 
   return (
     <Card size="sm">
@@ -176,7 +175,8 @@ function ReviewedQuestion({ scored, number }: { scored: ScoredQuestion; number: 
             <div className="flex flex-col gap-4 pt-4">
               {correctedSince && (
                 <p role="note" className="rounded-lg border p-3 text-sm">
-                  This Question was corrected after this Mock Exam. It is shown as it is now, but your Points stay as they were.
+                  This Question was corrected after this Mock Exam. It is shown as it is now, but your Points stay as
+                  they were.
                   {!isReadable && ' Because of the change, your answer cannot be shown.'}
                 </p>
               )}

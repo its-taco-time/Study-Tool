@@ -25,10 +25,22 @@ async function place(user: User, option: string, targetName: string) {
  * of their own on the "screen", 200 by 50 pixels, one below the other.
  */
 function layOut() {
-  const zones = [screen.getByRole('group', { name: 'Options' }), ...within(screen.getByRole('list', { name: 'Targets' })).getAllByRole('group')]
+  const zones = [
+    screen.getByRole('group', { name: 'Options' }),
+    ...within(screen.getByRole('list', { name: 'Targets' })).getAllByRole('group'),
+  ]
   return new Map(
     zones.map((zone, row) => {
-      const rect = { x: 0, y: row * 60, left: 0, top: row * 60, right: 200, bottom: row * 60 + 50, width: 200, height: 50 }
+      const rect = {
+        x: 0,
+        y: row * 60,
+        left: 0,
+        top: row * 60,
+        right: 200,
+        bottom: row * 60 + 50,
+        width: 200,
+        height: 50,
+      }
       zone.getBoundingClientRect = () => ({ ...rect, toJSON: () => rect })
       return [zone, rect]
     }),
@@ -40,7 +52,11 @@ async function drag(user: User, option: string, targetName: string) {
   const drop = layOut().get(target(targetName))!
 
   await user.pointer([
-    { keys: '[MouseLeft>]', target: screen.getByRole('button', { name: option }), coords: { clientX: 10, clientY: 10 } },
+    {
+      keys: '[MouseLeft>]',
+      target: screen.getByRole('button', { name: option }),
+      coords: { clientX: 10, clientY: 10 },
+    },
     { coords: { clientX: 50, clientY: 30 } },
     { coords: { clientX: 100, clientY: drop.top + 25 } },
     { keys: '[/MouseLeft]' },
@@ -122,7 +138,9 @@ test('learner cannot submit until every target has an option, and can move or ta
   // Placing on a filled target puts the option already there back with the others.
   await place(user, 'Grommet', 'Holds the widget together')
   expect(within(target('Holds the widget together')).getByRole('button', { name: 'Grommet' })).toBeInTheDocument()
-  expect(within(screen.getByRole('group', { name: 'Options' })).getByRole('button', { name: 'Flange' })).toBeInTheDocument()
+  expect(
+    within(screen.getByRole('group', { name: 'Options' })).getByRole('button', { name: 'Flange' }),
+  ).toBeInTheDocument()
 
   // A placed option can be moved to another target.
   await place(user, 'Grommet', 'Seals the widget')
@@ -132,7 +150,9 @@ test('learner cannot submit until every target has an option, and can move or ta
 
   // And taken off again.
   await user.click(screen.getByRole('button', { name: 'Remove Grommet from Seals the widget' }))
-  expect(within(screen.getByRole('group', { name: 'Options' })).getByRole('button', { name: 'Grommet' })).toBeInTheDocument()
+  expect(
+    within(screen.getByRole('group', { name: 'Options' })).getByRole('button', { name: 'Grommet' }),
+  ).toBeInTheDocument()
   expect(submit).toBeDisabled()
 
   await user.click(submit)

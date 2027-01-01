@@ -191,7 +191,9 @@ export function openLearnerStore(name = 'study-tool'): LearnerStore {
 
   function attemptFrom(newAttempt: NewAttempt, deviceId: string): Attempt {
     // A time that is given is kept, even if later Attempts are already recorded.
-    const answeredAt = newAttempt.answeredAt ? Date.parse(newAttempt.answeredAt) : Math.max(Date.now(), lastAnsweredAt + 1)
+    const answeredAt = newAttempt.answeredAt
+      ? Date.parse(newAttempt.answeredAt)
+      : Math.max(Date.now(), lastAnsweredAt + 1)
     lastAnsweredAt = Math.max(answeredAt, lastAnsweredAt)
     return { ...newAttempt, id: newId(), answeredAt: new Date(answeredAt).toISOString(), deviceId }
   }

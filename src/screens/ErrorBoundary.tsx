@@ -47,7 +47,9 @@ export function BrokenScreen() {
   return (
     <div role="alert" className="flex flex-col items-start gap-4">
       <h1 className="font-heading text-2xl font-semibold tracking-tight">Something went wrong</h1>
-      <p className="text-muted-foreground">This page could not be shown. Your saved answers are still on this device.</p>
+      <p className="text-muted-foreground">
+        This page could not be shown. Your saved answers are still on this device.
+      </p>
       <Button asChild>
         <Link to={paths.home()}>Go to Certifications</Link>
       </Button>

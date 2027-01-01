@@ -9,7 +9,9 @@ import { renderApp, type User } from './renderApp'
 
 /** Single-answer choice Questions named after their Domain, such as "Widgets question 1". "Right" is correct. */
 function questions(domain: string, count: number): Question[] {
-  return Array.from({ length: count }, (_, index) => rightOrWrong(`${domain}-${index + 1}`, `${domain} question ${index + 1}`))
+  return Array.from({ length: count }, (_, index) =>
+    rightOrWrong(`${domain}-${index + 1}`, `${domain} question ${index + 1}`),
+  )
 }
 
 /** A Library with one Exam: at most 10 Questions, Widgets 70% and Gadgets 30%, with the given Questions in each. */
@@ -59,7 +61,7 @@ const submitMockExam = (user: User) => user.click(screen.getByRole('button', { n
 
 const result = () => screen.findByRole('region', { name: 'Mock Exam result' })
 
-test('a Mock Exam has the Exam\'s Question limit, spread across Domains by weighting, from that Exam only', async () => {
+test("a Mock Exam has the Exam's Question limit, spread across Domains by weighting, from that Exam only", async () => {
   const { user } = renderApp({ library: libraryWith(12, 8) })
   await openMockExam(user)
   await screen.findByRole('button', { name: 'Start Mock Exam' })
@@ -277,7 +279,8 @@ describe('answers of every Interaction Type are kept when the learner moves on w
       await goTo(user, number)
       expect(screen.getByText(question.prompt)).toBeInTheDocument()
     }
-    const status = () => screen.getByRole('button', { name: new RegExp(`^Question ${number},`) }).getAttribute('aria-label')
+    const status = () =>
+      screen.getByRole('button', { name: new RegExp(`^Question ${number},`) }).getAttribute('aria-label')
     return { library, user, unmount, leaveAndReturn, status: () => status()!.split(', ')[1] }
   }
   const base = { id: 'mixed-1', objective: '1.1', explanation: 'Because.' }
@@ -285,7 +288,12 @@ describe('answers of every Interaction Type are kept when the learner moves on w
   test('multiple-answer choice counts as answered only with the full number chosen', async () => {
     const options = ['Ant', 'Bee', 'Cat'].map((text) => ({ id: text, text, explanation: 'No.' }))
     const { user, leaveAndReturn, status } = await startWith({
-      ...base, type: 'multiple-answer-choice', prompt: 'Which are insects?', choose: 2, options, answer: ['Ant', 'Bee'],
+      ...base,
+      type: 'multiple-answer-choice',
+      prompt: 'Which are insects?',
+      choose: 2,
+      options,
+      answer: ['Ant', 'Bee'],
     })
     await user.click(screen.getByRole('checkbox', { name: 'Ant' }))
     await leaveAndReturn()
@@ -300,7 +308,12 @@ describe('answers of every Interaction Type are kept when the learner moves on w
   test('marks and part-way answers are still there when the Mock Exam is resumed', async () => {
     const options = ['Ant', 'Bee', 'Cat'].map((text) => ({ id: text, text, explanation: 'No.' }))
     const { library, user, unmount, status } = await startWith({
-      ...base, type: 'multiple-answer-choice', prompt: 'Which are insects?', choose: 2, options, answer: ['Ant', 'Bee'],
+      ...base,
+      type: 'multiple-answer-choice',
+      prompt: 'Which are insects?',
+      choose: 2,
+      options,
+      answer: ['Ant', 'Bee'],
     })
     await user.click(screen.getByRole('checkbox', { name: 'Bee' }))
     await user.click(screen.getByRole('button', { name: 'Mark for Review' }))
@@ -318,9 +331,13 @@ describe('answers of every Interaction Type are kept when the learner moves on w
   test('a Mock Exam saved before marks and part-way answers were kept can still be resumed', async () => {
     const library = libraryWith(12, 8)
     await openLearnerStore().saveMockExam({
-      sessionId: 'older', certificationId: 'mock', examCode: 'MCK-100', questionIds: ['Widgets-1', 'Gadgets-1'],
+      sessionId: 'older',
+      certificationId: 'mock',
+      examCode: 'MCK-100',
+      questionIds: ['Widgets-1', 'Gadgets-1'],
       answers: [{ questionId: 'Widgets-1', answer: 'right', answeredAt: new Date().toISOString() }],
-      position: 1, timeUsed: 1000,
+      position: 1,
+      timeUsed: 1000,
     })
     const { user } = renderApp({ library })
     await user.click(await screen.findByRole('button', { name: 'Resume' }))
@@ -329,9 +346,28 @@ describe('answers of every Interaction Type are kept when the learner moves on w
   })
 
   const entries = (...ids: string[]) => ids.map((id) => ({ id, text: `Entry ${id}`, explanation: 'No.' }))
-  const multiple: Question = { ...base, type: 'multiple-answer-choice', prompt: 'Changed?', choose: 2, options: entries('b', 'c', 'd'), answer: ['b', 'c'] }
-  const ordered: Question = { ...base, type: 'ordering', prompt: 'Changed?', items: entries('b', 'a', 'c'), answer: ['a', 'b', 'c'] }
-  const task = (id: string) => ({ id, type: 'single-answer-choice' as const, prompt: `Task ${id}?`, options: entries('x', 'y'), answer: 'x' })
+  const multiple: Question = {
+    ...base,
+    type: 'multiple-answer-choice',
+    prompt: 'Changed?',
+    choose: 2,
+    options: entries('b', 'c', 'd'),
+    answer: ['b', 'c'],
+  }
+  const ordered: Question = {
+    ...base,
+    type: 'ordering',
+    prompt: 'Changed?',
+    items: entries('b', 'a', 'c'),
+    answer: ['a', 'b', 'c'],
+  }
+  const task = (id: string) => ({
+    id,
+    type: 'single-answer-choice' as const,
+    prompt: `Task ${id}?`,
+    options: entries('x', 'y'),
+    answer: 'x',
+  })
   const scenario: Question = { ...base, type: 'performance-based', prompt: 'Changed?', tasks: [task('t1'), task('t2')] }
 
   test.each([
@@ -340,30 +376,48 @@ describe('answers of every Interaction Type are kept when the learner moves on w
     ['gained an item to put in order', ordered, ['a', 'b']],
     ['is now a scenario with other Tasks', scenario, { other: 'x' }],
     ['gained a Task', scenario, { t1: 'x' }],
-  ])('a Question is unanswered in a resumed Mock Exam if an app update means that it %s', async (_, question, given) => {
-    const library = libraryWith(12, 8)
-    await openLearnerStore().saveMockExam({
-      sessionId: 'before', certificationId: 'mock', examCode: 'MCK-100', questionIds: ['Widgets-1', 'Gadgets-1'],
-      answers: [
-        { questionId: 'Widgets-1', answer: given, complete: true, answeredAt: new Date().toISOString() },
-        { questionId: 'Gadgets-1', answer: 'right', complete: true, answeredAt: new Date().toISOString() },
-      ],
-      position: 0, timeUsed: 1000,
-    })
-    library.certifications[0]!.exams[0]!.domains[0]!.objectives[0]!.questions[0] = { ...question, id: 'Widgets-1' }
-    const { user } = renderApp({ library })
-    await user.click(await screen.findByRole('button', { name: 'Resume' }))
-    expect(await screen.findByText('Changed?')).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Question 1, unanswered' })).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Question 2, answered' })).toBeInTheDocument()
-  })
+  ])(
+    'a Question is unanswered in a resumed Mock Exam if an app update means that it %s',
+    async (_, question, given) => {
+      const library = libraryWith(12, 8)
+      await openLearnerStore().saveMockExam({
+        sessionId: 'before',
+        certificationId: 'mock',
+        examCode: 'MCK-100',
+        questionIds: ['Widgets-1', 'Gadgets-1'],
+        answers: [
+          { questionId: 'Widgets-1', answer: given, complete: true, answeredAt: new Date().toISOString() },
+          { questionId: 'Gadgets-1', answer: 'right', complete: true, answeredAt: new Date().toISOString() },
+        ],
+        position: 0,
+        timeUsed: 1000,
+      })
+      library.certifications[0]!.exams[0]!.domains[0]!.objectives[0]!.questions[0] = { ...question, id: 'Widgets-1' }
+      const { user } = renderApp({ library })
+      await user.click(await screen.findByRole('button', { name: 'Resume' }))
+      expect(await screen.findByText('Changed?')).toBeInTheDocument()
+      expect(screen.getByRole('button', { name: 'Question 1, unanswered' })).toBeInTheDocument()
+      expect(screen.getByRole('button', { name: 'Question 2, answered' })).toBeInTheDocument()
+    },
+  )
 
   test('matching counts as answered only with every target filled', async () => {
     const { user, leaveAndReturn, status } = await startWith({
-      ...base, type: 'matching', prompt: 'Match each animal to its sound.',
-      targets: [{ id: 'cat', text: 'Cat' }, { id: 'dog', text: 'Dog' }],
-      options: [{ id: 'purr', text: 'Purr' }, { id: 'bark', text: 'Bark' }],
-      answer: [{ target: 'cat', option: 'purr' }, { target: 'dog', option: 'bark' }],
+      ...base,
+      type: 'matching',
+      prompt: 'Match each animal to its sound.',
+      targets: [
+        { id: 'cat', text: 'Cat' },
+        { id: 'dog', text: 'Dog' },
+      ],
+      options: [
+        { id: 'purr', text: 'Purr' },
+        { id: 'bark', text: 'Bark' },
+      ],
+      answer: [
+        { target: 'cat', option: 'purr' },
+        { target: 'dog', option: 'bark' },
+      ],
     })
     await user.click(screen.getByRole('button', { name: 'Purr' }))
     await user.click(screen.getByRole('button', { name: 'Place Purr on Cat' }))
@@ -378,8 +432,14 @@ describe('answers of every Interaction Type are kept when the learner moves on w
   })
 
   const ordering: Question = {
-    ...base, type: 'ordering', prompt: 'Put the numbers in order.',
-    items: [{ id: 'two', text: 'Two' }, { id: 'one', text: 'One' }], answer: ['one', 'two'],
+    ...base,
+    type: 'ordering',
+    prompt: 'Put the numbers in order.',
+    items: [
+      { id: 'two', text: 'Two' },
+      { id: 'one', text: 'One' },
+    ],
+    answer: ['one', 'two'],
   }
 
   test('ordering counts as answered once the learner moves an item', async () => {
@@ -411,7 +471,7 @@ describe('the countdown', () => {
 
   const pass = (seconds: number) => act(() => vi.advanceTimersByTime(seconds * 1000))
 
-  test('counts down from the Exam\'s time limit', async () => {
+  test("counts down from the Exam's time limit", async () => {
     const { user } = renderApp({ library: libraryWith(12, 8) })
     await startMockExam(user)
     expect(screen.getByRole('timer')).toHaveTextContent('90:00')
@@ -569,7 +629,12 @@ describe('the countdown', () => {
   })
 
   test('answers keep their own times when the learner practises before finishing the Mock Exam', async () => {
-    const { user, unmount } = renderApp({ library: libraryWith(12, 12, { questionLimit: 2, domains: libraryWith(1, 1).certifications[0]!.exams[0]!.domains }) })
+    const { user, unmount } = renderApp({
+      library: libraryWith(12, 12, {
+        questionLimit: 2,
+        domains: libraryWith(1, 1).certifications[0]!.exams[0]!.domains,
+      }),
+    })
     const answeredAt: string[] = []
     await startMockExam(user)
     pass(1)

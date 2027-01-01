@@ -17,7 +17,8 @@ export const simulatedTerminal: InteractionType<SimulatedTerminal, CommandLines>
   fits: (_, answer) => isListOfStrings(answer),
   isComplete,
   parts: (question) => question.answer.length,
-  score: (question, answer) => question.answer.filter((goal) => lineReaching(question, goal, answer) !== undefined).length,
+  score: (question, answer) =>
+    question.answer.filter((goal) => lineReaching(question, goal, answer) !== undefined).length,
 }
 
 /** One command is enough to submit. Asking for more would tell the learner that a goal is still open. */
@@ -136,7 +137,10 @@ function Feedback({ question, answer }: { question: SimulatedTerminal; answer?: 
           return (
             <li
               key={goal.id}
-              className={cn('flex flex-col gap-1 rounded-lg border p-3', isCorrect ? 'border-primary' : 'border-destructive')}
+              className={cn(
+                'flex flex-col gap-1 rounded-lg border p-3',
+                isCorrect ? 'border-primary' : 'border-destructive',
+              )}
             >
               <span className="font-medium">{goal.text}</span>
               {isCorrect ? (

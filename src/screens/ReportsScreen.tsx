@@ -42,7 +42,9 @@ export function ReportsScreen() {
                 <li key={report.id}>
                   <Card size="sm">
                     <CardContent className="flex flex-col gap-2">
-                      <p className="font-medium">{found?.question.prompt ?? 'This Question is no longer in the Question Bank.'}</p>
+                      <p className="font-medium">
+                        {found?.question.prompt ?? 'This Question is no longer in the Question Bank.'}
+                      </p>
                       <p className="text-sm text-muted-foreground">
                         <code>{report.questionId}</code>
                         {found && ` · ${found.exam.code} Objective ${found.objective.number}`}

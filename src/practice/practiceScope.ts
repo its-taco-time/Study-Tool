@@ -68,7 +68,9 @@ export function practiceItems(exam: Exam, scope: PracticeScope, attempts: Attemp
 export function scopeLabel(exam: Exam, scope: PracticeScope): string {
   if (isWholeExam(scope)) return exam.name
   return [
-    ...exam.domains.filter((domain) => scope.domains.includes(domain.number)).map((domain) => `${domain.number} ${domain.name}`),
+    ...exam.domains
+      .filter((domain) => scope.domains.includes(domain.number))
+      .map((domain) => `${domain.number} ${domain.name}`),
     ...exam.domains
       .filter((domain) => !scope.domains.includes(domain.number))
       .flatMap((domain) => domain.objectives)

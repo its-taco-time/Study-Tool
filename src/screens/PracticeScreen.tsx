@@ -59,10 +59,7 @@ export function PracticeScreen() {
 
   return (
     <>
-      <PageHeader
-        trail={trailTo(certification, exam)}
-        title={`Practice: ${scopeLabel(exam, scope)}`}
-      >
+      <PageHeader trail={trailTo(certification, exam)} title={`Practice: ${scopeLabel(exam, scope)}`}>
         {objectives.length === 1 && <p className="text-sm text-muted-foreground">{objectives[0]!.text}</p>}
       </PageHeader>
 
@@ -174,15 +171,13 @@ function PracticeQuestions({
           savePlace({ position, answer: { value } })
           const points = scoreAnswer(question, value)
           setResults([...results, { item, ...points }])
-          store
-            .recordAttempt({ questionId: question.id, answer: value, ...points, sessionId })
-            .then(
-              () => setSaveFailed(false),
-              (error: unknown) => {
-                console.error('Could not record the Attempt', error)
-                setSaveFailed(true)
-              },
-            )
+          store.recordAttempt({ questionId: question.id, answer: value, ...points, sessionId }).then(
+            () => setSaveFailed(false),
+            (error: unknown) => {
+              console.error('Could not record the Attempt', error)
+              setSaveFailed(true)
+            },
+          )
         }}
         next={
           position + 1 < items.length ? (
@@ -228,17 +223,29 @@ function PracticeSummary({ results, returnTo }: { results: PracticeResult[]; ret
             Practice summary
           </h2>
           <ul className="flex flex-wrap gap-2" aria-label="Session totals">
-            <li><Badge className="h-6 px-3 text-sm">{pointsText(totalPoints(results))} earned</Badge></li>
-            <li><Badge variant="outline" className="h-6 px-3 text-sm">{questionsText(results.length)}</Badge></li>
+            <li>
+              <Badge className="h-6 px-3 text-sm">{pointsText(totalPoints(results))} earned</Badge>
+            </li>
+            <li>
+              <Badge variant="outline" className="h-6 px-3 text-sm">
+                {questionsText(results.length)}
+              </Badge>
+            </li>
           </ul>
 
           {results.length > 0 && (
             <table className="w-full text-left text-sm tabular-nums" aria-label="By Objective">
               <thead className="text-muted-foreground">
                 <tr>
-                  <th scope="col" className="py-1 font-medium">Objective</th>
-                  <th scope="col" className="py-1 font-medium">Questions</th>
-                  <th scope="col" className="py-1 font-medium">Points</th>
+                  <th scope="col" className="py-1 font-medium">
+                    Objective
+                  </th>
+                  <th scope="col" className="py-1 font-medium">
+                    Questions
+                  </th>
+                  <th scope="col" className="py-1 font-medium">
+                    Points
+                  </th>
                 </tr>
               </thead>
               <tbody>
@@ -248,7 +255,9 @@ function PracticeSummary({ results, returnTo }: { results: PracticeResult[]; ret
                       {objective.number} {objective.text}
                     </th>
                     <td className="py-2 pr-3">{questions}</td>
-                    <td className="py-2">{pointsEarned} of {pointsAvailable}</td>
+                    <td className="py-2">
+                      {pointsEarned} of {pointsAvailable}
+                    </td>
                   </tr>
                 ))}
               </tbody>

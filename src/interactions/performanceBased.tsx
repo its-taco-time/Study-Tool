@@ -52,7 +52,10 @@ function Answering({
   const [answers, setAnswers] = useState<TaskAnswers>(initialAnswer ?? {})
   /** Starts at the first Task that still needs an answer, or at the first of all if none does. */
   const [position, setPosition] = useState(() =>
-    Math.max(0, tasks.findIndex((task) => !isTaskComplete(task, answers))),
+    Math.max(
+      0,
+      tasks.findIndex((task) => !isTaskComplete(task, answers)),
+    ),
   )
 
   const task = tasks[position]!

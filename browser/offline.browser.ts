@@ -26,8 +26,7 @@ test('a new version waits until the learner accepts it', async ({ page, app }) =
   // The browser looks for a new version each time the app opens.
   await page.reload()
   await expect(page.getByText('Update available')).toBeVisible()
-  const isWaiting = () =>
-    page.evaluate(async () => (await navigator.serviceWorker.getRegistration())?.waiting != null)
+  const isWaiting = () => page.evaluate(async () => (await navigator.serviceWorker.getRegistration())?.waiting != null)
   expect(await isWaiting()).toBe(true)
 
   const reloaded = page.waitForEvent('load')

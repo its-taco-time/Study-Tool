@@ -22,7 +22,9 @@ function questionBankCheck(): Plugin {
       }
       const problems = checkQuestionBank(files)
       if (problems.length > 0) {
-        this.error(`Question Bank check found ${problems.length} problem(s):\n${problems.map(formatProblem).join('\n')}`)
+        this.error(
+          `Question Bank check found ${problems.length} problem(s):\n${problems.map(formatProblem).join('\n')}`,
+        )
       }
     },
   }

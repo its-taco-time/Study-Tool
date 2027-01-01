@@ -28,7 +28,8 @@ function libraryOf(widgets: Question[], gadgets: Question[]): Library {
   return { certifications: [{ id: 'mock', name: 'Mock Certification', exams: [exam, other] }] }
 }
 
-const choices = () => libraryOf([choice('Widget one'), choice('Widget two')], [choice('Gadget one'), choice('Gadget two')])
+const choices = () =>
+  libraryOf([choice('Widget one'), choice('Widget two')], [choice('Gadget one'), choice('Gadget two')])
 
 async function openMockExam(user: User, exam = 'Mock Subject') {
   await user.click(await screen.findByRole('link', { name: /Mock Certification/ }))
@@ -142,7 +143,8 @@ test('the review keeps the order asked and the final answers after skipping, cha
   const [one, two, three, four] = await openReview(user)
   expect(within(one!).getByText('Wrong').parentElement).toHaveTextContent('Your answer')
   expect(within(two!).getAllByText('Not answered').length).toBeGreaterThan(0)
-  for (const right of [three, four]) expect(within(right!).getByText('Right').parentElement).toHaveTextContent('Your answer')
+  for (const right of [three, four])
+    expect(within(right!).getByText('Right').parentElement).toHaveTextContent('Your answer')
 })
 
 describe('when time runs out', () => {
@@ -213,7 +215,8 @@ describe('when time runs out', () => {
 })
 
 describe('past results', () => {
-  const pastResults = async () => within(await screen.findByRole('list', { name: 'Past results' })).getAllByRole('listitem')
+  const pastResults = async () =>
+    within(await screen.findByRole('list', { name: 'Past results' })).getAllByRole('listitem')
 
   test('are kept for each Exam, newest first, after the app is reopened', async () => {
     const first = renderApp({ library: choices() })
@@ -253,12 +256,16 @@ describe('past results', () => {
     await user.click(within((await pastResults())[0]!).getByRole('link'))
 
     expect(await screen.findByRole('region', { name: 'Mock Exam result' })).toHaveTextContent('3 of 4 Points')
-    expect(within(screen.getByRole('table', { name: 'By Domain' })).getByRole('row', { name: /Gadgets/ })).toHaveTextContent('1 of 2')
+    expect(
+      within(screen.getByRole('table', { name: 'By Domain' })).getByRole('row', { name: /Gadgets/ }),
+    ).toHaveTextContent('1 of 2')
     const items = await openReview(user)
     expect(items.map((item) => item.querySelector('summary')!.textContent)).toEqual(
       order.map((name, index) => expect.stringContaining(`${index + 1}. ${name}?`)),
     )
-    expect(within(items[order.indexOf('Gadget one')]!).getByText('Wrong').parentElement).toHaveTextContent('Your answer')
+    expect(within(items[order.indexOf('Gadget one')]!).getByText('Wrong').parentElement).toHaveTextContent(
+      'Your answer',
+    )
   })
 
   test('say so when a Question was corrected later and the answer would now score differently', async () => {
@@ -294,7 +301,15 @@ describe('past results', () => {
       type: 'performance-based',
       prompt: 'Widget one?',
       explanation: 'Why Widget one is so.',
-      tasks: [{ id: 'pick', type: 'single-answer-choice', prompt: 'Pick one.', options: [{ id: 'right', text: 'Right' }], answer: 'right' }],
+      tasks: [
+        {
+          id: 'pick',
+          type: 'single-answer-choice',
+          prompt: 'Pick one.',
+          options: [{ id: 'right', text: 'Right' }],
+          answer: 'right',
+        },
+      ],
     }
     const asOrder: Question = {
       id: 'gadget-one',
@@ -302,7 +317,10 @@ describe('past results', () => {
       type: 'ordering',
       prompt: 'Gadget one?',
       explanation: 'Why Gadget one is so.',
-      items: [{ id: 'b', text: 'Second' }, { id: 'a', text: 'First' }],
+      items: [
+        { id: 'b', text: 'Second' },
+        { id: 'a', text: 'First' },
+      ],
       answer: ['a', 'b'],
     }
     const { user } = renderApp({
@@ -336,7 +354,9 @@ describe('past results', () => {
     await user.click(within((await pastResults())[0]!).getByRole('link'))
 
     expect(await screen.findByRole('region', { name: 'Mock Exam result' })).toHaveTextContent('3 of 4 Points')
-    expect(within(screen.getByRole('table', { name: 'By Domain' })).getByRole('row', { name: /Gadgets/ })).toHaveTextContent('1 of 2')
+    expect(
+      within(screen.getByRole('table', { name: 'By Domain' })).getByRole('row', { name: /Gadgets/ }),
+    ).toHaveTextContent('1 of 2')
     expect(screen.getByText(/This Question is no longer in the Question Bank/)).toBeInTheDocument()
   })
 })
