@@ -417,6 +417,62 @@
           ]
         }
       ]
+    },
+    {
+      "id": "220-1201-5.6-022",
+      "objective": "5.6",
+      "type": "single-answer-choice",
+      "prompt": "A laser printer leaves a repeating mark at the same spacing down each page. Printing a test page from the printer's own menu shows it too. What does the regular spacing suggest?",
+      "options": [
+        {"id": "a", "text": "A damaged or dirty roller or drum"},
+        {"id": "b", "text": "A faulty or wrong printer driver", "explanation": "The printer's own test page does not use the PC's driver."},
+        {"id": "c", "text": "A low or unevenly filled toner cartridge", "explanation": "Low toner gives faint areas, not marks at a fixed spacing."},
+        {"id": "d", "text": "A fuser that is not getting hot enough", "explanation": "A cold fuser lets toner smear or rub off anywhere on the page."}
+      ],
+      "answer": "a",
+      "explanation": "A mark that repeats at a fixed distance comes from one turn of a roller or drum."
+    },
+    {
+      "id": "220-1201-5.6-023",
+      "objective": "5.6",
+      "type": "single-answer-choice",
+      "prompt": "Toner smears off a laser-printed page when rubbed with a finger. Which part is most likely at fault?",
+      "options": [
+        {"id": "a", "text": "Fuser"},
+        {"id": "b", "text": "Transfer roller", "explanation": "A transfer fault gives faint or patchy print. It does not decide whether toner sticks."},
+        {"id": "c", "text": "Imaging drum", "explanation": "A drum fault gives repeated marks or lines."},
+        {"id": "d", "text": "Toner cartridge", "explanation": "A cartridge fault gives faint print, streaks or spills, not a whole image that rubs off."}
+      ],
+      "answer": "a",
+      "explanation": "The fuser melts toner into the paper. If it is not hot enough or not pressing, toner rubs off."
+    },
+    {
+      "id": "220-1201-5.6-024",
+      "objective": "5.6",
+      "type": "single-answer-choice",
+      "prompt": "A thermal receipt printer prints a blank strip of paper even though it feeds normally. A new roll has just been fitted. What should the technician check first?",
+      "options": [
+        {"id": "a", "text": "That the roll is the right way round"},
+        {"id": "b", "text": "That the print density is not set too low", "explanation": "Low density gives faint print, and a new roll loaded wrongly is far more likely to give none."},
+        {"id": "c", "text": "That the printhead has not burnt out", "explanation": "This is possible, but check the change just made before suspecting hardware."},
+        {"id": "d", "text": "That the driver matches the printer model", "explanation": "A wrong driver usually prints garbled text rather than a blank strip."}
+      ],
+      "answer": "a",
+      "explanation": "Thermal paper is coated on one side only. Loaded the wrong way, it feeds but stays blank."
+    },
+    {
+      "id": "220-1201-5.6-025",
+      "objective": "5.6",
+      "type": "single-answer-choice",
+      "prompt": "Print jobs sent to a network printer queue up on one PC and never print. Other PCs print to it without trouble. What should the technician try first?",
+      "options": [
+        {"id": "a", "text": "Restart the print spooler on that PC"},
+        {"id": "b", "text": "Remove the printer and add it on a new port", "explanation": "This may work, but a stuck queue is cleared first by restarting the spooler."},
+        {"id": "c", "text": "Reinstall the latest printer driver", "explanation": "A driver reinstall takes longer and is a later step if the spooler restart fails."},
+        {"id": "d", "text": "Restart the printer to clear its memory", "explanation": "Other PCs print to it, so the printer is working."}
+      ],
+      "answer": "a",
+      "explanation": "A stuck spooler on one PC holds its jobs while the printer serves others."
     }
   ]
 }

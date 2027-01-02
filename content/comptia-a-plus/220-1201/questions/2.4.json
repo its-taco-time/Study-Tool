@@ -317,6 +317,62 @@
         {"id": "g2", "text": "Show the text records for example.com", "commands": ["txt"]}
       ],
       "explanation": "MX records name the mail servers that accept email for a domain, so the command asks for the type mx. SPF rules are stored in a TXT record, so the second command asks for the type txt. Without a type, nslookup shows only the IP addresses."
+    },
+    {
+      "id": "220-1201-2.4-017",
+      "objective": "2.4",
+      "type": "single-answer-choice",
+      "prompt": "A company's mail passes SPF checks when sent from its own server, but receivers want proof that the message was not changed on the way. What should the company add to DNS?",
+      "options": [
+        {"id": "a", "text": "A CNAME record pointing at the mail server", "explanation": "A CNAME is only an alias for a name."},
+        {"id": "b", "text": "A second TXT record holding another SPF rule", "explanation": "SPF lists which servers may send, and a domain should have only one SPF record."},
+        {"id": "c", "text": "A second MX record with a higher priority", "explanation": "MX records say where to deliver incoming mail."},
+        {"id": "d", "text": "A TXT record holding a DKIM public key"}
+      ],
+      "answer": "d",
+      "explanation": "DKIM signs each message with a private key. Receivers check the signature with the public key in DNS."
+    },
+    {
+      "id": "220-1201-2.4-018",
+      "objective": "2.4",
+      "type": "single-answer-choice",
+      "prompt": "New phones on an office network get 169.254 addresses, while PCs that were already on keep working. The DHCP scope covers .100 to .199 with an eight-day lease. What is the most likely cause?",
+      "options": [
+        {"id": "a", "text": "The DNS server has stopped answering", "explanation": "A DNS fault does not stop a device from getting an address."},
+        {"id": "b", "text": "The default gateway address is wrong", "explanation": "A wrong gateway is handed out with an address, so the phone would still get one."},
+        {"id": "c", "text": "Every address in the scope is leased"},
+        {"id": "d", "text": "The phones have DHCP reservations", "explanation": "A reservation guarantees an address and would not leave a phone without one."}
+      ],
+      "answer": "c",
+      "explanation": "When the pool is used up, new clients get no lease and give themselves an APIPA address. Existing leases keep working."
+    },
+    {
+      "id": "220-1201-2.4-019",
+      "objective": "2.4",
+      "type": "single-answer-choice",
+      "prompt": "A printer must always get the same address, and the technician wants to manage that address from the server without changing the printer. What should they configure?",
+      "options": [
+        {"id": "a", "text": "A longer lease time", "explanation": "A long lease makes a change less likely but does not guarantee it."},
+        {"id": "b", "text": "A DHCP exclusion", "explanation": "An exclusion stops the server handing out an address, so the printer would need setting by hand."},
+        {"id": "c", "text": "A DHCP reservation"},
+        {"id": "d", "text": "A DNS A record", "explanation": "An A record maps a name to an address and does not assign one."}
+      ],
+      "answer": "c",
+      "explanation": "A reservation ties an address to the printer's MAC address on the DHCP server."
+    },
+    {
+      "id": "220-1201-2.4-020",
+      "objective": "2.4",
+      "type": "single-answer-choice",
+      "prompt": "A website has moved to a hosting company that may change its IP address at any time. The company gave a host name to point at. Which record should make shop.example.com follow it?",
+      "options": [
+        {"id": "a", "text": "CNAME"},
+        {"id": "b", "text": "MX", "explanation": "An MX record names the mail servers for a domain."},
+        {"id": "c", "text": "AAAA", "explanation": "An AAAA record holds a fixed IPv6 address."},
+        {"id": "d", "text": "A", "explanation": "An A record holds a fixed IPv4 address, which would go stale."}
+      ],
+      "answer": "a",
+      "explanation": "A CNAME makes one name an alias of another, so it follows any change to the target's address."
     }
   ]
 }

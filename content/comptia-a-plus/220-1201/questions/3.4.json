@@ -300,6 +300,64 @@
       ],
       "answer": ["d", "a", "b", "c"],
       "explanation": "RAID 10 mirrors every drive, so it gives 6 TB. RAID 6 uses the space of two drives for parity and gives 8 TB. RAID 5 uses one drive's space and gives 10 TB. RAID 0 has no protection and gives all 12 TB."
+    },
+    {
+      "id": "220-1201-3.4-016",
+      "objective": "3.4",
+      "type": "single-answer-choice",
+      "prompt": "A server has four 4 TB drives. It must survive any two drives failing at once and give the most usable space that meets this. Which RAID level should be used?",
+      "options": [
+        {"id": "a", "text": "RAID 6"},
+        {"id": "b", "text": "RAID 10", "explanation": "RAID 10 gives 8 TB but loses data if both drives in one mirrored pair fail."},
+        {"id": "c", "text": "RAID 5", "explanation": "RAID 5 survives only one failed drive."},
+        {"id": "d", "text": "RAID 0", "explanation": "RAID 0 has no redundancy."}
+      ],
+      "answer": "a",
+      "explanation": "RAID 6 uses two drives' worth of parity, giving 8 TB and surviving any two failures."
+    },
+    {
+      "id": "220-1201-3.4-017",
+      "objective": "3.4",
+      "type": "single-answer-choice",
+      "prompt": "A RAID 5 array is built from five 2 TB drives. How much usable space does it give?",
+      "options": [
+        {"id": "a", "text": "5 TB", "explanation": "This would be a mirrored layout of half the raw space."},
+        {"id": "b", "text": "8 TB"},
+        {"id": "c", "text": "6 TB", "explanation": "This would be RAID 6, which keeps two drives' worth of parity."},
+        {"id": "d", "text": "10 TB", "explanation": "This is the raw total, with no room for parity."}
+      ],
+      "answer": "b",
+      "explanation": "RAID 5 uses one drive's worth of space for parity: four times 2 TB."
+    },
+    {
+      "id": "220-1201-3.4-018",
+      "objective": "3.4",
+      "type": "single-answer-choice",
+      "prompt": "A user buys an M.2 NVMe SSD for an older board. The M.2 slot fits it, but the drive is not detected in the UEFI. The drive works in another PC. What is the most likely cause?",
+      "options": [
+        {"id": "a", "text": "The drive has not yet been formatted", "explanation": "An unformatted drive is still detected by the UEFI."},
+        {"id": "b", "text": "The slot needs a power cable connected", "explanation": "M.2 drives take power from the slot itself."},
+        {"id": "c", "text": "The drive has no partition table yet", "explanation": "The UEFI lists a drive even when it is blank."},
+        {"id": "d", "text": "The slot supports only SATA M.2 drives"}
+      ],
+      "answer": "d",
+      "explanation": "M.2 is a shape. A slot may be wired for SATA, for PCIe/NVMe or for both."
+    },
+    {
+      "id": "220-1201-3.4-019",
+      "objective": "3.4",
+      "type": "multiple-answer-choice",
+      "prompt": "A business wants a RAID level that gives both speed and redundancy for a database, and has exactly four identical drives. Which TWO statements about RAID 10 on these drives are correct?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "It can survive one failed drive in each mirrored pair"},
+        {"id": "b", "text": "It stores parity across all four drives", "explanation": "RAID 10 mirrors and stripes, with no parity."},
+        {"id": "c", "text": "It gives three drives of usable space", "explanation": "That is what RAID 5 gives with four drives."},
+        {"id": "d", "text": "It can survive any two drives failing", "explanation": "Losing both drives of one pair destroys the array."},
+        {"id": "e", "text": "Half of the raw capacity is usable"}
+      ],
+      "answer": ["a", "e"],
+      "explanation": "RAID 10 stripes across two mirrored pairs."
     }
   ]
 }

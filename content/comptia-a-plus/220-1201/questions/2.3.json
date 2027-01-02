@@ -200,6 +200,36 @@
       ],
       "answer": ["c", "a", "e", "d", "b"],
       "explanation": "The access point does not check the password itself. It passes the sign-in to the AAA server, waits for the answer and only then opens the network to the laptop."
+    },
+    {
+      "id": "220-1201-2.3-014",
+      "objective": "2.3",
+      "type": "single-answer-choice",
+      "prompt": "An administrator must be able to see, in one place, what every switch and firewall reported in the minutes before a fault, even if a device has since restarted. Which server should be set up?",
+      "options": [
+        {"id": "a", "text": "SNMP agent on each device", "explanation": "An agent on each device does not keep the records in one place after a restart."},
+        {"id": "b", "text": "AAA server", "explanation": "AAA checks sign-ins and records user access, not general device events."},
+        {"id": "c", "text": "Syslog server"},
+        {"id": "d", "text": "Proxy server", "explanation": "A proxy relays users' web requests and does not collect device logs."}
+      ],
+      "answer": "c",
+      "explanation": "Devices send their log messages to a syslog server, which keeps them after the device restarts."
+    },
+    {
+      "id": "220-1201-2.3-015",
+      "objective": "2.3",
+      "type": "multiple-answer-choice",
+      "prompt": "Logs from several network devices are collected centrally, but the events appear in the wrong order. A technician wants them to line up. Which TWO changes should they make?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "Set every device to use the same NTP server"},
+        {"id": "b", "text": "Give every device a DHCP reservation", "explanation": "A fixed address does not set a device's clock."},
+        {"id": "c", "text": "Allow UDP 514 to the time server", "explanation": "Port 514 is used for syslog, not time."},
+        {"id": "d", "text": "Point every device at the same DNS server", "explanation": "DNS turns names into addresses and does not set clocks."},
+        {"id": "e", "text": "Check that UDP 123 is allowed to that server"}
+      ],
+      "answer": ["a", "e"],
+      "explanation": "NTP keeps device clocks in step and uses UDP port 123."
     }
   ]
 }

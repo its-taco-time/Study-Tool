@@ -450,6 +450,62 @@
           ]
         }
       ]
+    },
+    {
+      "id": "220-1201-1.3-022",
+      "objective": "1.3",
+      "type": "single-answer-choice",
+      "prompt": "A user's new work email account on their phone receives messages, but every message they send stays in the outbox. The phone browses the web normally. Which setting should the technician check first?",
+      "options": [
+        {"id": "a", "text": "The incoming server, port and sign-in", "explanation": "Mail arrives, so the incoming settings work."},
+        {"id": "b", "text": "The account's contact and calendar sync", "explanation": "Those settings do not control how mail is sent."},
+        {"id": "c", "text": "The mobile data access point name", "explanation": "The phone browses the web, so its data connection works."},
+        {"id": "d", "text": "The outgoing server, port and sign-in"}
+      ],
+      "answer": "d",
+      "explanation": "Sending uses a separate SMTP server with its own port and authentication. Receiving can work while sending fails."
+    },
+    {
+      "id": "220-1201-1.3-023",
+      "objective": "1.3",
+      "type": "single-answer-choice",
+      "prompt": "A company lets staff use personal phones for email. A member of staff leaves. The company must remove its data without deleting the person's photos. Which action should the administrator take?",
+      "options": [
+        {"id": "a", "text": "Send a selective wipe of the email app's cache only", "explanation": "Clearing a cache leaves the account, mail and attachments on the phone."},
+        {"id": "b", "text": "Disable the person's account and leave the phone as it is", "explanation": "This blocks new mail, but company data already stored on the phone stays."},
+        {"id": "c", "text": "Unenrol the phone by sending a factory reset", "explanation": "A factory reset also erases the person's own photos."},
+        {"id": "d", "text": "Remove the work profile through MDM"}
+      ],
+      "answer": "d",
+      "explanation": "On a personal device, MDM can keep company data in a separate work profile and remove only that part."
+    },
+    {
+      "id": "220-1201-1.3-024",
+      "objective": "1.3",
+      "type": "single-answer-choice",
+      "prompt": "A user moved their SIM into an unlocked phone bought second-hand. It is on their home network, makes calls and shows a strong signal, but no app reaches the internet without Wi-Fi. Mobile data is on and the plan has data left. What should the technician check next?",
+      "options": [
+        {"id": "a", "text": "The preferred network type setting", "explanation": "A network type setting changes 4G or 5G use. The phone has a strong signal, and an unsuitable type would not stop data alone here."},
+        {"id": "b", "text": "The per-app background data limits", "explanation": "These limit apps in the background, not every app on screen."},
+        {"id": "c", "text": "The data roaming switch", "explanation": "Nothing says the phone is abroad or on another network, and roaming only matters there."},
+        {"id": "d", "text": "The access point name (APN) settings"}
+      ],
+      "answer": "d",
+      "explanation": "The APN tells the phone how to reach the carrier's data network. A wrong APN leaves calls working but data failing."
+    },
+    {
+      "id": "220-1201-1.3-025",
+      "objective": "1.3",
+      "type": "ordering",
+      "prompt": "A user must pair a phone with a car's hands-free system that shows a code to confirm. The car is already in pairing mode. Put the remaining steps in order, from first to last.",
+      "items": [
+        {"id": "a", "text": "Make a test call through the car"},
+        {"id": "b", "text": "Select the car from the phone's found devices"},
+        {"id": "c", "text": "Check that both codes match and accept"},
+        {"id": "d", "text": "Turn on Bluetooth on the phone"}
+      ],
+      "answer": ["d", "b", "c", "a"],
+      "explanation": "Bluetooth must be on before the phone can search, the codes are compared after choosing the car, and a test comes last."
     }
   ]
 }

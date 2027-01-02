@@ -222,6 +222,50 @@
         {"target": "4", "option": "c"}
       ],
       "explanation": "A module moves 8 bytes in each transfer, so the module name shows about 8 times the transfer rate. For example, 3200 x 8 is 25,600, so DDR4-3200 is PC4-25600. The name for DDR4-2666 is rounded."
+    },
+    {
+      "id": "220-1201-3.3-015",
+      "objective": "3.3",
+      "type": "single-answer-choice",
+      "prompt": "A PC has two 8 GB DDR4 modules in slots A1 and A2, one channel. The board has slots A1, A2, B1 and B2. What change will let the memory run in dual-channel mode without buying anything?",
+      "options": [
+        {"id": "a", "text": "Swap the two modules between A1 and A2", "explanation": "Both modules would still share channel A."},
+        {"id": "b", "text": "Move one module from its slot into B2"},
+        {"id": "c", "text": "Enable an XMP profile in the UEFI", "explanation": "A profile changes speed and timings, not the number of channels in use."},
+        {"id": "d", "text": "Move both modules into slots B1 and B2", "explanation": "Both modules would be together on channel B."}
+      ],
+      "answer": "b",
+      "explanation": "Dual-channel needs a module in each channel, normally A2 and B2."
+    },
+    {
+      "id": "220-1201-3.3-016",
+      "objective": "3.3",
+      "type": "multiple-answer-choice",
+      "prompt": "A server's memory must detect and correct single-bit errors. Which TWO things are required?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "A motherboard and CPU that support ECC"},
+        {"id": "b", "text": "A UEFI password on the server", "explanation": "A password controls access to settings only."},
+        {"id": "c", "text": "Modules installed in dual-channel pairs", "explanation": "Dual-channel raises bandwidth and does not correct errors."},
+        {"id": "d", "text": "ECC memory modules"},
+        {"id": "e", "text": "SODIMM modules instead of DIMMs", "explanation": "The module size has nothing to do with error correction."}
+      ],
+      "answer": ["a", "d"],
+      "explanation": "ECC works only when the memory has it and the platform can use it."
+    },
+    {
+      "id": "220-1201-3.3-017",
+      "objective": "3.3",
+      "type": "single-answer-choice",
+      "prompt": "A PC has one 16 GB DDR4-3200 module. A technician adds an 8 GB DDR4-2666 module to the other channel. Both are non-ECC. What is the most likely result?",
+      "options": [
+        {"id": "a", "text": "16 GB, because sizes must match", "explanation": "Mixed sizes still work, and all capacity is usable."},
+        {"id": "b", "text": "24 GB, running at 3200 MT/s", "explanation": "The slower module cannot be relied on at the faster speed."},
+        {"id": "c", "text": "The PC will not start at all", "explanation": "Modules of the same generation with different speeds normally work together."},
+        {"id": "d", "text": "24 GB, running at 2666 MT/s"}
+      ],
+      "answer": "d",
+      "explanation": "Memory runs at a speed that every module supports, and all the capacity is available."
     }
   ]
 }

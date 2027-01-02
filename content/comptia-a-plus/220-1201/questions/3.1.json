@@ -226,6 +226,48 @@
       ],
       "answer": ["d", "e"],
       "explanation": "A Mini-LED backlight has many zones that dim or brighten on their own. This gives darker dark areas and very bright highlights in the same picture."
+    },
+    {
+      "id": "220-1201-3.1-015",
+      "objective": "3.1",
+      "type": "single-answer-choice",
+      "prompt": "A photo editor works in a bright room and needs colours that stay accurate when a colleague looks from the side. Which panel type should they choose?",
+      "options": [
+        {"id": "a", "text": "TN", "explanation": "TN panels shift colour noticeably when seen from an angle."},
+        {"id": "b", "text": "VA", "explanation": "VA gives deep contrast, but its colours shift more at an angle than IPS."},
+        {"id": "c", "text": "IPS"},
+        {"id": "d", "text": "VA with a Mini-LED backlight", "explanation": "A better backlight raises contrast but does not stop colour shift at an angle."}
+      ],
+      "answer": "c",
+      "explanation": "IPS panels hold colour well across wide viewing angles."
+    },
+    {
+      "id": "220-1201-3.1-016",
+      "objective": "3.1",
+      "type": "single-answer-choice",
+      "prompt": "A 27-inch monitor and a 24-inch monitor both have a 2560 x 1440 resolution. Which statement is correct?",
+      "options": [
+        {"id": "a", "text": "The 24-inch monitor has the higher pixel density"},
+        {"id": "b", "text": "The 27-inch monitor can show more pixels", "explanation": "Both have exactly the same number of pixels."},
+        {"id": "c", "text": "The 27-inch monitor has the higher pixel density", "explanation": "The same pixels spread over a larger area are less dense."},
+        {"id": "d", "text": "Both monitors have the same pixel density", "explanation": "Density depends on screen size as well as resolution."}
+      ],
+      "answer": "a",
+      "explanation": "Pixel density is the number of pixels per inch, so a smaller screen with the same resolution is denser."
+    },
+    {
+      "id": "220-1201-3.1-017",
+      "objective": "3.1",
+      "type": "single-answer-choice",
+      "prompt": "A gaming PC outputs 144 frames per second, but motion on its new 144 Hz monitor looks no smoother than before. The cable and graphics card support 144 Hz. What should be checked first?",
+      "options": [
+        {"id": "a", "text": "The resolution chosen in the display settings", "explanation": "Resolution does not set how often the screen redraws."},
+        {"id": "b", "text": "The response time chosen on the monitor's menu", "explanation": "This affects blur, but first confirm the monitor is actually running at 144 Hz."},
+        {"id": "c", "text": "The refresh rate chosen in the display settings"},
+        {"id": "d", "text": "The V-sync option chosen in the game", "explanation": "V-sync caps frames to the refresh rate, but does not raise a 60 Hz refresh setting."}
+      ],
+      "answer": "c",
+      "explanation": "Operating systems often leave a new monitor at 60 Hz until the higher rate is selected."
     }
   ]
 }

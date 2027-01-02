@@ -313,6 +313,64 @@
         {"target": "5", "option": "e"}
       ],
       "explanation": "The adapter adds a network port through USB-C, and the portable hotspot has its own SIM and battery. The headset reduces background noise for one person, the speakerphone picks up a whole table, and the pad charges a phone that rests on it."
+    },
+    {
+      "id": "220-1201-1.2-020",
+      "objective": "1.2",
+      "type": "single-answer-choice",
+      "prompt": "A user's single USB-C cable to a dock used to charge the laptop and drive two monitors. With a different USB-C cable, the laptop charges but both monitors stay blank. The dock and monitors work with the first cable. What is the most likely cause?",
+      "options": [
+        {"id": "a", "text": "The new cable cannot carry enough power", "explanation": "The laptop still charges, so power is getting through."},
+        {"id": "b", "text": "The dock needs new firmware for the cable", "explanation": "The dock works with the first cable, and changing a cable does not call for new firmware."},
+        {"id": "c", "text": "The monitors are set to the wrong input", "explanation": "The monitors work with the first cable, so their input setting is right."},
+        {"id": "d", "text": "The new cable cannot carry video signals"}
+      ],
+      "answer": "d",
+      "explanation": "USB-C describes the connector shape only. Some cables carry charging and USB 2.0 data but lack the wires needed for video."
+    },
+    {
+      "id": "220-1201-1.2-021",
+      "objective": "1.2",
+      "type": "single-answer-choice",
+      "prompt": "A sales worker must get a laptop online on a long train journey. The phone's battery is low, the laptop has spare battery, and there is no power socket. Which way of sharing the phone's data connection is best?",
+      "options": [
+        {"id": "a", "text": "A Wi-Fi hotspot", "explanation": "A Wi-Fi hotspot uses much phone power and does not charge the phone."},
+        {"id": "b", "text": "USB tethering"},
+        {"id": "c", "text": "NFC pairing", "explanation": "NFC works over a few centimetres and does not carry an internet connection."},
+        {"id": "d", "text": "Bluetooth tethering", "explanation": "Bluetooth uses less power than Wi-Fi, but it still drains the phone and adds no charge."}
+      ],
+      "answer": "b",
+      "explanation": "A USB cable carries the data and also supplies power to the phone from the laptop."
+    },
+    {
+      "id": "220-1201-1.2-022",
+      "objective": "1.2",
+      "type": "single-answer-choice",
+      "prompt": "A user wants to sketch with pressure sensitivity on a tablet. Their cheap rubber-tipped stylus draws lines of one thickness, and touching the screen with a palm leaves marks. What would fix both problems?",
+      "options": [
+        {"id": "a", "text": "A finer rubber-tipped stylus from another maker", "explanation": "A passive tip acts like a finger, so it still reports no pressure and gives no palm rejection."},
+        {"id": "b", "text": "Running the tablet's touch calibration tool", "explanation": "Calibration corrects where touches register, not how hard they press."},
+        {"id": "c", "text": "A new screen protector with a matte surface", "explanation": "A protector changes the feel but cannot add pressure data."},
+        {"id": "d", "text": "An active stylus made for that tablet model"}
+      ],
+      "answer": "d",
+      "explanation": "An active stylus sends data such as pressure to a supported tablet, which can also then ignore the user's palm."
+    },
+    {
+      "id": "220-1201-1.2-023",
+      "objective": "1.2",
+      "type": "multiple-answer-choice",
+      "prompt": "A Bluetooth headset works with a user's phone but does not appear when their laptop searches for devices. Which TWO actions should the technician take first?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "Put the headset back into pairing mode"},
+        {"id": "b", "text": "Disconnect the headset from the phone"},
+        {"id": "c", "text": "Forget the Wi-Fi network on the laptop", "explanation": "Bluetooth discovery does not depend on a saved Wi-Fi network."},
+        {"id": "d", "text": "Enter the headset's PIN on the laptop", "explanation": "The headset has not been found yet, so there is nothing to enter a PIN for."},
+        {"id": "e", "text": "Reinstall the laptop's operating system", "explanation": "This is drastic and should never come before simple pairing checks."}
+      ],
+      "answer": ["a", "b"],
+      "explanation": "A headset that is connected to one device is often not discoverable. Freeing it and starting pairing mode lets the laptop find it."
     }
   ]
 }

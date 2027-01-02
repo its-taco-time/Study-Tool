@@ -321,6 +321,50 @@
         {"field": "src", "value": "c"}
       ],
       "explanation": "SSH gives an encrypted command line, and it uses TCP port 22. Telnet on port 23 has no encryption. Limiting the source to the addresses of head office keeps everyone else on the internet out."
+    },
+    {
+      "id": "220-1201-2.1-018",
+      "objective": "2.1",
+      "type": "single-answer-choice",
+      "prompt": "A firewall blocks all inbound traffic. Staff must read email from home, with messages and folders kept the same on every device, over an encrypted connection. Which port should be opened for this?",
+      "options": [
+        {"id": "a", "text": "TCP 587", "explanation": "This is used to submit outgoing mail, not to read it."},
+        {"id": "b", "text": "TCP 993"},
+        {"id": "c", "text": "TCP 995", "explanation": "This is encrypted POP3, which mainly downloads mail and does not keep folders in step."},
+        {"id": "d", "text": "TCP 143", "explanation": "IMAP on 143 keeps folders in step, but it does not encrypt from the start of the connection."}
+      ],
+      "answer": "b",
+      "explanation": "IMAP over TLS uses TCP 993 and keeps mail on the server, so every device shows the same folders."
+    },
+    {
+      "id": "220-1201-2.1-019",
+      "objective": "2.1",
+      "type": "single-answer-choice",
+      "prompt": "A technician can ping a server by its IP address and open its website by that address. Opening the website by its name fails on every PC. Which port is most likely being blocked between the PCs and the DNS server?",
+      "options": [
+        {"id": "a", "text": "UDP 67", "explanation": "This port serves DHCP, and the PCs already have working addresses."},
+        {"id": "b", "text": "UDP 53"},
+        {"id": "c", "text": "TCP 389", "explanation": "This is LDAP, used for directory lookups rather than turning names into addresses."},
+        {"id": "d", "text": "TCP 80", "explanation": "The website opens by IP address, so web traffic gets through."}
+      ],
+      "answer": "b",
+      "explanation": "Ordinary DNS queries use UDP port 53. Reaching a site by address but not by name points to DNS."
+    },
+    {
+      "id": "220-1201-2.1-020",
+      "objective": "2.1",
+      "type": "multiple-answer-choice",
+      "prompt": "An administrator wants to replace two insecure remote management and file transfer services that send passwords as plain text: Telnet and FTP. Which TWO ports should the new firewall rules allow so that both jobs use SSH?",
+      "choose": 2,
+      "options": [
+        {"id": "a", "text": "TCP 22 for file transfers with SFTP"},
+        {"id": "b", "text": "TCP 23 for remote command-line sessions", "explanation": "This is Telnet, which sends passwords as plain text."},
+        {"id": "c", "text": "TCP 22 for remote command-line sessions"},
+        {"id": "d", "text": "TCP 21 for file transfers with SFTP", "explanation": "Port 21 is FTP control. SFTP runs inside SSH."},
+        {"id": "e", "text": "TCP 3389 for remote command-line sessions", "explanation": "This is RDP, which gives a graphical desktop and does not use SSH."}
+      ],
+      "answer": ["a", "c"],
+      "explanation": "SSH on TCP 22 carries both encrypted shell sessions and SFTP file transfers."
     }
   ]
 }

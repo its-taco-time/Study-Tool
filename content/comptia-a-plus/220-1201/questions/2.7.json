@@ -184,6 +184,20 @@
       ],
       "answer": ["a", "d"],
       "explanation": "A WISP sends the connection by radio from a tower. The link works best with a clear line of sight, and the antenna must stay pointed at the tower."
+    },
+    {
+      "id": "220-1201-2.7-013",
+      "objective": "2.7",
+      "type": "single-answer-choice",
+      "prompt": "A rural business needs low delay for video calls. It has no fibre or cable, DSL is very slow, and there is a clear line of sight to a provider's mast 8 km away. Which service suits it best?",
+      "options": [
+        {"id": "a", "text": "Fixed wireless from a WISP"},
+        {"id": "b", "text": "A second DSL line", "explanation": "Another slow line does not remove the limit set by the distance from the exchange."},
+        {"id": "c", "text": "Geostationary satellite", "explanation": "The very long signal path adds a large delay."},
+        {"id": "d", "text": "A metropolitan area network", "explanation": "A MAN links sites across a city and is not a rural access service."}
+      ],
+      "answer": "a",
+      "explanation": "A wireless internet service provider's fixed link gives good speed and low delay where there is line of sight."
     }
   ]
 }

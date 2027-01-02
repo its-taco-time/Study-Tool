@@ -228,6 +228,34 @@
         {"target": "4", "option": "b"}
       ],
       "explanation": "An open is a break in a wire, and a short is an unwanted contact between wires. In a reversed pair, the two wires of the same pair change places. In crossed pairs, two different pairs change places."
+    },
+    {
+      "id": "220-1201-2.8-013",
+      "objective": "2.8",
+      "type": "single-answer-choice",
+      "prompt": "A wall socket in an office is dead. The patch panel in the cupboard has 48 unlabelled ports. Which tool will find the port that serves that socket most quickly?",
+      "options": [
+        {"id": "a", "text": "A punchdown tool", "explanation": "This terminates wires and does not trace them."},
+        {"id": "b", "text": "A cable tester with two ends", "explanation": "It checks wiring once both ends are known, so each port would need to be tried."},
+        {"id": "c", "text": "A tone generator and probe"},
+        {"id": "d", "text": "A loopback plug", "explanation": "This tests a network port by returning its own signal."}
+      ],
+      "answer": "c",
+      "explanation": "The generator puts a tone on the cable at the socket, and the probe finds it at the panel."
+    },
+    {
+      "id": "220-1201-2.8-014",
+      "objective": "2.8",
+      "type": "single-answer-choice",
+      "prompt": "A cable tester shows that pins 1 and 2 at one end connect to pins 3 and 6 at the other, and pins 3 and 6 connect to pins 1 and 2. All other pins match. What has most likely happened?",
+      "options": [
+        {"id": "a", "text": "Two wires have broken inside the cable", "explanation": "Broken wires show as open pins, not swapped ones."},
+        {"id": "b", "text": "One pair has been split across two pairs", "explanation": "A split pair keeps straight pin-to-pin continuity."},
+        {"id": "c", "text": "One end is T568A and the other is T568B"},
+        {"id": "d", "text": "Both ends were wired to T568B", "explanation": "Matching standards give every pin the same number at both ends."}
+      ],
+      "answer": "c",
+      "explanation": "T568A and T568B swap the green and orange pairs, which sit on pins 1, 2, 3 and 6. Mixing them makes a crossover cable."
     }
   ]
 }
