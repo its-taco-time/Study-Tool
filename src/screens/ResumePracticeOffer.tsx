@@ -1,11 +1,10 @@
 import { useState } from 'react'
 import { useLocation, useNavigate } from 'react-router'
-import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardDescription, CardTitle } from '@/components/ui/card'
 import { isWholeExam, scopeLabel } from '@/practice/practiceScope'
 import { useUnfinishedPractice } from '@/practice/useUnfinishedPractice'
 import type { PracticeLinkState } from './PracticeScreen'
 import { paths } from './paths'
+import { ResumeCard } from './ResumeCard'
 
 /**
  * When the app opens, offers to resume or discard a Practice session the learner
@@ -29,33 +28,22 @@ function UnfinishedPracticeCard() {
   const { certification, exam, scope, sessionId, items, position } = unfinished
 
   return (
-    <section aria-labelledby="unfinished-practice">
-      <Card>
-        <CardContent className="flex flex-col gap-3">
-          <div className="flex flex-col gap-1">
-            <CardTitle id="unfinished-practice">Unfinished Practice</CardTitle>
-            <CardDescription>
-              {isWholeExam(scope) ? exam.name : `${exam.name}: ${scopeLabel(exam, scope)}`}. Question {position + 1} of{' '}
-              {items.length}.
-            </CardDescription>
-          </div>
-          <div className="flex gap-2">
-            <Button
-              onClick={() => {
-                // A new session started below this offer may have replaced the saved one.
-                restore()
-                const state: PracticeLinkState = { resume: sessionId }
-                void navigate(paths.practice(certification, exam, scope), { state })
-              }}
-            >
-              Resume
-            </Button>
-            <Button variant="outline" onClick={discard}>
-              Discard
-            </Button>
-          </div>
-        </CardContent>
-      </Card>
-    </section>
+    <ResumeCard
+      id="unfinished-practice"
+      title="Unfinished Practice"
+      description={
+        <>
+          {isWholeExam(scope) ? exam.name : `${exam.name}: ${scopeLabel(exam, scope)}`}. Question {position + 1} of{' '}
+          {items.length}.
+        </>
+      }
+      onResume={() => {
+        // A new session started below this offer may have replaced the saved one.
+        restore()
+        const state: PracticeLinkState = { resume: sessionId }
+        void navigate(paths.practice(certification, exam, scope), { state })
+      }}
+      onDiscard={discard}
+    />
   )
 }

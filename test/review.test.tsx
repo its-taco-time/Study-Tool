@@ -1,6 +1,6 @@
 import { screen, within } from '@testing-library/react'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
-import { answer, follow } from './learner'
+import { answer, follow, practise } from './learner'
 import { renderApp, type User } from './renderApp'
 
 beforeEach(() => {
@@ -23,12 +23,7 @@ async function openExam(user: User) {
 /** Practises Objective 1.1 from the Exam screen, choosing each answer in turn, then goes back to it. */
 async function practise1_1(user: User, answers: string[]) {
   await follow(user, 'Widgets', 'Practise 1.1')
-  for (const [index, option] of answers.entries()) {
-    await answer(user, option)
-    const last = index === answers.length - 1
-    await user.click(await screen.findByRole('button', { name: last ? 'Finish Practice' : 'Next Question' }))
-  }
-  await user.click(await screen.findByRole('link', { name: 'Done' }))
+  await practise(user, answers)
   await user.click(await screen.findByRole('link', { name: 'Example Exam One' }))
 }
 

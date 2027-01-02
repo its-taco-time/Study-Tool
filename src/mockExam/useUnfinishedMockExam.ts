@@ -1,9 +1,8 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { findExam } from '@/content/library'
 import { useExamQuestions } from '@/content/useExamQuestions'
 import { useLibrary } from '@/content/useLibrary'
-import type { UnfinishedMockExam } from '@/storage/learnerStore'
-import { useLearnerStore } from '@/storage/useLearnerStore'
+import { useLearnerStore, useSavedMockExam } from '@/storage/useLearnerStore'
 import { type ResumableMockExam, resumableMockExam } from './mockExam'
 
 /** The Mock Exam the learner can resume, if any, read when the screen opens. */
@@ -18,35 +17,22 @@ export function useUnfinishedMockExam(): {
 } {
   const store = useLearnerStore()
   const library = useLibrary()
-  const [loading, setLoading] = useState(true)
-  const [saved, setSaved] = useState<UnfinishedMockExam>()
-
-  useEffect(() => {
-    let current = true
-    store
-      .unfinishedMockExam()
-      .then(
-        (mockExam) => current && setSaved(mockExam),
-        (error: unknown) => console.error('Could not read the unfinished Mock Exam', error),
-      )
-      .finally(() => current && setLoading(false))
-    return () => {
-      current = false
-    }
-  }, [store])
+  const { status, value } = useSavedMockExam()
+  const [discarded, setDiscarded] = useState(false)
+  const saved = discarded ? undefined : value
 
   const outline = saved && findExam(library, saved.certificationId, saved.examCode).exam
   const questions = useExamQuestions(outline ? [outline] : [])
 
   return {
-    loading: loading || questions === 'loading',
+    loading: status === 'reading' || questions === 'loading',
     failed: questions === 'failed',
     unfinished: saved && resumableMockExam(library, saved),
     discard() {
       if (!saved) return
       // The offer stays until the Mock Exam is really gone, so a quick reload cannot bring it back.
       store.discardMockExam(saved.sessionId).then(
-        () => setSaved(undefined),
+        () => setDiscarded(true),
         (error: unknown) => console.error('Could not discard the Mock Exam', error),
       )
     },

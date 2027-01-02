@@ -1,9 +1,8 @@
 import { useLocation, useNavigate } from 'react-router'
-import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardDescription, CardTitle } from '@/components/ui/card'
-import type { ResumableMockExam } from '@/mockExam/mockExam'
+import { type ResumableMockExam, timeLimitOf } from '@/mockExam/mockExam'
 import { clock } from '@/mockExam/stopwatch'
 import { paths } from './paths'
+import { ResumeCard } from './ResumeCard'
 
 /** What a link to a Mock Exam can pass with it. */
 export interface MockExamLinkState {
@@ -29,24 +28,17 @@ export function UnfinishedMockExamCard({
   }
 
   return (
-    <section aria-labelledby="unfinished-mock-exam">
-      <Card>
-        <CardContent className="flex flex-col gap-3">
-          <div className="flex flex-col gap-1">
-            <CardTitle id="unfinished-mock-exam">Unfinished Mock Exam</CardTitle>
-            <CardDescription>
-              {exam.name}. Question {progress.position + 1} of {questions.length}, with{' '}
-              {clock(exam.timeLimitMinutes * 60_000 - progress.timeUsed)} left.
-            </CardDescription>
-          </div>
-          <div className="flex gap-2">
-            <Button onClick={resume}>Resume</Button>
-            <Button variant="outline" onClick={onDiscard}>
-              Discard
-            </Button>
-          </div>
-        </CardContent>
-      </Card>
-    </section>
+    <ResumeCard
+      id="unfinished-mock-exam"
+      title="Unfinished Mock Exam"
+      description={
+        <>
+          {exam.name}. Question {progress.position + 1} of {questions.length}, with{' '}
+          {clock(timeLimitOf(exam) - progress.timeUsed)} left.
+        </>
+      }
+      onResume={resume}
+      onDiscard={onDiscard}
+    />
   )
 }

@@ -1,6 +1,6 @@
 import { screen, within } from '@testing-library/react'
 import { expect, test } from 'vitest'
-import { answer as chooseAndSubmit, follow } from './learner'
+import { follow, practise } from './learner'
 import { renderApp, type User } from './renderApp'
 
 async function openDomain(user: User, domain: RegExp) {
@@ -11,12 +11,7 @@ async function openDomain(user: User, domain: RegExp) {
 /** Practises every Question of Objective 1.1, choosing each answer in turn, then finishes and goes back. */
 async function practise1_1(user: User, answers: [string, string]) {
   await user.click(await screen.findByRole('link', { name: 'Practise 1.1' }))
-  for (const [index, answer] of answers.entries()) {
-    await chooseAndSubmit(user, answer)
-    const last = index === answers.length - 1
-    await user.click(await screen.findByRole('button', { name: last ? 'Finish Practice' : 'Next Question' }))
-  }
-  await user.click(await screen.findByRole('link', { name: 'Done' }))
+  await practise(user, answers)
 }
 
 const RIGHT: [string, string] = ['It widgets', 'The sprocket']

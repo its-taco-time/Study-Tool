@@ -26,6 +26,9 @@ export interface PracticeItem {
   objective: Objective
 }
 
+/** Every Question of the Exam. */
+export const WHOLE_EXAM: PracticeScope = { domains: [], objectives: [] }
+
 const DOMAIN = 'domain'
 const OBJECTIVE = 'objective'
 const REVIEW = 'review'

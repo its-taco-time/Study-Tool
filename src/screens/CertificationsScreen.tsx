@@ -1,5 +1,6 @@
 import { Link } from 'react-router'
 import { useLibrary } from '@/content/useLibrary'
+import { countText } from './countText'
 import { LinkCard } from './LinkCard'
 import { PageHeader } from './PageHeader'
 import { paths } from './paths'
@@ -15,7 +16,7 @@ export function CertificationsScreen() {
             <LinkCard
               to={paths.certification(certification)}
               title={certification.name}
-              description={plural(certification.exams.length, 'Exam')}
+              description={countText(certification.exams.length, 'Exam')}
             />
           </li>
         ))}
@@ -27,8 +28,4 @@ export function CertificationsScreen() {
       </nav>
     </>
   )
-}
-
-function plural(count: number, noun: string) {
-  return `${count} ${noun}${count === 1 ? '' : 's'}`
 }

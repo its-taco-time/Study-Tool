@@ -2,12 +2,13 @@ import { useState } from 'react'
 import { DndContext, DragOverlay, pointerWithin, useDraggable, useDroppable, type Announcements } from '@dnd-kit/core'
 import { XIcon } from 'lucide-react'
 import { cn } from 'cn'
-import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import type { Matching, MatchingEntry } from '@/content/questions'
 import { isRecord } from '@/content/shapes'
 import type { AnsweringProps, InteractionType } from './interactionType'
+import { ScoredRow, Verdict } from './scoredRow'
 import { useDragSensors } from './useDragSensors'
+import { SubmitAnswerButton } from './submitAnswerButton'
 
 /** Where the learner placed options: target id → option id. */
 type Placements = Record<string, string>
@@ -180,9 +181,7 @@ function Answering({ question, initialAnswer, onChange, onSubmit }: AnsweringPro
           })}
         </ul>
 
-        <Button type="submit" size="lg" className="self-start" disabled={!canSubmit}>
-          Submit answer
-        </Button>
+        <SubmitAnswerButton disabled={!canSubmit} />
       </form>
 
       <DragOverlay>{dragging !== undefined && <Chip className="shadow-lg">{optionText(dragging)}</Chip>}</DragOverlay>
@@ -250,26 +249,16 @@ function Feedback({ question, answer }: { question: Matching; answer?: Placement
         const givenId = answer?.[target.id]
         const isCorrect = givenId === correctId
         return (
-          <li
-            key={target.id}
-            className={cn(
-              'flex flex-col gap-1 rounded-lg border p-3',
-              isCorrect ? 'border-primary' : 'border-destructive',
-            )}
-          >
+          <ScoredRow key={target.id} isCorrect={isCorrect} className="flex-col">
             <span className="font-medium">{target.text}</span>
-            {isCorrect ? (
-              <div className="flex flex-wrap items-center gap-2">
-                <span>{optionText(givenId)}</span>
-                <Badge>Correct match</Badge>
-              </div>
-            ) : (
-              <>
-                {answer && <span className="text-destructive">{`Your answer: ${optionText(givenId)}`}</span>}
-                <span>{`Correct answer: ${optionText(correctId)}`}</span>
-              </>
-            )}
-          </li>
+            <Verdict
+              isCorrect={isCorrect}
+              badge="Correct match"
+              given={optionText(givenId)}
+              wrong={answer && `Your answer: ${optionText(givenId)}`}
+              expected={`Correct answer: ${optionText(correctId)}`}
+            />
+          </ScoredRow>
         )
       })}
     </ul>

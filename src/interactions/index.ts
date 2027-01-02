@@ -1,12 +1,12 @@
 import type { Question } from '@/content/questions'
 import type { Points } from '@/scoring/points'
 import type { InteractionType } from './interactionType'
-import { interactionTypes } from './interactionTypes'
+import { forInteraction } from './interactionTypes'
 import { performanceBased } from './performanceBased'
 
 /** What presents and scores `question`. Its answers are opaque outside the module. */
 export function interactionTypeFor(question: Question): InteractionType<Question, unknown> {
-  const interaction = question.type === 'performance-based' ? performanceBased : interactionTypes[question.type]
+  const interaction = question.type === 'performance-based' ? performanceBased : forInteraction(question)
   return interaction as InteractionType<Question, unknown>
 }
 

@@ -181,21 +181,14 @@ export function openLearnerStore(name = 'study-tool'): LearnerStore {
     isReplaced = true
     replacedListeners.forEach((listener) => listener())
   }).then(async (db) => ({ db, deviceId: await deviceIdOf(db) }))
-  /** Attempts recorded on this device keep their order even within one millisecond. */
-  let lastAnsweredAt = 0
-  /** Reports made on this device keep their order even within one millisecond. */
-  let lastReportedAt = 0
+  const answeredAtFor = orderedTimes()
+  const reportedAtFor = orderedTimes()
   let askedForPersistence = false
   let isReplaced = false
   const replacedListeners = new Set<() => void>()
 
   function attemptFrom(newAttempt: NewAttempt, deviceId: string): Attempt {
-    // A time that is given is kept, even if later Attempts are already recorded.
-    const answeredAt = newAttempt.answeredAt
-      ? Date.parse(newAttempt.answeredAt)
-      : Math.max(Date.now(), lastAnsweredAt + 1)
-    lastAnsweredAt = Math.max(answeredAt, lastAnsweredAt)
-    return { ...newAttempt, id: newId(), answeredAt: new Date(answeredAt).toISOString(), deviceId }
+    return { ...newAttempt, id: newId(), answeredAt: answeredAtFor(newAttempt.answeredAt), deviceId }
   }
 
   /** Asked once there is learner data worth keeping, straight after the learner acted. */
@@ -217,33 +210,24 @@ export function openLearnerStore(name = 'study-tool'): LearnerStore {
     async recordAttempt(newAttempt) {
       const { db, deviceId } = await ready
       const attempt = attemptFrom(newAttempt, deviceId)
-      const transaction = db.transaction(ATTEMPTS, 'readwrite')
-      transaction.objectStore(ATTEMPTS).add(attempt)
-      await completion(transaction)
+      await add(db, ATTEMPTS, attempt)
       askForPersistenceOnce()
       return attempt
     },
 
     async attempts() {
-      const { db } = await ready
-      const all = await request<Attempt[]>(db.transaction(ATTEMPTS).objectStore(ATTEMPTS).getAll())
-      return all.sort((a, b) => a.answeredAt.localeCompare(b.answeredAt))
+      return oldestFirst<Attempt>((await ready).db, ATTEMPTS, (attempt) => attempt.answeredAt)
     },
 
     async recordReport(newReport) {
       const { db, deviceId } = await ready
-      lastReportedAt = Math.max(Date.now(), lastReportedAt + 1)
-      const report: Report = { ...newReport, id: newId(), reportedAt: new Date(lastReportedAt).toISOString(), deviceId }
-      const transaction = db.transaction(REPORTS, 'readwrite')
-      transaction.objectStore(REPORTS).add(report)
-      await completion(transaction)
+      const report: Report = { ...newReport, id: newId(), reportedAt: reportedAtFor(), deviceId }
+      await add(db, REPORTS, report)
       return report
     },
 
     async reports() {
-      const { db } = await ready
-      const all = await request<Report[]>(db.transaction(REPORTS).objectStore(REPORTS).getAll())
-      return all.sort((a, b) => a.reportedAt.localeCompare(b.reportedAt))
+      return oldestFirst<Report>((await ready).db, REPORTS, (report) => report.reportedAt)
     },
 
     async savePractice(practice) {
@@ -282,11 +266,37 @@ export function openLearnerStore(name = 'study-tool'): LearnerStore {
     },
 
     async mockExams() {
-      const { db } = await ready
-      const all = await request<MockExamRecord[]>(db.transaction(MOCK_EXAMS).objectStore(MOCK_EXAMS).getAll())
-      return all.sort((a, b) => a.finishedAt.localeCompare(b.finishedAt))
+      return oldestFirst<MockExamRecord>((await ready).db, MOCK_EXAMS, (mockExam) => mockExam.finishedAt)
     },
   }
+}
+
+/**
+ * Times for one kind of record, so that records made on this device keep their order even
+ * within one millisecond. A time that is given is kept, even if later records are already made.
+ */
+function orderedTimes() {
+  let latest = 0
+  return (given?: string) => {
+    const time = given ? Date.parse(given) : Math.max(Date.now(), latest + 1)
+    latest = Math.max(time, latest)
+    return new Date(time).toISOString()
+  }
+}
+
+/** The stores that only ever have records added. */
+type HistoryStore = typeof ATTEMPTS | typeof REPORTS | typeof MOCK_EXAMS
+
+async function add(db: IDBDatabase, store: HistoryStore, record: object) {
+  const transaction = db.transaction(store, 'readwrite')
+  transaction.objectStore(store).add(record)
+  await completion(transaction)
+}
+
+/** Every record in the store, in the order of its time. */
+async function oldestFirst<T>(db: IDBDatabase, store: HistoryStore, timeOf: (record: T) => string): Promise<T[]> {
+  const all = await request<T[]>(db.transaction(store).objectStore(store).getAll())
+  return all.sort((a, b) => timeOf(a).localeCompare(timeOf(b)))
 }
 
 /** The stores that hold at most one record: a session the learner has not finished. */

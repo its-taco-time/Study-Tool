@@ -1,11 +1,11 @@
 import { useId, useState } from 'react'
 import { cn } from 'cn'
-import { Badge } from '@/components/ui/badge'
-import { Button } from '@/components/ui/button'
-import { initialValue, isCorrect, type FieldValue } from '@/content/configSettings'
+import { initialValue, isCorrect, type FieldValue, valueMismatch } from '@/content/configSettings'
 import type { ConfigField, SimulatedConfigForm } from '@/content/questions'
 import { isRecord } from '@/content/shapes'
 import type { AnsweringProps, InteractionType } from './interactionType'
+import { ScoredRow, Verdict } from './scoredRow'
+import { SubmitAnswerButton } from './submitAnswerButton'
 
 /** What every field on the form holds, by field id. */
 type FieldValues = Record<string, FieldValue>
@@ -27,10 +27,8 @@ export const simulatedConfigForm: InteractionType<SimulatedConfigForm, FieldValu
 }
 
 function canHold(field: ConfigField, value: unknown) {
-  if (field.type === 'toggle') return typeof value === 'boolean'
-  if (field.type === 'text') return typeof value === 'string'
   // A dropdown holds empty text until the learner picks an option.
-  return value === '' || field.options.some((option) => option.id === value)
+  return (field.type === 'dropdown' && value === '') || valueMismatch(field, value) === undefined
 }
 
 function Answering({ question, initialAnswer, onChange, onSubmit }: AnsweringProps<SimulatedConfigForm, FieldValues>) {
@@ -79,9 +77,7 @@ function Answering({ question, initialAnswer, onChange, onSubmit }: AnsweringPro
           ))}
         </div>
       </div>
-      <Button type="submit" size="lg" className="self-start">
-        Submit answer
-      </Button>
+      <SubmitAnswerButton />
     </form>
   )
 }
@@ -201,26 +197,16 @@ function Feedback({ question, answer }: { question: SimulatedConfigForm; answer?
         const given = answer?.[field.id]
         const correct = isCorrect(setting, given)
         return (
-          <li
-            key={field.id}
-            className={cn(
-              'flex flex-col gap-1 rounded-lg border p-3 wrap-break-word',
-              correct ? 'border-primary' : 'border-destructive',
-            )}
-          >
+          <ScoredRow key={field.id} isCorrect={correct} className="flex-col wrap-break-word">
             <span className="font-medium">{field.label}</span>
-            {correct ? (
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="min-w-0">{valueText(field, given)}</span>
-                <Badge>Correct setting</Badge>
-              </div>
-            ) : (
-              <>
-                {answer && <span className="text-destructive">{`Your answer: ${valueText(field, given)}`}</span>}
-                <span>{`Correct answer: ${valueText(field, setting.value)}`}</span>
-              </>
-            )}
-          </li>
+            <Verdict
+              isCorrect={correct}
+              badge="Correct setting"
+              given={valueText(field, given)}
+              wrong={answer && `Your answer: ${valueText(field, given)}`}
+              expected={`Correct answer: ${valueText(field, setting.value)}`}
+            />
+          </ScoredRow>
         )
       })}
     </ul>
