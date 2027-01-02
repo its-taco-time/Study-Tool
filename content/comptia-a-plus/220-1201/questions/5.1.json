@@ -445,6 +445,7 @@
       "id": "220-1201-5.1-026",
       "objective": "5.1",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A PC loses its date and time each time it is unplugged overnight, and shows a configuration warning at start-up. It keeps time while plugged in. What should be replaced?",
       "options": [
         {"id": "a", "text": "The UEFI firmware, by updating it", "explanation": "A firmware update does not give the clock power while the PC is unplugged."},
@@ -459,6 +460,7 @@
       "id": "220-1201-5.1-027",
       "objective": "5.1",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A PC powers on, fans spin, but the screen stays black and the board gives a repeating beep code. The user added RAM yesterday. What should the technician do first?",
       "options": [
         {"id": "a", "text": "Remove the new RAM and test again"},
@@ -473,6 +475,7 @@
       "id": "220-1201-5.1-028",
       "objective": "5.1",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A PC runs well from cold but shuts down after about 20 minutes of video editing. Its case is full of dust. What should the technician do first?",
       "options": [
         {"id": "a", "text": "Run a memory diagnostic overnight", "explanation": "Memory faults tend to cause crashes or stop codes, not a power-off that follows sustained load."},
@@ -487,6 +490,7 @@
       "id": "220-1201-5.1-029",
       "objective": "5.1",
       "type": "multiple-answer-choice",
+      "harder": true,
       "prompt": "A technician finds that a PC gives off a burning smell and one capacitor on the motherboard is bulging and leaking. Which TWO actions should they take?",
       "choose": 2,
       "options": [
@@ -503,6 +507,7 @@
       "id": "220-1201-5.1-030",
       "objective": "5.1",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A desktop PC will not start. Its power supply passes a supply tester and the motherboard's standby light is on. Briefly bridging the board's power switch pins does nothing. What has most likely failed?",
       "options": [
         {"id": "a", "text": "The case power button", "explanation": "Bridging the pins bypasses the button, and the PC still does not start."},

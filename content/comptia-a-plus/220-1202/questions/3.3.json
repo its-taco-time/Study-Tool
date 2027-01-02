@@ -294,6 +294,7 @@
       "id": "220-1202-3.3-018",
       "objective": "3.3",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A phone shows heavy data use at night. The user installed a 'cleaner' app from an advert last week. What should the technician do FIRST?",
       "options": [
         {"id": "a", "text": "Factory reset the phone", "explanation": "Find the cause first."},
@@ -308,6 +309,7 @@
       "id": "220-1202-3.3-019",
       "objective": "3.3",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A technician removed a malicious app from a phone. The user had typed their email password into it. What should the technician advise NEXT?",
       "options": [
         {"id": "a", "text": "Reinstall the app from the same site", "explanation": "This brings the malware back."},
@@ -322,6 +324,7 @@
       "id": "220-1202-3.3-020",
       "objective": "3.3",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A user's Android phone installs apps that they did not choose. Developer options are on, and installs from unknown sources are allowed for the browser. The user writes no software. Which change helps MOST to stop new installs?",
       "options": [
         {"id": "a", "text": "Clear the browser's cache and history", "explanation": "This does not take away the right to install."},
@@ -336,6 +339,7 @@
       "id": "220-1202-3.3-021",
       "objective": "3.3",
       "type": "multiple-answer-choice",
+      "harder": true,
       "prompt": "A user's iPhone shows a configuration profile that nobody at the company installed. Web traffic goes to strange pages. Which TWO actions should the technician take?",
       "choose": 2,
       "options": [
@@ -352,6 +356,7 @@
       "id": "220-1202-3.3-022",
       "objective": "3.3",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "An app store copy of a game works well. A 'free coins' copy from a website asks for accessibility access and permission to read messages. What is the main risk of that access?",
       "options": [
         {"id": "a", "text": "The app can read and control other apps"},

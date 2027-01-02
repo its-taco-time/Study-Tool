@@ -331,6 +331,7 @@
       "id": "220-1201-2.6-014",
       "objective": "2.6",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A PC is set by hand to 192.168.10.25, mask 255.255.255.0, gateway 192.168.1.1. It reaches other office PCs, which are also 192.168.10.x, but not the internet. Other PCs browse normally. What should be corrected?",
       "options": [
         {"id": "a", "text": "The default gateway"},
@@ -345,6 +346,7 @@
       "id": "220-1201-2.6-015",
       "objective": "2.6",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A home user set up port forwarding for a game server, but friends still cannot connect. The router's WAN address is 100.72.14.9. The server works inside the home. What is the most likely reason?",
       "options": [
         {"id": "a", "text": "The router's firewall blocks all replies", "explanation": "A router normally allows replies, and the forward rule opens the port."},
@@ -359,6 +361,7 @@
       "id": "220-1201-2.6-016",
       "objective": "2.6",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A device lists several IPv6 addresses. Which one is its own address for talking only to devices on the same network segment?",
       "options": [
         {"id": "a", "text": "ff02::1", "explanation": "This is a multicast group for all nodes, not an address given to one device."},

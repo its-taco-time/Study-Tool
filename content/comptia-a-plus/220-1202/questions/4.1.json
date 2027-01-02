@@ -188,6 +188,7 @@
       "id": "220-1202-4.1-010",
       "objective": "4.1",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A technician fixed a fault by trying three changes at once. The same fault returns on another PC. Which habit would have helped MOST?",
       "options": [
         {"id": "a", "text": "Record the final state of the PC", "explanation": "This does not show which change mattered."},
@@ -202,6 +203,7 @@
       "id": "220-1202-4.1-011",
       "objective": "4.1",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "An internal SLA says priority 1 tickets get a response in 15 minutes. A priority 1 ticket arrives while a technician works on a low-priority one. What should the technician do?",
       "options": [
         {"id": "a", "text": "Wait for the user to call again", "explanation": "The response clock is already running."},
@@ -216,6 +218,7 @@
       "id": "220-1202-4.1-012",
       "objective": "4.1",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "An employee leaves the company today. Which off-boarding step protects company data MOST urgently?",
       "options": [
         {"id": "a", "text": "Write a knowledge base article", "explanation": "This does not block access."},

@@ -326,6 +326,7 @@
       "id": "220-1201-2.1-018",
       "objective": "2.1",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A firewall blocks all inbound traffic. Staff must read email from home, with messages and folders kept the same on every device, over an encrypted connection. Which port should be opened for this?",
       "options": [
         {"id": "a", "text": "TCP 587", "explanation": "This is used to submit outgoing mail, not to read it."},
@@ -340,6 +341,7 @@
       "id": "220-1201-2.1-019",
       "objective": "2.1",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A technician can ping a server by its IP address and open its website by that address. Opening the website by its name fails on every PC. Which port is most likely being blocked between the PCs and the DNS server?",
       "options": [
         {"id": "a", "text": "UDP 67", "explanation": "This port serves DHCP, and the PCs already have working addresses."},
@@ -354,6 +356,7 @@
       "id": "220-1201-2.1-020",
       "objective": "2.1",
       "type": "multiple-answer-choice",
+      "harder": true,
       "prompt": "An administrator wants to replace two insecure remote management and file transfer services that send passwords as plain text: Telnet and FTP. Which TWO ports should the new firewall rules allow so that both jobs use SSH?",
       "choose": 2,
       "options": [

@@ -205,6 +205,7 @@
       "id": "220-1201-2.3-014",
       "objective": "2.3",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "An administrator must be able to see, in one place, what every switch and firewall reported in the minutes before a fault, even if a device has since restarted. Which server should be set up?",
       "options": [
         {"id": "a", "text": "SNMP agent on each device", "explanation": "An agent on each device does not keep the records in one place after a restart."},
@@ -219,6 +220,7 @@
       "id": "220-1201-2.3-015",
       "objective": "2.3",
       "type": "multiple-answer-choice",
+      "harder": true,
       "prompt": "Logs from several network devices are collected centrally, but the events appear in the wrong order. A technician wants them to line up. Which TWO changes should they make?",
       "choose": 2,
       "options": [

@@ -231,6 +231,7 @@
       "id": "220-1201-3.1-015",
       "objective": "3.1",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A photo editor works in a bright room and needs colours that stay accurate when a colleague looks from the side. Which panel type should they choose?",
       "options": [
         {"id": "a", "text": "TN", "explanation": "TN panels shift colour noticeably when seen from an angle."},
@@ -245,6 +246,7 @@
       "id": "220-1201-3.1-016",
       "objective": "3.1",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A 27-inch monitor and a 24-inch monitor both have a 2560 x 1440 resolution. Which statement is correct?",
       "options": [
         {"id": "a", "text": "The 24-inch monitor has the higher pixel density"},
@@ -259,6 +261,7 @@
       "id": "220-1201-3.1-017",
       "objective": "3.1",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A gaming PC outputs 144 frames per second, but motion on its new 144 Hz monitor looks no smoother than before. The cable and graphics card support 144 Hz. What should be checked first?",
       "options": [
         {"id": "a", "text": "The resolution chosen in the display settings", "explanation": "Resolution does not set how often the screen redraws."},

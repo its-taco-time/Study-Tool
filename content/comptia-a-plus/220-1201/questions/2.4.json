@@ -322,6 +322,7 @@
       "id": "220-1201-2.4-017",
       "objective": "2.4",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A company's mail passes SPF checks when sent from its own server, but receivers want proof that the message was not changed on the way. What should the company add to DNS?",
       "options": [
         {"id": "a", "text": "A CNAME record pointing at the mail server", "explanation": "A CNAME is only an alias for a name."},
@@ -336,6 +337,7 @@
       "id": "220-1201-2.4-018",
       "objective": "2.4",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "New phones on an office network get 169.254 addresses, while PCs that were already on keep working. The DHCP scope covers .100 to .199 with an eight-day lease. What is the most likely cause?",
       "options": [
         {"id": "a", "text": "The DNS server has stopped answering", "explanation": "A DNS fault does not stop a device from getting an address."},
@@ -350,6 +352,7 @@
       "id": "220-1201-2.4-019",
       "objective": "2.4",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A printer must always get the same address, and the technician wants to manage that address from the server without changing the printer. What should they configure?",
       "options": [
         {"id": "a", "text": "A longer lease time", "explanation": "A long lease makes a change less likely but does not guarantee it."},
@@ -364,6 +367,7 @@
       "id": "220-1201-2.4-020",
       "objective": "2.4",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A website has moved to a hosting company that may change its IP address at any time. The company gave a host name to point at. Which record should make shop.example.com follow it?",
       "options": [
         {"id": "a", "text": "CNAME"},

@@ -231,6 +231,7 @@
       "id": "220-1201-3.6-015",
       "objective": "3.6",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A PC's parts draw about 420 W at full load. The user plans to change the graphics card for one that draws 150 W more. Which power supply is the most sensible choice?",
       "options": [
         {"id": "a", "text": "450 W", "explanation": "This covers little more than the present load."},
@@ -245,6 +246,7 @@
       "id": "220-1201-3.6-016",
       "objective": "3.6",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A desktop PC from a country with 230 V mains is moved to one with 120 V. Its power supply has a red voltage switch set to 230. What happens if it is used without changing anything?",
       "options": [
         {"id": "a", "text": "The supply will be destroyed by too much voltage", "explanation": "The switch is set higher than the mains, so the input is too low, not too high."},

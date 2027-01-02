@@ -123,6 +123,7 @@
       "id": "220-1202-2.3-008",
       "objective": "2.3",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A company uses one Wi-Fi password for all staff. An employee left yesterday. The company wants to remove one person's access in future without changing anything for others. Which design should it use?",
       "options": [
         {"id": "a", "text": "WPA3-Personal with a new shared password", "explanation": "All users still share one secret."},
@@ -137,6 +138,7 @@
       "id": "220-1202-2.3-009",
       "objective": "2.3",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "In a domain, a user signs in once and then opens file shares without typing the password again. Which protocol issues the tickets that make this work?",
       "options": [
         {"id": "a", "text": "RADIUS", "explanation": "It is mainly used for network access sign-ins."},
@@ -151,6 +153,7 @@
       "id": "220-1202-2.3-010",
       "objective": "2.3",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "Old handheld scanners on a network support WPA2 but not WPA3. All other devices support WPA3. Which setting keeps the best security that still lets the scanners connect?",
       "options": [
         {"id": "a", "text": "WPA2/WPA3 mixed mode with AES"},

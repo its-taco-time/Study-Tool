@@ -136,6 +136,7 @@
       "id": "220-1202-2.8-009",
       "objective": "2.8",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A company lets staff use their own phones. When someone leaves, it must remove company email and files but keep their photos. Which MDM action should it use?",
       "options": [
         {"id": "a", "text": "A remote lock of the whole phone", "explanation": "The data would stay on the phone."},
@@ -150,6 +151,7 @@
       "id": "220-1202-2.8-010",
       "objective": "2.8",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A staff member says their company phone was stolen an hour ago. It holds client data, is encrypted and is enrolled in MDM. What should the technician do FIRST?",
       "options": [
         {"id": "a", "text": "Send a remote lock or wipe through MDM"},
@@ -164,6 +166,7 @@
       "id": "220-1202-2.8-011",
       "objective": "2.8",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A firm wants all company phones to have a PIN, encryption and the correct Wi-Fi settings without setting up each by hand. What should it push to them?",
       "options": [
         {"id": "a", "text": "A screen-lock pattern for each phone", "explanation": "This is one lock type, not a bundle of settings."},

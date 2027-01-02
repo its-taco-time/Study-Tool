@@ -122,6 +122,7 @@
       "id": "220-1202-4.9-008",
       "objective": "4.9",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A company must let a supplier maintain one server for two days. Which approach is safest?",
       "options": [
         {"id": "a", "text": "Leave a remote tool running for good", "explanation": "Access stays after the work ends."},
@@ -136,6 +137,7 @@
       "id": "220-1202-4.9-009",
       "objective": "4.9",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A technician wants to run PowerShell commands on many Windows servers over the network without opening a desktop session. Which service is built for this?",
       "options": [
         {"id": "a", "text": "SPICE", "explanation": "It shows virtual machine desktops."},
@@ -150,6 +152,7 @@
       "id": "220-1202-4.9-010",
       "objective": "4.9",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A caller offers to fix a user's PC and asks them to install a screen-sharing tool. The user did not ask for help. What should the user do?",
       "options": [
         {"id": "a", "text": "Ask the caller for a staff number", "explanation": "A false number is easy to give."},

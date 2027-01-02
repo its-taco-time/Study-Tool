@@ -88,6 +88,7 @@
       "id": "220-1202-4.10-006",
       "objective": "4.10",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A company tool built on a public AI service will answer staff questions about HR records. What should be checked FIRST?",
       "options": [
         {"id": "a", "text": "How accurate its answers are", "explanation": "Accuracy matters, but private records must be protected before any are sent."},
@@ -102,6 +103,7 @@
       "id": "220-1202-4.10-007",
       "objective": "4.10",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "An AI hiring tool ranks people from one area lower although their skills match. What limitation is this?",
       "options": [
         {"id": "a", "text": "Encryption", "explanation": "Encryption protects data."},
@@ -116,6 +118,7 @@
       "id": "220-1202-4.10-008",
       "objective": "4.10",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A student submits an essay that an AI tool wrote and says it is their own. Which policy area is this?",
       "options": [
         {"id": "a", "text": "Software licensing", "explanation": "No licence is the issue here."},

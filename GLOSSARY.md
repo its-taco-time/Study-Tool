@@ -54,6 +54,10 @@ _Avoid_: Quiz, drill, study mode
 A timed mode that copies a real Exam's length, time limit and Domain weightings, giving no feedback until the end.
 _Avoid_: Practice test, simulated exam, final
 
+**Harder Question**:
+A Question written to be harder than the real Exam. A Mock Exam can be limited to these.
+_Avoid_: Hard mode, expert question
+
 **Mark for Review**:
 A reminder the learner sets on a Question during a Mock Exam to come back to it before submitting.
 _Avoid_: Flag, bookmark

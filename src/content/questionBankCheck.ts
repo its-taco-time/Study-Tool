@@ -205,6 +205,9 @@ function checkShape(question: unknown): string[] {
   if (!isText(question.objective)) problems.push('needs an Objective reference')
   if (!isText(question.prompt)) problems.push('needs a prompt')
   if (!isText(question.explanation)) problems.push('needs an explanation')
+  if (question.harder !== undefined && typeof question.harder !== 'boolean') {
+    problems.push('needs "harder" to be true or false')
+  }
 
   if (question.type === 'performance-based') problems.push(...checkTasksShape(question.tasks))
   else problems.push(...checkInteractionShape(question))

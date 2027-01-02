@@ -364,6 +364,7 @@
       "id": "220-1201-5.4-022",
       "objective": "5.4",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A user's phone charges only when the cable is held at an angle. A different cable and charger behave the same way. Lint has already been removed from the port. What is the most likely cause?",
       "options": [
         {"id": "a", "text": "A battery that has swollen", "explanation": "A swollen battery bulges the case and does not make charging depend on cable angle."},
@@ -378,6 +379,7 @@
       "id": "220-1201-5.4-023",
       "objective": "5.4",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A phone was dropped in water a minute ago and still works. What should the user do first?",
       "options": [
         {"id": "a", "text": "Dry it with a hot hair dryer", "explanation": "Heat can damage parts and push water further in."},
@@ -392,6 +394,7 @@
       "id": "220-1201-5.4-024",
       "objective": "5.4",
       "type": "multiple-answer-choice",
+      "harder": true,
       "prompt": "A user's phone is hot, drains its battery fast and shows adverts on the home screen since they installed a free torch app. Which TWO actions should the technician take first?",
       "choose": 2,
       "options": [
@@ -408,6 +411,7 @@
       "id": "220-1201-5.4-025",
       "objective": "5.4",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A tablet's screen registers touches in places the user is not touching, and this began when they fitted a thick screen protector that has trapped bubbles. What should be done first?",
       "options": [
         {"id": "a", "text": "Run the touch calibration tool", "explanation": "Calibration with the faulty protector on would not remove false touches."},

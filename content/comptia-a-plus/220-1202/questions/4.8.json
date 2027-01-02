@@ -116,6 +116,7 @@
       "id": "220-1202-4.8-008",
       "objective": "4.8",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A technician wants a script that runs on Windows and Linux servers with the same code where Python is installed on all of them. Which file type fits?",
       "options": [
         {"id": "a", "text": ".bat", "explanation": "Batch files are for Windows."},
@@ -130,6 +131,7 @@
       "id": "220-1202-4.8-009",
       "objective": "4.8",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A script that restarts PCs at night also restarted a server during a backup. What should the author have done FIRST?",
       "options": [
         {"id": "a", "text": "Add more comments to the script", "explanation": "Comments do not limit what it does."},
@@ -144,6 +146,7 @@
       "id": "220-1202-4.8-010",
       "objective": "4.8",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A user receives invoice.js by email and wants to open it. What is the best advice?",
       "options": [
         {"id": "a", "text": "Do not open it and report it"},

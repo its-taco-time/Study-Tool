@@ -190,6 +190,7 @@
       "id": "220-1202-4.2-010",
       "objective": "4.2",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A change to the mail server is approved for tonight. One hour before, the technician finds that last night's backup failed. What should they do?",
       "options": [
         {"id": "a", "text": "Hold the change until a good backup exists"},
@@ -204,6 +205,7 @@
       "id": "220-1202-4.2-011",
       "objective": "4.2",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A technician implements an approved change and, half way through, sees that a second server also needs a change that was not in the request. What should they do?",
       "options": [
         {"id": "a", "text": "Change the second server too, as it is closely related", "explanation": "This goes beyond the approved scope."},
@@ -218,6 +220,7 @@
       "id": "220-1202-4.2-012",
       "objective": "4.2",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "Where should a change to a payroll system be tried before the change board approves it for live use?",
       "options": [
         {"id": "a", "text": "The finance manager's own laptop with live data", "explanation": "This still risks real data."},
@@ -232,6 +235,7 @@
       "id": "220-1202-4.2-013",
       "objective": "4.2",
       "type": "ordering",
+      "harder": true,
       "prompt": "Put these change steps in order, from first to last.",
       "items": [
         {"id": "a", "text": "Get the end user to accept the result"},

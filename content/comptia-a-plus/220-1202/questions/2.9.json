@@ -147,6 +147,7 @@
       "id": "220-1202-2.9-008",
       "objective": "2.9",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A company will give old mechanical hard drives to a school for reuse. The drives held customer records. What should the technician do?",
       "options": [
         {"id": "a", "text": "Degauss each drive with a strong magnet first", "explanation": "Degaussing destroys a hard drive for further use."},
@@ -161,6 +162,7 @@
       "id": "220-1202-2.9-009",
       "objective": "2.9",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A firm must dispose of failed SSDs that held medical data. The drives no longer respond to any computer. Which method should it use?",
       "options": [
         {"id": "a", "text": "Standard format the drives", "explanation": "A dead drive cannot be formatted, and formatting is weak."},
@@ -175,6 +177,7 @@
       "id": "220-1202-2.9-010",
       "objective": "2.9",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "An auditor asks for proof that 200 drives sent to a disposal company were destroyed. What should the company have received?",
       "options": [
         {"id": "a", "text": "A safety data sheet for each drive", "explanation": "It describes chemical hazards."},

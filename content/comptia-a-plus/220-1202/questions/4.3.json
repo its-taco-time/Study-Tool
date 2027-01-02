@@ -150,6 +150,7 @@
       "id": "220-1202-4.3-010",
       "objective": "4.3",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A company makes a full backup on Sunday and incrementals each other night. A server fails on Thursday morning. Which set restores it?",
       "options": [
         {"id": "a", "text": "Wednesday only", "explanation": "An incremental holds only one day's changes."},
@@ -164,6 +165,7 @@
       "id": "220-1202-4.3-011",
       "objective": "4.3",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A company can lose at most one hour of work. It backs up every night. What must change?",
       "options": [
         {"id": "a", "text": "Use a full backup each night", "explanation": "The gap stays at one day."},
@@ -178,6 +180,7 @@
       "id": "220-1202-4.3-012",
       "objective": "4.3",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A company rotates daily, weekly and monthly backup sets and keeps monthly sets for a year. What is this scheme called?",
       "options": [
         {"id": "a", "text": "Grandfather-father-son"},
@@ -192,6 +195,7 @@
       "id": "220-1202-4.3-013",
       "objective": "4.3",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "Nightly backups must take as little time as possible, and full backups run each weekend. Which nightly type should the company use?",
       "options": [
         {"id": "a", "text": "Incremental"},

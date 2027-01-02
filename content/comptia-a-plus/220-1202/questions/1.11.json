@@ -88,6 +88,7 @@
       "id": "220-1202-1.11-006",
       "objective": "1.11",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A user's calendar on their phone shows meetings that are missing from the desktop email app. Webmail shows all the meetings. What should the technician check FIRST?",
       "options": [
         {"id": "a", "text": "Whether the phone needs a factory reset", "explanation": "The phone shows the correct data."},
@@ -102,6 +103,7 @@
       "id": "220-1202-1.11-007",
       "objective": "1.11",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A company deletes the account of an employee who left. The team still needs the files in that person's cloud storage. What should the administrator do FIRST?",
       "options": [
         {"id": "a", "text": "Remove the licence from the account", "explanation": "This can start the removal of the data."},
@@ -116,6 +118,7 @@
       "id": "220-1202-1.11-008",
       "objective": "1.11",
       "type": "multiple-answer-choice",
+      "harder": true,
       "prompt": "A video meeting app on a new PC joins calls, but others cannot see or hear the user. The camera and microphone work in the Windows Settings tests. Which TWO settings should the technician check?",
       "choose": 2,
       "options": [

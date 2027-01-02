@@ -12,7 +12,7 @@ export interface MockExamLinkState {
 
 /** Offers the learner their unfinished Mock Exam, to resume or discard. */
 export function UnfinishedMockExamCard({
-  unfinished: { certification, exam, sessionId, questions, progress },
+  unfinished: { certification, exam, sessionId, questions, progress, harderOnly },
   onDiscard,
 }: {
   unfinished: ResumableMockExam
@@ -33,7 +33,8 @@ export function UnfinishedMockExamCard({
       title="Unfinished Mock Exam"
       description={
         <>
-          {exam.name}. Question {progress.position + 1} of {questions.length}, with{' '}
+          {exam.name}
+          {harderOnly && ', harder Questions only'}. Question {progress.position + 1} of {questions.length}, with{' '}
           {clock(timeLimitOf(exam) - progress.timeUsed)} left.
         </>
       }

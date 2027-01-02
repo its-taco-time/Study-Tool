@@ -261,6 +261,7 @@
       "id": "220-1201-2.2-016",
       "objective": "2.2",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "An office's 2.4 GHz network is slow. A scan shows strong neighbouring networks on channel 1 and channel 6, and a weak one on channel 11. Laptops support only 2.4 GHz. Which channel should the technician choose?",
       "options": [
         {"id": "a", "text": "3", "explanation": "Channel 3 overlaps both of the strong networks on 1 and 6."},
@@ -275,6 +276,7 @@
       "id": "220-1201-2.2-017",
       "objective": "2.2",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A warehouse wants to count a whole pallet of tagged boxes as it passes through a doorway, without anyone scanning each box. Which technology suits this best?",
       "options": [
         {"id": "a", "text": "NFC", "explanation": "NFC needs a reader within a few centimetres of each tag."},
@@ -289,6 +291,7 @@
       "id": "220-1201-2.2-018",
       "objective": "2.2",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A flat is beside many others and its Wi-Fi is crowded. The router and laptop both support Wi-Fi 6E, and they are in the same room. Which change is most likely to give the fastest, least crowded link?",
       "options": [
         {"id": "a", "text": "Connect on the 6 GHz band"},

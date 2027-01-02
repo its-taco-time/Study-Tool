@@ -104,6 +104,7 @@
       "id": "220-1202-4.7-008",
       "objective": "4.7",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A customer insists that their fault is caused by yesterday's repair. The technician thinks it is unrelated. What should the technician say FIRST?",
       "options": [
         {"id": "a", "text": "\"I understand. Let me check it with you.\""},
@@ -118,6 +119,7 @@
       "id": "220-1202-4.7-009",
       "objective": "4.7",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A repair will take two days longer than promised because a part is late. What should the technician do?",
       "options": [
         {"id": "a", "text": "Wait until the customer calls to ask about progress", "explanation": "The customer's plans may depend on the date."},
@@ -132,6 +134,7 @@
       "id": "220-1202-4.7-010",
       "objective": "4.7",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "While fixing a PC, a technician sees a document about staff salaries open on the screen. What should they do?",
       "options": [
         {"id": "a", "text": "Read a little of it to check that the file opens well", "explanation": "This is not needed for the repair."},

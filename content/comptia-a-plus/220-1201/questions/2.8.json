@@ -233,6 +233,7 @@
       "id": "220-1201-2.8-013",
       "objective": "2.8",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A wall socket in an office is dead. The patch panel in the cupboard has 48 unlabelled ports. Which tool will find the port that serves that socket most quickly?",
       "options": [
         {"id": "a", "text": "A punchdown tool", "explanation": "This terminates wires and does not trace them."},
@@ -247,6 +248,7 @@
       "id": "220-1201-2.8-014",
       "objective": "2.8",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A cable tester shows that pins 1 and 2 at one end connect to pins 3 and 6 at the other, and pins 3 and 6 connect to pins 1 and 2. All other pins match. What has most likely happened?",
       "options": [
         {"id": "a", "text": "Two wires have broken inside the cable", "explanation": "Broken wires show as open pins, not swapped ones."},
