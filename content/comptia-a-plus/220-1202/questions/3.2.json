@@ -315,6 +315,7 @@
       "id": "220-1202-3.2-020",
       "objective": "3.2",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "One app crashes on a user's phone after an update. The same account and app version work on a colleague's identical phone. The user's data is in the cloud. What should the technician try NEXT, after a restart?",
       "options": [
         {"id": "a", "text": "Replace the battery", "explanation": "The symptom is limited to one app."},
@@ -329,6 +330,7 @@
       "id": "220-1202-3.2-021",
       "objective": "3.2",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A phone's OS update fails with 'not enough space'. The user has many videos that exist nowhere else. What should the technician do FIRST?",
       "options": [
         {"id": "a", "text": "Install the update file from another website", "explanation": "Unofficial sources are unsafe."},
@@ -343,6 +345,7 @@
       "id": "220-1202-3.2-022",
       "objective": "3.2",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A phone connects to the office Wi-Fi but has no internet. It works on mobile data, and other devices work on the office Wi-Fi. What should the technician do FIRST?",
       "options": [
         {"id": "a", "text": "Factory reset the phone", "explanation": "Try a simple network fix first."},
@@ -357,6 +360,7 @@
       "id": "220-1202-3.2-023",
       "objective": "3.2",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A user's car no longer plays audio from their phone, although it still shows as paired. It worked before the phone's update. What should the technician try FIRST?",
       "options": [
         {"id": "a", "text": "Remove the pairing and pair again"},
@@ -371,6 +375,7 @@
       "id": "220-1202-3.2-024",
       "objective": "3.2",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A phone restarts at random, even in safe mode. Its software is up to date and a factory reset did not help. What is the most likely cause?",
       "options": [
         {"id": "a", "text": "A third-party app", "explanation": "Safe mode does not load third-party apps, and a reset removed them."},
@@ -385,6 +390,7 @@
       "id": "220-1202-3.2-025",
       "objective": "3.2",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A user's phone gets hot and loses charge quickly after they moved to an area with very weak mobile signal. No new apps were added. What is the most likely reason?",
       "options": [
         {"id": "a", "text": "Location services were switched on", "explanation": "Nothing shows that any setting changed."},

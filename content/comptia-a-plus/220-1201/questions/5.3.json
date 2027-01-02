@@ -393,6 +393,7 @@
       "id": "220-1201-5.3-023",
       "objective": "5.3",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A projector turns itself off after ten minutes and restarts only after a pause. The room is warm and the projector is on a shelf in a tight corner. What is the most likely cause?",
       "options": [
         {"id": "a", "text": "The video cable is too long for the signal", "explanation": "A weak signal causes picture faults, not a shutdown."},
@@ -407,6 +408,7 @@
       "id": "220-1201-5.3-024",
       "objective": "5.3",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A monitor shows a faint copy of a taskbar and logo even on a plain grey screen, after months of showing the same dashboard. An external test on another PC shows the same. What is it?",
       "options": [
         {"id": "a", "text": "A stuck pixel", "explanation": "A stuck pixel is a single dot of one colour, not a shaped image."},
@@ -421,6 +423,7 @@
       "id": "220-1201-5.3-025",
       "objective": "5.3",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A monitor has a purple tint, and gently moving the cable at the back of the PC makes the colours return to normal. The connector is VGA. What is the most likely fault?",
       "options": [
         {"id": "a", "text": "A loose or damaged cable or pin"},
@@ -435,6 +438,7 @@
       "id": "220-1201-5.3-026",
       "objective": "5.3",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A laptop shows no picture on a meeting-room display, though the display is on the right input and the cable works with another laptop. What should the technician try first?",
       "options": [
         {"id": "a", "text": "Press the display output key to extend or mirror"},

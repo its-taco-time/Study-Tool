@@ -231,6 +231,7 @@
       "id": "220-1202-2.1-013",
       "objective": "2.1",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A server room has a badge reader on its door. Logs show that staff often hold the door open for others, so entries do not match badge reads. Which control stops this BEST?",
       "options": [
         {"id": "a", "text": "A video camera at the door", "explanation": "It records the act but does not stop it."},
@@ -245,6 +246,7 @@
       "id": "220-1202-2.1-014",
       "objective": "2.1",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A company wants to stop staff from sending files that contain payment card numbers to personal email. Which technology is built for this?",
       "options": [
         {"id": "a", "text": "SSO", "explanation": "It lets one sign-in open many services."},
@@ -259,6 +261,7 @@
       "id": "220-1202-2.1-015",
       "objective": "2.1",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "Administrators share one root password for the servers, so nobody can tell who made a change. The company wants each use of high rights approved, recorded and linked to a person. What should it deploy?",
       "options": [
         {"id": "a", "text": "Single sign-on", "explanation": "It simplifies sign-in but does not control and record privileged sessions."},
@@ -273,6 +276,7 @@
       "id": "220-1202-2.1-016",
       "objective": "2.1",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A company's MFA uses push messages. An attacker with a stolen password sends many requests at night until a tired user approves one. Which change best stops this?",
       "options": [
         {"id": "a", "text": "SMS codes instead of the app", "explanation": "SMS codes are weaker than an authenticator app."},
@@ -287,6 +291,7 @@
       "id": "220-1202-2.1-017",
       "objective": "2.1",
       "type": "multiple-answer-choice",
+      "harder": true,
       "prompt": "A new starter in accounts needs the same access as the rest of the team, and no more. Which TWO actions follow best practice?",
       "choose": 2,
       "options": [

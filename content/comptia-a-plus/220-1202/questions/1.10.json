@@ -90,6 +90,7 @@
       "id": "220-1202-1.10-007",
       "objective": "1.10",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A firm plans to install a new app on all PCs on Monday morning. The app changes how staff save orders. What should the technician do BEFORE the rollout to reduce the effect on the business?",
       "options": [
         {"id": "a", "text": "Remove the old app from all PCs first", "explanation": "Staff would have no fallback."},
@@ -104,6 +105,7 @@
       "id": "220-1202-1.10-008",
       "objective": "1.10",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A download page offers an app with a published hash value. The technician's file has a different hash. What should they do?",
       "options": [
         {"id": "a", "text": "Delete it and download it again from the vendor"},
@@ -118,6 +120,7 @@
       "id": "220-1202-1.10-009",
       "objective": "1.10",
       "type": "multiple-answer-choice",
+      "harder": true,
       "prompt": "A user's PC has a 64-bit CPU, 8 GB of RAM, 20 GB of free space and integrated graphics. An app needs a 64-bit system, 16 GB of RAM, 50 GB of space and integrated or better graphics. Which TWO upgrades are needed?",
       "choose": 2,
       "options": [

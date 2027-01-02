@@ -465,6 +465,7 @@
       "id": "220-1201-4.1-027",
       "objective": "4.1",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A developer needs dozens of identical, short-lived copies of a web app on one Linux server, starting in seconds and using little memory. Which should they use?",
       "options": [
         {"id": "a", "text": "A Type 1 hypervisor with linked clones", "explanation": "Linked clones save disk space, but each still boots a whole operating system."},
@@ -479,6 +480,7 @@
       "id": "220-1201-4.1-028",
       "objective": "4.1",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A technician must test a suspicious file in a virtual machine. Which network setting best stops it from reaching other computers while still letting the technician watch it run?",
       "options": [
         {"id": "a", "text": "A second bridged adapter", "explanation": "This gives the guest even more access to the real network."},
@@ -493,6 +495,7 @@
       "id": "220-1201-4.1-029",
       "objective": "4.1",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A virtual machine must be reachable by other office PCs with its own address from the office DHCP server. Which virtual network mode should be used?",
       "options": [
         {"id": "a", "text": "Bridged"},
@@ -507,6 +510,7 @@
       "id": "220-1201-4.1-030",
       "objective": "4.1",
       "type": "multiple-answer-choice",
+      "harder": true,
       "prompt": "A PC with 16 GB of RAM and a four-core CPU is to run two Windows virtual machines of 8 GB each at the same time, alongside the host. Both are slow and the host swaps to disk. Which TWO changes would help most?",
       "choose": 2,
       "options": [
@@ -523,6 +527,7 @@
       "id": "220-1201-4.1-031",
       "objective": "4.1",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A business wants to take a snapshot before patching a virtual server. What is the main thing the snapshot gives them?",
       "options": [
         {"id": "a", "text": "A quick way back to the earlier state"},

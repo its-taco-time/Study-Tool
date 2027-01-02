@@ -29,6 +29,7 @@ export function MockExamHistory({ certification, exam }: { certification: Certif
                   title={percentage(pointsEarned, pointsAvailable)}
                   description={
                     <>
+                      {mockExam.harderOnly && 'Harder Questions only · '}
                       Estimated score: {scaledScore} ·{' '}
                       <time dateTime={mockExam.finishedAt}>{new Date(mockExam.finishedAt).toLocaleString()}</time>
                     </>

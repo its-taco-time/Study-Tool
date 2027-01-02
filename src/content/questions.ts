@@ -22,6 +22,8 @@ interface QuestionBase {
   prompt: string
   /** Why the correct answer is correct. */
   explanation: string
+  /** Written to be harder than the real Exam. A Mock Exam can be limited to these. */
+  harder?: boolean
 }
 
 /** What the learner answers through one Interaction Type: a whole Question, or one Task. */

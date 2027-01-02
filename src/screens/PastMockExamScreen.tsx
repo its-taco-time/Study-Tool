@@ -28,6 +28,7 @@ export function PastMockExamScreen() {
         doneTo={paths.mockExam(certification, exam)}
         questions={mockExam.questions}
         timedOut={mockExam.timedOut}
+        harderOnly={mockExam.harderOnly}
       />
     </>
   )

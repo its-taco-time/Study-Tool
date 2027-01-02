@@ -149,6 +149,7 @@
       "id": "220-1202-2.11-008",
       "objective": "2.11",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A user visits their bank and the browser warns that the certificate is for a different website name. What should the user do?",
       "options": [
         {"id": "a", "text": "Clear the browser cache and then sign in", "explanation": "The name mismatch is not a cache problem to ignore."},
@@ -163,6 +164,7 @@
       "id": "220-1202-2.11-009",
       "objective": "2.11",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A user wants DNS lookups from their browser to be hidden from others on public Wi-Fi. Which browser setting does this?",
       "options": [
         {"id": "a", "text": "The pop-up blocker", "explanation": "It blocks windows."},
@@ -177,6 +179,7 @@
       "id": "220-1202-2.11-010",
       "objective": "2.11",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A user signs in to the browser on a shared kiosk PC and turns on sync. What is the main risk?",
       "options": [
         {"id": "a", "text": "Their saved data is copied to that PC"},
@@ -191,6 +194,7 @@
       "id": "220-1202-2.11-011",
       "objective": "2.11",
       "type": "multiple-answer-choice",
+      "harder": true,
       "prompt": "Before a technician installs a browser extension for a company, which TWO checks matter MOST?",
       "choose": 2,
       "options": [

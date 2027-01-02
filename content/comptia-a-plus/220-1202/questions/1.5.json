@@ -196,6 +196,7 @@
       "id": "220-1202-1.5-013",
       "objective": "1.5",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A PC can ping 8.8.8.8 but cannot open any website by name. Which command should the technician run NEXT to test the cause?",
       "options": [
         {"id": "a", "text": "tracert 8.8.8.8", "explanation": "The path to that address already works."},
@@ -210,6 +211,7 @@
       "id": "220-1202-1.5-014",
       "objective": "1.5",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A new policy was applied on the domain five minutes ago. A technician wants one PC to get it now, including settings that have not changed. Which command should they use?",
       "options": [
         {"id": "a", "text": "gpupdate", "explanation": "Without the switch it applies only changed settings."},
@@ -224,6 +226,7 @@
       "id": "220-1202-1.5-015",
       "objective": "1.5",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A script used robocopy with /MIR to copy D:\\Projects to E:\\Backup. A technician had also put their own files in E:\\Backup. What happens to those extra files on the next run?",
       "options": [
         {"id": "a", "text": "They are renamed with a number added", "explanation": "Robocopy does not rename extra files."},
@@ -238,6 +241,7 @@
       "id": "220-1202-1.5-016",
       "objective": "1.5",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A USB stick has a damaged partition layout. The technician must remove all partitions with diskpart. What must they do just before they run clean?",
       "options": [
         {"id": "a", "text": "Assign it a drive letter", "explanation": "clean does not use drive letters."},

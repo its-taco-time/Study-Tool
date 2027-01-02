@@ -144,6 +144,7 @@
       "id": "220-1202-2.4-010",
       "objective": "2.4",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A PC's fan runs at full speed and the CPU stays near 100% when idle. An unknown process connects to a mining pool. No files are changed or encrypted. What is the most likely malware?",
       "options": [
         {"id": "a", "text": "Ransomware", "explanation": "Ransomware encrypts files and demands payment."},
@@ -158,6 +159,7 @@
       "id": "220-1202-2.4-011",
       "objective": "2.4",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A user's partner installed an app on the user's phone without consent. It sends location and messages to the partner. Which type of malware is this?",
       "options": [
         {"id": "a", "text": "Stalkerware"},
@@ -172,6 +174,7 @@
       "id": "220-1202-2.4-012",
       "objective": "2.4",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A company wants to link alerts from its PCs, email, cloud services and network in one place and respond across all of them. Which product type fits?",
       "options": [
         {"id": "a", "text": "A software firewall", "explanation": "It filters traffic on one machine."},
@@ -186,6 +189,7 @@
       "id": "220-1202-2.4-013",
       "objective": "2.4",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A PC has a rootkit. Scans from inside Windows report it as clean, yet the symptoms continue. What should the technician do NEXT?",
       "options": [
         {"id": "a", "text": "Install a second antivirus in Windows", "explanation": "It still runs under the rootkit's control."},

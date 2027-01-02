@@ -8,12 +8,14 @@ import {
   type MockExamAnswer,
   type MockExamProgress,
   type MockExamSession,
+  hasHarderQuestions,
   mockExamSubmission,
   newMockExam,
   planMockExam,
   savedMockExam,
   timeLimitOf,
 } from '@/mockExam/mockExam'
+import { useHarderOnly } from '@/mockExam/useHarderOnly'
 import { useUnfinishedMockExam } from '@/mockExam/useUnfinishedMockExam'
 import { type ScoredQuestion, newId } from '@/storage/learnerStore'
 import { useLearnerStore } from '@/storage/useLearnerStore'
@@ -71,7 +73,13 @@ function MockExam({ certification, exam }: { certification: Certification; exam:
 
   if (finished) {
     return (
-      <MockExamOutcome exam={exam} doneTo={paths.exam(certification, exam)} {...finished} saveFailed={saveFailed} />
+      <MockExamOutcome
+        exam={exam}
+        doneTo={paths.exam(certification, exam)}
+        {...finished}
+        harderOnly={session?.harderOnly}
+        saveFailed={saveFailed}
+      />
     )
   }
   if (!session) {
@@ -94,7 +102,10 @@ function MockExam({ certification, exam }: { certification: Certification; exam:
         {unfinished ? (
           <UnfinishedMockExamCard unfinished={unfinished} onDiscard={discard} />
         ) : (
-          <MockExamIntroduction exam={exam} onStart={() => setStarted(newMockExam(exam, newId()))} />
+          <MockExamIntroduction
+            exam={exam}
+            onStart={(harderOnly) => setStarted(newMockExam(exam, newId(), harderOnly))}
+          />
         )}
         <MockExamHistory certification={certification} exam={exam} />
       </>
@@ -129,34 +140,59 @@ function MockExam({ certification, exam }: { certification: Certification; exam:
 }
 
 /** What the learner is about to take, with a warning if the Question Bank is too small for a full Mock Exam. */
-function MockExamIntroduction({ exam, onStart }: { exam: Exam; onStart: () => void }) {
-  const { size, shortDomains, emptyDomains } = planMockExam(exam)
-
-  if (size === 0) {
-    return (
-      <p className="text-muted-foreground">
-        You cannot take a Mock Exam for {exam.name} yet. The Question Bank has no Questions yet for:{' '}
-        {names(emptyDomains)}.
-      </p>
-    )
-  }
+function MockExamIntroduction({ exam, onStart }: { exam: Exam; onStart: (harderOnly: boolean) => void }) {
+  const [wanted, setWanted] = useHarderOnly()
+  const offered = hasHarderQuestions(exam)
+  const harderOnly = offered && wanted
+  const { size, shortDomains, emptyDomains } = planMockExam(exam, harderOnly)
+  const questions = harderOnly ? 'harder Questions' : 'Questions'
 
   return (
     <Card>
       <CardContent className="flex flex-col gap-4">
-        <p>
-          {size} Questions in {exam.timeLimitMinutes} minutes. You get no feedback until the end. When the time runs
-          out, the Mock Exam is submitted for you.
-        </p>
-        {shortDomains.length > 0 && (
-          <p role="note" aria-label="Shorter Mock Exam" className="rounded-lg border border-destructive p-3 text-sm">
-            This Mock Exam has {size} Questions instead of {exam.questionLimit}, so its result is less representative.
-            The Question Bank has too few Questions for: {names(shortDomains)}.
-          </p>
+        {offered && (
+          <div className="flex flex-col gap-1">
+            <label className="flex items-center gap-3 font-medium">
+              <input
+                type="checkbox"
+                className="size-5 accent-primary"
+                checked={wanted}
+                onChange={(event) => setWanted(event.target.checked)}
+                aria-describedby="harder-only-help"
+              />
+              Harder Questions only
+            </label>
+            <p id="harder-only-help" className="text-sm text-muted-foreground">
+              These are written to be harder than the real Exam, so expect a lower score. They have no scenarios.
+            </p>
+          </div>
         )}
-        <Button size="lg" className="self-start" onClick={onStart}>
-          Start Mock Exam
-        </Button>
+        {size === 0 ? (
+          <p className="text-muted-foreground">
+            You cannot take a Mock Exam for {exam.name} yet. The Question Bank has no {questions} yet for:{' '}
+            {names(emptyDomains)}.
+          </p>
+        ) : (
+          <>
+            <p>
+              {size} Questions in {exam.timeLimitMinutes} minutes. You get no feedback until the end. When the time runs
+              out, the Mock Exam is submitted for you.
+            </p>
+            {shortDomains.length > 0 && (
+              <p
+                role="note"
+                aria-label="Shorter Mock Exam"
+                className="rounded-lg border border-destructive p-3 text-sm"
+              >
+                This Mock Exam has {size} Questions instead of {exam.questionLimit}, so its result is less
+                representative. The Question Bank has too few {questions} for: {names(shortDomains)}.
+              </p>
+            )}
+            <Button size="lg" className="self-start" onClick={() => onStart(harderOnly)}>
+              Start Mock Exam
+            </Button>
+          </>
+        )}
       </CardContent>
     </Card>
   )

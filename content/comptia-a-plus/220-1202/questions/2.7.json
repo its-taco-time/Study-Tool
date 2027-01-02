@@ -225,6 +225,7 @@
       "id": "220-1202-2.7-012",
       "objective": "2.7",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A policy makes staff change passwords every 30 days. Many now use patterns such as Spring1, Spring2. Which change improves security MOST?",
       "options": [
         {"id": "a", "text": "Require one symbol at the end", "explanation": "Users add predictable endings."},
@@ -239,6 +240,7 @@
       "id": "220-1202-2.7-013",
       "objective": "2.7",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A public library PC must stop visitors from changing its boot device and starting their own system from USB. What should the technician do?",
       "options": [
         {"id": "a", "text": "Set the boot order and a UEFI password"},
@@ -253,6 +255,7 @@
       "id": "220-1202-2.7-014",
       "objective": "2.7",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "Warehouse staff share a few PCs. Accounts must not be usable at night, when the warehouse is closed. What should the administrator configure?",
       "options": [
         {"id": "a", "text": "Set an account expiry date", "explanation": "This ends the account on one date, not every night."},
@@ -267,6 +270,7 @@
       "id": "220-1202-2.7-015",
       "objective": "2.7",
       "type": "multiple-answer-choice",
+      "harder": true,
       "prompt": "A new Windows PC is about to go to a user. Which TWO steps harden it?",
       "choose": 2,
       "options": [

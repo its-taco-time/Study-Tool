@@ -422,6 +422,7 @@
       "id": "220-1201-5.6-022",
       "objective": "5.6",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A laser printer leaves a repeating mark at the same spacing down each page. Printing a test page from the printer's own menu shows it too. What does the regular spacing suggest?",
       "options": [
         {"id": "a", "text": "A damaged or dirty roller or drum"},
@@ -436,6 +437,7 @@
       "id": "220-1201-5.6-023",
       "objective": "5.6",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "Toner smears off a laser-printed page when rubbed with a finger. Which part is most likely at fault?",
       "options": [
         {"id": "a", "text": "Fuser"},
@@ -450,6 +452,7 @@
       "id": "220-1201-5.6-024",
       "objective": "5.6",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A thermal receipt printer prints a blank strip of paper even though it feeds normally. A new roll has just been fitted. What should the technician check first?",
       "options": [
         {"id": "a", "text": "That the roll is the right way round"},
@@ -464,6 +467,7 @@
       "id": "220-1201-5.6-025",
       "objective": "5.6",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "Print jobs sent to a network printer queue up on one PC and never print. Other PCs print to it without trouble. What should the technician try first?",
       "options": [
         {"id": "a", "text": "Restart the print spooler on that PC"},

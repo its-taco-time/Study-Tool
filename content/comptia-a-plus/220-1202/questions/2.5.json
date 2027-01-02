@@ -276,6 +276,7 @@
       "id": "220-1202-2.5-014",
       "objective": "2.5",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A caller says they are from IT and that the user's account will close in ten minutes unless they read out the code just sent to their phone. What attack is this?",
       "options": [
         {"id": "a", "text": "Whaling attack", "explanation": "Whaling targets senior leaders."},
@@ -290,6 +291,7 @@
       "id": "220-1202-2.5-015",
       "objective": "2.5",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "Stickers with a new code appear on parking meters. Drivers scan them and reach a fake payment page. What is this attack?",
       "options": [
         {"id": "a", "text": "Dumpster diving", "explanation": "This means searching discarded material."},
@@ -304,6 +306,7 @@
       "id": "220-1202-2.5-016",
       "objective": "2.5",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "In a café, users of the Wi-Fi see normal websites, but an attacker on the same network reads and changes the traffic between them and the router. What kind of attack is this?",
       "options": [
         {"id": "a", "text": "Denial of service", "explanation": "The sites still work."},
@@ -318,6 +321,7 @@
       "id": "220-1202-2.5-017",
       "objective": "2.5",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "An attacker tries the password 'Summer2026!' once on every account in a company, then waits before trying another. Why does account lockout often miss this?",
       "options": [
         {"id": "a", "text": "The attempts never reach the server", "explanation": "The server checks every attempt."},
@@ -332,6 +336,7 @@
       "id": "220-1202-2.5-018",
       "objective": "2.5",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A factory runs a machine controller on an operating system that no longer gets patches. It cannot be replaced this year. What is the best way to lower the risk?",
       "options": [
         {"id": "a", "text": "Isolate it on a separate network segment"},

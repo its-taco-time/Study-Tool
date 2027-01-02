@@ -146,6 +146,7 @@
       "id": "220-1202-4.4-008",
       "objective": "4.4",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A technician is about to replace a power supply. The old one shows burn marks. What should they do with the old unit?",
       "options": [
         {"id": "a", "text": "Open it and test each of the large capacitors", "explanation": "Capacitors can hold a dangerous charge."},
@@ -160,6 +161,7 @@
       "id": "220-1202-4.4-009",
       "objective": "4.4",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A small electrical fire starts in a server. Power is still on. Which extinguisher type is suitable?",
       "options": [
         {"id": "a", "text": "Water", "explanation": "Water conducts electricity."},
@@ -174,6 +176,7 @@
       "id": "220-1202-4.4-010",
       "objective": "4.4",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "Cables run across the floor of a walkway to a temporary desk. What is the best fix?",
       "options": [
         {"id": "a", "text": "Put a warning note on the desk", "explanation": "The trip hazard stays."},

@@ -352,6 +352,7 @@
       "id": "220-1201-3.7-016",
       "objective": "3.7",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A design office's printer produces slightly different layouts and colours from what is shown on screen. Accuracy of complex graphics matters most. Which driver language should the technician choose, given the printer supports both?",
       "options": [
         {"id": "a", "text": "PostScript"},
@@ -366,6 +367,7 @@
       "id": "220-1201-3.7-017",
       "objective": "3.7",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "Confidential payroll pages are being left on a shared office printer. Staff carry ID badges. Which feature should be turned on?",
       "options": [
         {"id": "a", "text": "Require a domain sign-in on each PC", "explanation": "This controls who can print, but pages still come out with no one there."},

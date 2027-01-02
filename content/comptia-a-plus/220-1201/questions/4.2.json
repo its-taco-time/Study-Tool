@@ -473,6 +473,7 @@
       "id": "220-1201-4.2-027",
       "objective": "4.2",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A company rents virtual machines from a provider, installs and patches the operating systems itself, and runs its own software. Which service model is this?",
       "options": [
         {"id": "a", "text": "PaaS", "explanation": "With PaaS the provider manages the operating system."},
@@ -487,6 +488,7 @@
       "id": "220-1201-4.2-028",
       "objective": "4.2",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A developer team uploads code and the provider runs it, looking after the servers, operating system and runtime. Which model is this?",
       "options": [
         {"id": "a", "text": "IaaS", "explanation": "With IaaS the team would manage the operating system and runtime."},
@@ -501,6 +503,7 @@
       "id": "220-1201-4.2-029",
       "objective": "4.2",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A hospital keeps patient records on its own servers but uses a public cloud when demand for its booking website rises. What is this arrangement?",
       "options": [
         {"id": "a", "text": "Community cloud", "explanation": "A community cloud is shared by organisations with common needs."},
@@ -515,6 +518,7 @@
       "id": "220-1201-4.2-030",
       "objective": "4.2",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "An online shop's cloud bill is high because it runs ten servers all day, though it is busy only at lunchtime. Which feature would cut the cost while coping with the peak?",
       "options": [
         {"id": "a", "text": "High availability", "explanation": "Availability keeps the service up and usually adds servers rather than removing them."},
@@ -529,6 +533,7 @@
       "id": "220-1201-4.2-031",
       "objective": "4.2",
       "type": "multiple-answer-choice",
+      "harder": true,
       "prompt": "A firm is moving 20 TB of video to a cloud provider that charges for egress but not ingress. It will be downloaded often. Which TWO statements are correct?",
       "choose": 2,
       "options": [

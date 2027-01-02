@@ -187,6 +187,7 @@
       "id": "220-1202-4.6-010",
       "objective": "4.6",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A technician finds signs that a PC was used to break into another system. The PC is still on. Which data should be collected FIRST?",
       "options": [
         {"id": "a", "text": "The printed logs", "explanation": "Paper does not disappear."},
@@ -201,6 +202,7 @@
       "id": "220-1202-4.6-011",
       "objective": "4.6",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A company buys a licence that lets it use an app with no end date, but updates stop after one year. What kind of licence is this?",
       "options": [
         {"id": "a", "text": "Subscription", "explanation": "A subscription ends when payment stops."},
@@ -215,6 +217,7 @@
       "id": "220-1202-4.6-012",
       "objective": "4.6",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A firm wants a partner company to see plans for a new product, and neither side may share what it learns. What should both sign first?",
       "options": [
         {"id": "a", "text": "A service level agreement", "explanation": "It sets service targets."},
@@ -229,6 +232,7 @@
       "id": "220-1202-4.6-013",
       "objective": "4.6",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A shop stores customer card numbers in a spreadsheet so that staff can reorder. Which concern applies?",
       "options": [
         {"id": "a", "text": "Healthcare data rules", "explanation": "No health data is involved."},

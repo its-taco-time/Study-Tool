@@ -284,6 +284,7 @@
       "id": "220-1202-1.9-014",
       "objective": "1.9",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A file shows -rw-rw-rw- on a Linux server. The owner must read and write it, the group must only read it, and others must have no access. Which command does this?",
       "options": [
         {"id": "a", "text": "chmod 640 report.txt"},
@@ -298,6 +299,7 @@
       "id": "220-1202-1.9-015",
       "objective": "1.9",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A Linux server resolves no names. Pings to IP addresses work. Which file should the technician check for the DNS server address?",
       "options": [
         {"id": "a", "text": "/etc/passwd", "explanation": "It lists user accounts."},
@@ -312,6 +314,7 @@
       "id": "220-1202-1.9-016",
       "objective": "1.9",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A technician mounted a new data disk on Linux, and it works. After a restart the disk is no longer mounted. What should they do?",
       "options": [
         {"id": "a", "text": "Run the mount command with sudo", "explanation": "This mounts it only until the next restart."},
@@ -326,6 +329,7 @@
       "id": "220-1202-1.9-017",
       "objective": "1.9",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A Linux server is slow. A technician wants a live view of which processes use the most CPU. Which command fits best?",
       "options": [
         {"id": "a", "text": "ps", "explanation": "It gives one snapshot and does not update."},

@@ -4,7 +4,8 @@
  * Questions are spread across the Exam's Domains by official weighting, up to the
  * Exam's Question limit. If a Domain has too few Questions for its share, the whole Mock
  * Exam is made smaller, so that the weightings still hold. Which Questions each Domain gives, and their order, are random,
- * except that Performance-Based Questions come first.
+ * except that Performance-Based Questions come first. The learner can limit a Mock Exam
+ * to the harder Questions, which keeps the same weightings.
  */
 
 import {
@@ -33,8 +34,8 @@ export interface MockExamPlan {
   emptyDomains: Domain[]
 }
 
-export function planMockExam(exam: Exam): MockExamPlan {
-  const available = exam.domains.map((domain) => questionsIn(domain).length)
+export function planMockExam(exam: Exam, harderOnly = false): MockExamPlan {
+  const available = exam.domains.map((domain) => questionsFor(domain, harderOnly).length)
   const fits = (counts: number[]) => counts.every((count, index) => count <= available[index]!)
 
   const fullCounts = spread(exam.domains, exam.questionLimit)
@@ -46,10 +47,21 @@ export function planMockExam(exam: Exam): MockExamPlan {
   return { counts: spread(exam.domains, size), size, shortDomains, emptyDomains }
 }
 
+/** The Questions of a Domain that a Mock Exam can draw from. */
+function questionsFor(domain: Domain, harderOnly: boolean): Question[] {
+  const questions = questionsIn(domain)
+  return harderOnly ? questions.filter((question) => question.harder) : questions
+}
+
+/** Whether the Exam has any harder Questions, so that a Mock Exam can be limited to them. */
+export const hasHarderQuestions = (exam: Exam) => questionsIn(exam).some((question) => question.harder)
+
 /** A new Mock Exam's Questions, in the order the learner meets them: Performance-Based Questions first, as in the real Exam. */
-function drawMockExam(exam: Exam): Question[] {
-  const { counts } = planMockExam(exam)
-  const drawn = shuffled(exam.domains.flatMap((domain, index) => shuffled(questionsIn(domain)).slice(0, counts[index])))
+function drawMockExam(exam: Exam, harderOnly: boolean): Question[] {
+  const { counts } = planMockExam(exam, harderOnly)
+  const drawn = shuffled(
+    exam.domains.flatMap((domain, index) => shuffled(questionsFor(domain, harderOnly)).slice(0, counts[index])),
+  )
   return [
     ...drawn.filter((question) => question.type === 'performance-based'),
     ...drawn.filter((question) => question.type !== 'performance-based'),
@@ -87,10 +99,13 @@ export interface MockExamSession {
   sessionId: string
   questions: Question[]
   progress: MockExamProgress
+  /** The Mock Exam drew from the harder Questions only. */
+  harderOnly?: boolean
 }
 
-export function newMockExam(exam: Exam, sessionId: string): MockExamSession {
-  return { sessionId, questions: drawMockExam(exam), progress: { position: 0, answers: [], marked: [], timeUsed: 0 } }
+export function newMockExam(exam: Exam, sessionId: string, harderOnly = false): MockExamSession {
+  const progress = { position: 0, answers: [], marked: [], timeUsed: 0 }
+  return { sessionId, questions: drawMockExam(exam, harderOnly), progress, ...(harderOnly && { harderOnly }) }
 }
 
 /** The Exam's time limit, in milliseconds. */
@@ -111,7 +126,7 @@ export function answersWith(
 export function savedMockExam(
   certification: Certification,
   exam: ExamOutline,
-  { sessionId, questions }: Pick<MockExamSession, 'sessionId' | 'questions'>,
+  { sessionId, questions, harderOnly }: Pick<MockExamSession, 'sessionId' | 'questions' | 'harderOnly'>,
   { position, answers, marked, timeUsed }: MockExamProgress,
 ): UnfinishedMockExam {
   return {
@@ -123,18 +138,25 @@ export function savedMockExam(
     answers: answers.map(({ question, ...given }) => ({ questionId: question.id, ...given })),
     position,
     timeUsed,
+    ...(harderOnly && { harderOnly }),
   }
 }
 
 /** What a finished Mock Exam records: its result, and an Attempt for each answered Question. An unanswered one is not an Attempt, so it does not affect progress. */
 export function mockExamSubmission(
   exam: Exam,
-  { sessionId, questions }: Pick<MockExamSession, 'sessionId' | 'questions'>,
+  { sessionId, questions, harderOnly }: Pick<MockExamSession, 'sessionId' | 'questions' | 'harderOnly'>,
   answers: MockExamAnswer[],
   timedOut: boolean,
 ): { record: NewMockExamRecord; attempts: NewAttempt[] } {
   return {
-    record: { sessionId, examCode: exam.code, questions: scoreMockExam(exam, questions, answers), timedOut },
+    record: {
+      sessionId,
+      examCode: exam.code,
+      questions: scoreMockExam(exam, questions, answers),
+      timedOut,
+      ...(harderOnly && { harderOnly }),
+    },
     attempts: answers.map(({ question, answer, answeredAt }) => ({
       questionId: question.id,
       answer,
@@ -164,6 +186,7 @@ export function resumableMockExam(library: Library, saved: UnfinishedMockExam): 
     certification,
     exam,
     sessionId: saved.sessionId,
+    ...(saved.harderOnly && { harderOnly: saved.harderOnly }),
     questions: saved.questionIds.map((id) => byId.get(id)!),
     progress: {
       position: saved.position,

@@ -227,6 +227,7 @@
       "id": "220-1201-3.3-015",
       "objective": "3.3",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A PC has two 8 GB DDR4 modules in slots A1 and A2, one channel. The board has slots A1, A2, B1 and B2. What change will let the memory run in dual-channel mode without buying anything?",
       "options": [
         {"id": "a", "text": "Swap the two modules between A1 and A2", "explanation": "Both modules would still share channel A."},
@@ -241,6 +242,7 @@
       "id": "220-1201-3.3-016",
       "objective": "3.3",
       "type": "multiple-answer-choice",
+      "harder": true,
       "prompt": "A server's memory must detect and correct single-bit errors. Which TWO things are required?",
       "choose": 2,
       "options": [
@@ -257,6 +259,7 @@
       "id": "220-1201-3.3-017",
       "objective": "3.3",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A PC has one 16 GB DDR4-3200 module. A technician adds an 8 GB DDR4-2666 module to the other channel. Both are non-ECC. What is the most likely result?",
       "options": [
         {"id": "a", "text": "16 GB, because sizes must match", "explanation": "Mixed sizes still work, and all capacity is usable."},

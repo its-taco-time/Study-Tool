@@ -86,6 +86,8 @@ export interface MockExamRecord {
   questions: ScoredQuestion[]
   /** The Mock Exam was submitted because time ran out. */
   timedOut: boolean
+  /** The Mock Exam drew from the harder Questions only. */
+  harderOnly?: boolean
   /** When the Mock Exam ended, as an ISO 8601 time in UTC. */
   finishedAt: string
   /** The device the Mock Exam was taken on. */
@@ -93,7 +95,7 @@ export interface MockExamRecord {
 }
 
 /** What the app supplies to record a Mock Exam; the store adds the ID, time and device. */
-export type NewMockExamRecord = Pick<MockExamRecord, 'sessionId' | 'examCode' | 'questions' | 'timedOut'>
+export type NewMockExamRecord = Pick<MockExamRecord, 'sessionId' | 'examCode' | 'questions' | 'timedOut' | 'harderOnly'>
 
 /**
  * Where the learner is in a Mock Exam that has not finished, saved as they go so that
@@ -115,6 +117,8 @@ export interface UnfinishedMockExam {
   position: number
   /** How long the Mock Exam has been open in the foreground, in milliseconds. */
   timeUsed: number
+  /** The Mock Exam drew from the harder Questions only. */
+  harderOnly?: boolean
 }
 
 export interface LearnerStore {

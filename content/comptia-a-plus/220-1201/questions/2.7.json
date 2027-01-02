@@ -189,6 +189,7 @@
       "id": "220-1201-2.7-013",
       "objective": "2.7",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A rural business needs low delay for video calls. It has no fibre or cable, DSL is very slow, and there is a clear line of sight to a provider's mast 8 km away. Which service suits it best?",
       "options": [
         {"id": "a", "text": "Fixed wireless from a WISP"},

@@ -180,6 +180,7 @@
       "id": "220-1202-2.10-010",
       "objective": "2.10",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A home user hides the SSID and thinks the Wi-Fi is now safe. The network uses an old, weak password. What should the technician advise FIRST?",
       "options": [
         {"id": "a", "text": "Move the router to a higher shelf away from the windows", "explanation": "Placement does not secure a weak password."},
@@ -194,6 +195,7 @@
       "id": "220-1202-2.10-011",
       "objective": "2.10",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A user wants to manage the home router only from inside the house. Which setting should the technician turn off?",
       "options": [
         {"id": "a", "text": "DHCP", "explanation": "Devices would stop getting addresses."},
@@ -208,6 +210,7 @@
       "id": "220-1202-2.10-012",
       "objective": "2.10",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A business router must block staff PCs from reaching a known list of addresses, whatever name is used. Which feature does this?",
       "options": [
         {"id": "a", "text": "SSID hiding", "explanation": "It hides the network name."},

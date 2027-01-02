@@ -271,6 +271,7 @@
       "id": "220-1202-2.2-015",
       "objective": "2.2",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A user has Modify through one group and an explicit Deny of Write through another on the same NTFS folder. Both entries are set directly on the folder. What can the user do with the files?",
       "options": [
         {"id": "a", "text": "Read them, but not change their contents"},
@@ -285,6 +286,7 @@
       "id": "220-1202-2.2-016",
       "objective": "2.2",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A share gives Everyone Change. NTFS gives the Sales group Read and the Managers group Modify. A user is in both groups. What can they do over the network?",
       "options": [
         {"id": "a", "text": "Take full control", "explanation": "Neither level grants Full Control."},
@@ -299,6 +301,7 @@
       "id": "220-1202-2.2-017",
       "objective": "2.2",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A user encrypted files with EFS. IT then reset the user's local password from another administrator account, and the files no longer open. What could have prevented the loss?",
       "options": [
         {"id": "a", "text": "A copy of the files on the same drive", "explanation": "Copies stay encrypted with the same key."},
@@ -313,6 +316,7 @@
       "id": "220-1202-2.2-018",
       "objective": "2.2",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A standard user needs to install one approved app. The technician is beside them and has an administrator account. What is the best way?",
       "options": [
         {"id": "a", "text": "Tell the user the administrator password", "explanation": "The user could then use it at any time."},

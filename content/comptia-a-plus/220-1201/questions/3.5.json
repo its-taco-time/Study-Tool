@@ -469,6 +469,7 @@
       "id": "220-1201-3.5-021",
       "objective": "3.5",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A technician installs Windows 11 on a recent PC, but setup says the PC does not meet the requirements. The CPU is supported, and there is enough RAM and disk space. Which UEFI settings should be checked first?",
       "options": [
         {"id": "a", "text": "CSM (legacy boot) and boot order", "explanation": "Turning on legacy boot works against Secure Boot, and boot order is not checked."},
@@ -483,6 +484,7 @@
       "id": "220-1201-3.5-022",
       "objective": "3.5",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A user's virtual machine software reports that hardware virtualisation is not available. The CPU's specification says it supports it. What should the technician do?",
       "options": [
         {"id": "a", "text": "Enable Secure Boot in the UEFI", "explanation": "Secure Boot checks boot software and does not provide virtualisation."},
@@ -497,6 +499,7 @@
       "id": "220-1201-3.5-023",
       "objective": "3.5",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "After a technician fits a new CPU cooler, the PC shuts down within a minute of starting. The fans spin. What should the technician check first?",
       "options": [
         {"id": "a", "text": "The pump or fan header used for the cooler's lights", "explanation": "Lighting has no effect on cooling."},
@@ -511,6 +514,7 @@
       "id": "220-1201-3.5-024",
       "objective": "3.5",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A CPU from one maker physically will not fit the socket of a motherboard from a build that used the other maker's CPU. What is the only sound solution?",
       "options": [
         {"id": "a", "text": "Use a board with a matching socket"},

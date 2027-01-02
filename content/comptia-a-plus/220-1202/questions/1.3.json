@@ -130,6 +130,7 @@
       "id": "220-1202-1.3-009",
       "objective": "1.3",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A research PC needs two physical CPUs and 4 TB of RAM on a Windows 11 desktop system. Which edition should the company buy?",
       "options": [
         {"id": "a", "text": "Pro with extra licences", "explanation": "N editions differ only in media features and keep Pro limits."},
@@ -144,6 +145,7 @@
       "id": "220-1202-1.3-010",
       "objective": "1.3",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A company laptop with Windows 11 Home holds client data. The policy says the whole system drive must be encrypted, with recovery keys that IT manages centrally through the domain. What should the technician do?",
       "options": [
         {"id": "a", "text": "Set a BIOS password on the laptop", "explanation": "This does not encrypt the drive."},
@@ -158,6 +160,7 @@
       "id": "220-1202-1.3-011",
       "objective": "1.3",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A PC with Windows 10 Home must move to Windows 11 Pro and keep its apps and files. It meets all hardware requirements. Which plan works?",
       "options": [
         {"id": "a", "text": "Run Windows 11 Enterprise setup over it, keeping apps and files", "explanation": "Enterprise is licensed through an organisation and is not a direct path from Home."},
@@ -172,6 +175,7 @@
       "id": "220-1202-1.3-012",
       "objective": "1.3",
       "type": "multiple-answer-choice",
+      "harder": true,
       "prompt": "A small office wants ONE of its Windows PCs to accept Remote Desktop sessions. Which TWO things must be true of that PC?",
       "choose": 2,
       "options": [

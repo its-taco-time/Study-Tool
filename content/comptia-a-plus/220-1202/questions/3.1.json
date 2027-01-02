@@ -450,6 +450,7 @@
       "id": "220-1202-3.1-026",
       "objective": "3.1",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A PC shows a blue screen at random. It started after the technician added a second RAM module. What should the technician do FIRST?",
       "options": [
         {"id": "a", "text": "Run Disk Cleanup", "explanation": "Free space does not match the change."},
@@ -464,6 +465,7 @@
       "id": "220-1202-3.1-027",
       "objective": "3.1",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A PC is very slow. Task Manager shows the disk at 100% and memory at 95%, with the CPU at 10%. The user has many apps open, and the drive health test passes. What is the most likely cause?",
       "options": [
         {"id": "a", "text": "Too little RAM for the open apps"},
@@ -478,6 +480,7 @@
       "id": "220-1202-3.1-028",
       "objective": "3.1",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A print spooler service stops a few seconds after each start. It began when a user added a new printer driver. What should the technician do NEXT?",
       "options": [
         {"id": "a", "text": "Replace the network cable", "explanation": "The service crashes locally."},
@@ -492,6 +495,7 @@
       "id": "220-1202-3.1-029",
       "objective": "3.1",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A PC shows a boot menu with two Windows entries after a technician installed a new copy on a second partition. The user wants the old system to start by default. Which tool sets this?",
       "options": [
         {"id": "a", "text": "System Configuration (msconfig)"},
@@ -506,6 +510,7 @@
       "id": "220-1202-3.1-030",
       "objective": "3.1",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "An accounting app fails to start on one PC with 'requires a newer .NET runtime'. It works on other PCs. What is the best fix?",
       "options": [
         {"id": "a", "text": "Rebuild the user's Windows profile", "explanation": "The message names a missing component."},
@@ -520,6 +525,7 @@
       "id": "220-1202-3.1-031",
       "objective": "3.1",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "After a driver update, a PC restarts again and again before the sign-in screen. Where should the technician go to undo the driver?",
       "options": [
         {"id": "a", "text": "The UEFI boot order menu", "explanation": "It does not remove Windows drivers."},
@@ -534,6 +540,7 @@
       "id": "220-1202-3.1-032",
       "objective": "3.1",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A PC has been unstable since last Tuesday. The user installed nothing they remember. System Restore is on. What should the technician check FIRST?",
       "options": [
         {"id": "a", "text": "The memory with a diagnostic test", "explanation": "A test takes long and does not show what changed."},
@@ -548,6 +555,7 @@
       "id": "220-1202-3.1-033",
       "objective": "3.1",
       "type": "multiple-answer-choice",
+      "harder": true,
       "prompt": "A laptop shuts down without warning during games. It is hot to touch. Which TWO actions should the technician try FIRST?",
       "choose": 2,
       "options": [

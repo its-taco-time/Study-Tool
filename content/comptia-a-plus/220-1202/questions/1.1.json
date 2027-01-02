@@ -130,6 +130,7 @@
       "id": "220-1202-1.1-008",
       "objective": "1.1",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A video editor moves one external drive between a Windows PC and a Mac. Project files are often larger than 20 GB. Neither computer may have extra software. Which file system should the drive use?",
       "options": [
         {"id": "a", "text": "FAT32", "explanation": "FAT32 cannot hold a file of 4 GB or more."},
@@ -144,6 +145,7 @@
       "id": "220-1202-1.1-009",
       "objective": "1.1",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A company wants low-cost laptops for staff who use only web apps. Staff share the laptops, and IT wants little to maintain and fast replacement of a broken one. Which operating system fits best?",
       "options": [
         {"id": "a", "text": "A desktop Linux distribution", "explanation": "It can run web apps, but IT must maintain more of it on each laptop."},
@@ -158,6 +160,7 @@
       "id": "220-1202-1.1-010",
       "objective": "1.1",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A file server stores very large volumes. The company wants the file system itself to detect silent data corruption and, with mirrored storage, to repair it. Which Windows file system should it choose?",
       "options": [
         {"id": "a", "text": "FAT32", "explanation": "FAT32 has no integrity checks and has small limits."},
@@ -172,6 +175,7 @@
       "id": "220-1202-1.1-011",
       "objective": "1.1",
       "type": "multiple-answer-choice",
+      "harder": true,
       "prompt": "A company plans to keep a line-of-business app on an operating system that is near the end of its support. Which TWO questions should it answer FIRST?",
       "choose": 2,
       "options": [

@@ -255,6 +255,7 @@
       "id": "220-1202-1.2-012",
       "objective": "1.2",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A PC with a legacy BIOS boots Windows from an MBR disk. The technician must upgrade it to Windows 11. The firmware can be switched to UEFI, and the data must stay. What should the technician do FIRST, after a backup?",
       "options": [
         {"id": "a", "text": "Turn on Secure Boot", "explanation": "Secure Boot needs UEFI mode and a GPT system disk first."},
@@ -269,6 +270,7 @@
       "id": "220-1202-1.2-013",
       "objective": "1.2",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A user wants to keep Windows 11 and also try Linux on the same laptop, with full use of the hardware for each. The internal drive has 300 GB free. What should the technician do FIRST?",
       "options": [
         {"id": "a", "text": "Back up the user's important files"},
@@ -283,6 +285,7 @@
       "id": "220-1202-1.2-014",
       "objective": "1.2",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A technician is about to do an in-place upgrade on 30 PCs. A pilot upgrade on one PC left its label printer unable to print. Everything else worked. What should the technician do NEXT?",
       "options": [
         {"id": "a", "text": "Upgrade the other 29 PCs on schedule", "explanation": "The known fault would spread to every PC with that printer."},
@@ -297,6 +300,7 @@
       "id": "220-1202-1.2-015",
       "objective": "1.2",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A PC will not start after a failed update. It has a separate recovery partition from the maker. The user has files on the drive that were never backed up. What should the technician do FIRST?",
       "options": [
         {"id": "a", "text": "Delete and recreate the system partitions", "explanation": "Changing partitions risks the only copy of the files."},

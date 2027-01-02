@@ -15,6 +15,8 @@ interface MockExamOutcomeProps {
   /** Every Question of the Mock Exam, in the order asked. */
   questions: ScoredQuestion[]
   timedOut: boolean
+  /** The Mock Exam drew from the harder Questions only. */
+  harderOnly?: boolean
   /** The result and its Attempts could not be recorded. */
   saveFailed?: boolean
   /** Where "Done" leads. */
@@ -33,7 +35,7 @@ export function MockExamOutcome(props: MockExamOutcomeProps) {
 }
 
 /** The result: the percentage of Points, the estimated scaled score and pass or fail. */
-function MockExamSummary({ exam, doneTo, questions, timedOut, saveFailed }: MockExamOutcomeProps) {
+function MockExamSummary({ exam, doneTo, questions, timedOut, harderOnly, saveFailed }: MockExamOutcomeProps) {
   const { pointsEarned, pointsAvailable, unanswered, scaledScore, passed } = mockExamResult(exam, questions)
 
   return (
@@ -43,6 +45,7 @@ function MockExamSummary({ exam, doneTo, questions, timedOut, saveFailed }: Mock
           <h2 id="mock-exam-result" className="font-heading text-lg font-medium">
             Mock Exam result
           </h2>
+          {harderOnly && <p>Harder Questions only.</p>}
           {timedOut && <p>Time ran out, so the Mock Exam was submitted for you.</p>}
           <div className="flex items-center gap-3">
             <Badge variant={passed ? 'default' : 'destructive'} className="h-6 px-3 text-sm">

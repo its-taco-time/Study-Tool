@@ -396,6 +396,7 @@
       "id": "220-1202-3.4-023",
       "objective": "3.4",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A user gets an email that says their own webcam recorded them, and it shows an old password of theirs. Scans of the PC are clean. What should the technician advise?",
       "options": [
         {"id": "a", "text": "Change that password wherever it is used"},
@@ -410,6 +411,7 @@
       "id": "220-1202-3.4-024",
       "objective": "3.4",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A PC's antivirus is turned off each time the user turns it on. Task Manager also closes as soon as it opens. What should the technician do FIRST?",
       "options": [
         {"id": "a", "text": "Reset the user's password", "explanation": "This does not stop the malware."},
@@ -424,6 +426,7 @@
       "id": "220-1202-3.4-025",
       "objective": "3.4",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "Only one PC redirects a search site to a fake page. Its hosts file is normal, and no proxy is set. Other PCs on the network are fine. What should the technician check NEXT?",
       "options": [
         {"id": "a", "text": "The screen resolution", "explanation": "The display does not redirect sites."},
@@ -438,6 +441,7 @@
       "id": "220-1202-3.4-026",
       "objective": "3.4",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A PC has files renamed to random names, and the technician has isolated it. There is a clean backup from last night. What is the safest way to recover?",
       "options": [
         {"id": "a", "text": "Rename the files back by hand", "explanation": "Renaming does not undo encryption."},
@@ -452,6 +456,7 @@
       "id": "220-1202-3.4-027",
       "objective": "3.4",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A user's mail account sent hundreds of messages they did not write. Their PC scans clean. What should the technician do FIRST?",
       "options": [
         {"id": "a", "text": "Empty the spam folder", "explanation": "This has no effect on access."},
@@ -466,6 +471,7 @@
       "id": "220-1202-3.4-028",
       "objective": "3.4",
       "type": "multiple-answer-choice",
+      "harder": true,
       "prompt": "A PC shows fake security notices in the corner even with no browser window open. Which TWO places should the technician check?",
       "choose": 2,
       "options": [

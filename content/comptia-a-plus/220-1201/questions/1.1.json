@@ -410,6 +410,7 @@
       "id": "220-1201-1.1-022",
       "objective": "1.1",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "After a screen replacement, a laptop's Wi-Fi works well next to the router but drops two rooms away. Before the repair it worked there. Bluetooth and the camera work normally. What is the most likely cause?",
       "options": [
         {"id": "a", "text": "An antenna lead is not clipped onto the card"},
@@ -424,6 +425,7 @@
       "id": "220-1201-1.1-023",
       "objective": "1.1",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A technician will move a user's Windows installation to a new SSD. The old drive uses BitLocker, and the SSD will go into the same laptop. What should the technician do first?",
       "options": [
         {"id": "a", "text": "Suspend the old drive's partitions in Disk Management", "explanation": "Disk Management has no way to suspend partitions for a move."},
@@ -438,6 +440,7 @@
       "id": "220-1201-1.1-024",
       "objective": "1.1",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A laptop's keyboard types numbers when the user presses some letter keys on the right side. An external keyboard plugged into the laptop types letters correctly. What should the technician check first?",
       "options": [
         {"id": "a", "text": "Whether the keyboard driver needs to be reinstalled", "explanation": "A driver fault would not turn one block of letter keys into a number pad."},
@@ -452,6 +455,7 @@
       "id": "220-1201-1.1-025",
       "objective": "1.1",
       "type": "multiple-answer-choice",
+      "harder": true,
       "prompt": "A laptop with one SO-DIMM slot will not power on after a technician upgraded its memory. The old module works when refitted. Which TWO are the most likely reasons?",
       "choose": 2,
       "options": [

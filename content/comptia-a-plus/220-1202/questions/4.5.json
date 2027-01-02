@@ -101,6 +101,7 @@
       "id": "220-1202-4.5-007",
       "objective": "4.5",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A lithium-ion battery in a laptop has swollen and lifts the keyboard. What should the technician do?",
       "options": [
         {"id": "a", "text": "Power off and remove it for proper recycling"},
@@ -115,6 +116,7 @@
       "id": "220-1202-4.5-008",
       "objective": "4.5",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A UPS keeps a server running for only two minutes in a power cut. A clean shutdown takes five minutes. What should the company do?",
       "options": [
         {"id": "a", "text": "Restart the server each night", "explanation": "This does not help in a power cut."},
@@ -129,6 +131,7 @@
       "id": "220-1202-4.5-009",
       "objective": "4.5",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "PCs in a dry office have many static faults in winter. Which change to the room helps MOST?",
       "options": [
         {"id": "a", "text": "Raise the humidity to a moderate level"},

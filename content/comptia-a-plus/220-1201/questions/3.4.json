@@ -305,6 +305,7 @@
       "id": "220-1201-3.4-016",
       "objective": "3.4",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A server has four 4 TB drives. It must survive any two drives failing at once and give the most usable space that meets this. Which RAID level should be used?",
       "options": [
         {"id": "a", "text": "RAID 6"},
@@ -319,6 +320,7 @@
       "id": "220-1201-3.4-017",
       "objective": "3.4",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A RAID 5 array is built from five 2 TB drives. How much usable space does it give?",
       "options": [
         {"id": "a", "text": "5 TB", "explanation": "This would be a mirrored layout of half the raw space."},
@@ -333,6 +335,7 @@
       "id": "220-1201-3.4-018",
       "objective": "3.4",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A user buys an M.2 NVMe SSD for an older board. The M.2 slot fits it, but the drive is not detected in the UEFI. The drive works in another PC. What is the most likely cause?",
       "options": [
         {"id": "a", "text": "The drive has not yet been formatted", "explanation": "An unformatted drive is still detected by the UEFI."},
@@ -347,6 +350,7 @@
       "id": "220-1201-3.4-019",
       "objective": "3.4",
       "type": "multiple-answer-choice",
+      "harder": true,
       "prompt": "A business wants a RAID level that gives both speed and redundancy for a database, and has exactly four identical drives. Which TWO statements about RAID 10 on these drives are correct?",
       "choose": 2,
       "options": [

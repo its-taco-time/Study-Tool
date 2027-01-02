@@ -190,6 +190,7 @@
       "id": "220-1201-2.5-013",
       "objective": "2.5",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A switch has a 60 W PoE budget and follows IEEE 802.3af, reserving the full 15.4 W for each powered port. How many such devices can it power at once?",
       "options": [
         {"id": "a", "text": "5", "explanation": "Five ports would need 77 W."},
@@ -204,6 +205,7 @@
       "id": "220-1201-2.5-014",
       "objective": "2.5",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A new pan-tilt camera needs up to 25 W. The existing switch supplies 802.3af PoE only. The cable run is fine. What is the best fix that avoids replacing the switch?",
       "options": [
         {"id": "a", "text": "Join two switch ports to the camera with a splitter", "explanation": "A splitter cannot combine PoE from two ports."},
@@ -218,6 +220,7 @@
       "id": "220-1201-2.5-015",
       "objective": "2.5",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A small office needs to keep guest devices and payment tills on separate networks using one switch. Which kind of switch is required?",
       "options": [
         {"id": "a", "text": "A switch with fibre uplinks", "explanation": "The type of uplink does not create separate networks."},

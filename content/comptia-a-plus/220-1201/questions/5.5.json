@@ -540,6 +540,7 @@
       "id": "220-1201-5.5-025",
       "objective": "5.5",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A VoIP call sounds choppy although a speed test shows plenty of bandwidth. Pings show delay swinging between 20 ms and 200 ms. Which measure describes this problem?",
       "options": [
         {"id": "a", "text": "Packet size", "explanation": "Packet size does not describe changes in delay."},
@@ -554,6 +555,7 @@
       "id": "220-1201-5.5-026",
       "objective": "5.5",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A switch port's light keeps going off and on, and its log shows the link going up and down every few seconds. Only one PC is on that port. What should the technician try first?",
       "options": [
         {"id": "a", "text": "Disable and re-enable the switch port", "explanation": "This resets the port but leaves a faulty cable in place."},
@@ -568,6 +570,7 @@
       "id": "220-1201-5.5-027",
       "objective": "5.5",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "Laptops lose Wi-Fi in one corner of an office only while a microwave oven in the kitchen next door is running. The access point uses 2.4 GHz. What is the best fix?",
       "options": [
         {"id": "a", "text": "Change from channel 1 to channel 6", "explanation": "Microwave ovens disturb a wide part of the 2.4 GHz band."},
@@ -582,6 +585,7 @@
       "id": "220-1201-5.5-028",
       "objective": "5.5",
       "type": "multiple-answer-choice",
+      "harder": true,
       "prompt": "A user's laptop connects to the office Wi-Fi but shows 'authentication failed' after the company changed the wireless password last night. Other users who typed the new password are fine. Which TWO steps should fix it?",
       "choose": 2,
       "options": [

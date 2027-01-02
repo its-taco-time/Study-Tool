@@ -438,6 +438,7 @@
       "id": "220-1201-5.2-023",
       "objective": "5.2",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A hard drive has started clicking, and some folders take minutes to open. It holds the only copy of a user's work. What should the technician do first?",
       "options": [
         {"id": "a", "text": "Copy the important files to another drive"},
@@ -452,6 +453,7 @@
       "id": "220-1201-5.2-024",
       "objective": "5.2",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A PC shows 'No bootable device' after a user leaves a USB stick of photos in. Removing it lets the PC boot. The user still needs USB storage. Which change stops this happening again?",
       "options": [
         {"id": "a", "text": "Put the internal drive first in boot order"},
@@ -466,6 +468,7 @@
       "id": "220-1201-5.2-025",
       "objective": "5.2",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A RAID 5 array shows as degraded after one drive failed. Users can still reach their files, but slowly. What should the technician do next?",
       "options": [
         {"id": "a", "text": "Confirm the backup, then replace the failed drive"},
@@ -480,6 +483,7 @@
       "id": "220-1201-5.2-026",
       "objective": "5.2",
       "type": "single-answer-choice",
+      "harder": true,
       "prompt": "A server's database has become slow. Monitoring shows the hard disk near 100% busy with a very long queue, while CPU and memory are low. The data is on one 7200 rpm drive. Which change helps most?",
       "options": [
         {"id": "a", "text": "Fit a second identical drive as a RAID 1 mirror", "explanation": "A mirror mainly adds redundancy and gains little for writes."},
