@@ -22,7 +22,7 @@ const STYLES: Record<QuestionSet, { label: string; color: string; dash?: string;
     label: 'Harder',
     color: 'text-[#eb6834] dark:text-[#d95926]',
     dash: '6 4',
-    dot: 'size-3.5 rotate-45 border-2 border-current',
+    dot: 'size-2.5 rotate-45 border-2 border-current',
   },
 }
 
@@ -40,16 +40,17 @@ export function ProgressGraph({ days }: { days: Day[] }) {
   const [chosen, setChosen] = useState<number>()
   const selected = chosen ?? shown.length - 1
   const day = shown[selected]!
-  // Until a harder Question is answered, there is one line and no need to name it.
-  const sets = days.some((each) => each.harder) ? QUESTION_SETS : (['standard'] as const)
-  const named = sets.length > 1
-  const onDay = (each: Day) => sets.flatMap((set) => (each[set] ? [{ set, points: each[set] }] : []))
+  // Until a harder Question is answered, there is one set and no need to name it.
+  const named = days.some((each) => each.harder)
+  const pointsBySet = (each: Day) => QUESTION_SETS.flatMap((set) => (each[set] ? [{ set, points: each[set] }] : []))
+  // The legend names only the lines that the days on the graph have.
+  const drawn = QUESTION_SETS.filter((set) => shown.some((each) => each[set]))
   // The year is only worth its space once the days fall in more than one.
   const year = days[0]!.date.getFullYear() === days.at(-1)!.date.getFullYear() ? undefined : 'numeric'
   const shortDate = (date: Date) => date.toLocaleDateString(undefined, { day: 'numeric', month: 'short', year })
   const x = (index: number) => ((index + 0.5) / shown.length) * 100
   const describe = (each: Day) =>
-    onDay(each)
+    pointsBySet(each)
       .map(({ set, points }) => `${named ? `${STYLES[set].label} ` : ''}${correct(points)}, ${pointsText(points)}`)
       .join('; ')
 
@@ -57,7 +58,7 @@ export function ProgressGraph({ days }: { days: Day[] }) {
     <div className="flex flex-col gap-3">
       {named && (
         <ul className="flex flex-wrap gap-x-4 text-sm" aria-label="Lines on the graph">
-          {sets.map((set) => (
+          {drawn.map((set) => (
             <li key={set} className="flex items-center gap-2">
               <span aria-hidden className={`relative flex w-7 items-center justify-center ${STYLES[set].color}`}>
                 <svg className="absolute inset-x-0 h-0.5 w-full overflow-visible">
@@ -80,7 +81,7 @@ export function ProgressGraph({ days }: { days: Day[] }) {
       )}
 
       <div role="status" className="text-sm tabular-nums">
-        {onDay(day).map(({ set, points }) => (
+        {pointsBySet(day).map(({ set, points }) => (
           <p key={set}>
             <span className="font-medium">
               {shortDate(day.date)}
@@ -104,7 +105,7 @@ export function ProgressGraph({ days }: { days: Day[] }) {
             {GRIDLINES.map((line) => (
               <div key={line} aria-hidden className="absolute inset-x-0 border-t" style={{ bottom: percent(line) }} />
             ))}
-            {sets.map((set) => (
+            {drawn.map((set) => (
               <svg
                 key={set}
                 aria-hidden
@@ -138,7 +139,7 @@ export function ProgressGraph({ days }: { days: Day[] }) {
                   onFocus={() => setChosen(index)}
                   onPointerEnter={() => setChosen(index)}
                 >
-                  {onDay(each).map(({ set, points }) => (
+                  {pointsBySet(each).map(({ set, points }) => (
                     <span
                       key={set}
                       aria-hidden
@@ -158,7 +159,7 @@ export function ProgressGraph({ days }: { days: Day[] }) {
       </div>
 
       <p className="text-sm text-muted-foreground">
-        Each dot is one day you answered Questions
+        {named ? 'Each dot is one set of Questions on one day' : 'Each dot is one day you answered Questions'}
         {days.length > DAYS_SHOWN && `. The graph shows your last ${DAYS_SHOWN} days`}.
       </p>
 
@@ -176,7 +177,7 @@ export function ProgressGraph({ days }: { days: Day[] }) {
           </thead>
           <tbody>
             {days.flatMap((each) =>
-              onDay(each).map(({ set, points }) => (
+              pointsBySet(each).map(({ set, points }) => (
                 <tr key={`${each.date.getTime()}-${set}`} className="border-b last:border-0">
                   <td className="py-1">{shortDate(each.date)}</td>
                   {named && <td className="py-1">{STYLES[set].label}</td>}
