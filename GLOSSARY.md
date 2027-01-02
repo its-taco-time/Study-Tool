@@ -55,7 +55,7 @@ A timed mode that copies a real Exam's length, time limit and Domain weightings,
 _Avoid_: Practice test, simulated exam, final
 
 **Harder Question**:
-A Question written to be harder than the real Exam. A Mock Exam can be limited to these.
+A Question written to be harder than the real Exam. A Mock Exam can be limited to these. The progress graph draws them apart from all other Questions, which it calls standard.
 _Avoid_: Hard mode, expert question
 
 **Mark for Review**:
