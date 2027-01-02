@@ -11,7 +11,7 @@
  */
 
 import { type Domain, type Exam, type Objective, objectivesOf, questionsIn } from '@/content/library'
-import { totalPoints } from '@/scoring/points'
+import { type Points, totalPoints } from '@/scoring/points'
 import type { Attempt } from '@/storage/learnerStore'
 
 /** How many of an Objective's most recent Attempts Mastery looks at. */
@@ -70,19 +70,25 @@ export function strengths(exam: Exam, attempts: Attempt[]): Strength[] {
     .sort((a, b) => wholePercent(b.progress) - wholePercent(a.progress))
 }
 
-/** The Points from one day's Attempts. */
-export interface Day {
+/** The sets of Questions graphed apart, in the order the graph lists them. */
+export const QUESTION_SETS = ['standard', 'harder'] as const
+export type QuestionSet = (typeof QUESTION_SETS)[number]
+
+/** The Points from one day's Attempts, for each set of Questions answered that day. */
+export type Day = {
   /** The start of the day, in the device's time zone. */
   date: Date
-  pointsEarned: number
-  pointsAvailable: number
-}
+} & Partial<Record<QuestionSet, Points>>
 
 /** Mastery as the learner reads it, so that a figure shown as 80% counts as 80%. */
 const wholePercent = ({ mastery = 0 }: Progress) => Math.round(mastery * 100)
 
-/** Points on each day the learner answered this Exam's Questions, from Attempts given oldest first. */
+/**
+ * Points on each day the learner answered this Exam's Questions, from Attempts given oldest first.
+ * Harder Questions are counted apart from the rest, whether they were met in Practice or a Mock Exam.
+ */
 export function dailyPoints(exam: Exam, attempts: Attempt[]): Day[] {
+  const harder = new Set(questionsIn(exam).flatMap((question) => (question.harder ? [question.id] : [])))
   const days = new Map<number, Attempt[]>()
   for (const attempt of attemptsOn(exam, attempts)) {
     const day = new Date(attempt.answeredAt).setHours(0, 0, 0, 0)
@@ -90,7 +96,14 @@ export function dailyPoints(exam: Exam, attempts: Attempt[]): Day[] {
     if (onDay) onDay.push(attempt)
     else days.set(day, [attempt])
   }
-  return [...days].map(([day, onDay]) => ({ date: new Date(day), ...totalPoints(onDay) }))
+  return [...days].map(([day, onDay]) => {
+    const result: Day = { date: new Date(day) }
+    for (const set of QUESTION_SETS) {
+      const ofSet = onDay.filter((attempt) => harder.has(attempt.questionId) === (set === 'harder'))
+      if (ofSet.length > 0) result[set] = totalPoints(ofSet)
+    }
+    return result
+  })
 }
 
 /** How many Objectives the learner's weak spots are. */
